@@ -1,0 +1,743 @@
+import 'package:easybook/app/app_enums.dart';
+import 'package:easybook/app/constants.dart';
+import 'package:easybook/data/local/system_lookup.dart';
+import 'package:easybook/presentation/admin_panel/pages/employees_types/cubit/employees_types_states.dart';
+import 'package:flutter/material.dart';
+
+/* -------------------------------------------------------------------------- */
+/*                               Authentication                               */
+/* -------------------------------------------------------------------------- */
+
+class AuthenticationResult {
+  final String accessToken;
+  final String refreshToken;
+  final String name;
+
+  AuthenticationResult(this.accessToken, this.refreshToken, this.name);
+}
+
+/* -------------------------------------------------------------------------- */
+/*                                   Branch                                   */
+/* -------------------------------------------------------------------------- */
+class Branch {
+  final String id;
+  final String name;
+  final String location;
+  final String image;
+
+  Branch(this.id, this.name, this.location, this.image);
+}
+
+/* -------------------------------------------------------------------------- */
+/*                               Branch Calendar                              */
+/* -------------------------------------------------------------------------- */
+class BranchCalendar {
+  final Branch? branch;
+  final List<TimeOfDay> workingHours;
+  final List<Reservation> reservations;
+
+  BranchCalendar(
+    this.branch,
+    this.workingHours,
+    this.reservations,
+  );
+}
+
+/* -------------------------------------------------------------------------- */
+/*                             Branch Working Day                             */
+/* -------------------------------------------------------------------------- */
+class BranchWorkingDay {
+  final String id;
+  final int dayId;
+  final WeekDay weekDay;
+  final List<TimeOfDay> workingHours;
+
+  BranchWorkingDay(this.id, this.dayId, this.weekDay, this.workingHours);
+}
+
+/* -------------------------------------------------------------------------- */
+/*                               System Service                               */
+/* -------------------------------------------------------------------------- */
+class SystemService {
+  final String id;
+  String arName;
+  String enName;
+  String imageUrl;
+  Duration duration;
+  int rootoshNumber;
+  int monthsToExpire;
+  double price;
+
+  SystemService(
+    this.id,
+    this.arName,
+    this.enName,
+    this.imageUrl,
+    this.duration,
+    this.rootoshNumber,
+    this.monthsToExpire,
+    this.price,
+  );
+}
+
+/* -------------------------------------------------------------------------- */
+/*                                   Rootosh                                  */
+/* -------------------------------------------------------------------------- */
+class Rootosh {
+  final String id;
+  String arName;
+  String enName;
+  String description;
+  Duration duration;
+  int monthsToExpire;
+  DateTime expirationDate;
+  final SystemService? service;
+
+  Rootosh(
+    this.id,
+    this.arName,
+    this.enName,
+    this.description,
+    this.duration,
+    this.monthsToExpire,
+    this.expirationDate,
+    this.service,
+  );
+}
+
+/* -------------------------------------------------------------------------- */
+/*                                    Offer                                   */
+/* -------------------------------------------------------------------------- */
+class Offer {
+  final String id;
+  String arName;
+  String enName;
+  bool isActive;
+  double percentage;
+
+  DateTime startDateTime;
+  DateTime endDateTime;
+
+  List<Branch> branches;
+  List<SystemService> services;
+
+  double get totalPrice => services.isEmpty
+      ? Constants.zeroD
+      : services.map((s) => s.price).reduce((a, b) => a + b);
+
+  Offer(
+    this.id,
+    this.arName,
+    this.enName,
+    this.isActive,
+    this.percentage,
+    this.startDateTime,
+    this.endDateTime,
+    this.branches,
+    this.services,
+  );
+}
+
+/* -------------------------------------------------------------------------- */
+/*                                    User                                    */
+/* -------------------------------------------------------------------------- */
+class User {
+  final String id;
+  final String username;
+  final String email;
+  final String image;
+  final UserRole role;
+
+  User(this.id, this.username, this.email, this.image, this.role);
+}
+
+/* -------------------------------------------------------------------------- */
+/*                              Pagination Result                             */
+/* -------------------------------------------------------------------------- */
+class PaginationResult<T> {
+  final int total;
+  final int currentPage;
+  final int totalPages;
+  final List<T> items;
+
+  PaginationResult(this.total, this.currentPage, this.totalPages, this.items);
+}
+
+/* -------------------------------------------------------------------------- */
+/*                                Employee Type                               */
+/* -------------------------------------------------------------------------- */
+class EmployeeType {
+  final String id;
+  int usersCount;
+  String arName;
+  String enName;
+
+  EmployeeType(this.id, this.usersCount, this.enName, this.arName);
+}
+
+/* -------------------------------------------------------------------------- */
+/*                              Employee Position                             */
+/* -------------------------------------------------------------------------- */
+class EmployeePosition {
+  final String id;
+  UserRole role;
+  String positionInEnglish;
+  String positionInArabic;
+
+  EmployeePosition(
+      this.id, this.role, this.positionInEnglish, this.positionInArabic);
+}
+
+/* -------------------------------------------------------------------------- */
+/*                              Payment Position                              */
+/* -------------------------------------------------------------------------- */
+class PaymentMethod {
+  final String id;
+  String arName;
+  String enName;
+  String image;
+
+  PaymentMethod(this.id, this.enName, this.arName, this.image);
+}
+
+/* -------------------------------------------------------------------------- */
+/*                              Employee                              */
+/* -------------------------------------------------------------------------- */
+class Employee {
+  final String id;
+  String arName;
+  String enName;
+  String image;
+  String role;
+  String workingHours;
+  String email;
+  String countryCode;
+  String phoneNumber;
+
+  String status;
+  int completedOrdersCount;
+  double totalReviews;
+  double newestAvgRating;
+  double oldestAvgRating;
+
+  Branch? branch;
+  EmployeePosition? position;
+  EmployeeType? type;
+
+  String get formattedPhone => "$countryCode $phoneNumber";
+
+  Employee(
+    this.id,
+    this.enName,
+    this.arName,
+    this.role,
+    this.image,
+    this.workingHours,
+    this.email,
+    this.countryCode,
+    this.phoneNumber,
+    this.status,
+    this.completedOrdersCount,
+    this.totalReviews,
+    this.newestAvgRating,
+    this.oldestAvgRating,
+    this.branch,
+    this.position,
+    this.type,
+  );
+}
+
+/* -------------------------------------------------------------------------- */
+/*                             Report Chart Result                            */
+/* -------------------------------------------------------------------------- */
+class ReportChart {
+  final int percent;
+  final String label;
+  final Color color;
+
+  ReportChart(this.percent, this.label, this.color);
+}
+
+/* -------------------------------------------------------------------------- */
+/*                                 Reservation                                */
+/* -------------------------------------------------------------------------- */
+class Reservation {
+  final String id;
+  DateTime startTime;
+  DateTime endTime;
+  String depositContent;
+  double totalPrice;
+  double deposit;
+  Branch? branch;
+  Customer? customer;
+  List<SystemService> services;
+  List<Rootosh> rootosh;
+
+  Reservation(
+    this.id,
+    this.startTime,
+    this.endTime,
+    this.totalPrice,
+    this.deposit,
+    this.depositContent,
+    this.customer,
+    this.branch,
+    this.services,
+    this.rootosh,
+  );
+}
+
+/* -------------------------------------------------------------------------- */
+/*                                    Order                                   */
+/* -------------------------------------------------------------------------- */
+class ReservationOrder {
+  final String id;
+  DateTime date;
+  String serviceEnglish;
+  String serviceArabic;
+  String invoiceNumber;
+  String? offerId;
+  String? sharableOfferId;
+  String? couponId;
+  bool isReviewed;
+  PaymentMethod? paymentMethod;
+  Employee? artist;
+  OrderStatus? status;
+  Reservation? reservation;
+  OrderPaymentStatus? paymentStatus;
+  Customer? customer;
+  Branch? branch;
+  User? createdBy;
+
+  ReservationOrder(
+    this.id,
+    this.date,
+    this.serviceEnglish,
+    this.serviceArabic,
+    this.invoiceNumber,
+    this.offerId,
+    this.sharableOfferId,
+    this.couponId,
+    this.isReviewed,
+    this.status,
+    this.paymentStatus,
+    this.reservation,
+    this.artist,
+    this.customer,
+    this.branch,
+    this.createdBy,
+    this.paymentMethod,
+  );
+}
+
+/* -------------------------------------------------------------------------- */
+/*                                Order Receipt                               */
+/* -------------------------------------------------------------------------- */
+class OrderReceipt {
+  final String id;
+  final String message;
+  final String reservationTimeSlot;
+  final double discount;
+  final double totalPayment;
+  final double remaining;
+  final DateTime generatedAt;
+  DateTime orderDate = DateTime.now().toUtc();
+  bool showPrices = true;
+  ReservationOrder? order;
+  final List<SystemService> services;
+
+  OrderReceipt(
+    this.id,
+    this.message,
+    this.reservationTimeSlot,
+    this.totalPayment,
+    this.discount,
+    this.remaining,
+    this.generatedAt,
+    // this.timeSlot,
+    this.order,
+    this.services,
+  );
+}
+
+/* -------------------------------------------------------------------------- */
+/*                                  Time Slot                                 */
+/* -------------------------------------------------------------------------- */
+class TimeSlot {
+  DateTime from;
+  DateTime to;
+  int duration;
+
+  TimeSlot(
+    this.from,
+    this.to,
+    this.duration,
+  );
+}
+
+/* -------------------------------------------------------------------------- */
+/*                              Active Time Slot                              */
+/* -------------------------------------------------------------------------- */
+class ActiveTimeSlot {
+  final String id;
+  final DateTime from;
+  final DateTime to;
+  final ReservationOrder? order;
+  final Customer? customer;
+
+  ActiveTimeSlot(
+    this.id,
+    this.from,
+    this.to,
+    this.order,
+    this.customer,
+  );
+}
+
+/* -------------------------------------------------------------------------- */
+/*                                   Cutomer                                  */
+/* -------------------------------------------------------------------------- */
+
+class Customer {
+  final String id;
+  final int orderCount;
+  final String countryCode;
+  final String phoneNumber;
+  final String fullName;
+  final String name;
+  final DateTime dateOfBirth;
+  final DateTime rootoshesexpirationDate;
+  final List<Rootosh> lastRootoshes;
+
+  Customer(
+    this.id,
+    this.orderCount,
+    this.countryCode,
+    this.phoneNumber,
+    this.fullName,
+    this.name,
+    this.dateOfBirth,
+    this.rootoshesexpirationDate,
+    this.lastRootoshes,
+  );
+}
+
+/* -------------------------------------------------------------------------- */
+/*                                   Comment                                  */
+/* -------------------------------------------------------------------------- */
+class OrderComment {
+  final String id;
+  String content;
+  String imageBeforeUrl;
+  String imageAfterUrl;
+  DateTime createdAt;
+  Employee? employee;
+  List<Review> reviews;
+
+  OrderComment(
+    this.id,
+    this.content,
+    this.imageBeforeUrl,
+    this.imageAfterUrl,
+    this.createdAt,
+    this.employee,
+    this.reviews,
+  );
+}
+
+/* -------------------------------------------------------------------------- */
+/*                                   Report                                   */
+/* -------------------------------------------------------------------------- */
+
+class Report {
+  final int pending;
+  final int reviewed;
+  final int inQueue;
+  final int working;
+  final int completed;
+  final int canceled;
+
+  Report(
+    this.pending,
+    this.reviewed,
+    this.inQueue,
+    this.working,
+    this.completed,
+    this.canceled,
+  );
+}
+
+/* -------------------------------------------------------------------------- */
+/*                                Home Analysis                               */
+/* -------------------------------------------------------------------------- */
+class HomeAnalysis {
+  final int branchCount;
+  final int employeeCount;
+  final int customerCount;
+  final int serviceCount;
+  final int activeOffersCount;
+  final int activeSharableOffersCount;
+
+  HomeAnalysis(
+    this.branchCount,
+    this.employeeCount,
+    this.customerCount,
+    this.serviceCount,
+    this.activeOffersCount,
+    this.activeSharableOffersCount,
+  );
+}
+
+/* -------------------------------------------------------------------------- */
+/*                               Top reservation                              */
+/* -------------------------------------------------------------------------- */
+class TopReservation {
+  final String id;
+  final String orderId;
+  final DateTime startTime;
+  final DateTime endTime;
+  final DateTime createdAt;
+  final String totalPrice;
+  final String deposit;
+  final String depositUrl;
+  final Customer? customer;
+
+  TopReservation(
+    this.id,
+    this.orderId,
+    this.startTime,
+    this.endTime,
+    this.createdAt,
+    this.totalPrice,
+    this.deposit,
+    this.depositUrl,
+    this.customer,
+  );
+}
+
+/* -------------------------------------------------------------------------- */
+/*                               Service Report                               */
+/* -------------------------------------------------------------------------- */
+class SystemServicesReport {
+  final String totalRevenue;
+  final List<ServiceReport> services;
+
+  SystemServicesReport(this.totalRevenue, this.services);
+}
+
+class ServiceReport {
+  final String serviceId;
+  final String arName;
+  final String enName;
+  final String servicePrice;
+  final String usagecount;
+  final String customercount;
+  final String totalrevenue;
+
+  ServiceReport(
+    this.serviceId,
+    this.arName,
+    this.enName,
+    this.servicePrice,
+    this.usagecount,
+    this.customercount,
+    this.totalrevenue,
+  );
+}
+
+/* -------------------------------------------------------------------------- */
+/*                                Branch Report                               */
+/* -------------------------------------------------------------------------- */
+class BranchReport {
+  final String branchId;
+  final String branchName;
+  final String location;
+  final double totalDeposits;
+  final double totalRemaining;
+
+  BranchReport(
+    this.branchId,
+    this.branchName,
+    this.location,
+    this.totalDeposits,
+    this.totalRemaining,
+  );
+}
+
+/* -------------------------------------------------------------------------- */
+/*                                Offers Report                               */
+/* -------------------------------------------------------------------------- */
+class OfferReport {
+  final String offerId;
+  final String name;
+  final String startDateTime;
+  final String enddateTime;
+  final String discount;
+  final String totalRevenue;
+  final int usageCount;
+
+  OfferReport(
+    this.offerId,
+    this.name,
+    this.startDateTime,
+    this.enddateTime,
+    this.discount,
+    this.totalRevenue,
+    this.usageCount,
+  );
+}
+
+class SharableOfferReport {
+  final String offerId;
+  final String name;
+  final String startDateTime;
+  final String enddateTime;
+  final String discount;
+  final String totalRevenue;
+  final int usageCount;
+
+  SharableOfferReport(
+    this.offerId,
+    this.name,
+    this.startDateTime,
+    this.enddateTime,
+    this.discount,
+    this.totalRevenue,
+    this.usageCount,
+  );
+}
+
+/* -------------------------------------------------------------------------- */
+/*                               Order Financial                              */
+/* -------------------------------------------------------------------------- */
+class FinancialOrders {
+  final String totalRevenue;
+  final Report? orderStatusCounts;
+  final List<OrderFinancial> orderReports;
+
+  FinancialOrders(
+    this.totalRevenue,
+    this.orderStatusCounts,
+    this.orderReports,
+  );
+}
+
+class OrderFinancial {
+  final String orderId;
+  final String paymentStatus;
+  final String status;
+  final double refundAmount;
+  final double revenue;
+
+  OrderFinancial(
+    this.orderId,
+    this.paymentStatus,
+    this.status,
+    this.refundAmount,
+    this.revenue,
+  );
+}
+
+/* -------------------------------------------------------------------------- */
+/*                           Employee Orders Report                           */
+/* -------------------------------------------------------------------------- */
+class EmployeeOrdersReport {
+  final String userId;
+  final String username;
+  final String email;
+  final String role;
+  final String orderCount;
+  final String branchName;
+  final String branchId;
+
+  EmployeeOrdersReport(this.userId, this.username, this.email, this.role,
+      this.orderCount, this.branchName, this.branchId);
+}
+
+/* -------------------------------------------------------------------------- */
+/*                                   Review                                   */
+/* -------------------------------------------------------------------------- */
+class Review {
+  final String id;
+  final int rating;
+
+  final String imageOrder; // before : after
+  final String commentBefore;
+  final String commenAfter;
+  final User? viewer;
+  final User? artist;
+
+  Review(
+    this.id,
+    this.rating,
+    this.imageOrder,
+    this.commentBefore,
+    this.commenAfter,
+    this.viewer,
+    this.artist,
+  );
+}
+
+/* -------------------------------------------------------------------------- */
+/*                                 Gift Coupon                                */
+/* -------------------------------------------------------------------------- */
+
+class GiftCoupon {
+  final String id;
+  final String couponCode;
+  final String createdAt;
+  final String startDateTime;
+  final String endDateTime;
+  final bool isRedeemed;
+  final int totalServicesCount;
+  final int remainingServicesCount;
+  final int usedServicesCount;
+  final int giftedServices;
+  final Offer? sharableOffer;
+  final Customer? ownedBy;
+  final List<SystemService> allServices;
+  final List<SystemService> leftServices;
+  final List<SystemService> usedServices;
+
+  GiftCoupon(
+    this.id,
+    this.couponCode,
+    this.createdAt,
+    this.startDateTime,
+    this.endDateTime,
+    this.isRedeemed,
+    this.totalServicesCount,
+    this.remainingServicesCount,
+    this.usedServicesCount,
+    this.giftedServices,
+    this.sharableOffer,
+    this.ownedBy,
+    this.allServices,
+    this.leftServices,
+    this.usedServices,
+  );
+}
+
+
+
+
+/* -------------------------------------------------------------------------- */
+/*                            Order Action History                            */
+/* -------------------------------------------------------------------------- */
+
+class OrderAction {
+  final String id;
+  final String action;
+  final DateTime createdAt;
+  final User? createdBy;
+  final ReservationOrder? order;
+
+  OrderAction(
+    this.id,
+    this.action,
+    this.createdAt,
+    this.createdBy,
+    this.order,
+
+  );
+}

@@ -1,0 +1,355 @@
+import 'dart:io';
+import 'package:easybook/app/extensions.dart';
+import 'package:flutter/services.dart';
+import 'package:easybook/domain/models/backend_models.dart';
+import 'package:easybook/presentation/resources/values_manager.dart';
+import 'package:open_file/open_file.dart';
+import 'package:path_provider/path_provider.dart';
+import 'package:pdf/pdf.dart';
+import 'package:pdf/widgets.dart';
+import 'package:share_plus/share_plus.dart';
+import 'assets_manager.dart';
+import 'color_manager.dart';
+import 'strings_manager.dart';
+
+class AppPdfGenerator {
+  // static late final Font _ttfBoldEN;
+  // static late final Font _ttfRegularEN;
+
+  static late final Uint8List logoBytes;
+  static late final Uint8List alarmBytes;
+  static late final Uint8List sparkleBytes;
+  static const double point = 1.0;
+  static const double inch = 72.0;
+  static const double cm = inch / 2.54;
+  static const double mm = inch / 25.4;
+
+  static const PdfPageFormat _pageFormat =
+      PdfPageFormat(120 * mm, double.infinity, marginAll: 0.2 * mm);
+
+  static init() async {
+    final ByteData byteList = (await rootBundle.load(ImageAssets.success));
+    final ByteData alarmBytesList = (await rootBundle.load(ImageAssets.alarm));
+    final ByteData sparkleBytesList =
+        (await rootBundle.load(ImageAssets.sparkle));
+    logoBytes = (byteList.buffer.asUint8List());
+    alarmBytes = (alarmBytesList.buffer.asUint8List());
+    sparkleBytes = (sparkleBytesList.buffer.asUint8List());
+  }
+
+  static shareReceipt(OrderReceipt receipt) async {
+    /* -------------------------------- Document -------------------------------- */
+    final Document pdf = Document();
+    pdf.addPage(_createReceiptPage(receipt));
+    final bytes = await pdf.save();
+
+    final directory = await getTemporaryDirectory();
+    final file = File('${directory.path}/${receipt.id}.pdf');
+    await file.writeAsBytes(bytes);
+    Share.shareXFiles([XFile(file.path)], text: receipt.message);
+  }
+
+  static openReceipt(OrderReceipt receipt) async {
+    /* -------------------------------- Document -------------------------------- */
+    final Document pdf = Document();
+    pdf.addPage(_createReceiptPage(receipt));
+    final bytes = await pdf.save();
+
+    final directory = await getTemporaryDirectory();
+    final file = File('${directory.path}/${receipt.id}.pdf');
+    await file.writeAsBytes(bytes);
+    OpenFile.open(file.path);
+  }
+
+  /* -------------------------------------------------------------------------- */
+  /*                                Receipt Page                                */
+  /* -------------------------------------------------------------------------- */
+  static _createReceiptPage(OrderReceipt receipt) {
+    double discount = receipt.discount <= 0
+        ? 0
+        : ((receipt.discount / 100) * receipt.totalPayment).roundToDouble();
+
+    bool isRefund = receipt.totalPayment < 0;
+    double totalRefund = receipt.totalPayment * -1;
+    double totalPaymentValue =
+        isRefund ? totalRefund : receipt.totalPayment - discount;
+
+    return Page(
+      pageFormat: _pageFormat,
+      textDirection: TextDirection.ltr,
+      // theme: ThemeData.withFont(),
+      build: (Context context) {
+        return Directionality(
+          textDirection: TextDirection.ltr,
+          child: Container(
+            padding: const EdgeInsets.all(10),
+            decoration: const BoxDecoration(
+              gradient: LinearGradient(
+                begin: Alignment.topLeft,
+                end: Alignment.bottomRight,
+                stops: [0.7, 1],
+                colors: [
+                  PdfColor.fromInt(0xffd79961),
+                  PdfColor.fromInt(0xffefd6c0),
+                ],
+              ),
+            ),
+            child: Container(
+              padding: const EdgeInsets.symmetric(
+                vertical: AppPadding.p30,
+                horizontal: AppPadding.p20,
+              ),
+              decoration: const BoxDecoration(
+                color: PdfColor.fromInt(0xffffffff),
+                borderRadius: BorderRadius.all(Radius.circular(AppSize.s10)),
+              ),
+              child: Column(
+                children: [
+                  /* ---------------------------------- Icon ---------------------------------- */
+                  Center(
+                    child: Image(
+                      MemoryImage(logoBytes),
+                      height: AppSize.s80,
+                      fit: BoxFit.contain,
+                    ),
+                  ),
+                  SizedBox(height: AppSize.s30),
+                  /* -------------------------------- Order Id -------------------------------- */
+                  Text(
+                    "Order",
+                    textAlign: TextAlign.center,
+                  ),
+                  SizedBox(height: AppSize.s10),
+                  Text(
+                    receipt.id,
+                    textAlign: TextAlign.center,
+                    style: TextStyle(
+                      color: const PdfColor.fromInt(0xffd79961),
+                      fontWeight: FontWeight.bold,
+                      fontSize: 11,
+                    ),
+                  ),
+                  SizedBox(height: AppSize.s30),
+                  /* ------------------------------- Recipe Type ------------------------------ */
+                  Text(
+                    "ACCOUNTANT RECIPE",
+                    textAlign: TextAlign.center,
+                    style: TextStyle(
+                      fontWeight: FontWeight.bold,
+                      fontSize: 14,
+                    ),
+                  ),
+                  SizedBox(height: AppSize.s10),
+                  /* --------------------------------- Message -------------------------------- */
+                  Text(
+                    receipt.message,
+                    textAlign: TextAlign.center,
+                    style: const TextStyle(
+                      fontSize: 13,
+                    ),
+                  ),
+                  SizedBox(height: AppSize.s30),
+                  if (receipt.showPrices) ...[
+                    /* ------------------------------ Total Payment ----------------------------- */
+                    Text(
+                      isRefund ? "Total Refund" : "Total Payment",
+                      textAlign: TextAlign.center,
+                    ),
+                    SizedBox(height: AppSize.s7),
+                    /* ------------------------------- Total Pice ------------------------------- */
+                    Text(
+                      totalPaymentValue == 0 && !isRefund
+                          ? "Free"
+                          : "$totalPaymentValue SAR",
+                      textAlign: TextAlign.center,
+                      style: TextStyle(
+                        fontWeight: FontWeight.bold,
+                        fontSize: 18,
+                      ),
+                    ),
+                    SizedBox(height: AppSize.s20),
+                  ],
+                  // /* ---------------------------- Services Builder ---------------------------- */
+                  if (receipt.services.isNotEmpty && !isRefund) ...[
+                    Align(
+                      alignment: Alignment.centerLeft,
+                      child: Text(
+                        "Services",
+                        textAlign: TextAlign.start,
+                        style: TextStyle(
+                          fontWeight: FontWeight.bold,
+                          color: PdfColor.fromInt(0xFF8f92a1),
+                          fontSize: 13,
+                        ),
+                      ),
+                    ),
+                    SizedBox(height: 10),
+                    ...(receipt.services).map(
+                      (service) => getRecieptSevice(
+                        name: service.enName,
+                        duration: service.duration.inMinutes,
+                        price: service.price,
+                        showPrice: receipt.showPrices,
+                      ),
+                    ),
+                    SizedBox(height: AppSize.s20)
+                  ],
+
+                  /* ----------------------------- Remaining Part ----------------------------- */
+                  if (receipt.showPrices && !isRefund)
+                    Row(
+                      children: [
+                        if (discount != 0)
+                          Expanded(
+                            child: Row(
+                              mainAxisAlignment: MainAxisAlignment.start,
+                              children: [
+                                Text(
+                                  "Discount ",
+                                  style: const TextStyle(
+                                    fontSize: 10,
+                                  ),
+                                ),
+                                Text(
+                                  "$discount SAR",
+                                  style: TextStyle(
+                                    fontSize: 12,
+                                    color: const PdfColor.fromInt(0xffE82E3F),
+                                    fontWeight: FontWeight.bold,
+                                  ),
+                                ),
+                              ],
+                            ),
+                          ),
+                        Expanded(
+                          child: Row(
+                            mainAxisAlignment: MainAxisAlignment.end,
+                            children: [
+                              Text(
+                                "Remaining ",
+                                style: const TextStyle(
+                                  fontSize: 10,
+                                ),
+                              ),
+                              Text(
+                                "${receipt.remaining} SAR",
+                                style: TextStyle(
+                                  fontSize: 12,
+                                  color: const PdfColor.fromInt(0xffd79961),
+                                  fontWeight: FontWeight.bold,
+                                ),
+                              ),
+                            ],
+                          ),
+                        ),
+                      ],
+                    ),
+
+                  SizedBox(height: AppSize.s5),
+                  /* -------------------------------------------------------------------------- */
+                  /*                              Reservation date                              */
+                  /* -------------------------------------------------------------------------- */
+                  if (!isRefund) ...[
+                    Text(
+                      "Starts",
+                      textAlign: TextAlign.center,
+                    ),
+                    SizedBox(height: AppSize.s5),
+                    /* ------------------------------- Total Pice ------------------------------- */
+                    Text(
+                      receipt.orderDate.toLocal().enDateTimeFormat,
+                      textAlign: TextAlign.center,
+                      style: TextStyle(
+                        fontWeight: FontWeight.bold,
+                        fontSize: 12,
+                      ),
+                    ),
+                  ],
+                ],
+              ),
+            ),
+          ),
+        );
+      },
+    );
+  }
+
+  static getRecieptSevice({
+    required String name,
+    required int duration,
+    required double price,
+    bool showPrice = true,
+  }) =>
+      Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Container(
+            padding: const EdgeInsets.all(6),
+            margin: const EdgeInsets.only(bottom: 12),
+            height: 40,
+            width: 40,
+            decoration: BoxDecoration(
+              color: const PdfColor.fromInt(0xfff2f2f2),
+              borderRadius: BorderRadius.circular(10),
+            ),
+            child: Image(
+              MemoryImage(sparkleBytes),
+              fit: BoxFit.contain,
+            ),
+          ),
+          SizedBox(width: 5),
+          /* -------------------------------------------------------------------------- */
+          /*                            Service Name Builder                            */
+          /* -------------------------------------------------------------------------- */
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                SizedBox(height: 5),
+                Text(
+                  name,
+                  style: TextStyle(
+                    fontWeight: FontWeight.bold,
+                    fontSize: 12,
+                  ),
+                ),
+                SizedBox(height: 2),
+                Row(children: [
+                  Image(
+                    MemoryImage(alarmBytes),
+                    fit: BoxFit.contain,
+                    height: 12,
+                  ),
+                  SizedBox(width: 5),
+                  Text(
+                    "$duration Min",
+                    style: const TextStyle(
+                      fontSize: 9,
+                    ),
+                  ),
+                ]),
+              ],
+            ),
+          ),
+          /* -------------------------------------------------------------------------- */
+          /*                                    Price                                   */
+          /* -------------------------------------------------------------------------- */
+          if (showPrice)
+            Column(
+              mainAxisAlignment: MainAxisAlignment.end,
+              children: [
+                SizedBox(height: 10),
+                Center(
+                  child: Text(
+                    "$price SAR",
+                    textAlign: TextAlign.center,
+                    style: const TextStyle(
+                      fontSize: 12,
+                    ),
+                  ),
+                ),
+              ],
+            )
+        ],
+      );
+}

@@ -1,0 +1,229 @@
+import 'dart:ui';
+
+import 'package:calendar_view/calendar_view.dart';
+import 'package:easybook/app/app_enums.dart';
+import 'package:easybook/app/di.dart';
+import 'package:easybook/app/extensions.dart';
+import 'package:easybook/domain/models/backend_models.dart';
+import 'package:easybook/presentation/resources/color_manager.dart';
+import 'package:easybook/presentation/resources/values_manager.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:go_router/go_router.dart';
+
+import '../../../resources/routes_manager.dart';
+import '../cubit/branch_calendar_cubit.dart';
+import '../cubit/branch_calendar_states.dart';
+
+class BranchCalendarView extends StatelessWidget {
+  const BranchCalendarView({super.key, required this.branch});
+  final Branch branch;
+  // This widget is the root of your application.
+  @override
+  Widget build(BuildContext context) {
+    return BlocProvider(
+      create: (context) => BranchCalendarCubit(
+        branch,
+        instance(),
+        instance(),
+      )..initCalendar(context),
+      child: const _BranchCalendarViewBuilder(),
+    );
+  }
+}
+
+class _BranchCalendarViewBuilder extends StatelessWidget {
+  const _BranchCalendarViewBuilder({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return BlocBuilder<BranchCalendarCubit, BranchCalendarStates>(
+      builder: (context, state) {
+        final cubit = BranchCalendarCubit.get(context);
+        return CalendarControllerProvider(
+          controller: cubit.calendarEventsController,
+          child: Scaffold(
+              appBar: AppBar(
+                leadingWidth: AppSize.s75,
+                leading: const Padding(
+                  padding: EdgeInsets.only(
+                    left: AppPadding.p10,
+                    right: AppPadding.p10,
+                    bottom: AppPadding.p15,
+                  ),
+                  child: BackButton(),
+                ),
+                actions: [
+                  PopupMenuButton<FilterPeriod>(
+                    color: ColorManager.white,
+                    child: Row(
+                      children: [
+                        Text(
+                          cubit.periodFilter.localName,
+                          style: context.textTheme.titleLarge,
+                        ),
+                        SizedBox(width: AppSize.s10),
+                        Icon(Icons.keyboard_arrow_down_rounded),
+                        SizedBox(width: AppSize.s10),
+                      ],
+                    ),
+                    onSelected: (value) =>
+                        cubit.changePeriodFilter(context, value),
+                    itemBuilder: (context) => FilterPeriod.values
+                        .map(
+                          (item) => PopupMenuItem(
+                            value: item,
+                            child: Text(item.localName),
+                          ),
+                        )
+                        .toList(),
+                  ),
+                ],
+                title: Text(cubit.branch.name),
+                titleTextStyle:
+                    context.theme.appBarTheme.titleTextStyle?.copyWith(
+                  color: ColorManager.white,
+                ),
+                toolbarHeight: AppSize.s70,
+                backgroundColor: ColorManager.primary,
+              ),
+              body: switch (cubit.periodFilter) {
+                FilterPeriod.daily => _DailyBuilder(),
+                FilterPeriod.weekly => _WeeklyBuilder(),
+                FilterPeriod.monthly => _MonthlyBuilder(),
+              }),
+        );
+      },
+    );
+  }
+}
+
+//      ┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓
+//      ┃                      Daily Builder                       ┃
+//      ┗━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┛
+class _DailyBuilder extends StatelessWidget {
+  const _DailyBuilder({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return BlocBuilder<BranchCalendarCubit, BranchCalendarStates>(
+        builder: (context, state) {
+      final cubit = BranchCalendarCubit.get(context);
+      return DayView(
+        // startDay: WeekDays.saturday,
+        startHour: 8,
+        heightPerMinute: 3.5,
+        showHalfHours: true,
+        /* ------------------------------ On OPen Order ----------------------------- */
+        onEventTap: (event, date) {
+          if (event.isNotEmpty) {
+            cubit.openOrderDetails(context, event.first.event as String);
+          }
+        },
+        controller: cubit.calendarEventsController,
+        onDateTap: (date) => cubit.onChangeDate(context, date),
+        onPageChange: (date, index) => cubit.onChangeDate(context, date),
+        headerStyle: const HeaderStyle(
+          leftIconVisible: false,
+          decoration: BoxDecoration(color: ColorManager.backgroundColor),
+        ),
+      );
+    });
+  }
+}
+
+//      ┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓
+//      ┃                      Weekly Builder                      ┃
+//      ┗━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┛
+class _WeeklyBuilder extends StatelessWidget {
+  const _WeeklyBuilder({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return BlocBuilder<BranchCalendarCubit, BranchCalendarStates>(
+        builder: (context, state) {
+      final cubit = BranchCalendarCubit.get(context);
+      return WeekView(
+        showLiveTimeLineInAllDays: true,
+        // startDay: WeekDays.saturday,
+        // showWeekends: true,
+        startHour: 8,
+        heightPerMinute: 5,
+        startDay: WeekDays.saturday,
+
+        showHalfHours: true,
+        /* ------------------------------ On Open Order ----------------------------- */
+        onEventTap: (event, date) {
+          if (event.isNotEmpty) {
+            cubit.openOrderDetails(context, event.first.event as String);
+          }
+        },
+        controller: cubit.calendarEventsController,
+        onDateTap: (date) => cubit.onChangeDate(context, date),
+        onPageChange: (date, index) => cubit.onChangeDate(context, date),
+        // pageViewPhysics: NeverScrollableScrollPhysics(),
+        headerStyle: const HeaderStyle(
+          leftIconVisible: false,
+          decoration: BoxDecoration(color: ColorManager.backgroundColor),
+        ),
+      );
+    });
+  }
+}
+
+//      ┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓
+//      ┃                     monthly Builder                      ┃
+//      ┗━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┛
+class _MonthlyBuilder extends StatelessWidget {
+  const _MonthlyBuilder({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return BlocBuilder<BranchCalendarCubit, BranchCalendarStates>(
+        builder: (context, state) {
+      final cubit = BranchCalendarCubit.get(context);
+      return MonthView(
+        headerBuilder: (date) => GestureDetector(
+          onTap: () {
+            showDatePicker(
+              context: context,
+              initialDate: cubit.currentDate,
+              firstDate: DateTime(1900),
+              lastDate: DateTime(3000),
+            ).then((date) {
+              if (date != null) {
+                cubit.onChangeDate(context, date);
+              }
+            });
+          },
+          child: Container(
+            color: ColorManager.primary,
+            padding: EdgeInsets.symmetric(vertical: AppPadding.p20),
+            child: Center(
+              child: Text(
+                "${cubit.currentDate.localFormat} -> ${cubit.nextDate.localFormat}",
+                style: context.textTheme.titleLarge
+                    ?.copyWith(color: ColorManager.white),
+              ),
+            ),
+          ),
+        ),
+
+        /* ------------------------------ On OPen Order ----------------------------- */
+        onEventTap: (event, date) {
+          if (event.event != null) {
+            cubit.openOrderDetails(context, event.event as String);
+          }
+        },
+        onCellTap: (events, date) =>
+            context.push(Routes.orders, extra: [cubit.branch.id, date, date]),
+        controller: cubit.calendarEventsController,
+        onPageChange: (date, index) => cubit.onChangeDate(context, date),
+        headerStyle: const HeaderStyle(
+          leftIconVisible: false,
+          decoration: BoxDecoration(color: ColorManager.backgroundColor),
+        ),
+      );
+    });
+  }
+}

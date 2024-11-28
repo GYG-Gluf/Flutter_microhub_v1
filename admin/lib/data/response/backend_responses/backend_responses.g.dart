@@ -1,0 +1,861 @@
+// GENERATED CODE - DO NOT MODIFY BY HAND
+
+part of 'backend_responses.dart';
+
+// **************************************************************************
+// JsonSerializableGenerator
+// **************************************************************************
+
+AuthenticationResponse _$AuthenticationResponseFromJson(
+        Map<String, dynamic> json) =>
+    AuthenticationResponse(
+      json['accessToken'] as String?,
+      json['refreshToken'] as String?,
+      json['userName'] as String?,
+    );
+
+Map<String, dynamic> _$AuthenticationResponseToJson(
+        AuthenticationResponse instance) =>
+    <String, dynamic>{
+      'accessToken': instance.accessToken,
+      'refreshToken': instance.refreshToken,
+    };
+
+PaginationResponse _$PaginationResponseFromJson(Map<String, dynamic> json) =>
+    PaginationResponse(
+      (json['total'] as num?)?.toInt(),
+      (json['currentPage'] as num?)?.toInt(),
+      (json['totalPages'] as num?)?.toInt(),
+      json['items'] as List<dynamic>?,
+    );
+
+Map<String, dynamic> _$PaginationResponseToJson(PaginationResponse instance) =>
+    <String, dynamic>{
+      'total': instance.total,
+      'currentPage': instance.currentPage,
+      'totalPages': instance.totalPages,
+      'items': instance.items,
+    };
+
+BranchResponse _$BranchResponseFromJson(Map<String, dynamic> json) =>
+    BranchResponse(
+      json['id'] as String?,
+      json['name'] as String?,
+      json['location'] as String?,
+      json['image'] as String?,
+    );
+
+Map<String, dynamic> _$BranchResponseToJson(BranchResponse instance) =>
+    <String, dynamic>{
+      'id': instance.id,
+      'name': instance.name,
+      'location': instance.location,
+      'image': instance.image,
+    };
+
+BranchCalendarResponse _$BranchCalendarResponseFromJson(
+        Map<String, dynamic> json) =>
+    BranchCalendarResponse(
+      json['branch'] == null
+          ? null
+          : BranchResponse.fromJson(json['branch'] as Map<String, dynamic>),
+      (json['workingHours'] as List<dynamic>?)
+          ?.map((e) => e as String)
+          .toList(),
+      (json['reservations'] as List<dynamic>?)
+          ?.map((e) => ReservationResponse.fromJson(e as Map<String, dynamic>))
+          .toList(),
+    );
+
+Map<String, dynamic> _$BranchCalendarResponseToJson(
+        BranchCalendarResponse instance) =>
+    <String, dynamic>{
+      'branch': instance.branch,
+      'workingHours': instance.workingHours,
+      'reservations': instance.reservations,
+    };
+
+BranchWorkingDayResponse _$BranchWorkingDayResponseFromJson(
+        Map<String, dynamic> json) =>
+    BranchWorkingDayResponse(
+      json['id'] as String?,
+      json['dayOfWeek'] as String?,
+      (json['workingHours'] as List<dynamic>?)
+          ?.map((e) => e as String)
+          .toList(),
+      json['branch'] == null
+          ? null
+          : BranchResponse.fromJson(json['branch'] as Map<String, dynamic>),
+    );
+
+Map<String, dynamic> _$BranchWorkingDayResponseToJson(
+        BranchWorkingDayResponse instance) =>
+    <String, dynamic>{
+      'id': instance.id,
+      'dayOfWeek': instance.dayOfWeek,
+      'workingHours': instance.workingHours,
+      'branch': instance.branch,
+    };
+
+PaymentMethodResponse _$PaymentMethodResponseFromJson(
+        Map<String, dynamic> json) =>
+    PaymentMethodResponse(
+      json['id'] as String?,
+      json['methodEnglish'] as String?,
+      json['methodArabic'] as String?,
+      json['image'] as String?,
+    );
+
+Map<String, dynamic> _$PaymentMethodResponseToJson(
+        PaymentMethodResponse instance) =>
+    <String, dynamic>{
+      'id': instance.id,
+      'methodEnglish': instance.methodEnglish,
+      'methodArabic': instance.methodArabic,
+      'image': instance.image,
+    };
+
+ServiceResponse _$ServiceResponseFromJson(Map<String, dynamic> json) =>
+    ServiceResponse(
+      json['id'] as String?,
+      json['name'] as String?,
+      json['arabic_Name'] as String?,
+      json['english_Name'] as String?,
+      (json['duration_Mins'] as num?)?.toInt(),
+      (json['duration'] as num?)?.toInt(),
+      (json['rootosh_Number'] as num?)?.toInt(),
+      (json['months_To_Expire'] as num?)?.toInt(),
+      json['price'],
+      json['imageUrl'] as String?,
+    );
+
+Map<String, dynamic> _$ServiceResponseToJson(ServiceResponse instance) =>
+    <String, dynamic>{
+      'id': instance.id,
+      'arabic_Name': instance.arabicName,
+      'english_Name': instance.englishName,
+      'duration_Mins': instance.durationMins,
+      'rootosh_Number': instance.rootoshNumber,
+      'months_To_Expire': instance.monthsToExpire,
+      'price': instance.price,
+      'imageUrl': instance.imageUrl,
+    };
+
+RootoshResponse _$RootoshResponseFromJson(Map<String, dynamic> json) =>
+    RootoshResponse(
+      json['id'] as String?,
+      json['arabic_Name'] as String?,
+      json['english_Name'] as String?,
+      json['description'] as String?,
+      json['duration_Mins'],
+      json['duration'],
+      json['expireduration'],
+      json['expirationDate'] as String?,
+      json['service'] == null
+          ? null
+          : ServiceResponse.fromJson(json['service'] as Map<String, dynamic>),
+    );
+
+Map<String, dynamic> _$RootoshResponseToJson(RootoshResponse instance) =>
+    <String, dynamic>{
+      'id': instance.id,
+      'arabic_Name': instance.arabicName,
+      'english_Name': instance.englishName,
+      'description': instance.description,
+      'duration_Mins': instance.durationMins,
+      'duration': instance.duration,
+      'expireduration': instance.monthsToExpire,
+      'expirationDate': instance.expirationDate,
+      'service': instance.service,
+    };
+
+EmployeePositionResponse _$EmployeePositionResponseFromJson(
+        Map<String, dynamic> json) =>
+    EmployeePositionResponse(
+      json['id'] as String?,
+      json['postion'] as String?,
+      json['positionInEnglish'] as String?,
+      json['positionInArabic'] as String?,
+    );
+
+Map<String, dynamic> _$EmployeePositionResponseToJson(
+        EmployeePositionResponse instance) =>
+    <String, dynamic>{
+      'id': instance.id,
+      'postion': instance.postion,
+      'positionInEnglish': instance.positionInEnglish,
+      'positionInArabic': instance.positionInArabic,
+    };
+
+EmployeeTypeResponse _$EmployeeTypeResponseFromJson(
+        Map<String, dynamic> json) =>
+    EmployeeTypeResponse(
+      json['id'] as String?,
+      (json['usersCount'] as num?)?.toInt(),
+      json['typeEnglish'] as String?,
+      json['typeArabic'] as String?,
+    );
+
+Map<String, dynamic> _$EmployeeTypeResponseToJson(
+        EmployeeTypeResponse instance) =>
+    <String, dynamic>{
+      'id': instance.id,
+      'usersCount': instance.usersCount,
+      'typeEnglish': instance.typeEnglish,
+      'typeArabic': instance.typeArabic,
+    };
+
+EmployeeResponse _$EmployeeResponseFromJson(Map<String, dynamic> json) =>
+    EmployeeResponse(
+      json['id'] as String?,
+      json['username'] as String?,
+      json['english_Name'] as String?,
+      json['arabic_Name'] as String?,
+      json['role'] as String?,
+      json['image'] as String?,
+      json['workingHours'],
+      json['email'] as String?,
+      json['countryCode'] as String?,
+      json['phoneNumber'] as String?,
+      json['status'] as String?,
+      (json['completedOrdersCount'] as num?)?.toInt(),
+      (json['totalReviews'] as num?)?.toDouble(),
+      (json['newestAvgRating'] as num?)?.toDouble(),
+      (json['oldestAvgRating'] as num?)?.toDouble(),
+      json['branch'] == null
+          ? null
+          : BranchResponse.fromJson(json['branch'] as Map<String, dynamic>),
+      json['position'] == null
+          ? null
+          : EmployeePositionResponse.fromJson(
+              json['position'] as Map<String, dynamic>),
+      json['employeeType'] == null
+          ? null
+          : EmployeeTypeResponse.fromJson(
+              json['employeeType'] as Map<String, dynamic>),
+    );
+
+Map<String, dynamic> _$EmployeeResponseToJson(EmployeeResponse instance) =>
+    <String, dynamic>{
+      'id': instance.id,
+      'english_Name': instance.arName,
+      'arabic_Name': instance.enName,
+      'role': instance.role,
+      'image': instance.image,
+      'workingHours': instance.workingHours,
+      'email': instance.email,
+      'countryCode': instance.countryCode,
+      'phoneNumber': instance.phoneNumber,
+      'branch': instance.branch,
+      'position': instance.position,
+      'employeeType': instance.employeeType,
+    };
+
+OfferResponse _$OfferResponseFromJson(Map<String, dynamic> json) =>
+    OfferResponse(
+      json['id'] as String?,
+      json['offerName'] as String?,
+      json['startDateTime'] as String?,
+      json['endDateTime'] as String?,
+      json['discountPercentage'],
+      json['isActive'] as bool?,
+      (json['services'] as List<dynamic>?)
+          ?.map((e) => ServiceResponse.fromJson(e as Map<String, dynamic>))
+          .toList(),
+      (json['branches'] as List<dynamic>?)
+          ?.map((e) => BranchResponse.fromJson(e as Map<String, dynamic>))
+          .toList(),
+    );
+
+Map<String, dynamic> _$OfferResponseToJson(OfferResponse instance) =>
+    <String, dynamic>{
+      'id': instance.id,
+      'offerName': instance.offerName,
+      'startDateTime': instance.startDateTime,
+      'endDateTime': instance.endDateTime,
+      'discountPercentage': instance.discountPercentage,
+      'isActive': instance.isActive,
+      'services': instance.services,
+      'branches': instance.branches,
+    };
+
+ReservationResponse _$ReservationResponseFromJson(Map<String, dynamic> json) =>
+    ReservationResponse(
+      json['id'] as String?,
+      json['start_Time'] as String?,
+      json['end_Time'] as String?,
+      json['totalPrice'],
+      json['deposit'],
+      json['deposit_Content'] as String?,
+      json['branch'] == null
+          ? null
+          : BranchResponse.fromJson(json['branch'] as Map<String, dynamic>),
+      json['customer'] == null
+          ? null
+          : CustomerResponse.fromJson(json['customer'] as Map<String, dynamic>),
+      (json['services'] as List<dynamic>?)
+          ?.map((e) => ServiceResponse.fromJson(e as Map<String, dynamic>))
+          .toList(),
+      (json['rootoshes'] as List<dynamic>?)
+          ?.map((e) => RootoshResponse.fromJson(e as Map<String, dynamic>))
+          .toList(),
+    );
+
+Map<String, dynamic> _$ReservationResponseToJson(
+        ReservationResponse instance) =>
+    <String, dynamic>{
+      'id': instance.id,
+      'start_Time': instance.startTime,
+      'end_Time': instance.endTime,
+      'deposit_Content': instance.depositContent,
+      'totalPrice': instance.totalPrice,
+      'deposit': instance.deposit,
+      'branch': instance.branch,
+      'customer': instance.customer,
+      'services': instance.services,
+    };
+
+CreatedReservationResponse _$CreatedReservationResponseFromJson(
+        Map<String, dynamic> json) =>
+    CreatedReservationResponse(
+      json['reservation'] == null
+          ? null
+          : ReservationResponse.fromJson(
+              json['reservation'] as Map<String, dynamic>),
+    );
+
+Map<String, dynamic> _$CreatedReservationResponseToJson(
+        CreatedReservationResponse instance) =>
+    <String, dynamic>{
+      'reservation': instance.reservation,
+    };
+
+ForgetPasswordResponse _$ForgetPasswordResponseFromJson(
+        Map<String, dynamic> json) =>
+    ForgetPasswordResponse(
+      json['message'] as String?,
+      json['resetToken'] as String?,
+    );
+
+Map<String, dynamic> _$ForgetPasswordResponseToJson(
+        ForgetPasswordResponse instance) =>
+    <String, dynamic>{
+      'message': instance.message,
+      'resetToken': instance.resetToken,
+    };
+
+TimeSlotResponse _$TimeSlotResponseFromJson(Map<String, dynamic> json) =>
+    TimeSlotResponse(
+      json['startTime'] as String?,
+      json['endTime'] as String?,
+      (json['day'] as num?)?.toInt(),
+      (json['month'] as num?)?.toInt(),
+      (json['year'] as num?)?.toInt(),
+      (json['duration'] as num?)?.toInt(),
+    );
+
+Map<String, dynamic> _$TimeSlotResponseToJson(TimeSlotResponse instance) =>
+    <String, dynamic>{
+      'startTime': instance.startTime,
+      'endTime': instance.endTime,
+      'day': instance.day,
+      'month': instance.month,
+      'year': instance.year,
+      'duration': instance.duration,
+    };
+
+ActiveTimeSlotResponse _$ActiveTimeSlotResponseFromJson(
+        Map<String, dynamic> json) =>
+    ActiveTimeSlotResponse(
+      json['id'] as String?,
+      json['start_Time'] as String?,
+      json['end_Time'] as String?,
+      json['order'] == null
+          ? null
+          : OrderResponse.fromJson(json['order'] as Map<String, dynamic>),
+      json['customer'] == null
+          ? null
+          : CustomerResponse.fromJson(json['customer'] as Map<String, dynamic>),
+    );
+
+Map<String, dynamic> _$ActiveTimeSlotResponseToJson(
+        ActiveTimeSlotResponse instance) =>
+    <String, dynamic>{
+      'id': instance.id,
+      'start_Time': instance.startTime,
+      'end_Time': instance.endTime,
+      'customer': instance.customer,
+    };
+
+CustomerResponse _$CustomerResponseFromJson(Map<String, dynamic> json) =>
+    CustomerResponse(
+      json['id'] as String?,
+      (json['orderCount'] as num?)?.toInt(),
+      (json['reservationCount'] as num?)?.toInt(),
+      json['country_Code'] as String?,
+      json['phoneNumber'] as String?,
+      json['fullName'] as String?,
+      json['name'] as String?,
+      json['dateOfBirth'] as String?,
+      json['rootoshesexpirationDate'] as String?,
+      (json['lastRootoshes'] as List<dynamic>?)
+          ?.map((e) => RootoshResponse.fromJson(e as Map<String, dynamic>))
+          .toList(),
+    );
+
+Map<String, dynamic> _$CustomerResponseToJson(CustomerResponse instance) =>
+    <String, dynamic>{
+      'id': instance.id,
+      'orderCount': instance.orderCount,
+      'country_Code': instance.countryCode,
+      'phoneNumber': instance.phoneNumber,
+      'fullName': instance.fullName,
+      'name': instance.name,
+      'dateOfBirth': instance.dateOfBirth,
+      'rootoshesexpirationDate': instance.rootoshesexpirationDate,
+      'lastRootoshes': instance.lastRootoshes,
+    };
+
+OrderResponse _$OrderResponseFromJson(Map<String, dynamic> json) =>
+    OrderResponse(
+      json['id'] as String?,
+      json['date'] as String?,
+      json['serviceEnglish'] as String?,
+      json['serviceArabic'] as String?,
+      json['invoiceNumber'],
+      json['offerId'] as String?,
+      json['sharableOfferId'] as String?,
+      json['couponId'] as String?,
+      json['isReviewed'] as bool?,
+      json['status'] as String?,
+      json['paymentStatus'] as String?,
+      json['payment'] == null
+          ? null
+          : PaymentMethodResponse.fromJson(
+              json['payment'] as Map<String, dynamic>),
+      json['reservation'] == null
+          ? null
+          : ReservationResponse.fromJson(
+              json['reservation'] as Map<String, dynamic>),
+      json['customer'] == null
+          ? null
+          : CustomerResponse.fromJson(json['customer'] as Map<String, dynamic>),
+      json['branch'] == null
+          ? null
+          : BranchResponse.fromJson(json['branch'] as Map<String, dynamic>),
+      json['artist'] == null
+          ? null
+          : EmployeeResponse.fromJson(json['artist'] as Map<String, dynamic>),
+      json['createdBy'] == null
+          ? null
+          : UserResponse.fromJson(json['createdBy'] as Map<String, dynamic>),
+    );
+
+Map<String, dynamic> _$OrderResponseToJson(OrderResponse instance) =>
+    <String, dynamic>{
+      'id': instance.id,
+      'date': instance.date,
+      'serviceEnglish': instance.serviceEnglish,
+      'serviceArabic': instance.serviceArabic,
+      'invoiceNumber': instance.invoiceNumber,
+      'isReviewed': instance.isReviewed,
+      'status': instance.status,
+      'offerId': instance.offerId,
+      'sharableOfferId': instance.sharableOfferId,
+      'couponId': instance.couponId,
+      'paymentStatus': instance.paymentStatus,
+      'reservation': instance.reservation,
+      'customer': instance.customer,
+      'branch': instance.branch,
+      'artist': instance.artist,
+      'createdBy': instance.createdBy,
+    };
+
+OrderReceiptResponse _$OrderReceiptResponseFromJson(
+        Map<String, dynamic> json) =>
+    OrderReceiptResponse(
+      json['id'] as String?,
+      json['message'] as String?,
+      json['generatedAt'] as String?,
+      json['reservationTimeSlot'] as String?,
+      json['totalPayment'],
+      json['discount'],
+      json['remaining'],
+      json['order'] == null
+          ? null
+          : OrderResponse.fromJson(json['order'] as Map<String, dynamic>),
+      (json['paymentForServices'] as List<dynamic>?)
+          ?.map((e) => ServiceResponse.fromJson(e as Map<String, dynamic>))
+          .toList(),
+    );
+
+Map<String, dynamic> _$OrderReceiptResponseToJson(
+        OrderReceiptResponse instance) =>
+    <String, dynamic>{
+      'id': instance.id,
+      'message': instance.message,
+      'reservationTimeSlot': instance.reservationTimeSlot,
+      'discount': instance.discount,
+      'totalPayment': instance.totalPayment,
+      'remaining': instance.remaining,
+      'order': instance.order,
+    };
+
+CreatedReceiptResponse _$CreatedReceiptResponseFromJson(
+        Map<String, dynamic> json) =>
+    CreatedReceiptResponse(
+      json['receipt'] == null
+          ? null
+          : OrderReceiptResponse.fromJson(
+              json['receipt'] as Map<String, dynamic>),
+    );
+
+Map<String, dynamic> _$CreatedReceiptResponseToJson(
+        CreatedReceiptResponse instance) =>
+    <String, dynamic>{
+      'receipt': instance.receipt,
+    };
+
+OrderCommentResponse _$OrderCommentResponseFromJson(
+        Map<String, dynamic> json) =>
+    OrderCommentResponse(
+      json['id'] as String?,
+      json['content'] as String?,
+      json['imageBeforeUrl'] as String?,
+      json['imageAfterUrl'] as String?,
+      json['createdAt'] as String?,
+      json['employee'] == null
+          ? null
+          : EmployeeResponse.fromJson(json['employee'] as Map<String, dynamic>),
+      (json['reviews'] as List<dynamic>?)
+          ?.map((e) => ReviewResponse.fromJson(e as Map<String, dynamic>))
+          .toList(),
+    );
+
+Map<String, dynamic> _$OrderCommentResponseToJson(
+        OrderCommentResponse instance) =>
+    <String, dynamic>{
+      'id': instance.id,
+      'content': instance.content,
+      'imageBeforeUrl': instance.imageBeforeUrl,
+      'imageAfterUrl': instance.imageAfterUrl,
+      'employee': instance.employee,
+    };
+
+ReportResponse _$ReportResponseFromJson(Map<String, dynamic> json) =>
+    ReportResponse(
+      (json['Pending'] as num?)?.toInt(),
+      (json['Reviewed'] as num?)?.toInt(),
+      (json['InQueue'] as num?)?.toInt(),
+      (json['Working'] as num?)?.toInt(),
+      (json['Completed'] as num?)?.toInt(),
+      (json['Canceled'] as num?)?.toInt(),
+    );
+
+TopReservationResponse _$TopReservationResponseFromJson(
+        Map<String, dynamic> json) =>
+    TopReservationResponse(
+      json['id'] as String?,
+      json['orderId'] as String?,
+      json['startTime'] as String?,
+      json['endTime'] as String?,
+      json['createdAt'] as String?,
+      json['totalPrice'] as String?,
+      json['deposit'] as String?,
+      json['depositUrl'] as String?,
+      json['customer'] == null
+          ? null
+          : CustomerResponse.fromJson(json['customer'] as Map<String, dynamic>),
+    );
+
+Map<String, dynamic> _$TopReservationResponseToJson(
+        TopReservationResponse instance) =>
+    <String, dynamic>{
+      'id': instance.id,
+      'startTime': instance.startTime,
+      'endTime': instance.endTime,
+      'createdAt': instance.createdAt,
+      'totalPrice': instance.totalPrice,
+      'deposit': instance.deposit,
+      'depositUrl': instance.depositUrl,
+      'customer': instance.customer,
+    };
+
+HomeAnalysisResponse _$HomeAnalysisResponseFromJson(
+        Map<String, dynamic> json) =>
+    HomeAnalysisResponse(
+      (json['branchCount'] as num?)?.toInt(),
+      (json['employeeCount'] as num?)?.toInt(),
+      (json['customerCount'] as num?)?.toInt(),
+      (json['serviceCount'] as num?)?.toInt(),
+      (json['activeOffersCount'] as num?)?.toInt(),
+      (json['activeSharableOffersCount'] as num?)?.toInt(),
+    );
+
+Map<String, dynamic> _$HomeAnalysisResponseToJson(
+        HomeAnalysisResponse instance) =>
+    <String, dynamic>{
+      'branchCount': instance.branchCount,
+      'employeeCount': instance.employeeCount,
+      'customerCount': instance.customerCount,
+      'serviceCount': instance.serviceCount,
+      'activeOffersCount': instance.activeOffersCount,
+      'activeSharableOffersCount': instance.activeSharableOffersCount,
+    };
+
+SystemServicesReportResponse _$SystemServicesReportResponseFromJson(
+        Map<String, dynamic> json) =>
+    SystemServicesReportResponse(
+      json['totalRevenueForAllServices'],
+      (json['services'] as List<dynamic>?)
+          ?.map(
+              (e) => ServiceReportResponse.fromJson(e as Map<String, dynamic>))
+          .toList(),
+    );
+
+Map<String, dynamic> _$SystemServicesReportResponseToJson(
+        SystemServicesReportResponse instance) =>
+    <String, dynamic>{
+      'totalRevenueForAllServices': instance.totalRevenue,
+      'services': instance.services,
+    };
+
+ServiceReportResponse _$ServiceReportResponseFromJson(
+        Map<String, dynamic> json) =>
+    ServiceReportResponse(
+      json['service_id'] as String?,
+      json['service_arabic_name'] as String?,
+      json['service_english_name'] as String?,
+      json['service_price'] as String?,
+      json['usagecount'] as String?,
+      json['customercount'] as String?,
+      json['totalrevenue'] as String?,
+    );
+
+Map<String, dynamic> _$ServiceReportResponseToJson(
+        ServiceReportResponse instance) =>
+    <String, dynamic>{
+      'service_id': instance.serviceId,
+      'service_arabic_name': instance.arName,
+      'service_english_name': instance.enName,
+      'service_price': instance.servicePrice,
+      'usagecount': instance.usagecount,
+      'customercount': instance.customercount,
+      'totalrevenue': instance.totalrevenue,
+    };
+
+BranchReportResponse _$BranchReportResponseFromJson(
+        Map<String, dynamic> json) =>
+    BranchReportResponse(
+      json['branchId'] as String?,
+      json['branchName'] as String?,
+      json['location'] as String?,
+      (json['totalDeposits'] as num?)?.toDouble(),
+      (json['totalRemaining'] as num?)?.toDouble(),
+    );
+
+Map<String, dynamic> _$BranchReportResponseToJson(
+        BranchReportResponse instance) =>
+    <String, dynamic>{
+      'branchId': instance.branchId,
+      'branchName': instance.branchName,
+      'location': instance.location,
+      'totalDeposits': instance.totalDeposits,
+      'totalRemaining': instance.totalRemaining,
+    };
+
+OfferReportResponse _$OfferReportResponseFromJson(Map<String, dynamic> json) =>
+    OfferReportResponse(
+      json['offer_id'] as String?,
+      json['offer_offerName'] as String?,
+      json['offer_startDateTime'] as String?,
+      json['offer_endDateTime'] as String?,
+      json['offer_discountPercentage'] as String?,
+      json['offer_usageCount'] as String?,
+      (json['totalrevenue'] as num?)?.toInt(),
+    );
+
+Map<String, dynamic> _$OfferReportResponseToJson(
+        OfferReportResponse instance) =>
+    <String, dynamic>{
+      'offer_id': instance.offerId,
+      'offer_offerName': instance.name,
+      'offer_startDateTime': instance.startDateTime,
+      'offer_endDateTime': instance.enddateTime,
+      'offer_discountPercentage': instance.discount,
+      'offer_usageCount': instance.totalRevenue,
+      'totalrevenue': instance.usageCount,
+    };
+
+SharableOfferReportResponse _$SharableOfferReportResponseFromJson(
+        Map<String, dynamic> json) =>
+    SharableOfferReportResponse(
+      json['sharableOffer_id'] as String?,
+      json['sharableOffer_offerName'] as String?,
+      json['sharableOffer_startDateTime'] as String?,
+      json['sharableOffer_endDateTime'] as String?,
+      json['sharableOffer_discountPercentage'] as String?,
+      json['totalrevenue'] as String?,
+      (json['sharableOffer_usageCount'] as num?)?.toInt(),
+    );
+
+Map<String, dynamic> _$SharableOfferReportResponseToJson(
+        SharableOfferReportResponse instance) =>
+    <String, dynamic>{
+      'offer_id': instance.offerId,
+      'offer_offerName': instance.name,
+      'offer_startDateTime': instance.startDateTime,
+      'offer_endDateTime': instance.enddateTime,
+      'offer_discountPercentage': instance.discount,
+      'offer_usageCount': instance.totalRevenue,
+      'totalrevenue': instance.usageCount,
+    };
+
+FinancialOrdersResponse _$FinancialOrdersResponseFromJson(
+        Map<String, dynamic> json) =>
+    FinancialOrdersResponse(
+      json['totalRevenue'] as String?,
+      json['orderStatusCounts'] == null
+          ? null
+          : ReportResponse.fromJson(
+              json['orderStatusCounts'] as Map<String, dynamic>),
+      (json['orderReports'] as List<dynamic>?)
+          ?.map(
+              (e) => OrderFinancialResponse.fromJson(e as Map<String, dynamic>))
+          .toList(),
+    );
+
+Map<String, dynamic> _$FinancialOrdersResponseToJson(
+        FinancialOrdersResponse instance) =>
+    <String, dynamic>{
+      'totalRevenue': instance.totalRevenue,
+      'orderStatusCounts': instance.orderStatusCounts,
+      'orderReports': instance.orderReports,
+    };
+
+OrderFinancialResponse _$OrderFinancialResponseFromJson(
+        Map<String, dynamic> json) =>
+    OrderFinancialResponse(
+      json['orderId'] as String?,
+      json['paymentStatus'] as String?,
+      json['status'] as String?,
+      (json['refundAmount'] as num?)?.toDouble(),
+      (json['revenue'] as num?)?.toDouble(),
+    );
+
+Map<String, dynamic> _$OrderFinancialResponseToJson(
+        OrderFinancialResponse instance) =>
+    <String, dynamic>{
+      'orderId': instance.orderId,
+      'paymentStatus': instance.paymentStatus,
+      'status': instance.status,
+      'refundAmount': instance.refundAmount,
+      'revenue': instance.revenue,
+    };
+
+UserResponse _$UserResponseFromJson(Map<String, dynamic> json) => UserResponse(
+      json['id'] as String?,
+      json['username'] as String?,
+      json['email'] as String?,
+      json['role'] as String?,
+      json['image'] as String?,
+    );
+
+Map<String, dynamic> _$UserResponseToJson(UserResponse instance) =>
+    <String, dynamic>{
+      'id': instance.id,
+      'username': instance.username,
+      'email': instance.email,
+      'role': instance.role,
+    };
+
+EmployeeOrdersResponse _$EmployeeOrdersResponseFromJson(
+        Map<String, dynamic> json) =>
+    EmployeeOrdersResponse(
+      json['userId'] as String?,
+      json['username'] as String?,
+      json['email'] as String?,
+      json['role'] as String?,
+      json['orderCount'] as String?,
+      json['branchName'] as String?,
+      json['branchId'] as String?,
+    );
+
+Map<String, dynamic> _$EmployeeOrdersResponseToJson(
+        EmployeeOrdersResponse instance) =>
+    <String, dynamic>{
+      'userId': instance.userId,
+      'username': instance.username,
+      'email': instance.email,
+      'role': instance.role,
+      'orderCount': instance.orderCount,
+      'branchName': instance.branchName,
+      'branchId': instance.branchId,
+    };
+
+ReviewResponse _$ReviewResponseFromJson(Map<String, dynamic> json) =>
+    ReviewResponse(
+      json['id'] as String?,
+      (json['rating'] as num?)?.toInt(),
+      json['imageOrder'] as String?,
+      json['commentBefore'] as String?,
+      json['commentAfter'] as String?,
+      json['reviewer'] == null
+          ? null
+          : UserResponse.fromJson(json['reviewer'] as Map<String, dynamic>),
+      json['artist'] == null
+          ? null
+          : UserResponse.fromJson(json['artist'] as Map<String, dynamic>),
+    );
+
+OrderActionResponse _$OrderActionResponseFromJson(Map<String, dynamic> json) =>
+    OrderActionResponse(
+      json['id'] as String?,
+      json['action'] as String?,
+      json['createdAt'] as String?,
+      json['createdBy'] == null
+          ? null
+          : UserResponse.fromJson(json['createdBy'] as Map<String, dynamic>),
+      json['order'] == null
+          ? null
+          : OrderResponse.fromJson(json['order'] as Map<String, dynamic>),
+    );
+
+Map<String, dynamic> _$ReviewResponseToJson(ReviewResponse instance) =>
+    <String, dynamic>{
+      'id': instance.id,
+      'rating': instance.rating,
+      'imageOrder': instance.imageOrder,
+      'comment_Before': instance.commentBefore,
+      'comment_After': instance.commenAfter,
+    };
+
+GiftCouponResponse _$GiftCouponResponseFromJson(Map<String, dynamic> json) =>
+    GiftCouponResponse(
+      json['id'] as String?,
+      json['couponCode'] as String?,
+      json['createdAt'] as String?,
+      json['startDateTime'] as String?,
+      json['endDateTime'] as String?,
+      json['isRedeemed'] as bool?,
+      (json['totalServicesCount'] as num?)?.toInt(),
+      (json['remainingServicesCount'] as num?)?.toInt(),
+      (json['usedServicesCount'] as num?)?.toInt(),
+      (json['giftedServices'] as num?)?.toInt(),
+      json['sharableOffer'] == null
+          ? null
+          : OfferResponse.fromJson(
+              json['sharableOffer'] as Map<String, dynamic>),
+      json['ownedBy'] == null
+          ? null
+          : CustomerResponse.fromJson(json['ownedBy'] as Map<String, dynamic>),
+      (json['services'] as List<dynamic>?)
+          ?.map((e) => ServiceResponse.fromJson(e as Map<String, dynamic>))
+          .toList(),
+      (json['leftServices'] as List<dynamic>?)
+          ?.map((e) => ServiceResponse.fromJson(e as Map<String, dynamic>))
+          .toList(),
+      (json['usedServices'] as List<dynamic>?)
+          ?.map((e) => ServiceResponse.fromJson(e as Map<String, dynamic>))
+          .toList(),
+    );

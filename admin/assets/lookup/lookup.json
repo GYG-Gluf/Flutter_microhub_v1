@@ -1,0 +1,68 @@
+{
+    "Genders": [
+        {
+            "id": 1,
+            "arName": "ذكر",
+            "enName": "Male"
+        },
+        {
+            "id": 2,
+            "arName": "أنثي",
+            "enName": "Female"
+        }
+    ],
+    "Languages": [
+        {
+            "id": 1,
+            "name": "العربية"
+        },
+        {
+            "id": 2,
+            "name": "English"
+        }
+    ],
+    "WeekDays": [
+        {
+            "id": 1,
+            "en_full_name": "Saturday",
+            "arDayName": "سبت",
+            "enDayName": "SAT"
+        },
+        {
+            "id": 2,
+            "en_full_name": "Sunday",
+            "arDayName": "أحد",
+            "enDayName": "SUN"
+        },
+        {
+            "id": 3,
+            "en_full_name": "Monday",
+            "arDayName": "اثنين",
+            "enDayName": "MON"
+        },
+        {
+            "id": 4,
+            "en_full_name": "Tuesday",
+            "arDayName": "ثلاثاء",
+            "enDayName": "TUE"
+        },
+        {
+            "id": 5,
+            "en_full_name": "Wednesday",
+            "arDayName": "أربعاء",
+            "enDayName": "WEDN"
+        },
+        {
+            "id": 6,
+            "en_full_name": "Thursday",
+            "arDayName": "خميس",
+            "enDayName": "THRUS"
+        },
+        {
+            "id": 7,
+            "en_full_name": "Friday",
+            "arDayName": "جمعة",
+            "enDayName": "FRI"
+        }
+    ]
+}

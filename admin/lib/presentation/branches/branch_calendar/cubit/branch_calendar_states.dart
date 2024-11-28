@@ -1,0 +1,11 @@
+abstract class BranchCalendarStates {}
+
+class BranchCalendarInitState extends BranchCalendarStates {}
+
+class ChangeCalendarTimeState extends BranchCalendarStates {}
+
+class BranchCalendarLoadingState extends BranchCalendarStates {}
+
+class BranchCalendarErrorState extends BranchCalendarStates {}
+
+class BranchCalendarSuccessState extends BranchCalendarStates {}

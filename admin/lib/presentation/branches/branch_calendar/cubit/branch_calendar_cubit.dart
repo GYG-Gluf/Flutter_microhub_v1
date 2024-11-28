@@ -1,0 +1,143 @@
+import 'package:calendar_view/calendar_view.dart';
+import 'package:dartz/dartz.dart';
+import 'package:easybook/app/constants.dart';
+import 'package:easybook/app/di.dart';
+import 'package:easybook/app/extensions.dart';
+import 'package:easybook/data/local/system_lookup.dart';
+import 'package:easybook/domain/usecases/backend/branches/branch_calendar_usecase.dart';
+import 'package:easybook/presentation/resources/popups_manager.dart';
+import 'package:easybook/presentation/resources/routes_manager.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:go_router/go_router.dart';
+
+import '../../../../app/app_enums.dart';
+import '../../../../domain/models/backend_models.dart';
+import '../../../../domain/usecases/backend/orders/order_details_usecase.dart';
+import '../../../resources/color_manager.dart';
+import 'branch_calendar_states.dart';
+
+class BranchCalendarCubit extends Cubit<BranchCalendarStates> {
+  BranchCalendarCubit(
+      this.branch, this._calendarUseCase, this._orderDetailsUseCase)
+      : super(BranchCalendarInitState());
+  static BranchCalendarCubit get(context) => BlocProvider.of(context);
+  final Branch branch;
+  final BranchesCalendarUseCase _calendarUseCase;
+  final OrderDetailsUseCase _orderDetailsUseCase;
+  final calendarEventsController = EventController();
+
+  //      ┌──────────────────────────────────────────────────────────┐
+  //                          Change Calendar type
+  //      └──────────────────────────────────────────────────────────┘
+  FilterPeriod periodFilter = FilterPeriod.monthly;
+  changePeriodFilter(BuildContext context, FilterPeriod value) {
+    periodFilter = value;
+    emit(ChangeCalendarTimeState());
+    initCalendar(context);
+  }
+
+  //      ┌──────────────────────────────────────────────────────────┐
+  //                           Change Start Date
+  //      └──────────────────────────────────────────────────────────┘
+  DateTime oldDate = DateTime.now().copyWith(day: 1);
+  DateTime currentDate = DateTime.now().copyWith(day: 1);
+  onChangeDate(BuildContext context, DateTime date) {
+    currentDate = date;
+    initCalendar(context);
+  }
+
+  //      ┌──────────────────────────────────────────────────────────┐
+  //                           Calculate To Date
+  //      └──────────────────────────────────────────────────────────┘
+  DateTime get nextDate {
+    final toDate = currentDate.copyWith(hour: 23, minute: 59, second: 59);
+    return switch (periodFilter) {
+      FilterPeriod.daily => toDate,
+      FilterPeriod.weekly => toDate.add(const Duration(days: 6)),
+      FilterPeriod.monthly => toDate.add(const Duration(days: 29)),
+    };
+  }
+
+  //      ┌──────────────────────────────────────────────────────────┐
+  //                            refresh Calendar
+  //      └──────────────────────────────────────────────────────────┘
+  initCalendar(BuildContext context) async {
+    PopupsManager.showLoadingDialog();
+    final input = BranchesCalendarUseCaseInputs(
+      branchId: branch.id,
+      fromDate: currentDate.copyWith(hour: 0, minute: 0),
+      toDate: nextDate,
+    );
+    (_calendarUseCase.execute(input)).then(
+      (fold) => fold.fold(
+        (failure) {
+          PopupsManager.showExceptionDialog(failure.message);
+          context.pop();
+        },
+        (events) {
+          PopupsManager.dismiss();
+          calendarEventsController.removeWhere((_) => true);
+
+          calendarEventsController
+              .removeAll(calendarEventsController.getEventsOnDay(oldDate));
+          oldDate = currentDate;
+
+          for (var item in events.items) {
+            calendarEventsController.add(
+              CalendarEventData(
+                title:
+                    "${(item.customer?.fullName).orEmpty()} ${(item.order?.status?.localName).orEmpty()} ${item.from.toLocal().localTimeFormat}",
+                event: item.order?.id,
+                date: item.from,
+                titleStyle: context.textTheme.headlineSmall
+                    ?.copyWith(color: ColorManager.white),
+                color: item.order?.status == null
+                    ? ColorManager.blue
+                    : getStatusColor(item.order!.status!),
+                startTime: item.from.toLocal(),
+                endTime: (item.to.compareTo(item.from) == 0
+                        ? item.to.copyWith(minute: item.to.minute + 15)
+                        : item.to)
+                    .toLocal(),
+              ),
+            );
+          }
+        },
+      ),
+    );
+  }
+
+  Color getStatusColor(OrderStatus status) {
+    if (status == OrderStatus.Completed) {
+      return ColorManager.blue;
+    }
+    if (status == OrderStatus.Reviewed) {
+      return ColorManager.green;
+    }
+    if (status == OrderStatus.InQueue || status == OrderStatus.Working) {
+      return ColorManager.primary;
+    }
+
+    if (status == OrderStatus.Canceled) return ColorManager.red;
+    if (status == OrderStatus.Pending) return ColorManager.indigo;
+
+    return ColorManager.orange;
+  }
+
+  /* -------------------------------------------------------------------------- */
+  /*                             Open Order Details                             */
+  /* -------------------------------------------------------------------------- */
+  openOrderDetails(BuildContext context, String orderId) {
+    PopupsManager.showLoadingDialog();
+    _orderDetailsUseCase.execute(orderId).then(
+          (usecase) => usecase.fold(
+            (failure) => PopupsManager.showExceptionDialog(failure.message),
+            (order) {
+              PopupsManager.dismiss();
+              context.push(Routes.orderDetails, extra: order);
+            },
+          ),
+        );
+  }
+}

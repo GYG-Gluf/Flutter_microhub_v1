@@ -1,0 +1,16 @@
+import 'app_enums.dart';
+
+class Constants {
+  static const String baseUrl = "https://easy-book-backend-two.vercel.app/";
+
+  static const String notificationsUrl = "https://fcm.googleapis.com/fcm/send";
+
+  static String token = empty;
+
+  static const String empty = "";
+  static const int zero = 0;
+  static const double zeroD = 0.0;
+  static const int apiTimeOut = 90;
+  static const int maxInteger = 2147483647;
+  static UserRole? role;
+}

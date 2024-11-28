@@ -1,0 +1,188 @@
+import 'package:easy_localization/easy_localization.dart';
+import 'package:easybook/app/constants.dart';
+import 'package:easybook/app/di.dart';
+import 'package:easybook/presentation/common/freezed/freezed.dart';
+import 'package:easybook/presentation/resources/color_manager.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:go_router/go_router.dart';
+
+import '../../../app/app_enums.dart';
+import '../../../domain/models/backend_models.dart';
+import '../../../domain/usecases/backend/branches/branches_usecase.dart';
+import '../../../domain/usecases/backend/customers/get_cutomer_usecase.dart';
+import '../../../domain/usecases/backend/reports/branches_report_usecase.dart';
+import '../../resources/popups_manager.dart';
+import '../../resources/routes_manager.dart';
+import '../../resources/strings_manager.dart';
+import 'branches_states.dart';
+
+class BranchesCubit extends Cubit<BranchesStates> {
+  BranchesCubit(this._branchesUSeCase, this._branchesReportUseCase)
+      : super(HomeInitState());
+  static BranchesCubit get(context) => BlocProvider.of(context);
+
+  /* -------------------------------------------------------------------------- */
+  /*                                Use Case Call                               */
+  /* -------------------------------------------------------------------------- */
+  DateTime fromDate = DateTime.now();
+  DateTime toDate = DateTime.now().add(const Duration(days: 7));
+  updateStartDate(DateTime value) {
+    fromDate = value;
+    onUpdateDate();
+  }
+
+  updateEndDate(DateTime value) {
+    toDate = value;
+    onUpdateDate();
+  }
+
+  onUpdateDate() {
+    getReport();
+  }
+
+  final BranchesUseCase _branchesUSeCase;
+  final BranchesReportUseCase _branchesReportUseCase;
+  final List<Branch> branches = [];
+
+  final PaginationObject _paginationObject = PaginationObject(
+    100,
+    1,
+    false,
+    Constants.empty,
+    SortType.DESC,
+    null,
+    null,
+    null,
+    null,
+  );
+  bool loadingBranches = false;
+  getBranches() async {
+    if (_paginationObject.reachedMaxPages) return;
+    loadingBranches = true;
+    branches.clear();
+    emit(GetBranchesLoadingState());
+
+    final input = BranchesUseCaseInputs(
+      page: _paginationObject.currentPage,
+      limit: _paginationObject.limit,
+      sortBy: _paginationObject.sortBy,
+      order: _paginationObject.order,
+    );
+
+    (await _branchesUSeCase.execute(input)).fold(
+      (failure) {
+        loadingBranches = false;
+        emit(GetBranchesErrorState());
+      },
+      (result) {
+        // if (result.totalPages <= _paginationObject.currentPage) {
+        //   _paginationObject = _paginationObject.copyWith(reachedMaxPages: true);
+        // }
+        // _paginationObject = _paginationObject.copyWith(
+        //   currentPage: result.currentPage,
+        // );
+
+        branches.addAll(result.items);
+        loadingBranches = false;
+        emit(GetBranchesSuccessState());
+      },
+    );
+  }
+
+  /* -------------------------------------------------------------------------- */
+  /*                                On Add Branch                               */
+  /* -------------------------------------------------------------------------- */
+  onAddBranch(Branch b) {
+    branches.add(b);
+    emit(AddBranchState());
+  }
+
+  onEditBranch(Branch b) {
+    for (int i = 0; i < branches.length; i++) {
+      if (branches[i].id == b.id) {
+        branches[i] = b;
+        emit(AddBranchState());
+        break;
+      }
+    }
+  }
+
+  /* -------------------------------------------------------------------------- */
+  /*                                 Get Report                                 */
+  /* -------------------------------------------------------------------------- */
+  bool loadingRepoort = false;
+  double totalDeposit = 0;
+  double totalRemaining = 0;
+  bool get seeReports => (Constants.role == UserRole.SUPERADMIN ||
+  Constants.role == UserRole.ACCOUNTANT ||
+        Constants.role == UserRole.ADMIN);
+  List<BranchReport> branchesReport = [];
+  getReport() {
+    if (!seeReports) return;
+    loadingRepoort = true;
+    emit(GetReportLoadingState());
+    _branchesReportUseCase
+        .execute(
+          BranchesReportUseCaseInputs(
+            fromDate: fromDate,
+            toDate: toDate,
+          ),
+        )
+        .then(
+          (usecase) => usecase.fold(
+            (failure) {
+              loadingRepoort = false;
+              emit(GetReportErrorState());
+            },
+            (report) {
+              loadingRepoort = false;
+              branchesReport.clear();
+              branchesReport.addAll(report);
+              totalDeposit = 0;
+              totalRemaining = 0;
+              for (var item in branchesReport) {
+                totalDeposit += item.totalDeposits;
+                totalRemaining += item.totalRemaining;
+              }
+              emit(GetReportSuccessState());
+            },
+          ),
+        );
+  }
+
+  /* -------------------------------------------------------------------------- */
+  /*                               Can Add Branch                               */
+  /* -------------------------------------------------------------------------- */
+  bool get canAddBranch => (Constants.role == UserRole.ADMIN ||
+      Constants.role == UserRole.SUPERADMIN);
+
+    /* -------------------------------------------------------------------------- */
+  /*                               Serahc Customer                              */
+  /* -------------------------------------------------------------------------- */
+  final searchController = TextEditingController();
+  getCustomer(BuildContext contedxt) async {
+    FocusManager.instance.primaryFocus?.unfocus();
+
+    PopupsManager.showLoadingDialog();
+    instance<GetCustomerUseCase>().execute(searchController.text.trim()).then(
+          (usecase) => usecase.fold(
+            (failure) {
+              PopupsManager.showExceptionDialog(
+                  AppStrings.customerNotFound.tr());
+            },
+            (resut) {
+              PopupsManager.dismiss();
+              contedxt.push(Routes.customerDetails, extra: resut);
+            },
+          ),
+        );
+  }
+
+  onClientPhoneChanged(BuildContext context, String value) {
+    if (value.length == 9) {
+      getCustomer(context);
+    }
+  }
+
+}
