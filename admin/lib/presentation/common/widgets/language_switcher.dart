@@ -23,7 +23,8 @@ class AppLanguageSwitch extends StatelessWidget {
   Widget build(BuildContext context) {
     return Row(
       children: [
-        const _LogoBuilder(),
+        SizedBox(width: 60,),
+        Center(child: Image.asset('assets/images/1.5x/logo_jihan.png',width:80 ,)),
         const Spacer(),
         SizedBox(
           width: AppSize.s50,
