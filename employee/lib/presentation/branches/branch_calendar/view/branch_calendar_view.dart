@@ -1,6 +1,7 @@
 import 'dart:ui';
 
 import 'package:calendar_view/calendar_view.dart';
+import 'package:easy_localization/easy_localization.dart';
 import 'package:easybook/app/app_enums.dart';
 import 'package:easybook/app/di.dart';
 import 'package:easybook/app/extensions.dart';
@@ -8,20 +9,20 @@ import 'package:easybook/app/my_app.dart';
 import 'package:easybook/domain/models/backend_models.dart';
 import 'package:easybook/presentation/resources/color_manager.dart';
 import 'package:easybook/presentation/resources/values_manager.dart';
+import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../resources/routes_manager.dart';
+import '../../../resources/strings_manager.dart';
 import '../cubit/branch_calendar_cubit.dart';
 import '../cubit/branch_calendar_states.dart';
 
 DateTime get _now => DateTime.now();
 
 class BranchCalendarView extends StatelessWidget {
-  const BranchCalendarView({
-    super.key,
-  });
+  const BranchCalendarView({super.key});
   @override
   Widget build(BuildContext context) {
     return BlocProvider(
@@ -46,55 +47,87 @@ class _BranchCalendarViewBuilder extends StatelessWidget {
         return CalendarControllerProvider(
           controller: cubit.calendarEventsController,
           child: Scaffold(
-              appBar: AppBar(
-                leadingWidth: AppSize.s75,
-                leading: const Padding(
-                  padding: EdgeInsets.only(
-                    left: AppPadding.p10,
-                    right: AppPadding.p10,
-                    bottom: AppPadding.p15,
-                  ),
-                  child: BackButton(),
-                ),
-                actions: [
-                  PopupMenuButton<FilterPeriod>(
-                    color: ColorManager.white,
-                    child: Row(
-                      children: [
-                        Text(
-                          cubit.periodFilter.localName,
-                          style: context.textTheme.titleLarge,
-                        ),
-                        const SizedBox(width: AppSize.s10),
-                        const Icon(Icons.keyboard_arrow_down_rounded),
-                        const SizedBox(width: AppSize.s10),
-                      ],
-                    ),
-                    onSelected: (value) =>
-                        cubit.changePeriodFilter(context, value),
-                    itemBuilder: (context) => FilterPeriod.values
-                        .map(
-                          (item) => PopupMenuItem(
-                            value: item,
-                            child: Text(item.localName),
-                          ),
-                        )
-                        .toList(),
-                  ),
-                ],
-                title: Text((cubit.myBranch?.name).orEmpty()),
-                titleTextStyle:
-                    context.theme.appBarTheme.titleTextStyle?.copyWith(
+            /* -------------------------------------------------------------------------- */
+            /*                                   App Bar                                  */
+            /* -------------------------------------------------------------------------- */
+            appBar: AppBar(
+              leadingWidth: AppSize.s75,
+              // leading: const Padding(
+              //   padding: EdgeInsets.only(
+              //     left: AppPadding.p10,
+              //     right: AppPadding.p10,
+              //     bottom: AppPadding.p15,
+              //   ),
+              //   child: BackButton(),
+              // ),
+              actions: [
+                PopupMenuButton<FilterPeriod>(
                   color: ColorManager.white,
+                  child: Row(
+                    children: [
+                      Text(
+                        cubit.periodFilter.localName,
+                        style: context.textTheme.titleLarge,
+                      ),
+                      const SizedBox(width: AppSize.s10),
+                      const Icon(Icons.keyboard_arrow_down_rounded),
+                      const SizedBox(width: AppSize.s10),
+                    ],
+                  ),
+                  onSelected: (value) =>
+                      cubit.changePeriodFilter(context, value),
+                  itemBuilder: (context) => FilterPeriod.values
+                      .map(
+                        (item) => PopupMenuItem(
+                          value: item,
+                          child: Text(item.localName),
+                        ),
+                      )
+                      .toList(),
                 ),
-                toolbarHeight: AppSize.s70,
-                backgroundColor: ColorManager.primary,
+              ],
+              title: GestureDetector(
+                onTap: cubit.myBranch == null
+                    ? null
+                    : () => context.push(Routes.branchDetails,
+                        extra: cubit.myBranch),
+                child: Text(
+                  (cubit.myBranch?.name).orEmpty(),
+                ),
               ),
-              body: switch (cubit.periodFilter) {
-                FilterPeriod.daily => const _DailyBuilder(),
-                FilterPeriod.weekly => const _WeeklyBuilder(),
-                FilterPeriod.monthly => const _MonthlyBuilder(),
-              }),
+              titleTextStyle:
+                  context.theme.appBarTheme.titleTextStyle?.copyWith(
+                color: ColorManager.white,
+              ),
+              toolbarHeight: AppSize.s70,
+              backgroundColor: ColorManager.primary,
+              bottom: cubit.myBranch == null
+                  ? null
+                  : PreferredSize(
+                      preferredSize: Size.fromHeight(AppSize.s45),
+                      child: Container(
+                        color: ColorManager.white,
+                        // padding: EdgeInsets.symmetric(vertical: AppPadding.p20),
+                        width: double.infinity,
+                        child: TextButton.icon(
+                          onPressed: () => context.push(Routes.addReservation,
+                              extra: [cubit.myBranch, (_) {}]),
+                          label: Text(AppStrings.addReservation.tr()),
+                          icon: const Icon(CupertinoIcons.plus),
+                        ),
+                      ),
+                    ),
+            ),
+
+            /* -------------------------------------------------------------------------- */
+            /*                                Body Builder                                */
+            /* -------------------------------------------------------------------------- */
+            body: switch (cubit.periodFilter) {
+              FilterPeriod.daily => const _DailyBuilder(),
+              FilterPeriod.weekly => const _WeeklyBuilder(),
+              FilterPeriod.monthly => const _MonthlyBuilder(),
+            },
+          ),
         );
       },
     );

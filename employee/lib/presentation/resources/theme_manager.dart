@@ -62,6 +62,7 @@ ThemeData get lightTheme => ThemeData(
         surfaceTintColor: ColorManager.transparent,
         systemOverlayStyle: SystemUiOverlayStyle.dark.copyWith(
           statusBarColor: Colors.transparent,
+          systemNavigationBarColor: ColorManager.transparent,
         ),
         titleTextStyle: getMediumStyle(
           color: ColorManager.black,

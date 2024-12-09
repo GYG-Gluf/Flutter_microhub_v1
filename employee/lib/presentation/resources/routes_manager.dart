@@ -134,9 +134,7 @@ class RouteGenerator {
       GoRoute(
         path: Routes.branchDetails,
         builder: (context, state) {
-          return BranchDetailsView(
-            branch: state.extra as Branch,
-          );
+          return BranchDetailsView(branch: state.extra as Branch);
         },
       ),
       /* -------------------------------------------------------------------------- */
@@ -264,6 +262,7 @@ class RouteGenerator {
       GoRoute(
         path: Routes.branchCalendar,
         builder: (context, state) {
+          initMainModule();
           return const BranchCalendarView();
         },
       ),
