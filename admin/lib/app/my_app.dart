@@ -1,3 +1,5 @@
+import 'dart:io';
+
 import 'package:easy_localization/easy_localization.dart';
 import 'package:easybook/app/constants.dart';
 import 'package:easybook/app/di.dart';
@@ -37,11 +39,12 @@ class _MyAppState extends State<MyApp> {
   @override
   void initState() {
     super.initState();
-
-    SystemChrome.setEnabledSystemUIMode(
-      SystemUiMode.manual,
-      overlays: [SystemUiOverlay.top],
-    );
+    if (Platform.isIOS) {
+      SystemChrome.setEnabledSystemUIMode(
+        SystemUiMode.manual,
+        overlays: [SystemUiOverlay.top],
+      );
+    }
 
     _preferences.init();
     // /* ------------------------------ Set App Local ----------------------------- */
@@ -84,7 +87,6 @@ class _MyAppState extends State<MyApp> {
 
   @override
   void didChangeDependencies() {
-
     _preferences.init();
     /* ------------------------------ Set App Local ----------------------------- */
     context.setLocale(_preferences.getLocale());

@@ -5,6 +5,7 @@ import 'package:easybook/app/di.dart';
 import 'package:easybook/app/extensions.dart';
 import 'package:easybook/data/local/system_lookup.dart';
 import 'package:easybook/domain/usecases/backend/branches/branch_calendar_usecase.dart';
+import 'package:easybook/presentation/cubit/app_cubit.dart';
 import 'package:easybook/presentation/resources/popups_manager.dart';
 import 'package:easybook/presentation/resources/routes_manager.dart';
 import 'package:flutter/material.dart';
@@ -19,13 +20,29 @@ import 'branch_calendar_states.dart';
 
 class BranchCalendarCubit extends Cubit<BranchCalendarStates> {
   BranchCalendarCubit(
-      this.branch, this._calendarUseCase, this._orderDetailsUseCase)
-      : super(BranchCalendarInitState());
+    this.initialBranch,
+    this._appCubit,
+    this._calendarUseCase,
+    this._orderDetailsUseCase,
+  ) : super(BranchCalendarInitState());
   static BranchCalendarCubit get(context) => BlocProvider.of(context);
-  final Branch branch;
+  final Branch initialBranch;
+  final AppCubit _appCubit;
   final BranchesCalendarUseCase _calendarUseCase;
   final OrderDetailsUseCase _orderDetailsUseCase;
   final calendarEventsController = EventController();
+
+  List<Branch> get allBranches => _appCubit.cachedBranchs;
+
+  /* -------------------------------------------------------------------------- */
+  /*                           Change Selected Branch                           */
+  /* -------------------------------------------------------------------------- */
+  late Branch branch = initialBranch;
+  changeBranch(BuildContext context, Branch b) {
+    branch = b;
+    emit(ChangeBranchState());
+    initCalendar(context);
+  }
 
   //      ┌──────────────────────────────────────────────────────────┐
   //                          Change Calendar type

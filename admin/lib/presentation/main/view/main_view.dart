@@ -31,7 +31,7 @@ class _MainView extends StatelessWidget {
           extendBody: true,
           /* ------------------------------ Body Builder ------------------------------ */
           body: cubit.isAdmin || cubit.isAccountant
-              ? cubit.adminMainViews[cubit.bnbIndex]  
+              ? cubit.adminMainViews[cubit.bnbIndex]
               : cubit.adminMainViews[0],
           /* ----------------------------------- BNB ---------------------------------- */
           bottomNavigationBar: cubit.isAdmin || cubit.isAccountant

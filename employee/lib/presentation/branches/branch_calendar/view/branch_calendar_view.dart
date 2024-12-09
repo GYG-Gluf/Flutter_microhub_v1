@@ -7,6 +7,7 @@ import 'package:easybook/app/di.dart';
 import 'package:easybook/app/extensions.dart';
 import 'package:easybook/app/my_app.dart';
 import 'package:easybook/domain/models/backend_models.dart';
+import 'package:easybook/presentation/resources/assets_manager.dart';
 import 'package:easybook/presentation/resources/color_manager.dart';
 import 'package:easybook/presentation/resources/values_manager.dart';
 import 'package:flutter/cupertino.dart';
@@ -52,14 +53,21 @@ class _BranchCalendarViewBuilder extends StatelessWidget {
             /* -------------------------------------------------------------------------- */
             appBar: AppBar(
               leadingWidth: AppSize.s75,
-              // leading: const Padding(
-              //   padding: EdgeInsets.only(
-              //     left: AppPadding.p10,
-              //     right: AppPadding.p10,
-              //     bottom: AppPadding.p15,
-              //   ),
-              //   child: BackButton(),
-              // ),
+              leading: Padding(
+                padding: EdgeInsets.only(
+                  left: AppPadding.p10,
+                  right: AppPadding.p10,
+                  bottom: AppPadding.p15,
+                ),
+                child: IconButton(
+                  icon: Image.asset(
+                    IconsAssets.home,
+                    height: AppSize.s30,
+                    color: ColorManager.white,
+                  ),
+                  onPressed: () => context.push(Routes.employeeMain),
+                ),
+              ),
               actions: [
                 PopupMenuButton<FilterPeriod>(
                   color: ColorManager.white,
