@@ -311,9 +311,14 @@ class RouteGenerator {
         path: Routes.addReservation,
         builder: (context, state) {
           final args = state.extra as List<dynamic>;
+          DateTime? initDate;
+          if (args.length > 2 && args[2] is DateTime) {
+            initDate = args[2];
+          }
           return CreateReservationView(
             initialBranch: args[0],
             onCreateReservation: args[1],
+            initDate: initDate,
           );
         },
       ),

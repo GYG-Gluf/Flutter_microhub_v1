@@ -16,9 +16,14 @@ import '../pages/select_services_page.dart';
 import '../widgets/reservation_stepper.dart';
 
 class CreateReservationView extends StatelessWidget {
-  const CreateReservationView(
-      {super.key, required this.onCreateReservation, this.initialBranch});
+  const CreateReservationView({
+    super.key,
+    required this.onCreateReservation,
+    this.initialBranch,
+    this.initDate,
+  });
   final Function(ReservationOrder) onCreateReservation;
+  final DateTime? initDate;
   final Branch? initialBranch;
   @override
   Widget build(BuildContext context) {
@@ -26,6 +31,7 @@ class CreateReservationView extends StatelessWidget {
       create: (context) => CreateReservationCubit(
         initialBranch: initialBranch,
         onCreateReservation: onCreateReservation,
+        initDate: initDate,
         instance(),
         instance(),
         instance(),
