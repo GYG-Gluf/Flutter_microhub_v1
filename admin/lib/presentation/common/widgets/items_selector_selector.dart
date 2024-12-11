@@ -118,8 +118,10 @@ class _ListItemBuilder extends StatelessWidget {
         onChanged: (_) => onTap.call(),
         title: Text(
           text,
-          style: context.textTheme.titleMedium
-              ?.copyWith(fontWeight: FontWeightManager.medium),
+          style: context.textTheme.titleMedium?.copyWith(
+            fontWeight: FontWeightManager.medium,
+            fontFamily: FontConstants.cairo,
+          ),
         ),
       );
     }
@@ -129,8 +131,10 @@ class _ListItemBuilder extends StatelessWidget {
       onChanged: (_) => onTap.call(),
       title: Text(
         text,
-        style: context.textTheme.titleMedium
-            ?.copyWith(fontWeight: FontWeightManager.medium),
+        style: context.textTheme.titleMedium?.copyWith(
+          fontWeight: FontWeightManager.medium,
+          fontFamily: FontConstants.cairo,
+        ),
       ),
     );
   }

@@ -413,6 +413,13 @@ abstract class AppServiceClient {
     @Field("startTime") String dateTime,
   );
   /* ------------------------------------ - ----------------------------------- */
+  @PATCH("${ApiEndPoints.changeReservationBranch}/{id}")
+  Future<void> changeReservationBranch(
+    @Path("id") String reservationId,
+    @Field("branch") String branch,
+    @Field("startTime") String startTime,
+  );
+  /* ------------------------------------ - ----------------------------------- */
   @PUT("${ApiEndPoints.changeRootoshReservationTime}/{id}")
   Future<void> changeRootoshReservationTime(
     @Path("id") String reservationId,
@@ -604,6 +611,7 @@ class ApiEndPoints {
       "sharable/offer/update/active";
   /* ------------------------------- Reservation ------------------------------ */
   static const String reservations = "reservation";
+  static const String changeReservationBranch = "reservation/update-branch";
   static const String changeReservationTime = "reservation/time";
   static const String changeRootoshReservationTime = "reservation/rootosh/time";
   static const String refundOrder = "order/refund";

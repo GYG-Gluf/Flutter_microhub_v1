@@ -142,6 +142,11 @@ abstract class RemoteDataSource {
   Future<OrderResponse> getOrder(String id);
   Future<PaginationResponse> getArtistOrders(PaginationRequest request);
   Future<void> changeReservationTime(String reservationId, String dateTime);
+  Future<void> changeReservationBranch(
+    String reservationId,
+    String branch,
+        String startTime,
+  );
   Future<void> changeRootoshReservationTime(
       String reservationId, String dateTime);
   Future<void> assignOrder(String orderId, String artistId);
@@ -204,7 +209,8 @@ abstract class RemoteDataSource {
       String reservatiodId, String message);
   Future<PaginationResponse> getReceipts(PaginationRequest reuest);
   Future<OrderReceiptResponse> getReservationReceipt(String reservatiodId);
-  Future<List<OrderReceiptResponse>> getReservationRefundReceipt(String reservatiodId);
+  Future<List<OrderReceiptResponse>> getReservationRefundReceipt(
+      String reservatiodId);
   /* -------------------------------------------------------------------------- */
   /*                                Gift Coupons                                */
   /* -------------------------------------------------------------------------- */
@@ -224,7 +230,6 @@ abstract class RemoteDataSource {
   /* ------------------------------------ - ----------------------------------- */
   Future<PaginationResponse> getMyReviews(PaginationRequest reuest);
 }
-
 
 /* -------------------------------------------------------------------------- */
 /*                                      -                                     */
@@ -633,6 +638,14 @@ class RemoteDataSourceImpl implements RemoteDataSource {
       _serviceClient.changeReservationTime(reservationId, dateTime);
   /* ------------------------------------ - ----------------------------------- */
   @override
+  Future<void> changeReservationBranch(
+    String reservationId,
+    String branch,
+    String startTime,
+  ) async =>
+      _serviceClient.changeReservationBranch(reservationId, branch, startTime);
+  /* ------------------------------------ - ----------------------------------- */
+  @override
   Future<void> changeRootoshReservationTime(
           String reservationId, String dateTime) async =>
       _serviceClient.changeRootoshReservationTime(reservationId, dateTime);
@@ -782,7 +795,8 @@ class RemoteDataSourceImpl implements RemoteDataSource {
       _serviceClient.getReservationReceipt(reservatiodId);
   /* ------------------------------------ - ----------------------------------- */
   @override
-  Future<List<OrderReceiptResponse>> getReservationRefundReceipt(String reservatiodId) =>
+  Future<List<OrderReceiptResponse>> getReservationRefundReceipt(
+          String reservatiodId) =>
       _serviceClient.getReservationRefundReceipt(reservatiodId);
   /* -------------------------------------------------------------------------- */
   /*                                Gift Coupons                                */

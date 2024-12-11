@@ -58,6 +58,7 @@ import '../domain/usecases/backend/offers/offers_usecase.dart';
 import '../domain/usecases/backend/offers/update_offer_active_usecase.dart';
 import '../domain/usecases/backend/offers/update_offer_usecase.dart';
 import '../domain/usecases/backend/orders/cancel_coupon_usecase.dart';
+import '../domain/usecases/backend/orders/change_order_branch_usecase.dart';
 import '../domain/usecases/backend/orders/change_order_datetime_usecase.dart';
 import '../domain/usecases/backend/orders/first_time_order_usecase.dart';
 import '../domain/usecases/backend/orders/order_action_history.dart';
@@ -387,6 +388,11 @@ initReservationsModule() {
   if (!instance.isRegistered<ChangeOrderDateTime>()) {
     instance.registerLazySingleton<ChangeOrderDateTime>(
       () => ChangeOrderDateTime(instance()),
+    );
+  }
+  if (!instance.isRegistered<ChangeOrderBranchUseCase>()) {
+    instance.registerLazySingleton<ChangeOrderBranchUseCase>(
+      () => ChangeOrderBranchUseCase(instance()),
     );
   }
   if (!instance.isRegistered<ChangeRootoshOrderTimeUseCase>()) {

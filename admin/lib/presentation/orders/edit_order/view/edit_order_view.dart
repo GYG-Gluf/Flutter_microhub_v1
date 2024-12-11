@@ -49,7 +49,11 @@ class EditOrderView extends StatelessWidget {
         instance(),
         instance(),
         instance(),
-      )..getAvailableTimeSlot(),
+        instance(),
+        instance(),
+      )
+        ..getAvailableTimeSlot()
+        ..getBranches(),
       child: const _EditOrderViewBuilder(),
     );
   }
@@ -81,9 +85,57 @@ class _EditOrderViewBuilder extends StatelessWidget {
           /* -------------------------------------------------------------------------- */
           /*                                    Body                                    */
           /* -------------------------------------------------------------------------- */
+
           body: CustomScrollView(
             slivers: [
               SliverToBoxAdapter(child: AppSize.s30.height),
+
+              /* -------------------------------------------------------------------------- */
+              /*                              change Branch UI                              */
+              /* -------------------------------------------------------------------------- */
+              SliverToBoxAdapter(
+                child: _TitleBuilder(
+                  title: AppStrings.branchName.tr(),
+                ),
+              ),
+              SliverToBoxAdapter(child: AppSize.s20.height),
+
+              SliverToBoxAdapter(
+                child: ConditionalBuilder(
+                  condition: cubit.loadingBranches,
+                  builder: (context) => ShimmerHelpers.getFieldShimmer(),
+                  fallback: (context) => ItemsFieldSelector<Branch>(
+                    fieldLabel: AppStrings.selectBranch.tr(),
+                    values: cubit.availableBranches,
+                    singleSelection: true,
+                    showSelection: false,
+                    controller: cubit.branchNameController,
+                    selected: cubit.currentBranch == null
+                        ? []
+                        : [cubit.currentBranch!],
+                    textBuilder: (b) => b.name,
+                    onSave: (items) {
+                      if (items.isNotEmpty) {
+                        cubit.changeOrderBranch(items.first);
+                      }
+                    },
+                  ),
+                ),
+              ),
+              SliverToBoxAdapter(child: AppSize.s20.height),
+              // /* -------------------------------------------------------------------------- */
+              // /*                             Save Branch Button                             */
+              // /* -------------------------------------------------------------------------- */
+              // SliverToBoxAdapter(
+              //   child: AppButton(
+              //     text: AppStrings.save.tr(),
+              //     onPressed: cubit.currentBranch != null
+              //         ? cubit.saveOrderBranch
+              //         : null,
+              //   ),
+              // ),
+              // SliverToBoxAdapter(child: AppSize.s20.height),
+
               /* -------------------------------------------------------------------------- */
               /*                                Order Details                               */
               /* -------------------------------------------------------------------------- */
@@ -92,7 +144,7 @@ class _EditOrderViewBuilder extends StatelessWidget {
                   title: AppStrings.orderDetails.tr(),
                 ),
               ),
-              SliverToBoxAdapter(child: AppSize.s20.height),
+              // SliverToBoxAdapter(child: AppSize.s20.height),
               /* -------------------------------------------------------------------------- */
               /*                                  Employee                                  */
               /* -------------------------------------------------------------------------- */
@@ -184,7 +236,7 @@ class _EditOrderViewBuilder extends StatelessWidget {
               /* -------------------------------------------------------------------------- */
               SliverToBoxAdapter(
                 child: AppCalenderPicker(
-                  selectedDay: cubit.orderDate,
+                  selectedDay: cubit.caledarDay,
                   checkSlotDayAvailable: cubit.checkDateAvailable,
                   onDaySelection: cubit.changeDate,
                 ),
@@ -201,7 +253,7 @@ class _EditOrderViewBuilder extends StatelessWidget {
                       Expanded(
                         child: TimeSlotWrapper(
                           selectedPeriod: cubit.selectedSlot,
-                          periods: cubit.selectedDateTimeSlots,
+                          periods: cubit.dateAvaiableTimeSlots,
                           onSelection: (slot) => cubit.changeTime(slot.from),
                         ),
                       ),
@@ -213,8 +265,11 @@ class _EditOrderViewBuilder extends StatelessWidget {
               SliverToBoxAdapter(
                 child: AppButton(
                   text: AppStrings.save.tr(),
-                  onPressed:
-                      cubit.selectedSlot != null ? ((cubit.order.reservation?.rootosh??[]).isEmpty? cubit.saveOrderDate : cubit.saveRootoshOrderDate) : null,
+                  onPressed: cubit.selectedSlot != null
+                      ? ((cubit.order.reservation?.rootosh ?? []).isEmpty
+                          ? cubit.saveOrderBranch
+                          : cubit.saveRootoshOrderDate)
+                      : null,
                 ),
               ),
 
@@ -328,6 +383,3 @@ class _OrderServiceBuilder extends StatelessWidget {
     );
   }
 }
-
-
-

@@ -11,8 +11,10 @@ import '../../../../../../domain/models/backend_models.dart';
 import '../../../../app/app_enums.dart';
 import '../../../../app/constants.dart';
 import '../../../../domain/usecases/backend/branches/branch_available_time_usecase.dart';
+import '../../../../domain/usecases/backend/branches/branches_usecase.dart';
 import '../../../../domain/usecases/backend/employees/get_employee_usecase.dart';
 import '../../../../domain/usecases/backend/orders/assign_order_usecase.dart';
+import '../../../../domain/usecases/backend/orders/change_order_branch_usecase.dart';
 import '../../../../domain/usecases/backend/orders/change_order_datetime_usecase.dart';
 import '../../../../domain/usecases/backend/orders/change_order_status_usecase.dart';
 import '../../../../domain/usecases/backend/orders/change_payment_status_usecase.dart';
@@ -32,16 +34,21 @@ class EditOrderCubit extends Cubit<EditOrderStates> {
     this._orderPaymentStatusUseCase,
     this._availableTimeSlotsUseCase,
     this._rootoshOrderTimeUseCase,
+    this._orderBranchUseCase,
+    this._branchesUseCase,
   ) : super(EditOrderInitState());
   static EditOrderCubit get(context) => BlocProvider.of(context);
   final ReservationOrder order;
+
   final Function(ReservationOrder) onEdit;
   final ChangeOrderDateTime _changeOrderDateTime;
+  final ChangeOrderBranchUseCase _orderBranchUseCase;
   final ChangeRootoshOrderTimeUseCase _rootoshOrderTimeUseCase;
   final AssignOrderUseCase _assignOrderUseCase;
   final ChangeOrderStatusUseCase _orderStatusUseCase;
   final ChangeOrderPaymentStatusUseCase _orderPaymentStatusUseCase;
   final BranchAvailableTimeSlotsUseCase _availableTimeSlotsUseCase;
+  final BranchesUseCase _branchesUseCase;
   late final employeeController =
       TextEditingController(text: order.artist?.enName);
   late DateTime orderDate = order.reservation!.startTime.toUtc();
@@ -49,6 +56,78 @@ class EditOrderCubit extends Cubit<EditOrderStates> {
   List<String> get servicies =>
       (AppConstants.isArabic ? order.serviceArabic : order.serviceEnglish)
           .split(", ");
+  /* -------------------------------------------------------------------------- */
+  /*                             Available Branches                             */
+  /* -------------------------------------------------------------------------- */
+  /* -------------------------------------------------------------------------- */
+  /*                             Available Branches                             */
+  /* -------------------------------------------------------------------------- */
+  bool loadingBranches = false;
+  List<Branch> availableBranches = [];
+  late final TextEditingController branchNameController =
+      TextEditingController(text: order.branch?.name);
+  Branch? currentBranch;
+  changeOrderBranch(Branch b) {
+    currentBranch = b;
+    branchNameController.text = b.name;
+    getAvailableTimeSlot();
+    emit(ChnageBranchState());
+  }
+
+  getBranches() async {
+    loadingBranches = true;
+    emit(GetBranchesLoadingState());
+    final input = BranchesUseCaseInputs(
+      page: 1,
+      limit: 1000,
+      sortBy: Constants.empty,
+      order: SortType.DESC,
+    );
+    (await _branchesUseCase.execute(input)).fold(
+      (failure) {
+        loadingBranches = false;
+        emit(GetBranchesErrorState());
+      },
+      (result) {
+        availableBranches.addAll(result.items);
+        for (var item in availableBranches) {
+          if (order.branch?.id == item.id) {
+            currentBranch = item;
+            branchNameController.text = item.name;
+          }
+        }
+        loadingBranches = false;
+        emit(GetBranchesSuccessState());
+      },
+    );
+  }
+
+  /* -------------------------------------------------------------------------- */
+  /*                                 Save Branch                                */
+  /* -------------------------------------------------------------------------- */
+  saveOrderBranch() {
+    if (currentBranch == null) return;
+    PopupsManager.showLoadingDialog();
+    final input = ChangeOrderBranchUseCaseInputs(
+      reservationId: (order.reservation?.id).orEmpty(),
+      branch: currentBranch!.id,
+      startTime: orderDate.toString(),
+    );
+    _orderBranchUseCase.execute(input).then(
+          (usecase) => usecase.fold(
+            (failure) => PopupsManager.showExceptionDialog(failure.message),
+            (_) {
+              PopupsManager.showSuccessDialog(
+                  AppStrings.updatedSuccessfully.tr());
+
+              order.branch = currentBranch!;
+
+              onEdit.call(order);
+            },
+          ),
+        );
+  }
+
   /* -------------------------------------------------------------------------- */
   /*                             Change Order Status                            */
   /* -------------------------------------------------------------------------- */
@@ -157,9 +236,9 @@ class EditOrderCubit extends Cubit<EditOrderStates> {
 
     emit(GetNearestSlotLoadingState());
     final input = BranchAvailableTimeInputs(
-      branchId: order.branch!.id,
+      branchId: currentBranch?.id ?? order.branch!.id,
       duration: orderDuration.inMinutes,
-      date: orderDate,
+      date: caledarDay,
     );
 
     return await _availableTimeSlotsUseCase.execute(input).then(
@@ -193,6 +272,10 @@ class EditOrderCubit extends Cubit<EditOrderStates> {
 
   TimeSlot? get selectedSlot {
     if (availbelSlots.isEmpty || loadingAvaiableSlots) return null;
+    if (orderDate.day != caledarDay.day ||
+        orderDate.month != caledarDay.month) {
+      return null;
+    }
     for (var item in availbelSlots) {
       if (item.from.minute == orderDate.minute &&
           item.from.hour == orderDate.hour) return item;
@@ -206,9 +289,9 @@ class EditOrderCubit extends Cubit<EditOrderStates> {
   bool checkDateAvailable(DateTime date) =>
       true; //findMatchedDates(date).isNotEmpty;
 
-  get selectedDateTimeSlots => availbelSlots
+  get dateAvaiableTimeSlots => availbelSlots
       .where((item) =>
-          orderDate.toString().substring(0, 10) ==
+          caledarDay.toString().substring(0, 10) ==
           item.from.toString().substring(0, 10))
       .toList();
 
@@ -219,17 +302,21 @@ class EditOrderCubit extends Cubit<EditOrderStates> {
   /* -------------------------------------------------------------------------- */
   /*                                 Date & Time                                */
   /* -------------------------------------------------------------------------- */
-
+  late DateTime caledarDay = order.reservation!.startTime;
   changeDate(DateTime date) {
-    orderDate =
-        orderDate.copyWith(year: date.year, month: date.month, day: date.day);
+    caledarDay = date;
     getAvailableTimeSlot();
-
     emit(ChangeDateState());
   }
 
   changeTime(DateTime date) {
-    orderDate = orderDate.copyWith(hour: date.hour, minute: date.minute);
+    orderDate = orderDate.copyWith(
+      year: date.year,
+      month: date.month,
+      day: date.day,
+      hour: date.hour,
+      minute: date.minute,
+    );
     emit(ChangeDateState());
   }
 
@@ -271,6 +358,7 @@ class EditOrderCubit extends Cubit<EditOrderStates> {
             (_) {
               PopupsManager.showSuccessDialog(
                   AppStrings.updatedSuccessfully.tr());
+
               order.date = orderDate;
 
               order.reservation?.endTime = orderDate.add(orderDuration);

@@ -118,8 +118,13 @@ class _BranchCalendarViewBuilder extends StatelessWidget {
                         // padding: EdgeInsets.symmetric(vertical: AppPadding.p20),
                         width: double.infinity,
                         child: TextButton.icon(
-                          onPressed: () => context.push(Routes.addReservation,
-                              extra: [cubit.myBranch, (_) {}]),
+                          onPressed: () => context.push(
+                            Routes.addReservation,
+                            extra: [
+                              cubit.myBranch,
+                              (resrvation) => {},
+                            ],
+                          ).then((_) => cubit.initCalendar(context)),
                           label: Text(AppStrings.addReservation.tr()),
                           icon: const Icon(CupertinoIcons.plus),
                         ),
@@ -253,8 +258,8 @@ class _MonthlyBuilder extends StatelessWidget {
           ),
         ),
 
-        onCellTap: (events, date) =>
-            context.push(Routes.reservations, extra: [date, date]),
+        onCellTap: (events, date) => context.push(Routes.reservations,
+            extra: [date, date]).then((_) => cubit.initCalendar(context)),
         /* ------------------------------ On OPen Order ----------------------------- */
         onEventTap: (event, date) {
           if (event.event != null) {

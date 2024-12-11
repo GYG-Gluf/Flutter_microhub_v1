@@ -152,6 +152,8 @@ class CreateReservationCubit extends Cubit<CreateReservationStates> {
               searchedClient = true;
               cuestomer = resut;
               reservationObject.clientNameController.text = resut.fullName;
+              reservationObject.notesController.text = getDefaultMessage();
+
               setBirthDate(resut.dateOfBirth);
               PopupsManager.dismiss();
             },
@@ -431,6 +433,14 @@ class CreateReservationCubit extends Cubit<CreateReservationStates> {
             },
           ),
         );
+  }
+
+  getDefaultMessage() {
+    return """
+مرحبًا ${(cuestomer?.fullName).orEmpty()}،
+تم تأكيد موعدك بنجاح
+نتطلع لخدمتِك ومنحِك تجربة ممیزة!
+""";
   }
 
   /* -------------------------------------------------------------------------- */

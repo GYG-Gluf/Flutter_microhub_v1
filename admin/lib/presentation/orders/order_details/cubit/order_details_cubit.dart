@@ -313,6 +313,7 @@ class OrderDetailsCubit extends Cubit<OrderDetailsStates> {
     order.reservation?.startTime = updated.reservation!.startTime;
     order.reservation?.endTime = updated.reservation!.endTime;
     order.artist = updated.artist;
+    order.branch = updated.branch;
     // print(order.reservation?.startTime);
     // onUpdateOrder(updated);
     emit(UpdateOrderState());

@@ -689,7 +689,12 @@ class CreateReservationCubit extends Cubit<CreateReservationStates> {
               );
 
               result.orderDate = orderDate;
-              context.replace(Routes.employeeMain);
+              if (Constants.role == UserRole.RECEPTIONIST) {
+                Navigator.of(context).popUntil(
+                    (route) => route.settings.name == Routes.branchCalendar);
+              } else {
+                context.push(Routes.employeeMain, extra: result);
+              }
               context.push(Routes.ticket, extra: result);
             },
           ),
