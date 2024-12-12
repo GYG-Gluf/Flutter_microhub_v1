@@ -216,6 +216,7 @@
     "refund": "Refund",
     "amount": "Amount",
     "reason": "Reason",
+    "noAvailableSlots": "No Time Slots Available on This Day",
     "daily": "Daily",
     "weekly": "Weekly",
     "monthly": "Monthly",

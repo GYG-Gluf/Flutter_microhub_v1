@@ -100,11 +100,6 @@ class ReservationOrderItemBuilder extends StatelessWidget {
   final ReservationOrder reservation;
   final VoidCallback onTap;
 
-  Color get statusColor {
-    if (reservation.status == "Completed") return ColorManager.green;
-    return ColorManager.orange;
-  }
-
   @override
   Widget build(BuildContext context) {
     return GestureDetector(
@@ -152,6 +147,8 @@ class ReservationOrderItemBuilder extends StatelessWidget {
                     AppConstants.isArabic
                         ? reservation.serviceArabic
                         : reservation.serviceEnglish,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
                     style: context.textTheme.labelMedium,
                   ),
 
@@ -170,6 +167,8 @@ class ReservationOrderItemBuilder extends StatelessWidget {
                         IntlFormatter.timeFormat(
                           reservation.reservation!.startTime.toLocal(),
                         ),
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
                         style: context.textTheme.labelMedium,
                       )
                     ],
@@ -219,6 +218,8 @@ class ReservationOrderListTime extends StatelessWidget {
                         ? reservation.serviceArabic
                         : reservation.serviceEnglish,
                     style: context.textTheme.titleSmall,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
                   ),
                   AppSize.s5.height,
                   if (reservation.reservation != null)
@@ -226,6 +227,8 @@ class ReservationOrderListTime extends StatelessWidget {
                       IntlFormatter.dateTimeFormat(
                           reservation.reservation!.startTime.toLocal()),
                       style: context.textTheme.titleSmall,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
                     ),
                 ],
               ),
@@ -233,7 +236,33 @@ class ReservationOrderListTime extends StatelessWidget {
             /* -------------------------------------------------------------------------- */
             /*                               Statuc Builder                               */
             /* -------------------------------------------------------------------------- */
-            OrderStatusBuilder(status: reservation.status)
+            Column(
+              mainAxisAlignment: MainAxisAlignment.center,
+              crossAxisAlignment: CrossAxisAlignment.end,
+              children: [
+                if (reservation.offerId != null ||
+                    reservation.sharableOfferId != null) ...[
+                  if (reservation.offerId != null)
+                    Text(
+                      "#${AppStrings.offer.tr()}",
+                      style: context.textTheme.titleMedium?.copyWith(
+                        color: ColorManager.primary,
+                        backgroundColor: ColorManager.lightPrimary,
+                      ),
+                    ),
+                  if (reservation.sharableOfferId != null)
+                    Text(
+                      "#${AppStrings.sharableOffer.tr()}",
+                      style: context.textTheme.titleMedium?.copyWith(
+                        color: ColorManager.primary,
+                        backgroundColor: ColorManager.lightPrimary,
+                      ),
+                    ),
+                  AppSize.s10.height,
+                ],
+                OrderStatusBuilder(status: reservation.status),
+              ],
+            )
           ],
         ),
       ),
@@ -242,7 +271,9 @@ class ReservationOrderListTime extends StatelessWidget {
 }
 
 class ServiceIconSigma extends StatelessWidget {
-  const ServiceIconSigma({super.key, this.svg, this.background, this.color});
+  const ServiceIconSigma(
+      {super.key, this.svg, this.background, this.color, this.child});
+  final Widget? child;
   final String? svg;
   final Color? background;
   final Color? color;
@@ -254,11 +285,12 @@ class ServiceIconSigma extends StatelessWidget {
         color: background ?? ColorManager.grey1,
         borderRadius: BorderRadius.circular(AppSize.s15),
       ),
-      child: SvgPicture.asset(
-        svg ?? SvgAssets.redSparkle,
-        height: AppSize.s40,
-        color: color ?? ColorManager.grey2,
-      ),
+      child: child ??
+          SvgPicture.asset(
+            svg ?? SvgAssets.redSparkle,
+            height: AppSize.s40,
+            color: color ?? ColorManager.grey2,
+          ),
     );
   }
 }
@@ -290,7 +322,6 @@ class OrderStatusBuilder extends StatelessWidget {
   Widget build(BuildContext context) {
     return Container(
       padding: const EdgeInsets.all(AppPadding.p4),
-      height: AppSize.s30,
       decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(AppSize.s20),
         color: statusColor,

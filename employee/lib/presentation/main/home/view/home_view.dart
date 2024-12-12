@@ -505,16 +505,16 @@ class _HeaderBuilder extends StatelessWidget {
           /* -------------------------------------------------------------------------- */
           /*                               Calendar Button                              */
           /* -------------------------------------------------------------------------- */
-          // if (Constants.role == UserRole.RECEPTIONIST) ...[
-          //   const SizedBox(width: AppSize.s15),
-          //   IconButton(
-          //     onPressed: () => context.push(Routes.branchCalendar),
-          //     icon: SvgPicture.asset(
-          //       SvgAssets.calendarCheck,
-          //       height: AppSize.s35,
-          //     ),
-          //   ),
-          // ],
+          if (Constants.role == UserRole.RECEPTIONIST) ...[
+            const SizedBox(width: AppSize.s15),
+            IconButton(
+              onPressed: () => context.push(Routes.branchCalendar),
+              icon: SvgPicture.asset(
+                SvgAssets.calendarCheck,
+                height: AppSize.s35,
+              ),
+            ),
+          ],
         ],
       ),
     );

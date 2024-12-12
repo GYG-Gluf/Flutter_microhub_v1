@@ -49,9 +49,21 @@ class OrdersCubit extends Cubit<OrdersStates> {
 
   late DateTime fromDate = startDate ?? DateTime.now();
   late DateTime toDate = endDate ?? DateTime.now();
+
+  DateTime? get newReservationDate {
+    var diff = toDate.difference(fromDate);
+    if (diff.isNegative) {
+      diff *= -1;
+    }
+    if (diff.inDays < 1) return fromDate;
+    return null;
+  }
+
   DateTime currentDate = DateTime.now();
   updateDate(DateTime value) {
     currentDate = value;
+    updateStartDate(value);
+    updateEndDate(value);
     onRefresh();
   }
 

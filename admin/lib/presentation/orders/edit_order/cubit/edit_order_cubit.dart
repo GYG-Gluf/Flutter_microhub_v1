@@ -62,8 +62,6 @@ class EditOrderCubit extends Cubit<EditOrderStates> {
   /* -------------------------------------------------------------------------- */
   /*                             Available Branches                             */
   /* -------------------------------------------------------------------------- */
-  bool loadingBranches = false;
-  List<Branch> availableBranches = [];
   late final TextEditingController branchNameController =
       TextEditingController(text: order.branch?.name);
   Branch? currentBranch;
@@ -74,33 +72,35 @@ class EditOrderCubit extends Cubit<EditOrderStates> {
     emit(ChnageBranchState());
   }
 
-  getBranches() async {
-    loadingBranches = true;
-    emit(GetBranchesLoadingState());
-    final input = BranchesUseCaseInputs(
-      page: 1,
-      limit: 1000,
-      sortBy: Constants.empty,
-      order: SortType.DESC,
-    );
-    (await _branchesUseCase.execute(input)).fold(
-      (failure) {
-        loadingBranches = false;
-        emit(GetBranchesErrorState());
-      },
-      (result) {
-        availableBranches.addAll(result.items);
-        for (var item in availableBranches) {
-          if (order.branch?.id == item.id) {
-            currentBranch = item;
-            branchNameController.text = item.name;
+    bool loadingBranches = false;
+    List<Branch> availableBranches = [];
+    getBranches() async {
+      loadingBranches = true;
+      emit(GetBranchesLoadingState());
+      final input = BranchesUseCaseInputs(
+        page: 1,
+        limit: 1000,
+        sortBy: Constants.empty,
+        order: SortType.DESC,
+      );
+      (await _branchesUseCase.execute(input)).fold(
+        (failure) {
+          loadingBranches = false;
+          emit(GetBranchesErrorState());
+        },
+        (result) {
+          availableBranches.addAll(result.items);
+          for (var item in availableBranches) {
+            if (order.branch?.id == item.id) {
+              currentBranch = item;
+              branchNameController.text = item.name;
+            }
           }
-        }
-        loadingBranches = false;
-        emit(GetBranchesSuccessState());
-      },
-    );
-  }
+          loadingBranches = false;
+          emit(GetBranchesSuccessState());
+        },
+      );
+    }
 
   /* -------------------------------------------------------------------------- */
   /*                                 Save Branch                                */

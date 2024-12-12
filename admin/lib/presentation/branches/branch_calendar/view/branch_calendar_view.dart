@@ -7,6 +7,7 @@ import 'package:easybook/app/di.dart';
 import 'package:easybook/app/extensions.dart';
 import 'package:easybook/domain/models/backend_models.dart';
 import 'package:easybook/presentation/cubit/app_cubit.dart';
+import 'package:easybook/presentation/resources/assets_manager.dart';
 import 'package:easybook/presentation/resources/color_manager.dart';
 import 'package:easybook/presentation/resources/font_manager.dart';
 import 'package:easybook/presentation/resources/values_manager.dart';
@@ -23,7 +24,7 @@ import '../cubit/branch_calendar_states.dart';
 
 class BranchCalendarView extends StatelessWidget {
   const BranchCalendarView({super.key, required this.branch});
-  final Branch branch;
+  final Branch? branch;
   // This widget is the root of your application.
   @override
   Widget build(BuildContext context) {
@@ -33,7 +34,8 @@ class BranchCalendarView extends StatelessWidget {
         AppCubit.get(context),
         instance(),
         instance(),
-      )..initCalendar(context),
+        instance(),
+      )..getBranches(context),
       child: const _BranchCalendarViewBuilder(),
     );
   }
@@ -52,13 +54,22 @@ class _BranchCalendarViewBuilder extends StatelessWidget {
           child: Scaffold(
               appBar: AppBar(
                 leadingWidth: AppSize.s75,
-                leading: const Padding(
+                leading: Padding(
                   padding: EdgeInsets.only(
                     left: AppPadding.p10,
                     right: AppPadding.p10,
                     bottom: AppPadding.p15,
                   ),
-                  child: BackButton(),
+                  child: Constants.role == UserRole.COORDINATOR
+                      ? IconButton(
+                          onPressed: () => context.push(Routes.adminMain),
+                          icon: Image.asset(
+                            IconsAssets.home,
+                            height: AppSize.s25,
+                            color: ColorManager.white,
+                          ),
+                        )
+                      : BackButton(),
                 ),
                 actions: [
                   /* -------------------------------------------------------------------------- */
@@ -99,7 +110,7 @@ class _BranchCalendarViewBuilder extends StatelessWidget {
                     mainAxisSize: MainAxisSize.min,
                     children: [
                       Text(
-                        cubit.branch.name,
+                        (cubit.branch?.name).orEmpty(),
                         style: context.textTheme.titleLarge?.copyWith(
                           fontFamily: FontConstants.cairo,
                           color: ColorManager.white,
@@ -116,7 +127,7 @@ class _BranchCalendarViewBuilder extends StatelessWidget {
                     ],
                   ),
                   onSelected: (value) => cubit.changeBranch(context, value),
-                  itemBuilder: (context) => cubit.allBranches
+                  itemBuilder: (context) => cubit.availableBranches
                       .map(
                         (item) => PopupMenuItem(
                           value: item,
@@ -145,7 +156,7 @@ class _BranchCalendarViewBuilder extends StatelessWidget {
                                 cubit.branch,
                                 (_) {},
                               ],
-                            ),
+                            ).then((_) => cubit.initCalendar(context)),
                             label: Text(AppStrings.addReservation.tr()),
                             icon: const Icon(CupertinoIcons.plus),
                           ),
@@ -280,8 +291,13 @@ class _MonthlyBuilder extends StatelessWidget {
             cubit.openOrderDetails(context, event.event as String);
           }
         },
-        onCellTap: (events, date) =>
-            context.push(Routes.orders, extra: [cubit.branch.id, date, date]),
+        onCellTap: cubit.branch == null
+            ? null
+            : (events, date) => context.push(Routes.orders, extra: [
+                  cubit.branch?.id,
+                  date,
+                  date
+                ]).then((_) => cubit.initCalendar(context)),
         controller: cubit.calendarEventsController,
         onPageChange: (date, index) => cubit.onChangeDate(context, date),
         headerStyle: const HeaderStyle(

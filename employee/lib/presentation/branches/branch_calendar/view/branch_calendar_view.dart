@@ -59,14 +59,7 @@ class _BranchCalendarViewBuilder extends StatelessWidget {
                   right: AppPadding.p10,
                   bottom: AppPadding.p15,
                 ),
-                child: IconButton(
-                  icon: Image.asset(
-                    IconsAssets.home,
-                    height: AppSize.s30,
-                    color: ColorManager.white,
-                  ),
-                  onPressed: () => context.push(Routes.employeeMain),
-                ),
+                child: BackButton(),
               ),
               actions: [
                 PopupMenuButton<FilterPeriod>(

@@ -274,6 +274,7 @@ class AppStrings {
   static const String clientReceipt = "clientReceipt";
   static const String accountantReceipt = "accountantReceipt";
   static const String lastComments = "lastComments";
+  static const String noAvailableSlots = "noAvailableSlots";
 
   /* -------------------------------------------------------------------------- */
   /*                                   Rootosh                                  */

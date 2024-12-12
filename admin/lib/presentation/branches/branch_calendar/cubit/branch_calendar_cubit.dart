@@ -14,6 +14,7 @@ import 'package:go_router/go_router.dart';
 
 import '../../../../app/app_enums.dart';
 import '../../../../domain/models/backend_models.dart';
+import '../../../../domain/usecases/backend/branches/branches_usecase.dart';
 import '../../../../domain/usecases/backend/orders/order_details_usecase.dart';
 import '../../../resources/color_manager.dart';
 import 'branch_calendar_states.dart';
@@ -24,24 +25,59 @@ class BranchCalendarCubit extends Cubit<BranchCalendarStates> {
     this._appCubit,
     this._calendarUseCase,
     this._orderDetailsUseCase,
+    this._branchesUseCase,
   ) : super(BranchCalendarInitState());
   static BranchCalendarCubit get(context) => BlocProvider.of(context);
-  final Branch initialBranch;
+  final Branch? initialBranch;
   final AppCubit _appCubit;
   final BranchesCalendarUseCase _calendarUseCase;
   final OrderDetailsUseCase _orderDetailsUseCase;
+  final BranchesUseCase _branchesUseCase;
   final calendarEventsController = EventController();
 
-  List<Branch> get allBranches => _appCubit.cachedBranchs;
+  // List<Branch> get allBranches => _appCubit.cachedBranchs;
 
   /* -------------------------------------------------------------------------- */
   /*                           Change Selected Branch                           */
   /* -------------------------------------------------------------------------- */
-  late Branch branch = initialBranch;
+  Branch? branch;
   changeBranch(BuildContext context, Branch b) {
     branch = b;
     emit(ChangeBranchState());
     initCalendar(context);
+  }
+
+  bool loadingBranches = false;
+  final List<Branch> availableBranches = [];
+  getBranches(BuildContext context) async {
+    if (_appCubit.cachedBranchs.isNotEmpty) {
+      availableBranches.addAll(_appCubit.cachedBranchs);
+      changeBranch(context, availableBranches.first);
+      return;
+    }
+    loadingBranches = true;
+    emit(GetBranchesLoadingState());
+    final input = BranchesUseCaseInputs(
+      page: 1,
+      limit: 1000,
+      sortBy: Constants.empty,
+      order: SortType.DESC,
+    );
+    (await _branchesUseCase.execute(input)).fold(
+      (failure) {
+        loadingBranches = false;
+        emit(GetBranchesErrorState());
+      },
+      (result) {
+        _appCubit.updateCachedBranchs(result.items);
+        availableBranches.addAll(result.items);
+        if (availableBranches.isNotEmpty) {
+          changeBranch(context, availableBranches.first);
+        }
+        loadingBranches = false;
+        emit(GetBranchesSuccessState());
+      },
+    );
   }
 
   //      ┌──────────────────────────────────────────────────────────┐
@@ -80,9 +116,10 @@ class BranchCalendarCubit extends Cubit<BranchCalendarStates> {
   //                            refresh Calendar
   //      └──────────────────────────────────────────────────────────┘
   initCalendar(BuildContext context) async {
+    if (branch == null) return;
     PopupsManager.showLoadingDialog();
     final input = BranchesCalendarUseCaseInputs(
-      branchId: branch.id,
+      branchId: branch!.id,
       fromDate: currentDate.copyWith(hour: 0, minute: 0),
       toDate: nextDate,
     );

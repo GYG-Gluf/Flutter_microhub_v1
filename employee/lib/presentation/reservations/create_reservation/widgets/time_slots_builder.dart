@@ -45,6 +45,15 @@ class TimeSlotWrapper extends StatelessWidget {
             height: AppSize.s10.h,
           ),
 
+              if (periods.isEmpty)
+          Center(
+            child: Text(
+              AppStrings.noAvailableSlots.tr(),
+              style: context.textTheme.titleMedium,
+            ),
+          ),
+
+
         /* -------------------------------------------------------------------------- */
         /*                                 AM Periods                                 */
         /* -------------------------------------------------------------------------- */

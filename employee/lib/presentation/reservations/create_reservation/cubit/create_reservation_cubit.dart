@@ -154,6 +154,7 @@ class CreateReservationCubit extends Cubit<CreateReservationStates> {
               searchedClient = true;
               cuestomer = resut;
               reservationObject.clientNameController.text = resut.fullName;
+              reservationObject.notesController.text = getDefaultMessage();
               setBirthDate(resut.dateOfBirth);
               PopupsManager.dismiss();
             },
@@ -689,16 +690,20 @@ class CreateReservationCubit extends Cubit<CreateReservationStates> {
               );
 
               result.orderDate = orderDate;
-              if (Constants.role == UserRole.RECEPTIONIST) {
-                Navigator.of(context).popUntil(
-                    (route) => route.settings.name == Routes.branchCalendar);
-              } else {
-                context.push(Routes.employeeMain, extra: result);
-              }
+
+              context.push(Routes.employeeMain, extra: result);
               context.push(Routes.ticket, extra: result);
             },
           ),
         );
+  }
+
+  getDefaultMessage() {
+    return """
+مرحبًا ${(cuestomer?.fullName).orEmpty()}،
+تم تأكيد موعدك بنجاح
+نتطلع لخدمتِك ومنحِك تجربة ممیزة!
+""";
   }
 
   /* ------------------------------------ - ----------------------------------- */

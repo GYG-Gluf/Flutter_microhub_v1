@@ -215,6 +215,7 @@
     "orderActionHistory": "سجل معاملات الحجز",
     "lastComments": "أحدث التعليقات",
     "topEmployees": "أعلى الموظفين",
+    "noAvailableSlots": "لا توجد فترات زمنية متاحة في هذا اليوم",
     "invalid": "غير صالح",  
     "free": "مجاني",  
     "coupon": "قسيمة",  

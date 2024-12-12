@@ -285,6 +285,7 @@ static const String gettingOrderHistorySuc = "actions";
   static const String paymentStatus = "payment_status";
   static const String paymentMethod = "payment_method";
   static const String dateTime = "date_time";
+  static const String noAvailableSlots = "noAvailableSlots";
   static const String addReview = "add_review";
 
   /* -------------------------------------------------------------------------- */

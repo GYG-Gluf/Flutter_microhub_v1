@@ -293,7 +293,8 @@ class RouteGenerator {
       GoRoute(
         path: Routes.branchCalendar,
         builder: (context, state) {
-          return BranchCalendarView(branch: state.extra as Branch);
+          initMainModule();
+          return BranchCalendarView(branch: state.extra as Branch?);
         },
       ),
       /* -------------------------------------------------------------------------- */
@@ -341,9 +342,14 @@ class RouteGenerator {
         path: Routes.addReservation,
         builder: (context, state) {
           final args = state.extra as List<dynamic>;
+          DateTime? initialDate;
+          if (args.length > 2 && args[2] is DateTime) {
+            initialDate = args[2];
+          }
           return CreateReservationView(
             initialBranch: args[0],
             onCreateReservation: args[1],
+            initialDate: initialDate,
           );
         },
       ),

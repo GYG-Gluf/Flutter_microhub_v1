@@ -43,6 +43,7 @@ class CreateReservationCubit extends Cubit<CreateReservationStates> {
     this._availableTimeSlotsUseCase,
     this._paymentMethodsUseCase, {
     required this.initialBranch,
+    required this.initialDate,
     required this.onCreateReservation,
   }) : super(CreateReservationInitState());
   static CreateReservationCubit get(context) => BlocProvider.of(context);
@@ -58,6 +59,7 @@ class CreateReservationCubit extends Cubit<CreateReservationStates> {
   final CreateReservationReceiptUseCase _receiptUseCase;
   final depositController = TextEditingController();
   Branch? initialBranch;
+  DateTime? initialDate;
 
   late ReservationObject reservationObject = ReservationObject(
     "+966",
@@ -119,7 +121,7 @@ class CreateReservationCubit extends Cubit<CreateReservationStates> {
 
   goToCalendar() {
     selecTime(null);
-    selectDate(DateTime.now());
+    selectDate(initialDate ?? DateTime.now());
     getNearestTimeSlot();
     getAvailableTimeSlot();
     goNext();
@@ -697,7 +699,12 @@ class CreateReservationCubit extends Cubit<CreateReservationStates> {
               );
 
               result.orderDate = orderDate;
-              context.replace(Routes.adminMain);
+              if (Constants.role == UserRole.COORDINATOR) {
+                Navigator.of(context).popUntil(
+                    (route) => route.settings.name == Routes.branchCalendar);
+              } else {
+                context.replace(Routes.adminMain);
+              }
               context.push(Routes.ticket, extra: result);
             },
           ),

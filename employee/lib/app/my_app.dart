@@ -39,11 +39,11 @@ class _MyAppState extends State<MyApp> {
   @override
   void initState() {
     super.initState();
-    if(Platform.isIOS) {
+    if (Platform.isIOS) {
       SystemChrome.setEnabledSystemUIMode(
-      SystemUiMode.manual,
-      overlays: [SystemUiOverlay.top],
-    );
+        SystemUiMode.manual,
+        overlays: [SystemUiOverlay.top],
+      );
     }
 
     _preferences.init();
@@ -72,17 +72,12 @@ class _MyAppState extends State<MyApp> {
           }
         }
 
-
-
-        if (Constants.role == UserRole.RECEPTIONIST) {
-          RouteGenerator.initRoute = Routes.branchCalendar;
-        } else if (Constants.role == UserRole.ARTIST) {
+        if (Constants.role == UserRole.ARTIST ||
+            Constants.role == UserRole.RECEPTIONIST) {
           RouteGenerator.initRoute = Routes.employeeMain;
         } else {
           RouteGenerator.initRoute = Routes.auth;
         }
-
-        
       }
     }
   }

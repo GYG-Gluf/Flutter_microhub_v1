@@ -232,6 +232,8 @@
     "noReceipts":"No Receipts Found",
     "noCustomers":"No Customers Found",
     "payment_method": "Payment Method",
+    "noAvailableSlots": "No Time Slots Available on This Day",
+    
     "noPositions": "No Positions Added",
     "noEmployeeTypes": "No Employee Types Added",
     "noPaymentTypes": "No Payment Types Added",
