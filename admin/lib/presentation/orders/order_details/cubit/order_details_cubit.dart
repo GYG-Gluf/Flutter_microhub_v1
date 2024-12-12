@@ -361,6 +361,7 @@ class OrderDetailsCubit extends Cubit<OrderDetailsStates> {
               result.orderDate = order.reservation!.startTime;
               // result.order = order;
               result.showPrices = showPrices;
+              result.order = order;
               PopupsManager.dismiss();
               context.push(Routes.ticket, extra: result);
             },

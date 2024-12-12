@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 
+import '../../resources/color_manager.dart';
+
 class AppButton extends StatelessWidget {
   const AppButton(
       {super.key,
@@ -20,7 +22,8 @@ class AppButton extends StatelessWidget {
         onPressed: onPressed,
         /* ------------------------------ Button Style ------------------------------ */
         style: Theme.of(context).elevatedButtonTheme.style?.copyWith(
-              backgroundColor: WidgetStatePropertyAll(background),
+              backgroundColor:
+                  WidgetStatePropertyAll(background ?? ColorManager.primary),
             ),
         /* --------------------------- Text Content Style --------------------------- */
         child: FittedBox(

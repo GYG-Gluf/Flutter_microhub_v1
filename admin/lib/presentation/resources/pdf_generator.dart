@@ -260,6 +260,17 @@ class AppPdfGenerator {
                       ],
                     ),
 
+                      SizedBox(height: AppSize.s5),
+                  if (receipt.order != null)
+                    BarcodeWidget(
+                      data: receipt.order!.id,
+                      height: AppSize.s80,
+                      width: AppSize.s80,
+                      // color: const PdfColor.fromInt(0xffd79961),
+                      barcode: Barcode.qrCode(
+                        errorCorrectLevel: BarcodeQRCorrectionLevel.low,
+                      ),
+                    ),
                   SizedBox(height: AppSize.s5),
                   /* -------------------------------------------------------------------------- */
                   /*                              Reservation date                              */

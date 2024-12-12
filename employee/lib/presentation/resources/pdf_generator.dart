@@ -7,6 +7,7 @@ import 'package:open_file/open_file.dart';
 import 'package:path_provider/path_provider.dart';
 import 'package:pdf/pdf.dart';
 import 'package:pdf/widgets.dart';
+import 'package:qr_flutter/qr_flutter.dart';
 import 'package:share_plus/share_plus.dart';
 import 'assets_manager.dart';
 import 'color_manager.dart';
@@ -260,6 +261,17 @@ class AppPdfGenerator {
                       ],
                     ),
 
+                  SizedBox(height: AppSize.s5),
+                  if (receipt.order != null)
+                    BarcodeWidget(
+                      data: receipt.order!.id,
+                      height: AppSize.s80,
+                      width: AppSize.s80,
+                      // color: const PdfColor.fromInt(0xffd79961),
+                      barcode: Barcode.qrCode(
+                        errorCorrectLevel: BarcodeQRCorrectionLevel.low,
+                      ),
+                    ),
                   SizedBox(height: AppSize.s5),
                   /* -------------------------------------------------------------------------- */
                   /*                              Reservation date                              */

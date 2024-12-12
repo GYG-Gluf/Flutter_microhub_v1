@@ -12,6 +12,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
+import 'package:qr_bar_code_scanner_dialog/qr_bar_code_scanner_dialog.dart';
 
 import '../../../../../../domain/models/backend_models.dart';
 
@@ -144,7 +145,7 @@ class OrderDetailsCubit extends Cubit<OrderDetailsStates> {
             },
             (value) {
               isLoadingComment = false;
-              if (order.status == OrderStatus.Working) {
+              if (value.id.isNotEmpty && order.status == OrderStatus.Working) {
                 changeOrderStatus(OrderStatus.Completed, null);
               }
 
@@ -230,6 +231,22 @@ class OrderDetailsCubit extends Cubit<OrderDetailsStates> {
             },
           ),
         );
+  }
+
+  /* -------------------------------------------------------------------------- */
+  /*                                Scan Order Qr                               */
+  /* -------------------------------------------------------------------------- */
+  final _qrBarCodeScannerDialogPlugin = QrBarCodeScannerDialog();
+  scanQr(BuildContext context, VoidCallback onSuccess) {
+    _qrBarCodeScannerDialogPlugin.getScannedQrBarCode(
+        context: context,
+        onCode: (code) {
+          if (code != order.id) {
+            PopupsManager.showExceptionDialog(AppStrings.notFoundError.tr());
+          } else {
+            onSuccess.call();
+          }
+        });
   }
 
   /* -------------------------------------------------------------------------- */
@@ -368,7 +385,7 @@ class OrderDetailsCubit extends Cubit<OrderDetailsStates> {
               PopupsManager.showExceptionDialog(failure.message);
             },
             (result) {
-              // result.order = order;
+              result.order = order;
               result.showPrices = showPrices;
               PopupsManager.dismiss();
               context.push(Routes.ticket, extra: result);
@@ -403,7 +420,6 @@ class OrderDetailsCubit extends Cubit<OrderDetailsStates> {
         );
   }
 
-
   /* -------------------------------------------------------------------------- */
   /*                                Refuns Order                                */
   /* -------------------------------------------------------------------------- */
@@ -428,7 +444,6 @@ class OrderDetailsCubit extends Cubit<OrderDetailsStates> {
           ),
         );
   }
-
 
   // /* -------------------------------------------------------------------------- */
   // /*                                Order Review                                */

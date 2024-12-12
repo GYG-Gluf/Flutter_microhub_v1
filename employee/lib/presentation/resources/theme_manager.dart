@@ -261,7 +261,7 @@ ThemeData get lightTheme => ThemeData(
       elevatedButtonTheme: ElevatedButtonThemeData(
         style: ElevatedButton.styleFrom(
           minimumSize: const Size(AppSize.s400, AppSize.s55),
-          backgroundColor: ColorManager.primary,
+          backgroundColor: ColorManager.white,
           elevation: AppSize.s0,
           shadowColor: Colors.transparent,
           overlayColor: ColorManager.grey3,

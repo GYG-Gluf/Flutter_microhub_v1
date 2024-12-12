@@ -86,7 +86,7 @@ class DialogsHelper {
                     child: AppButton(
                       text: AppStrings.confirm.tr(),
                       onPressed: () =>
-                          {onConfirm.call(), Navigator.pop(context)},
+                          {Navigator.pop(context), onConfirm.call()},
                     ),
                   ),
                 ],

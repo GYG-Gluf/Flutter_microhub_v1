@@ -399,9 +399,14 @@ class _OrderDetailsViewBuilder extends StatelessWidget {
                         onPressed: () => DialogsHelper.showActionConfirm(
                           context,
                           message: AppStrings.startWorking.tr(),
-                          onConfirm: () => cubit.changeOrderStatus(
-                            OrderStatus.Working,
-                            null,
+                          onConfirm: () => cubit.scanQr(
+                            context,
+                            () {
+                              cubit.changeOrderStatus(
+                                OrderStatus.Working,
+                                null,
+                              );
+                            },
                           ),
                         ),
                       ),
@@ -446,7 +451,13 @@ class _OrderDetailsViewBuilder extends StatelessWidget {
                                 false
                             ? null
                             : () {
-                                cubit.showCommentTaker(context);
+                                cubit.scanQr(
+                                  context,
+                                  () {
+                                    cubit.showCommentTaker(context);
+                                  },
+                                );
+                                
                               },
                       ),
                     ),
