@@ -62,7 +62,7 @@ class EmployeesCubit extends Cubit<EmployeesStates> {
       limit: _paginationObject.limit,
       sortBy: _paginationObject.sortBy,
       order: _paginationObject.order,
-      filterText: _paginationObject.filterText,
+      filterText: _paginationObject.employeeName,
       branch: initialBranch?.id ?? selectedBranch?.id,
     );
 

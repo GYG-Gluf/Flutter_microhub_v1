@@ -60,11 +60,11 @@ class DefaultFirebaseOptions {
 
   static const FirebaseOptions ios = FirebaseOptions(
     apiKey: 'AIzaSyAQWIKGMm6KC4WP4NWFbr-w0ROsNlqL6r0',
-    appId: '1:424082800565:ios:2d99d42a92463f9bb863fc',
+    appId: '1:424082800565:ios:9ea51ee7afa00678b863fc',
     messagingSenderId: '424082800565',
     projectId: 'easy-book-850e6',
-    storageBucket: 'easy-book-850e6.appspot.com',
-    iosBundleId: 'com.ams.easybook',
+    storageBucket: 'easy-book-850e6.firebasestorage.app',
+    iosBundleId: 'com.ams.admin',
   );
 
   static const FirebaseOptions macos = FirebaseOptions(

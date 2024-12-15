@@ -14,6 +14,7 @@ import 'package:easybook/presentation/resources/routes_manager.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_multi_formatter/flutter_multi_formatter.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../../app/app_enums.dart';
@@ -132,6 +133,45 @@ class CreateReservationCubit extends Cubit<CreateReservationStates> {
   /* -------------------------------------------------------------------------- */
   Customer? cuestomer;
   bool searchedClient = false;
+  final List<String> _availableLocals = ["sa, eg"];
+  String countryCode = "sa";
+  String phoneCode = "+966";
+  init() {
+    /* --------------------------- Get Device Country --------------------------- */
+    String? countryCode =
+        WidgetsBinding.instance.platformDispatcher.locale.countryCode;
+    bool exist = _availableLocals.contains(countryCode);
+    if (!exist) {
+      countryCode = "sa";
+    }
+    /* ------------------------- Get Country Phone Code ------------------------- */
+    phoneCode =
+        PhoneCodes.getPhoneCountryDataByCountryCode(countryCode.orEmpty())
+                ?.phoneCode ??
+            "+966";
+  }
+
+  changeCountry(String countryC, String phoneC) {
+    countryCode = countryC;
+    phoneCode = phoneC;
+    emit(OnChangePhoneState());
+  }
+
+  /* -------------------------------------------------------------------------- */
+  /*                             Phone Verification                             */
+  /* -------------------------------------------------------------------------- */
+  final phoneFormKey = GlobalKey<FormState>();
+  String get phoneFieldHint =>
+      (PhoneCodes.getPhoneCountryDataByCountryCode(countryCode)
+              ?.phoneMaskWithoutCountryCode)
+          .orEmpty();
+
+  int get validPhoneLen => phoneFieldHint.replaceAll(" ", "").length;
+
+  String formatePhoneNumber(String phone) => '+$phoneCode$phone';
+  /* -------------------------------------------------------------------------- */
+  /*                                      -                                     */
+  /* -------------------------------------------------------------------------- */
 
   getCustomer() async {
     FocusManager.instance.primaryFocus?.unfocus();
@@ -164,7 +204,7 @@ class CreateReservationCubit extends Cubit<CreateReservationStates> {
   }
 
   onClientPhoneChanged(String value) {
-    if (value.length == 9) {
+    if (value.length == validPhoneLen) {
       getCustomer();
     }
   }
@@ -440,8 +480,8 @@ class CreateReservationCubit extends Cubit<CreateReservationStates> {
   getDefaultMessage() {
     return """
 مرحبًا ${(cuestomer?.fullName).orEmpty()}،
-تم تأكيد موعدك بنجاح
-نتطلع لخدمتِك ومنحِك تجربة ممیزة!
+🌸 تم تأكيد موعدك بنجاح
+💕 نتطلع لخدمتِك ومنحِك تجربة ممیزة!
 """;
   }
 

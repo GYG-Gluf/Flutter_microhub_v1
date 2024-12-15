@@ -101,47 +101,33 @@ class _ArtistHomeViewBuilder extends StatelessWidget {
                 /* -------------------------------------------------------------------------- */
                 /*                             Phone Number Field                             */
                 /* -------------------------------------------------------------------------- */
-
-                SliverPadding(
-                  padding: const EdgeInsets.symmetric(
-                    horizontal: AppPadding.p15,
-                    vertical: AppPadding.p15,
-                  ),
-                  sliver: SliverToBoxAdapter(
-                    child: TextFormField(
-                      keyboardType: TextInputType.phone,
-                      controller: cubit.searchController,
-                      onChanged: (value) =>
-                          cubit.onClientPhoneChanged(context, value),
-                      inputFormatters: [
-                        FilteringTextInputFormatter.digitsOnly,
-                        LengthLimitingTextInputFormatter(9),
-                      ],
-                      textInputAction: TextInputAction.next,
-                      decoration: InputDecoration(
-                        labelText: AppStrings.phoneNumber.tr(),
-                        hintText: AppStrings.phoneNumber.tr(),
-                        suffixIcon: IconButton(
-                          onPressed: () => cubit.getCustomer(context),
-                          icon: const Icon(
-                            Ionicons.search,
-                            color: ColorManager.primary,
-                          ),
-                        ),
-                        prefix: const Row(
-                          mainAxisSize: MainAxisSize.min,
-                          children: [
-                            Icon(
-                              CupertinoIcons.phone,
-                              color: ColorManager.grey2,
+                if (Constants.role != UserRole.ARTIST)
+                  SliverPadding(
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: AppPadding.p15,
+                      vertical: AppPadding.p15,
+                    ),
+                    sliver: SliverToBoxAdapter(
+                      child: GestureDetector(
+                        onTap: () => context.push(Routes.customersFilter),
+                        child: TextFormField(
+                          keyboardType: TextInputType.phone,
+                          controller: cubit.searchController,
+                          enabled: false,
+                          decoration: InputDecoration(
+                            labelText: AppStrings.search.tr(),
+                            suffixIcon: IconButton(
+                              onPressed: () => {},
+                              icon: const Icon(
+                                Ionicons.search,
+                                color: ColorManager.primary,
+                              ),
                             ),
-                            Text("+966 "),
-                          ],
+                          ),
                         ),
                       ),
                     ),
                   ),
-                ),
                 /* -------------------------------------------------------------------------- */
                 /*                                  Calendar                                  */
                 /* -------------------------------------------------------------------------- */

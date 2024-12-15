@@ -165,6 +165,7 @@ Map<String, dynamic> _$PaginationRequestToJson(PaginationRequest instance) =>
       'paymentStatus': instance.paymentStatus,
       'customerId': instance.customerId,
       'role': instance.role,
+      'keyword': instance.keyword,
       'serviceId': instance.serviceId,
       'order': _$SortTypeEnumMap[instance.order],
       'sort': instance.sort,

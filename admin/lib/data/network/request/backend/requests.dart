@@ -144,6 +144,7 @@ class PaginationRequest {
   final String? serviceId;
   final SortType? order;
   final String? sort;
+  final String? keyword;
   final String? role;
 
   PaginationRequest({
@@ -164,6 +165,7 @@ class PaginationRequest {
     this.serviceId,
     this.order,
     this.sort,
+    this.keyword,
     this.role,
   });
 

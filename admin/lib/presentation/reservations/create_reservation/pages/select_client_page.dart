@@ -12,6 +12,7 @@ import 'package:go_router/go_router.dart';
 import 'package:ionicons/ionicons.dart';
 
 import '../../../../domain/models/backend_models.dart';
+import '../../../common/widgets/country_picker.dart';
 import '../../../common/widgets/items_selector_field.dart';
 import '../../../common/widgets/shimmers.dart';
 import '../../../resources/color_manager.dart';
@@ -86,19 +87,21 @@ class SelectClientPage extends StatelessWidget {
                 /*                             Phone Number Field                             */
                 /* -------------------------------------------------------------------------- */
 
-                TextFormField(
+               TextFormField(
                   keyboardType: TextInputType.phone,
                   controller: cubit.reservationObject.phoneController,
                   onChanged: cubit.onClientPhoneChanged,
                   inputFormatters: [
                     FilteringTextInputFormatter.digitsOnly,
-                    LengthLimitingTextInputFormatter(9),
+                    LengthLimitingTextInputFormatter(cubit.validPhoneLen),
                   ],
                   textInputAction: TextInputAction.next,
                   validator: cubit.fieldsValidator,
+                  autofocus: true,
                   decoration: InputDecoration(
+                    floatingLabelBehavior: FloatingLabelBehavior.always,
                     labelText: AppStrings.phoneNumber.tr(),
-                    hintText: AppStrings.phoneNumber.tr(),
+                    hintText: cubit.phoneFieldHint,
                     suffixIcon: IconButton(
                       onPressed: () => cubit.getCustomer(),
                       icon: const Icon(
@@ -106,16 +109,21 @@ class SelectClientPage extends StatelessWidget {
                         color: ColorManager.primary,
                       ),
                     ),
-                    prefix: Row(
-                      mainAxisSize: MainAxisSize.min,
-                      children: [
-                        const Icon(
-                          CupertinoIcons.phone,
-                          color: ColorManager.grey2,
-                        ),
-                        Text("${cubit.reservationObject.countryCode} "),
-                      ],
+                    prefixIcon: AppCountryPicker(
+                      countryCode: cubit.countryCode,
+                      phoneCode: cubit.phoneCode,
+                      onChange: cubit.changeCountry,
                     ),
+                    // prefix: Row(
+                    //   mainAxisSize: MainAxisSize.min,
+                    //   children: [
+                    //     const Icon(
+                    //       CupertinoIcons.phone,
+                    //       color: ColorManager.grey2,
+                    //     ),
+                    //     Text("${cubit.reservationObject.countryCode} "),
+                    //   ],
+                    // ),
                   ),
                 ),
                 AppSize.s20.height,

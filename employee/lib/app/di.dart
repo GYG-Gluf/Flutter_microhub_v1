@@ -141,7 +141,7 @@ Future<void> initRemoteSourceModule() async {
   }
 
   instance.registerLazySingleton<NetworkInfo>(
-      () => NetworkInfoImp(InternetConnectionChecker()));
+      () => NetworkInfoImp(InternetConnectionChecker.instance));
 
   /* ------------------------------- Dio Factory ------------------------------ */
   instance.registerLazySingleton<DioFactory>(() => DioFactory(instance()));

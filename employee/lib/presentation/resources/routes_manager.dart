@@ -16,6 +16,7 @@ import '../common/freezed/freezed.dart';
 
 import '../customers/cutomer_comments/view/cutomer_comments_view.dart';
 import '../customers/cutomer_details/view/customer_details_view.dart';
+import '../customers/view/customers_view.dart';
 import '../employees/view/employees_view.dart';
 import '../main/home/view/home_view.dart';
 import '../main/view/main_view.dart';
@@ -81,6 +82,7 @@ class Routes {
   static const String addTimeFrame = "/addTimeFrame";
   static const String termsAndConditions = "/termsAndConditions";
   static const String ticket = "/ticket";
+  static const String customersFilter = "/customersFilter";
   static const String customerComments = "/customerComments";
   static const String customerDetails = "/customerDetails";
   static const String analysisView = "/analysisView";
@@ -140,6 +142,12 @@ class RouteGenerator {
       /* -------------------------------------------------------------------------- */
       /*                                  Customers                                 */
       /* -------------------------------------------------------------------------- */
+        GoRoute(
+        path: Routes.customersFilter,
+        builder: (context, state) {
+          return const CustomersView();
+        },
+      ),
       GoRoute(
         path: Routes.customerDetails,
         builder: (context, state) {

@@ -114,7 +114,7 @@ class PaginationObject with _$PaginationObject {
     OrderStatus? orderStatus,
     OrderPaymentStatus? paymentStatus,
     String? serviceId,
-    String? employeeName,
+    String? filterText,
   ) = _PaginationObject;
 }
 

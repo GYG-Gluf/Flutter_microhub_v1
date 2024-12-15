@@ -129,7 +129,7 @@ class OrdersCubit extends Cubit<OrdersStates> {
       limit: paginationObject.limit,
       branchId: branch,
       fromDate: fromDate,
-      filterText: paginationObject.filterText,
+      filterText: paginationObject.employeeName,
       toDate: toDate.copyWith(day: toDate.day + 1),
     );
 

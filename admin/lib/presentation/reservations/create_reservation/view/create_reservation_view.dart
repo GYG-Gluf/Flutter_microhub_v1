@@ -17,7 +17,10 @@ import '../widgets/reservation_stepper.dart';
 
 class CreateReservationView extends StatelessWidget {
   const CreateReservationView(
-      {super.key, required this.onCreateReservation, this.initialBranch, this.initialDate});
+      {super.key,
+      required this.onCreateReservation,
+      this.initialBranch,
+      this.initialDate});
   final Function(ReservationOrder) onCreateReservation;
   final Branch? initialBranch;
   final DateTime? initialDate;
@@ -38,6 +41,7 @@ class CreateReservationView extends StatelessWidget {
         instance(),
         instance(),
       )
+        ..init()
         ..getBranches()
         ..getServices()
         ..getPaymentTypes(),

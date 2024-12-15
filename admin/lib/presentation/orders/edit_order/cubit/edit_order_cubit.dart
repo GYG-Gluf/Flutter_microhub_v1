@@ -398,7 +398,7 @@ class EditOrderCubit extends Cubit<EditOrderStates> {
       page: _paginationObject.currentPage,
       limit: _paginationObject.limit,
       sortBy: _paginationObject.sortBy,
-      filterText: _paginationObject.filterText,
+      filterText: _paginationObject.employeeName,
       order: _paginationObject.order,
       branch: order.branch?.id,
     );

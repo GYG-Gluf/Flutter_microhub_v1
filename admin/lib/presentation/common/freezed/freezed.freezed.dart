@@ -1524,7 +1524,7 @@ mixin _$PaginationObject {
   OrderStatus? get orderStatus => throw _privateConstructorUsedError;
   OrderPaymentStatus? get paymentStatus => throw _privateConstructorUsedError;
   String? get serviceId => throw _privateConstructorUsedError;
-  String? get filterText => throw _privateConstructorUsedError;
+  String? get employeeName => throw _privateConstructorUsedError;
 
   @JsonKey(ignore: true)
   $PaginationObjectCopyWith<PaginationObject> get copyWith =>
@@ -1606,7 +1606,7 @@ class _$PaginationObjectCopyWithImpl<$Res, $Val extends PaginationObject>
           : serviceId // ignore: cast_nullable_to_non_nullable
               as String?,
       employeeName: freezed == employeeName
-          ? _value.filterText
+          ? _value.employeeName
           : employeeName // ignore: cast_nullable_to_non_nullable
               as String?,
     ) as $Val);
@@ -1688,7 +1688,7 @@ class __$$PaginationObjectImplCopyWithImpl<$Res>
           : serviceId // ignore: cast_nullable_to_non_nullable
               as String?,
       freezed == employeeName
-          ? _value.filterText
+          ? _value.employeeName
           : employeeName // ignore: cast_nullable_to_non_nullable
               as String?,
     ));
@@ -1707,7 +1707,7 @@ class _$PaginationObjectImpl implements _PaginationObject {
       this.orderStatus,
       this.paymentStatus,
       this.serviceId,
-      this.filterText);
+      this.employeeName);
 
   @override
   final int limit;
@@ -1726,11 +1726,11 @@ class _$PaginationObjectImpl implements _PaginationObject {
   @override
   final String? serviceId;
   @override
-  final String? filterText;
+  final String? employeeName;
 
   @override
   String toString() {
-    return 'PaginationObject(limit: $limit, currentPage: $currentPage, reachedMaxPages: $reachedMaxPages, sortBy: $sortBy, order: $order, orderStatus: $orderStatus, paymentStatus: $paymentStatus, serviceId: $serviceId, employeeName: $filterText)';
+    return 'PaginationObject(limit: $limit, currentPage: $currentPage, reachedMaxPages: $reachedMaxPages, sortBy: $sortBy, order: $order, orderStatus: $orderStatus, paymentStatus: $paymentStatus, serviceId: $serviceId, employeeName: $employeeName)';
   }
 
   @override
@@ -1751,8 +1751,8 @@ class _$PaginationObjectImpl implements _PaginationObject {
                 other.paymentStatus == paymentStatus) &&
             (identical(other.serviceId, serviceId) ||
                 other.serviceId == serviceId) &&
-            (identical(other.filterText, filterText) ||
-                other.filterText == filterText));
+            (identical(other.employeeName, employeeName) ||
+                other.employeeName == employeeName));
   }
 
   @override
@@ -1766,7 +1766,7 @@ class _$PaginationObjectImpl implements _PaginationObject {
       orderStatus,
       paymentStatus,
       serviceId,
-      filterText);
+      employeeName);
 
   @JsonKey(ignore: true)
   @override
@@ -1805,7 +1805,7 @@ abstract class _PaginationObject implements PaginationObject {
   @override
   String? get serviceId;
   @override
-  String? get filterText;
+  String? get employeeName;
   @override
   @JsonKey(ignore: true)
   _$$PaginationObjectImplCopyWith<_$PaginationObjectImpl> get copyWith =>

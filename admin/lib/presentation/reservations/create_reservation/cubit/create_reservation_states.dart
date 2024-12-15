@@ -1,6 +1,7 @@
 abstract class CreateReservationStates {}
 
 class CreateReservationInitState extends CreateReservationStates {}
+class OnChangePhoneState extends CreateReservationStates {}
 
 class GetServicesLoadingState extends CreateReservationStates {}
 class GetServicesErrorState extends CreateReservationStates {}

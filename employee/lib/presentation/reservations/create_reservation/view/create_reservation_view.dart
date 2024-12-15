@@ -42,6 +42,7 @@ class CreateReservationView extends StatelessWidget {
         instance(),
         instance(),
       )
+      ..init()
         ..getBranches()
         ..getServices()
         ..getPaymentTypes(),

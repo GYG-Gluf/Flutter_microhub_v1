@@ -135,9 +135,8 @@ class ReservationCaledarPage extends StatelessWidget {
                   onPressed: cubit.reservationObject.date == null ||
                           cubit.reservationObject.time == null
                       ? null
-                      : (cubit.selectedRootosh.isNotEmpty
-                           ||
-                          cubit.giftCoupon != null
+                      : (cubit.selectedRootosh.isNotEmpty ||
+                              cubit.giftCoupon != null
                           ? () => cubit.createReservation(context)
                           : cubit.goNext),
                 ),

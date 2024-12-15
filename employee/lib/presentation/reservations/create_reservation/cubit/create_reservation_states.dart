@@ -7,6 +7,7 @@ class GetServicesErrorState extends CreateReservationStates {}
 class GetServicesSuccessState extends CreateReservationStates {}
 class GetGiftCouponSuccessState extends CreateReservationStates {}
 
+class OnChangePhoneState extends CreateReservationStates {}
 class GetCustomerLoadingState extends CreateReservationStates {}
 class GetCustomerErrorState extends CreateReservationStates {}
 class GetCustomerSuccessState extends CreateReservationStates {}

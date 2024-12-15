@@ -145,6 +145,7 @@ class PaginationRequest {
   final SortType? order;
   final String? sort;
   final String? role;
+  final String? keyword;
 
   PaginationRequest({
     this.page,
@@ -165,6 +166,7 @@ class PaginationRequest {
     this.order,
     this.sort,
     this.role,
+    this.keyword,
   });
 
   Map<String, dynamic> toJson() {
