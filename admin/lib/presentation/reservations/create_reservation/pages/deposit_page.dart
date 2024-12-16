@@ -55,48 +55,49 @@ class ReservationDepositPage extends StatelessWidget {
                   subTitle: AppStrings.addDepositMsg.tr(),
                 ),
                 AppSize.s40.height,
-                /* -------------------------------------------------------------------------- */
-                /*                               Payment Method                               */
-                /* -------------------------------------------------------------------------- */
-                ConditionalBuilder(
-                  condition: cubit.loadingPaymentMethods,
-                  builder: (context) => ShimmerHelpers.getFieldShimmer(),
-                  fallback: (context) => ItemsFieldSelector<PaymentMethod>(
-                    fieldLabel: AppStrings.paymentMethod.tr(),
-                    values: cubit.paymentTypes,
-                    validator: cubit.fieldsValidator,
-                    showSelection: false,
-                    singleSelection: true,
-                    controller: TextEditingController(
-                        text: AppConstants.isArabic
-                            ? cubit.reservationObject.paymentMethod?.arName
-                            : cubit.reservationObject.paymentMethod?.enName),
-                    selected: cubit.reservationObject.paymentMethod == null
-                        ? []
-                        : [cubit.reservationObject.paymentMethod!],
-                    textBuilder: (s) =>
-                        AppConstants.isArabic ? s.arName : s.enName,
-                    onSave: (result) => result.isEmpty
-                        ? null
-                        : cubit.selectPaymentMethod(result.first),
+                if (cubit.reservationObject.totalCost != 0) ...[
+                  /* -------------------------------------------------------------------------- */
+                  /*                               Payment Method                               */
+                  /* -------------------------------------------------------------------------- */
+                  ConditionalBuilder(
+                    condition: cubit.loadingPaymentMethods,
+                    builder: (context) => ShimmerHelpers.getFieldShimmer(),
+                    fallback: (context) => ItemsFieldSelector<PaymentMethod>(
+                      fieldLabel: AppStrings.paymentMethod.tr(),
+                      values: cubit.paymentTypes,
+                      validator: cubit.fieldsValidator,
+                      showSelection: false,
+                      singleSelection: true,
+                      controller: TextEditingController(
+                          text: AppConstants.isArabic
+                              ? cubit.reservationObject.paymentMethod?.arName
+                              : cubit.reservationObject.paymentMethod?.enName),
+                      selected: cubit.reservationObject.paymentMethod == null
+                          ? []
+                          : [cubit.reservationObject.paymentMethod!],
+                      textBuilder: (s) =>
+                          AppConstants.isArabic ? s.arName : s.enName,
+                      onSave: (result) => result.isEmpty
+                          ? null
+                          : cubit.selectPaymentMethod(result.first),
+                    ),
                   ),
-                ),
-                /* -------------------------------------------------------------------------- */
-                /*                               Deposit Amount                               */
-                /* -------------------------------------------------------------------------- */
-                TextFormField(
-                  controller: cubit.depositController,
-                  keyboardType: TextInputType.number,
-                  inputFormatters: [FilteringTextInputFormatter.digitsOnly],
-                  validator: cubit.depositValidator,
-                  decoration: InputDecoration(
-                    hintText: "0.0",
-                    labelText: AppStrings.addDeposit.tr(),
-                    floatingLabelBehavior: FloatingLabelBehavior.always,
-                    suffix: Text(AppStrings.sar.tr()),
+                  /* -------------------------------------------------------------------------- */
+                  /*                               Deposit Amount                               */
+                  /* -------------------------------------------------------------------------- */
+                  TextFormField(
+                    controller: cubit.depositController,
+                    keyboardType: TextInputType.number,
+                    inputFormatters: [FilteringTextInputFormatter.digitsOnly],
+                    validator: cubit.depositValidator,
+                    decoration: InputDecoration(
+                      hintText: "0.0",
+                      labelText: AppStrings.addDeposit.tr(),
+                      floatingLabelBehavior: FloatingLabelBehavior.always,
+                      suffix: Text(AppStrings.sar.tr()),
+                    ),
                   ),
-                ),
-                AppSize.s30.height,
+                  AppSize.s30.height,
 
                 /* -------------------------------------------------------------------------- */
                 /*                                Image Picker                                */
@@ -106,6 +107,8 @@ class ReservationDepositPage extends StatelessWidget {
                   onPick: cubit.onPickDeposit,
                 ),
                 AppSize.s40.height,
+
+                ],
 
                 /* -------------------------------------------------------------------------- */
                 /*                                    Notes                                   */
@@ -132,11 +135,12 @@ class ReservationDepositPage extends StatelessWidget {
                   totalCost: cubit.reservationObject.totalCost,
                   totalBeforeDiscount: cubit.totalBeforeDisount,
                   totalPeriod: cubit.reservationObject.totalDuration,
-                  onPressed: cubit.reservationObject.deposit == null
+                  onPressed: (cubit.reservationObject.deposit == null &&
+                          cubit.reservationObject.totalCost != 0)
                       ? null
                       : () {
-                    cubit.createReservation(context);
-                  } ,
+                          cubit.createReservation(context);
+                        },
                 ),
                 /* -------------------------------------------------------------------------- */
                 /*                                  Safe Area                                 */
