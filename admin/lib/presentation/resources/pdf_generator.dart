@@ -32,12 +32,12 @@ class AppPdfGenerator {
   static _initArabicFont() async {
     _ttfBoldAr = Font.ttf(
         (await rootBundle.load("assets/fonts/Cairo/Cairo-SemiBold.ttf")));
-
     _arTextStyle = TextStyle(
       fontSize: 9.5,
       font: _ttfBoldAr,
       height: 1,
       color: PdfColor.fromInt(0xFF000000),
+      fontFallback: [Font.courier()],
     );
   }
 
@@ -136,12 +136,12 @@ class AppPdfGenerator {
                   ),
                   SizedBox(height: AppSize.s10),
                   Text(
-                    receipt.id,
+                    (receipt.order?.invoiceNumber).orEmpty(),
                     textAlign: TextAlign.center,
                     style: TextStyle(
                       color: const PdfColor.fromInt(0xffd79961),
                       fontWeight: FontWeight.bold,
-                      fontSize: 11,
+                      fontSize: 12,
                     ),
                   ),
                   SizedBox(height: AppSize.s30),
@@ -260,7 +260,7 @@ class AppPdfGenerator {
                       ],
                     ),
 
-                      SizedBox(height: AppSize.s5),
+                  SizedBox(height: AppSize.s5),
                   if (receipt.order != null)
                     BarcodeWidget(
                       data: receipt.order!.id,

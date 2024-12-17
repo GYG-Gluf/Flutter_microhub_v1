@@ -239,14 +239,15 @@ class OrderDetailsCubit extends Cubit<OrderDetailsStates> {
   final _qrBarCodeScannerDialogPlugin = QrBarCodeScannerDialog();
   scanQr(BuildContext context, VoidCallback onSuccess) {
     _qrBarCodeScannerDialogPlugin.getScannedQrBarCode(
-        context: context,
-        onCode: (code) {
-          if (code != order.id) {
-            PopupsManager.showExceptionDialog(AppStrings.notFoundError.tr());
-          } else {
-            onSuccess.call();
-          }
-        });
+      context: context,
+      onCode: (code) {
+        if (code != order.id) {
+          PopupsManager.showExceptionDialog(AppStrings.notFoundError.tr());
+        } else {
+          onSuccess.call();
+        }
+      },
+    );
   }
 
   /* -------------------------------------------------------------------------- */
