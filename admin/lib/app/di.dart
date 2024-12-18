@@ -5,7 +5,8 @@ import 'package:dio/dio.dart';
 import 'package:file_picker/file_picker.dart';
 import 'package:flutter/services.dart';
 import 'package:get_it/get_it.dart';
-import 'package:internet_connection_checker/internet_connection_checker.dart';
+
+import 'package:internet_connection_checker_plus/internet_connection_checker_plus.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../data/data_source/backend_data_source.dart';
@@ -142,7 +143,7 @@ Future<void> initRemoteSourceModule() async {
   }
 
   instance.registerLazySingleton<NetworkInfo>(
-      () => NetworkInfoImp(InternetConnectionChecker.instance));
+      () => NetworkInfoImp(InternetConnection()));
 
   /* ------------------------------- Dio Factory ------------------------------ */
   instance.registerLazySingleton<DioFactory>(() => DioFactory(instance()));

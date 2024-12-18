@@ -917,17 +917,18 @@ class GiftCouponResponse {
 @JsonSerializable()
 class OrderActionResponse {
   final String? id;
-  final String? action;
+  final String? actionAr;
+  final String? actionEn;
   final String? createdAt;
   final UserResponse? createdBy;
-  final OrderResponse? order;
+  // final OrderResponse? order;
 
   OrderActionResponse(
     this.id,
-    this.action,
+    this.actionAr,
+    this.actionEn,
     this.createdAt,
     this.createdBy,
-    this.order,
 
   );
 

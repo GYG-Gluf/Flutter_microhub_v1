@@ -13,15 +13,19 @@ import '../../../resources/strings_manager.dart';
 import 'employee_details_states.dart';
 
 class EmployeeDetailsCubit extends Cubit<EmployeeDetailsStates> {
-  EmployeeDetailsCubit(this.employee, this.onUpdateEmployee,
-      this._employeeOrderReportUseCase, this._ordersReportUseCase, this._myReviewsUseCase)
+  EmployeeDetailsCubit(
+      this.employee,
+      this.onUpdateEmployee,
+      this._employeeOrderReportUseCase,
+      this._ordersReportUseCase,
+      this._myReviewsUseCase)
       : super(EmployeeDetailsInitState());
   final Employee employee;
   final OrdersReportUseCase _ordersReportUseCase;
   static EmployeeDetailsCubit get(context) => BlocProvider.of(context);
   final Function(Employee) onUpdateEmployee;
   final EmployeeOrderReportUseCase _employeeOrderReportUseCase;
-final ArtistCommentsUseCase _myReviewsUseCase;
+  final ArtistCommentsUseCase _myReviewsUseCase;
   updateEmployee(Employee e) {
     onUpdateEmployee(e);
     emit(UpdateEmployeeDetailsState());
@@ -42,8 +46,6 @@ final ArtistCommentsUseCase _myReviewsUseCase;
   onUpdateDate() {
     getEmployeeReport();
   }
-
-
 
   /* -------------------------------------------------------------------------- */
   /*                                   Reviews                                  */
@@ -133,16 +135,20 @@ final ArtistCommentsUseCase _myReviewsUseCase;
                   result.completed +
                   result.canceled;
               totalOrders = total;
-              if (total == 0) {
-                emit(GetReportSuccessState());
-                return;
-              }
-              final done =
-                  (((result.completed + result.reviewed) / total) * 100)
+              // if (total == 0) {
+              //   emit(GetReportSuccessState());
+              //   return;
+              // }
+              final done = total == 0
+                  ? 0
+                  : (((result.completed + result.reviewed) / total) * 100)
                       .round();
-              final canceled = ((result.canceled / total) * 100).round();
-              final inProgress = (((result.working) / total) * 100).round();
-              final pending = 100 - done - canceled - inProgress;
+              final canceled =
+                  total == 0 ? 0 : ((result.canceled / total) * 100).round();
+              final inProgress =
+                  total == 0 ? 0 : (((result.working) / total) * 100).round();
+              final pending =
+                  total == 0 ? 0 : 100 - done - canceled - inProgress;
 
               /* -------------------------------- Completed ------------------------------- */
               reports.add(

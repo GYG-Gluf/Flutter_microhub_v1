@@ -18,6 +18,7 @@ class AppStrings {
   static const String reviewed = "reviewed";
   static const String createdBy = "createdBy";
   static const String choose = "choose";
+  static const String action = "action";
   static const String confirm = "confirm";
   static const String settings = "settings";
   static const String shareApp = "share_app";

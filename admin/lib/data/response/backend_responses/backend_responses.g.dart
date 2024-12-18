@@ -811,14 +811,12 @@ ReviewResponse _$ReviewResponseFromJson(Map<String, dynamic> json) =>
 OrderActionResponse _$OrderActionResponseFromJson(Map<String, dynamic> json) =>
     OrderActionResponse(
       json['id'] as String?,
-      json['action'] as String?,
+      json['actionAr'] as String?,
+      json['actionEn'] as String?,
       json['createdAt'] as String?,
       json['createdBy'] == null
           ? null
           : UserResponse.fromJson(json['createdBy'] as Map<String, dynamic>),
-      json['order'] == null
-          ? null
-          : OrderResponse.fromJson(json['order'] as Map<String, dynamic>),
     );
 
 Map<String, dynamic> _$ReviewResponseToJson(ReviewResponse instance) =>

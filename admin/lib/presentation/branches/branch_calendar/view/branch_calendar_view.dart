@@ -229,17 +229,24 @@ class _WeeklyBuilder extends StatelessWidget {
 
         showHalfHours: true,
         /* ------------------------------ On Open Order ----------------------------- */
+
         onEventTap: (event, date) {
           if (event.isNotEmpty) {
             cubit.openOrderDetails(context, event.first.event as String);
           }
         },
         controller: cubit.calendarEventsController,
-        onDateTap: (date) => cubit.onChangeDate(context, date),
+        onDateTap: cubit.branch == null
+            ? null
+            : (date) => context.push(Routes.orders,
+                    extra: [cubit.branch?.id, date, date]).then(
+                  (_) => cubit.initCalendar(context),
+                ),
         onPageChange: (date, index) => cubit.onChangeDate(context, date),
         // pageViewPhysics: NeverScrollableScrollPhysics(),
+
+        onHeaderTitleTap: (date) async => print(date),
         headerStyle: const HeaderStyle(
-          leftIconVisible: false,
           decoration: BoxDecoration(color: ColorManager.backgroundColor),
         ),
       );
@@ -293,15 +300,13 @@ class _MonthlyBuilder extends StatelessWidget {
         },
         onCellTap: cubit.branch == null
             ? null
-            : (events, date) => context.push(Routes.orders, extra: [
-                  cubit.branch?.id,
-                  date,
-                  date
-                ]).then((_) => cubit.initCalendar(context)),
+            : (events, date) => context.push(Routes.orders,
+                    extra: [cubit.branch?.id, date, date]).then(
+                  (_) => cubit.initCalendar(context),
+                ),
         controller: cubit.calendarEventsController,
         onPageChange: (date, index) => cubit.onChangeDate(context, date),
         headerStyle: const HeaderStyle(
-          leftIconVisible: false,
           decoration: BoxDecoration(color: ColorManager.backgroundColor),
         ),
       );
