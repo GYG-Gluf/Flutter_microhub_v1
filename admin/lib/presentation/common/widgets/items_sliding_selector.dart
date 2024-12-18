@@ -4,6 +4,7 @@ import 'package:easybook/data/mapper/backend_mapper.dart';
 import 'package:easybook/main.dart';
 import 'package:easybook/presentation/resources/color_manager.dart';
 import 'package:easybook/presentation/resources/constants_manager.dart';
+import 'package:easybook/presentation/resources/font_manager.dart';
 import 'package:easybook/presentation/resources/strings_manager.dart';
 import 'package:easybook/presentation/resources/values_manager.dart';
 import 'package:flutter/material.dart';
@@ -87,6 +88,7 @@ class _SwitchButtonBuilder extends StatelessWidget {
             text,
             textAlign: TextAlign.center,
             style: context.textTheme.titleLarge?.copyWith(
+              fontFamily: FontConstants.cairo,
               color: selected ? ColorManager.primary : ColorManager.grey2,
             ),
           ),

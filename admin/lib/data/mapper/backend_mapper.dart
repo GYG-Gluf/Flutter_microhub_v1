@@ -588,10 +588,10 @@ extension NunNullGiftCoupon on GiftCouponResponse? {
 extension NunNullOrderAction on OrderActionResponse? {
   OrderAction toDomain() => OrderAction(
         (this?.id).orEmpty(),
-        (this?.action).orEmpty(),
+        (this?.actionAr).orEmpty(),
+        (this?.actionEn).orEmpty(),
         (this?.createdAt).dateTimeValue(),
         this?.createdBy?.toDomain(),
-        this?.order?.toDomain()
       );
 }
 

@@ -1,4 +1,6 @@
 import 'package:cached_network_image/cached_network_image.dart';
+import 'package:easy_localization/easy_localization.dart';
+import 'package:easybook/presentation/resources/strings_manager.dart';
 import 'package:easybook/presentation/resources/values_manager.dart';
 import 'package:flutter/material.dart';
 
@@ -74,7 +76,7 @@ class CustomOrderActionHistory extends StatelessWidget {
 
               // Action Description
               Text(
-                'Action:',
+                AppStrings.action.tr(),
                 style: const TextStyle(
                   fontSize: AppSize.s14,
                   fontWeight: FontWeight.bold,

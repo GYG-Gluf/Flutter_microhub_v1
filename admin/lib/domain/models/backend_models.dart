@@ -718,26 +718,26 @@ class GiftCoupon {
   );
 }
 
-
-
-
 /* -------------------------------------------------------------------------- */
 /*                            Order Action History                            */
 /* -------------------------------------------------------------------------- */
 
 class OrderAction {
   final String id;
-  final String action;
+  final String arAction;
+  final String enAction;
   final DateTime createdAt;
   final User? createdBy;
-  final ReservationOrder? order;
+  // final ReservationOrder? order;
 
   OrderAction(
     this.id,
-    this.action,
+    this.arAction,
+    this.enAction,
     this.createdAt,
     this.createdBy,
-    this.order,
-
-  );
+  ) {
+    print(arAction);
+    print(enAction);
+  }
 }

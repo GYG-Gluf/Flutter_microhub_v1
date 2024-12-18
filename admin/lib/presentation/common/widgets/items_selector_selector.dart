@@ -119,7 +119,7 @@ class _ListItemBuilder extends StatelessWidget {
         title: Text(
           text,
           style: context.textTheme.titleMedium?.copyWith(
-            fontWeight: FontWeightManager.medium,
+            fontWeight: FontWeightManager.semiBold,
             fontFamily: FontConstants.cairo,
           ),
         ),
