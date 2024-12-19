@@ -426,6 +426,8 @@ OrderResponse _$OrderResponseFromJson(Map<String, dynamic> json) =>
       json['offerId'] as String?,
       json['sharableOfferId'] as String?,
       json['couponId'] as String?,
+      json['image_order_refund_reason'] as String?,
+      json['image_order_refund'] as String?,
       json['isReviewed'] as bool?,
       json['status'] as String?,
       json['paymentStatus'] as String?,

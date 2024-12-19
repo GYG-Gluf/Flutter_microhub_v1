@@ -212,10 +212,10 @@ class AnalysisHomeCubit extends Cubit<AnalysisHomeStates> {
                   result.completed +
                   result.canceled;
 
-              // if (total == 0) {
-              //   emit(GetReportSuccessState());
-              //   return;
-              // }
+              if (total == 0) {
+                emit(GetReportSuccessState());
+                return;
+              }
 
               final done = total == 0
                   ? 0

@@ -511,7 +511,8 @@ class _BranchDetailsViewBuilder extends StatelessWidget {
                 /* -------------------------------------------------------------------------- */
                 /*                             Reservation Orders                             */
                 /* -------------------------------------------------------------------------- */
-                if (Constants.role != UserRole.ACCOUNTANT) ...[
+                // if (Constants.role != UserRole.ACCOUNTANT)
+                ...[
                   SliverPadding(
                     padding: const EdgeInsets.all(AppPadding.p15),
                     sliver: SliverToBoxAdapter(

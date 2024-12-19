@@ -299,6 +299,8 @@ class ReservationOrder {
   String? offerId;
   String? sharableOfferId;
   String? couponId;
+  String? refundReason;
+  String? refundReceipt;
   bool isReviewed;
   PaymentMethod? paymentMethod;
   Employee? artist;
@@ -318,6 +320,8 @@ class ReservationOrder {
     this.offerId,
     this.sharableOfferId,
     this.couponId,
+    this.refundReason,
+    this.refundReceipt,
     this.isReviewed,
     this.status,
     this.paymentStatus,

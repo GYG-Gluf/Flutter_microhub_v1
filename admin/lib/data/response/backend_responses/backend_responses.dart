@@ -448,6 +448,10 @@ class OrderResponse {
   final String? offerId;
   final String? sharableOfferId;
   final String? couponId;
+  @JsonKey(name: "image_order_refund_reason")
+  final String? refundReason;
+  @JsonKey(name: "image_order_refund")
+  final String? refundReceipt;
   final String? paymentStatus;
   final PaymentMethodResponse? payment;
   final ReservationResponse? reservation;
@@ -465,6 +469,8 @@ class OrderResponse {
     this.offerId,
     this.sharableOfferId,
     this.couponId,
+    this.refundReason,
+    this.refundReceipt,
     this.isReviewed,
     this.status,
     this.paymentStatus,
@@ -909,7 +915,6 @@ class GiftCouponResponse {
       _$GiftCouponResponseFromJson(json);
 }
 
-
 /* -------------------------------------------------------------------------- */
 /*                            Order Action History                            */
 /* -------------------------------------------------------------------------- */
@@ -929,7 +934,6 @@ class OrderActionResponse {
     this.actionEn,
     this.createdAt,
     this.createdBy,
-
   );
 
   factory OrderActionResponse.fromJson(Map<String, dynamic> json) =>
