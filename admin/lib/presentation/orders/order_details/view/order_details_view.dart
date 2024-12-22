@@ -299,25 +299,6 @@ class _OrderDetailsViewBuilder extends StatelessWidget {
                                               onConfirm: cubit.refundOrder,
                                             ),
                                           );
-
-                                          // showModalBottomSheet(
-                                          //   context: context,
-                                          //   builder: (context) =>
-                                          //       _ConfrimByImageBuilder(
-                                          //     onConfirm: (image) =>
-                                          //         DialogsHelper
-                                          //             .showActionConfirm(
-                                          //       context,
-                                          //       message:
-                                          //           AppStrings.canceled.tr(),
-                                          //       onConfirm: () =>
-                                          //           cubit.changeOrderStatus(
-                                          //         OrderStatus.Canceled,
-                                          //         image,
-                                          //       ),
-                                          //     ),
-                                          //   ),
-                                          // );
                                         },
                                       ),
                                     ),
@@ -325,6 +306,27 @@ class _OrderDetailsViewBuilder extends StatelessWidget {
                           );
                         },
                       ),
+                    ),
+                  ),
+                ),
+              ],
+
+              /* -------------------------------------------------------------------------- */
+              /*                         Add Receipt After Refunded                         */
+              /* -------------------------------------------------------------------------- */
+              if (cubit.order.status == OrderStatus.Refuneded &&
+                  Constants.role == UserRole.ACCOUNTANT) ...[
+                SliverToBoxAdapter(
+                    child: const HorizontalSeperator(margin: AppSize.s10)),
+                SliverPadding(
+                  padding:
+                      const EdgeInsets.symmetric(horizontal: AppPadding.p20),
+                  sliver: SliverToBoxAdapter(
+                    child: ReservationImagePicker(
+                      title: cubit.order.refundReason.orEmpty(),
+                      enabled: cubit.order.refundReceipt == null,
+                      onPick: (pickedFile) => cubit.refundOrder(
+                          "0", cubit.order.refundReason.orEmpty(), pickedFile),
                     ),
                   ),
                 ),

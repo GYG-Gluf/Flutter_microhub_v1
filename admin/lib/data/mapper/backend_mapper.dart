@@ -328,6 +328,8 @@ extension NunNullOrder on OrderResponse? {
         this?.offerId,
         this?.sharableOfferId,
         this?.couponId,
+        this?.refundReason,
+        this?.refundReceipt,
         (this?.isReviewed).orFalse(),
         _orderStatus((this?.status).orEmpty()),
         _paymentStatus((this?.paymentStatus).orEmpty()),

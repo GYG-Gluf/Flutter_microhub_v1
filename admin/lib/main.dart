@@ -42,7 +42,6 @@ void main() async {
   //   FirebaseCrashlytics.instance.recordError(error, stack, fatal: true);
   //   return true;
   // };
-  // FirebaseMessaging.instance.requestPermission();
 
   runApp(
     EasyLocalization(

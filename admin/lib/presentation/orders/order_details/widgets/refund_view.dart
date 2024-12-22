@@ -14,7 +14,7 @@ import '../../../reservations/create_reservation/widgets/reservation_image_picke
 
 class RefundViewBuilder extends StatefulWidget {
   const RefundViewBuilder({super.key, required this.onConfirm});
-  final Function(String, String, File) onConfirm;
+  final Function(String, String, File?) onConfirm;
 
   @override
   State<RefundViewBuilder> createState() => _RefundViewBuilderState();
@@ -97,16 +97,14 @@ class _RefundViewBuilderState extends State<RefundViewBuilder> {
               /* -------------------------------------------------------------------------- */
               AppButton(
                 text: AppStrings.confirm.tr(),
-                onPressed: image == null
-                    ? null
-                    : () {
+                onPressed: () {
                         FocusManager.instance.primaryFocus?.unfocus();
                         if (!(formKey.currentState?.validate() ?? false)) {
                           return;
                         }
                         Navigator.pop(context);
                         widget.onConfirm(
-                            amount.text, reason.text.trim(), image!);
+                            amount.text, reason.text.trim(), image);
                       },
               )
             ],

@@ -24,6 +24,12 @@
 	<string>????</string>
 	<key>CFBundleVersion</key>
 	<string>$(FLUTTER_BUILD_NUMBER)</string>
+
+	<key>NSCameraUsageDescription</key>
+	<string>To capture user's profile and QR Reader</string>
+	<key>NSPhotoLibraryUsageDescription</key>
+	<string>To pick user's profile and upload receipts</string>
+	
 	<key>LSApplicationQueriesSchemes</key>
 	<array>
 		<string>sms</string>

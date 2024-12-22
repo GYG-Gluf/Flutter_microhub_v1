@@ -15,10 +15,19 @@ import '../../../resources/strings_manager.dart';
 import '../../../resources/values_manager.dart';
 
 class ReservationImagePicker extends StatelessWidget {
-  const ReservationImagePicker(
-      {super.key, this.selected, required this.onPick});
+  const ReservationImagePicker({
+    super.key,
+    this.selected,
+    this.title,
+    this.subTitle,
+    this.enabled = true,
+    required this.onPick,
+  });
   final File? selected;
   final Function(File) onPick;
+  final bool enabled;
+  final String? title;
+  final String? subTitle;
   @override
   Widget build(BuildContext context) {
     return Container(
@@ -35,7 +44,7 @@ class ReservationImagePicker extends StatelessWidget {
         borderRadius: BorderRadius.circular(AppSize.s20),
       ),
       child: ListTile(
-        onTap: _onPickImage,
+        onTap: enabled ? _onPickImage : null,
         contentPadding: EdgeInsets.zero,
         /* -------------------------------------------------------------------------- */
         /*                                   Leading                                  */
@@ -51,8 +60,8 @@ class ReservationImagePicker extends StatelessWidget {
         /* -------------------------------------------------------------------------- */
         /*                                    Title                                   */
         /* -------------------------------------------------------------------------- */
-        title: Text(AppStrings.uploadImage.tr()),
-        subtitle: Text(AppStrings.requiredMsg.tr()),
+        title: Text(title ?? AppStrings.uploadImage.tr()),
+        subtitle: Text(subTitle ?? AppStrings.requiredMsg.tr()),
         /* -------------------------------------------------------------------------- */
         /*                                  Trailing                                  */
         /* -------------------------------------------------------------------------- */

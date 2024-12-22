@@ -72,7 +72,7 @@ class BranchDetailsCubit extends Cubit<BranchDetailsStates> {
   ReservationOrder? comingOrder;
   List<ReservationOrder> orders = [];
   getComingOrders() async {
-    if (Constants.role == UserRole.ACCOUNTANT) return;
+    // if (Constants.role == UserRole.ACCOUNTANT) return;
     loadingOrders = true;
     orders.clear();
     emit(GetOrdersLoadingState());
