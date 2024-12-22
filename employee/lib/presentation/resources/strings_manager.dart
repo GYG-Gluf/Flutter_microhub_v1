@@ -15,7 +15,14 @@ class AppStrings {
   static const String next = "next";
   static const String download = "download";
   static const String share = "share";
-  static const String selectCompletedService = "selectCompletedService";
+  /* ------------------------------------ - ----------------------------------- */
+  static const String confirmedBy = "confirmedBy";
+  static const String confirmationReceipt = "confirmationReceipt";
+  static const String depositReceipt = "depositReceipt";
+  static const String confirmedEmployee = "confirmedEmployee";
+  
+  /* ------------------------------------ - ----------------------------------- */
+  static const String selectCompletedService = "sele~ctCompletedService";
   static const String reviewed = "reviewed";
   static const String createdBy = "createdBy";
   static const String choose = "choose";

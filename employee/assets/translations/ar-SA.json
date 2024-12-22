@@ -233,5 +233,12 @@
     "takenServices": "الخدمات المستخدمه",
     "newestRatting": "أحدث تصنيف",
     "sharableOffers" :"عروض قابلة للتجزئة",
+
+    "confirmedBy" :"تم التاكيد بواسطة",
+
+    "receptionist" :"موظف الاتقبال",
+    "depositReceipt" :"ايصال العربون",
+    "confirmedEmployee" :"موظف التأكيد",
+    "confirmationReceipt" :"ايصال التاكيد",
     "logout": "تسجيل الخروج"
 }

@@ -58,7 +58,7 @@ class AssignEmployeeCubit extends Cubit<AssignEmployeeStates> {
       page: _paginationObject.currentPage,
       limit: _paginationObject.limit,
       sortBy: _paginationObject.sortBy,
-      employeeName: _paginationObject.employeeName,
+      filterText: _paginationObject.employeeName,
       order: _paginationObject.order,
       branch: branchId,
     );

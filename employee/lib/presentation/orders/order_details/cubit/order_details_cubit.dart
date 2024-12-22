@@ -102,7 +102,7 @@ class OrderDetailsCubit extends Cubit<OrderDetailsStates> {
       limit: _paginationObject.limit,
       sortBy: _paginationObject.sortBy,
       order: _paginationObject.order,
-      employeeName: _paginationObject.employeeName,
+      filterText: _paginationObject.employeeName,
       branch: null,
     );
 
@@ -261,6 +261,7 @@ class OrderDetailsCubit extends Cubit<OrderDetailsStates> {
       status: value,
       image: image,
     );
+
     _orderStatusUseCase.execute(input).then(
           (usecase) => usecase.fold(
             (failure) => PopupsManager.showExceptionDialog(failure.message),
@@ -364,13 +365,15 @@ class OrderDetailsCubit extends Cubit<OrderDetailsStates> {
     emit(ChangeSliderState());
   }
 
+ 
   int _getSliderPage() => switch (selectedSlider) {
         AppStrings.services => 0,
-        AppStrings.artist => 1,
-        AppStrings.comment => 2,
-        AppStrings.receipt => 3,
-        AppStrings.coupon => 4,
-        // AppStrings.amountStatus => 4,
+        AppStrings.confirmedEmployee => 1,
+        AppStrings.artist => 2,
+        AppStrings.comment => 3,
+        AppStrings.receipt => 4,
+        AppStrings.attachments => 5,
+        AppStrings.coupon => 6,
         _ => 0,
       };
 

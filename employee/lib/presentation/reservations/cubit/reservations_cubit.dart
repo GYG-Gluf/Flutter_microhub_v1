@@ -114,7 +114,7 @@ class ReservationsCubit extends Cubit<ReservationsStates> {
     final input = OrdersUseCaseInputs(
       page: paginationObject.currentPage,
       limit: paginationObject.limit,
-      employeeName: paginationObject.employeeName,
+      filterText: paginationObject.employeeName,
       branchId: selectedBranch?.id,
       orderStatus: paginationObject.orderStatus?.serverName,
       paymentStatus: paginationObject.paymentStatus?.serverName,

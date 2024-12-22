@@ -25,7 +25,7 @@ class OrdersUseCaseInputs {
   final DateTime? date;
   final DateTime? fromDate;
   final DateTime? toDate;
-  final String? employeeName;
+  final String? filterText;
   final String? serviceId;
   final String? orderStatus;
   final String? paymentStatus;
@@ -38,7 +38,7 @@ class OrdersUseCaseInputs {
     this.date,
     this.fromDate,
     this.toDate,
-    this.employeeName,
+    this.filterText,
     this.serviceId,
     this.orderStatus,
     this.paymentStatus,
@@ -50,7 +50,7 @@ class OrdersUseCaseInputs {
         limit: limit,
         dayDate: date?.toString().substring(0, 10),
         branchId: branchId,
-        employeeName: employeeName,
+        filterText: filterText,
         orderStatus: orderStatus,
         customerId: customerId,
         paymentStatus: paymentStatus,

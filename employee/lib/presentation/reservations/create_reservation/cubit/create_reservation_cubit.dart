@@ -44,7 +44,7 @@ class CreateReservationCubit extends Cubit<CreateReservationStates> {
     this._availableTimeSlotsUseCase,
     this._paymentMethodsUseCase, {
     required this.initialBranch,
-    required this.initDate,
+    required this.initialDate,
     required this.onCreateReservation,
   }) : super(CreateReservationInitState());
   static CreateReservationCubit get(context) => BlocProvider.of(context);
@@ -60,7 +60,7 @@ class CreateReservationCubit extends Cubit<CreateReservationStates> {
   final CreateReservationReceiptUseCase _receiptUseCase;
   final depositController = TextEditingController();
   Branch? initialBranch;
-  final DateTime? initDate;
+  DateTime? initialDate;
 
   late ReservationObject reservationObject = ReservationObject(
     "+966",
@@ -122,7 +122,7 @@ class CreateReservationCubit extends Cubit<CreateReservationStates> {
 
   goToCalendar() {
     selecTime(null);
-    selectDate(initDate ?? DateTime.now());
+    selectDate(initialDate ?? DateTime.now());
     getNearestTimeSlot();
     getAvailableTimeSlot();
     goNext();
@@ -187,12 +187,15 @@ class CreateReservationCubit extends Cubit<CreateReservationStates> {
               reservationObject.clientNameController.clear();
               setBirthDate(null);
               PopupsManager.dismiss();
+              // PopupsManager.showExceptionDialog(
+              //     AppStrings.customerNotFound.tr());
             },
             (resut) {
               searchedClient = true;
               cuestomer = resut;
               reservationObject.clientNameController.text = resut.fullName;
               reservationObject.notesController.text = getDefaultMessage();
+
               setBirthDate(resut.dateOfBirth);
               PopupsManager.dismiss();
             },
@@ -211,7 +214,7 @@ class CreateReservationCubit extends Cubit<CreateReservationStates> {
 
     PopupsManager.showLoadingDialog();
     final input = CreateCustomerUseCaseInputs(
-      countryCode: phoneCode.replaceAll("+", ""),
+      countryCode: countryCode.replaceAll("+", ""),
       phoneNumber: reservationObject.phoneController.text.trim(),
       fullName: reservationObject.clientNameController.text.trim(),
       dateOfBirth: reservationObject.clientBirthdate ?? DateTime(1, 1, 1),
@@ -474,6 +477,14 @@ class CreateReservationCubit extends Cubit<CreateReservationStates> {
         );
   }
 
+  getDefaultMessage() {
+    return """
+مرحبًا ${(cuestomer?.fullName).orEmpty()}،
+🌸 تم تأكيد موعدك بنجاح
+💕 نتطلع لخدمتِك ومنحِك تجربة ممیزة!
+""";
+  }
+
   /* -------------------------------------------------------------------------- */
   /*                                   Rootsh                                   */
   /* -------------------------------------------------------------------------- */
@@ -500,9 +511,7 @@ class CreateReservationCubit extends Cubit<CreateReservationStates> {
       reservationObject =
           reservationObject.copyWith(date: suggestedTimeSlot!.from);
       getAvailableTimeSlot().then((_) {
-        if (availbelSlots.isNotEmpty) {
-          selecTime(availbelSlots.first.from);
-        }
+        selecTime(suggestedTimeSlot!.from);
         emit(SelectDateState());
       });
     } else {
@@ -730,20 +739,16 @@ class CreateReservationCubit extends Cubit<CreateReservationStates> {
               );
 
               result.orderDate = orderDate;
-
-              context.push(Routes.employeeMain, extra: result);
+              if (Constants.role == UserRole.COORDINATOR) {
+                Navigator.of(context).popUntil(
+                    (route) => route.settings.name == Routes.branchCalendar);
+              } else {
+                context.replace(Routes.employeeMain);
+              }
               context.push(Routes.ticket, extra: result);
             },
           ),
         );
-  }
-
-  getDefaultMessage() {
-    return """
-مرحبًا ${(cuestomer?.fullName).orEmpty()}،
-🌸 تم تأكيد موعدك بنجاح
-💕 نتطلع لخدمتِك ومنحِك تجربة ممیزة!
-""";
   }
 
   /* ------------------------------------ - ----------------------------------- */
@@ -814,7 +819,3 @@ class CreateReservationCubit extends Cubit<CreateReservationStates> {
           ? AppStrings.invalid.tr()
           : null);
 }
-
-
-
-

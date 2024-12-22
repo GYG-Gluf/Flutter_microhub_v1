@@ -208,7 +208,7 @@ class BranchDetailsCubit extends Cubit<BranchDetailsStates> {
         page: _paginationObject.currentPage,
         limit: 100,
         sortBy: _paginationObject.sortBy,
-        employeeName: _paginationObject.employeeName,
+        filterText: _paginationObject.employeeName,
         order: _paginationObject.order,
         branch: branch.id,
         role: Constants.role == UserRole.ARTISTMANAGER ? UserRole.ARTIST : null,

@@ -1,6 +1,7 @@
 import 'package:conditional_builder_null_safety/conditional_builder_null_safety.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:easybook/app/extensions.dart';
+import 'package:easybook/presentation/orders/order_action_history/view/order_action_history_view.dart';
 import 'package:easybook/presentation/resources/constants_manager.dart';
 import 'package:easybook/presentation/resources/date_fromatter.dart';
 import 'package:flutter/cupertino.dart';
@@ -95,7 +96,7 @@ class SelectClientPage extends StatelessWidget {
                   ],
                   textInputAction: TextInputAction.next,
                   validator: cubit.fieldsValidator,
-                  autofocus: true,
+                  // autofocus: true,
                   decoration: InputDecoration(
                     floatingLabelBehavior: FloatingLabelBehavior.always,
                     labelText: AppStrings.phoneNumber.tr(),
@@ -144,9 +145,10 @@ class SelectClientPage extends StatelessWidget {
                       IntlFormatter.dateFormat(cubit.cuestomer!.dateOfBirth),
                       style: context.textTheme.labelMedium,
                     ),
-                    fallback: (context) => const Text("-- : -- : --"),
+                    fallback: (context) => Text("-- : -- : --"),
                   ),
-                  AppSize.s20.height,
+                  if (cubit.cuestomer!.dateOfBirth.year != 1)
+                    AppSize.s20.height,
                   for (var rotoosh in cubit.cuestomer!.lastRootoshes)
                     ServiceRootoshBuilder(
                       rootosh: rotoosh,
@@ -167,7 +169,8 @@ class SelectClientPage extends StatelessWidget {
                     textInputAction: TextInputAction.next,
                     decoration: InputDecoration(
                       floatingLabelBehavior: FloatingLabelBehavior.always,
-                      labelText: AppStrings.clientFullName.tr(),
+                      // labelText: AppStrings.clientFullName.tr(),
+                      // label: Text(AppStrings.clientFullName.tr()),
                       hintText: AppStrings.clientFullName.tr(),
                     ),
                   ),

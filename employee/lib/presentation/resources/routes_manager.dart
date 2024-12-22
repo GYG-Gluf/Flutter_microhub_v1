@@ -326,7 +326,7 @@ class RouteGenerator {
           return CreateReservationView(
             initialBranch: args[0],
             onCreateReservation: args[1],
-            initDate: initDate,
+            initialDate: initDate,
           );
         },
       ),

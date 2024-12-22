@@ -42,9 +42,13 @@
 		<key>io.flutter.embedded_views_preview</key>
 		<true />
 		<key>io.flutter.embedded_views_preview</key>
-		<true/>
+		<true />
+
 		<key>NSCameraUsageDescription</key>
-		<string>This app needs camera access to scan QR codes</string>
+		<string>To capture user's profile and QR Reader</string>
+		<key>NSPhotoLibraryUsageDescription</key>
+		<string>To pick user's profile and upload receipts</string>
+
 
 		<key>UISupportedInterfaceOrientations</key>
 		<array>
