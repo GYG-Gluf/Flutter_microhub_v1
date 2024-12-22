@@ -330,7 +330,12 @@ extension NunNullOrder on OrderResponse? {
         this?.couponId,
         this?.refundReason,
         this?.refundReceipt,
+        this?.confirmPayemntReceipt,
         (this?.isReviewed).orFalse(),
+        this?.startWorkingAt == null
+            ? null
+            : (this?.startWorkingAt).dateTimeValue(),
+        this?.assignedAt == null ? null : (this?.assignedAt).dateTimeValue(),
         _orderStatus((this?.status).orEmpty()),
         _paymentStatus((this?.paymentStatus).orEmpty()),
         this?.reservation.toDomain(),
@@ -338,6 +343,7 @@ extension NunNullOrder on OrderResponse? {
         this?.customer.toDomain(),
         this?.branch.toDomain(),
         this?.createdBy.toDomain(),
+        this?.confirmedBy.toDomain(),
         this?.payment.toDomain(),
       );
 
@@ -578,11 +584,6 @@ extension NunNullGiftCoupon on GiftCouponResponse? {
         this?.usedServices?.map((item) => item.toDomain()).toList() ?? [],
       );
 }
-
-
-
-
-
 
 /* -------------------------------------------------------------------------- */
 /*                             Order Action Mapper                            */

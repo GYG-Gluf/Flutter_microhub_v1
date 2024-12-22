@@ -111,8 +111,8 @@ class PaginationObject with _$PaginationObject {
     bool reachedMaxPages,
     String sortBy,
     SortType order,
-    OrderStatus? orderStatus,
-    OrderPaymentStatus? paymentStatus,
+    List<OrderStatus>? orderStatus,
+    List<OrderPaymentStatus>? paymentStatus,
     String? serviceId,
     String? filterText,
   ) = _PaginationObject;

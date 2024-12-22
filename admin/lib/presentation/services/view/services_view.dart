@@ -127,29 +127,29 @@ class _ServicesViewBuilder extends StatelessWidget {
               /* -------------------------------------------------------------------------- */
               /*                              Services Builder                              */
               /* -------------------------------------------------------------------------- */
-                if (!cubit.loadingServices && cubit.availableServices.isEmpty)
-                  SliverToBoxAdapter(
-                    child: Column(
-                      children: [
-                        AppSize.s50.height,
-                        Icon(
-                          Icons.tag,
-                          size: AppSize.s50,
-                          color: ColorManager.grey2,
-                        ),
-                        AppSize.s20.height,
-                        Text(
-                          AppStrings.noServices.tr(),
-                          style: context.textTheme.labelMedium,
-                        ),
-                      ],
-                    ),
+              if (!cubit.loadingServices && cubit.availableServices.isEmpty)
+                SliverToBoxAdapter(
+                  child: Column(
+                    children: [
+                      AppSize.s50.height,
+                      Icon(
+                        Icons.tag,
+                        size: AppSize.s50,
+                        color: ColorManager.grey2,
+                      ),
+                      AppSize.s20.height,
+                      Text(
+                        AppStrings.noServices.tr(),
+                        style: context.textTheme.labelMedium,
+                      ),
+                    ],
                   ),
+                ),
               SliverGrid.extent(
                 maxCrossAxisExtent: AppSize.s100,
                 crossAxisSpacing: AppSize.s30,
                 mainAxisSpacing: AppSize.s15,
-                childAspectRatio: 0.80.spMax,
+                childAspectRatio: 0.7.spMax,
                 children: List.generate(
                   cubit.loadingServices
                       ? cubit.availableServices.length + 6

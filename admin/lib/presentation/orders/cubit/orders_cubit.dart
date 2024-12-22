@@ -94,11 +94,11 @@ class OrdersCubit extends Cubit<OrdersStates> {
     getOrders();
   }
 
-  changeOrderStatus(OrderStatus? status) {
+  changeOrderStatus(List<OrderStatus>? status) {
     paginationObject = paginationObject.copyWith(orderStatus: status);
   }
 
-  changePaymentStatus(OrderPaymentStatus? status) {
+  changePaymentStatus(List<OrderPaymentStatus>? status) {
     paginationObject = paginationObject.copyWith(paymentStatus: status);
   }
 
@@ -163,8 +163,9 @@ class OrdersCubit extends Cubit<OrdersStates> {
     final input = OrdersUseCaseInputs(
       page: paginationObject.currentPage,
       limit: paginationObject.limit,
-      orderStatus: paginationObject.orderStatus?.serverName,
-      paymentStatus: paginationObject.paymentStatus?.serverName,
+      orderStatus: paginationObject.orderStatus
+          ?.map((item) => item.serverName)
+          .join(","),
       fromDate: fromDate,
       toDate: toDate.add(const Duration(days: 1)).copyWith(hour: 0, minute: 0),
     );
@@ -173,8 +174,9 @@ class OrdersCubit extends Cubit<OrdersStates> {
       page: paginationObject.currentPage,
       limit: paginationObject.limit,
       date: currentDate,
-      orderStatus: paginationObject.orderStatus?.serverName,
-      paymentStatus: paginationObject.paymentStatus?.serverName,
+      paymentStatus: paginationObject.paymentStatus
+          ?.map((item) => item.serverName)
+          .join(","),
     );
 
     (await (accessAllOrders

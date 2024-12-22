@@ -30,11 +30,11 @@ class CustomerDetailsCubit extends Cubit<CustomerDetailsStates> {
     null,
   );
 
-  changeOrderStatus(OrderStatus? status) {
+  changeOrderStatus(List<OrderStatus>? status) {
     paginationObject = paginationObject.copyWith(orderStatus: status);
   }
 
-  changePaymentStatus(OrderPaymentStatus? status) {
+  changePaymentStatus(List<OrderPaymentStatus>? status) {
     paginationObject = paginationObject.copyWith(paymentStatus: status);
   }
 
@@ -68,8 +68,8 @@ class CustomerDetailsCubit extends Cubit<CustomerDetailsStates> {
       page: paginationObject.currentPage,
       limit: paginationObject.limit,
       customerId: customer.id,
-      orderStatus: paginationObject.orderStatus?.serverName,
-      paymentStatus: paginationObject.paymentStatus?.serverName,
+      orderStatus: paginationObject.orderStatus?.map((item) => item.serverName).join(","),
+      paymentStatus: paginationObject.paymentStatus?.map((item) => item.serverName).join(","),
       serviceId: paginationObject.serviceId,
     );
 

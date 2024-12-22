@@ -452,12 +452,17 @@ class OrderResponse {
   final String? refundReason;
   @JsonKey(name: "image_order_refund")
   final String? refundReceipt;
+  @JsonKey(name: "image_order_payment_status_Url")
+  final String? confirmPayemntReceipt;
   final String? paymentStatus;
+  final String? assignedAt;
+  final String? startWorkingAt;
   final PaymentMethodResponse? payment;
   final ReservationResponse? reservation;
   final CustomerResponse? customer;
   final BranchResponse? branch;
   final EmployeeResponse? artist;
+  final EmployeeResponse? confirmedBy;
   final UserResponse? createdBy;
 
   OrderResponse(
@@ -471,14 +476,18 @@ class OrderResponse {
     this.couponId,
     this.refundReason,
     this.refundReceipt,
+    this.confirmPayemntReceipt,
     this.isReviewed,
     this.status,
     this.paymentStatus,
+    this.assignedAt,
+    this.startWorkingAt,
     this.payment,
     this.reservation,
     this.customer,
     this.branch,
     this.artist,
+    this.confirmedBy,
     this.createdBy,
   );
   factory OrderResponse.fromJson(Map<String, dynamic> json) =>

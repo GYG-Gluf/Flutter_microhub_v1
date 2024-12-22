@@ -301,9 +301,13 @@ class ReservationOrder {
   String? couponId;
   String? refundReason;
   String? refundReceipt;
+  String? confirmPayemntReceipt;
   bool isReviewed;
+  DateTime? startedWorkingAt;
+  DateTime? assignedAt;
   PaymentMethod? paymentMethod;
   Employee? artist;
+  Employee? confirmedBy;
   OrderStatus? status;
   Reservation? reservation;
   OrderPaymentStatus? paymentStatus;
@@ -322,7 +326,10 @@ class ReservationOrder {
     this.couponId,
     this.refundReason,
     this.refundReceipt,
+    this.confirmPayemntReceipt,
     this.isReviewed,
+    this.startedWorkingAt ,
+    this.assignedAt ,
     this.status,
     this.paymentStatus,
     this.reservation,
@@ -330,6 +337,7 @@ class ReservationOrder {
     this.customer,
     this.branch,
     this.createdBy,
+    this.confirmedBy,
     this.paymentMethod,
   );
 }

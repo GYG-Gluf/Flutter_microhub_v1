@@ -214,7 +214,7 @@ class CreateReservationCubit extends Cubit<CreateReservationStates> {
 
     PopupsManager.showLoadingDialog();
     final input = CreateCustomerUseCaseInputs(
-      countryCode: "966",
+      countryCode: countryCode.replaceAll("+", ""),
       phoneNumber: reservationObject.phoneController.text.trim(),
       fullName: reservationObject.clientNameController.text.trim(),
       dateOfBirth: reservationObject.clientBirthdate ?? DateTime(1, 1, 1),

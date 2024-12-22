@@ -46,7 +46,6 @@ class SelectClientPage extends StatelessWidget {
                 const BoxConstraints(maxWidth: AppConstants.maxScreenWidth),
             child: Column(
               children: [
-
                 /* -------------------------------------------------------------------------- */
                 /*                               Header Builder                               */
                 /* -------------------------------------------------------------------------- */
@@ -87,7 +86,7 @@ class SelectClientPage extends StatelessWidget {
                 /*                             Phone Number Field                             */
                 /* -------------------------------------------------------------------------- */
 
-               TextFormField(
+                TextFormField(
                   keyboardType: TextInputType.phone,
                   controller: cubit.reservationObject.phoneController,
                   onChanged: cubit.onClientPhoneChanged,
@@ -97,7 +96,7 @@ class SelectClientPage extends StatelessWidget {
                   ],
                   textInputAction: TextInputAction.next,
                   validator: cubit.fieldsValidator,
-                  autofocus: true,
+                  // autofocus: true,
                   decoration: InputDecoration(
                     floatingLabelBehavior: FloatingLabelBehavior.always,
                     labelText: AppStrings.phoneNumber.tr(),
@@ -170,7 +169,8 @@ class SelectClientPage extends StatelessWidget {
                     textInputAction: TextInputAction.next,
                     decoration: InputDecoration(
                       floatingLabelBehavior: FloatingLabelBehavior.always,
-                      labelText: AppStrings.clientFullName.tr(),
+                      // labelText: AppStrings.clientFullName.tr(),
+                      // label: Text(AppStrings.clientFullName.tr()),
                       hintText: AppStrings.clientFullName.tr(),
                     ),
                   ),

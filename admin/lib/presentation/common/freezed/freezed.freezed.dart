@@ -1521,8 +1521,8 @@ mixin _$PaginationObject {
   bool get reachedMaxPages => throw _privateConstructorUsedError;
   String get sortBy => throw _privateConstructorUsedError;
   SortType get order => throw _privateConstructorUsedError;
-  OrderStatus? get orderStatus => throw _privateConstructorUsedError;
-  OrderPaymentStatus? get paymentStatus => throw _privateConstructorUsedError;
+  List<OrderStatus>? get orderStatus => throw _privateConstructorUsedError;
+  List<OrderPaymentStatus>? get paymentStatus => throw _privateConstructorUsedError;
   String? get serviceId => throw _privateConstructorUsedError;
   String? get employeeName => throw _privateConstructorUsedError;
 
@@ -1543,8 +1543,8 @@ abstract class $PaginationObjectCopyWith<$Res> {
       bool reachedMaxPages,
       String sortBy,
       SortType order,
-      OrderStatus? orderStatus,
-      OrderPaymentStatus? paymentStatus,
+      List<OrderStatus>? orderStatus,
+      List<OrderPaymentStatus>? paymentStatus,
       String? serviceId,
       String? employeeName});
 }
@@ -1596,11 +1596,11 @@ class _$PaginationObjectCopyWithImpl<$Res, $Val extends PaginationObject>
       orderStatus: freezed == orderStatus
           ? _value.orderStatus
           : orderStatus // ignore: cast_nullable_to_non_nullable
-              as OrderStatus?,
+              as List<OrderStatus>?,
       paymentStatus: freezed == paymentStatus
           ? _value.paymentStatus
           : paymentStatus // ignore: cast_nullable_to_non_nullable
-              as OrderPaymentStatus?,
+              as List<OrderPaymentStatus>?,
       serviceId: freezed == serviceId
           ? _value.serviceId
           : serviceId // ignore: cast_nullable_to_non_nullable
@@ -1627,8 +1627,8 @@ abstract class _$$PaginationObjectImplCopyWith<$Res>
       bool reachedMaxPages,
       String sortBy,
       SortType order,
-      OrderStatus? orderStatus,
-      OrderPaymentStatus? paymentStatus,
+      List<OrderStatus>? orderStatus,
+      List<OrderPaymentStatus>? paymentStatus,
       String? serviceId,
       String? employeeName});
 }
@@ -1678,11 +1678,11 @@ class __$$PaginationObjectImplCopyWithImpl<$Res>
       freezed == orderStatus
           ? _value.orderStatus
           : orderStatus // ignore: cast_nullable_to_non_nullable
-              as OrderStatus?,
+              as List<OrderStatus>?,
       freezed == paymentStatus
           ? _value.paymentStatus
           : paymentStatus // ignore: cast_nullable_to_non_nullable
-              as OrderPaymentStatus?,
+              as List<OrderPaymentStatus>?,
       freezed == serviceId
           ? _value.serviceId
           : serviceId // ignore: cast_nullable_to_non_nullable
@@ -1720,9 +1720,9 @@ class _$PaginationObjectImpl implements _PaginationObject {
   @override
   final SortType order;
   @override
-  final OrderStatus? orderStatus;
+  final List<OrderStatus>? orderStatus;
   @override
-  final OrderPaymentStatus? paymentStatus;
+  final List<OrderPaymentStatus>? paymentStatus;
   @override
   final String? serviceId;
   @override
@@ -1783,8 +1783,8 @@ abstract class _PaginationObject implements PaginationObject {
       final bool reachedMaxPages,
       final String sortBy,
       final SortType order,
-      final OrderStatus? orderStatus,
-      final OrderPaymentStatus? paymentStatus,
+      final List<OrderStatus>? orderStatus,
+      final List<OrderPaymentStatus>? paymentStatus,
       final String? serviceId,
       final String? employeeName) = _$PaginationObjectImpl;
 
@@ -1799,9 +1799,9 @@ abstract class _PaginationObject implements PaginationObject {
   @override
   SortType get order;
   @override
-  OrderStatus? get orderStatus;
+  List<OrderStatus>? get orderStatus;
   @override
-  OrderPaymentStatus? get paymentStatus;
+  List<OrderPaymentStatus>? get paymentStatus;
   @override
   String? get serviceId;
   @override

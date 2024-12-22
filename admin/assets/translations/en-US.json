@@ -244,9 +244,15 @@
     "newestRatting": "Newest Rating",
     "takenServices" :"Taken Services",
     "abscent" :"Abscent",
+    "waitingTime" :"Waiting Time",
     "refund" :"Refund",
     "amount" :"Amount",
     "reason" :"Reason",
+    "confirmedBy" :"Confirmed By",
+    "receptionist" :"Receptionist",
     "refunded" :"Refunded",
+    "confirmedEmployee" :"Confirmation Employee",
+    "depositReceipt" :"Deposit Receipt",
+    "confirmationReceipt" :"Confirmation Receipt",
     "logout": "Log Out"
 }

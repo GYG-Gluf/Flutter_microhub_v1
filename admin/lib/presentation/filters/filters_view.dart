@@ -23,25 +23,25 @@ class FiltersView extends StatefulWidget {
       this.serviceId,
       this.onSelectOrderStatus,
       this.onSelectPaymentStatus});
-  final OrderStatus? orderStatus;
-  final OrderPaymentStatus? paymentStatus;
+  final List<OrderStatus>? orderStatus;
+  final List<OrderPaymentStatus>? paymentStatus;
   final String? serviceId;
-  final Function(OrderStatus?)? onSelectOrderStatus;
-  final Function(OrderPaymentStatus?)? onSelectPaymentStatus;
+  final Function(List<OrderStatus>?)? onSelectOrderStatus;
+  final Function(List<OrderPaymentStatus>?)? onSelectPaymentStatus;
 
   @override
   State<FiltersView> createState() => _FiltersViewState();
 }
 
 class _FiltersViewState extends State<FiltersView> {
-  OrderStatus? orderStatus;
-  OrderPaymentStatus? paymentStatus;
+  final List<OrderStatus> orderStatus = [];
+  final List<OrderPaymentStatus> paymentStatus = [];
   String? serviceId;
   @override
   void initState() {
     super.initState();
-    orderStatus = widget.orderStatus;
-    paymentStatus = widget.paymentStatus;
+    orderStatus.addAll(widget.orderStatus ?? []);
+    paymentStatus.addAll(widget.paymentStatus ?? []);
     serviceId = widget.serviceId;
   }
 
@@ -49,21 +49,34 @@ class _FiltersViewState extends State<FiltersView> {
   /*                                Order Status                                */
   /* -------------------------------------------------------------------------- */
   changeOrderStatus(OrderStatus? status) {
-    widget.onSelectOrderStatus?.call(status);
-    setState(() {
-      orderStatus = status;
-    });
+    if (checkOrderStatusSelected(status)) {
+      orderStatus.removeWhere((item) => item.index == status?.index);
+    } else if (status != null) {
+      orderStatus.add(status);
+    }
+    widget.onSelectOrderStatus?.call(orderStatus.isEmpty ? null : orderStatus);
+    setState(() {});
   }
+
+  bool checkOrderStatusSelected(OrderStatus? status) =>
+      orderStatus.where((item) => item.index == status?.index).isNotEmpty;
 
   /* -------------------------------------------------------------------------- */
   /*                               Payment Status                               */
   /* -------------------------------------------------------------------------- */
   changePaymentStatus(OrderPaymentStatus? status) {
-    widget.onSelectPaymentStatus?.call(status);
-    setState(() {
-      paymentStatus = status;
-    });
+    if (checkPaymentStatusSelected(status)) {
+      paymentStatus.removeWhere((item) => item.index == status?.index);
+    } else if (status != null) {
+      paymentStatus.add(status);
+    }
+    widget.onSelectPaymentStatus
+        ?.call(paymentStatus.isEmpty ? null : paymentStatus);
+    setState(() {});
   }
+
+  bool checkPaymentStatusSelected(OrderPaymentStatus? status) =>
+      paymentStatus.where((item) => item.index == status?.index).isNotEmpty;
 
   /* -------------------------------------------------------------------------- */
   /*                               System Service                               */
@@ -76,122 +89,125 @@ class _FiltersViewState extends State<FiltersView> {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      body: ListView(
-        physics: const ClampingScrollPhysics(),
-        padding: const EdgeInsets.symmetric(
-          horizontal: AppPadding.p20,
-          vertical: AppPadding.p40,
+    return PopScope(
+      child: Scaffold(
+        body: ListView(
+          physics: const ClampingScrollPhysics(),
+          padding: const EdgeInsets.symmetric(
+            horizontal: AppPadding.p20,
+            vertical: AppPadding.p40,
+          ),
+          children: [
+            /* -------------------------------------------------------------------------- */
+            /*                                  App Bar                                   */
+            /* -------------------------------------------------------------------------- */
+            AppBar(
+              title: Text(AppStrings.filters.tr()),
+            ),
+            AppSize.s30.height,
+
+            /* -------------------------------------------------------------------------- */
+            /*                                Order Status                                */
+            /* -------------------------------------------------------------------------- */
+            Row(
+              children: [
+                Expanded(
+                  child: Text(
+                    AppStrings.orderStatus.tr(),
+                    style: context.textTheme.titleLarge,
+                  ),
+                ),
+                TextButton(
+                    onPressed: () => changeOrderStatus(null),
+                    child: Text(
+                      AppStrings.reset.tr(),
+                    ))
+              ],
+            ),
+            AppSize.s10.height,
+            _FilterWrapperSelector<OrderStatus>(
+              items: OrderStatus.values,
+              isSelected: checkOrderStatusSelected,
+              onChange: changeOrderStatus,
+              labelBuilder: (item) => (item?.localName).orEmpty(),
+            ),
+
+            // Padding(
+            //   padding: const EdgeInsets.only(bottom: AppPadding.p10),
+            //   child: RadioListTile(
+            //     value: item.index,
+            //     groupValue: orderStatus?.index,
+            //     title: Text(item.localName),
+            //     onChanged: (_) => changeOrderStatus(item),
+            //   ),
+            // ),
+            AppSize.s30.height,
+            /* -------------------------------------------------------------------------- */
+            /*                               Payment Status                               */
+            /* -------------------------------------------------------------------------- */
+
+            Row(
+              children: [
+                Expanded(
+                  child: Text(
+                    AppStrings.orderStatus.tr(),
+                    style: context.textTheme.titleLarge,
+                  ),
+                ),
+                TextButton(
+                    onPressed: () => changePaymentStatus(null),
+                    child: Text(
+                      AppStrings.reset.tr(),
+                    ))
+              ],
+            ),
+            AppSize.s10.height,
+            _FilterWrapperSelector<OrderPaymentStatus>(
+              items: OrderPaymentStatus.values,
+              onChange: changePaymentStatus,
+              // groupValue: paymentStatus,
+              isSelected: checkPaymentStatusSelected,
+              labelBuilder: (item) => (item?.localName).orEmpty(),
+            ),
+            /* -------------------------------------------------------------------------- */
+            /*                              Service Selector                              */
+            /* -------------------------------------------------------------------------- */
+            /* -------------------------------------------------------------------------- */
+            /*                              Services Selector                             */
+            /* -------------------------------------------------------------------------- */
+            //   _FilterWrapperSelector<SystemService>(
+            //   items: OrderPaymentStatus.values,
+            //   onChange: changePaymentStatus,
+            //   groupValue: paymentStatus,
+            //   labelBuilder: (item) => (item?.localName).orEmpty(),
+            // ),
+            // ItemsFieldSelector<SystemService>(
+            //   alignment: CrossAxisAlignment.center,
+            //   fieldLabel: AppStrings.selectServices.tr(),
+            //   values: availableServices,
+            //   selected: [],
+            //   textBuilder: (s) => AppConstants.isArabic ? s.arName : s.enName,
+            //   onSave: (result) {
+            //     // if (result.isNotEmpty &&
+            //     //     cubit.reservationObject.offer != null) {
+            //     //   cubit.removeSelectedOffer();
+            //     // }
+            //     // cubit.selectServices(result);
+            //   },
+            //   selectedBuilder: (context, items) => Column(
+            //     children: items
+            //         .map(
+            //           (service) => ReservationSelectedService(
+            //             service: service,
+            //             onRemove: () => selectService(null),
+            //           ),
+            //         )
+            //         .toList(),
+            //   ),
+            // ),
+            AppSize.s10.height,
+          ],
         ),
-        children: [
-          /* -------------------------------------------------------------------------- */
-          /*                                  App Bar                                   */
-          /* -------------------------------------------------------------------------- */
-          AppBar(
-            title: Text(AppStrings.filters.tr()),
-          ),
-          AppSize.s30.height,
-
-          /* -------------------------------------------------------------------------- */
-          /*                                Order Status                                */
-          /* -------------------------------------------------------------------------- */
-          Row(
-            children: [
-              Expanded(
-                child: Text(
-                  AppStrings.orderStatus.tr(),
-                  style: context.textTheme.titleLarge,
-                ),
-              ),
-              TextButton(
-                  onPressed: () => changeOrderStatus(null),
-                  child: Text(
-                    AppStrings.reset.tr(),
-                  ))
-            ],
-          ),
-          AppSize.s10.height,
-          _FilterWrapperSelector<OrderStatus>(
-            items: OrderStatus.values,
-            groupValue: orderStatus,
-            onChange: changeOrderStatus,
-            labelBuilder: (item) => (item?.localName).orEmpty(),
-          ),
-
-          // Padding(
-          //   padding: const EdgeInsets.only(bottom: AppPadding.p10),
-          //   child: RadioListTile(
-          //     value: item.index,
-          //     groupValue: orderStatus?.index,
-          //     title: Text(item.localName),
-          //     onChanged: (_) => changeOrderStatus(item),
-          //   ),
-          // ),
-          AppSize.s30.height,
-          /* -------------------------------------------------------------------------- */
-          /*                               Payment Status                               */
-          /* -------------------------------------------------------------------------- */
-
-          Row(
-            children: [
-              Expanded(
-                child: Text(
-                  AppStrings.orderStatus.tr(),
-                  style: context.textTheme.titleLarge,
-                ),
-              ),
-              TextButton(
-                  onPressed: () => changePaymentStatus(null),
-                  child: Text(
-                    AppStrings.reset.tr(),
-                  ))
-            ],
-          ),
-          AppSize.s10.height,
-          _FilterWrapperSelector<OrderPaymentStatus>(
-            items: OrderPaymentStatus.values,
-            onChange: changePaymentStatus,
-            groupValue: paymentStatus,
-            labelBuilder: (item) => (item?.localName).orEmpty(),
-          ),
-          /* -------------------------------------------------------------------------- */
-          /*                              Service Selector                              */
-          /* -------------------------------------------------------------------------- */
-          /* -------------------------------------------------------------------------- */
-          /*                              Services Selector                             */
-          /* -------------------------------------------------------------------------- */
-          //   _FilterWrapperSelector<SystemService>(
-          //   items: OrderPaymentStatus.values,
-          //   onChange: changePaymentStatus,
-          //   groupValue: paymentStatus,
-          //   labelBuilder: (item) => (item?.localName).orEmpty(),
-          // ),
-          // ItemsFieldSelector<SystemService>(
-          //   alignment: CrossAxisAlignment.center,
-          //   fieldLabel: AppStrings.selectServices.tr(),
-          //   values: availableServices,
-          //   selected: [],
-          //   textBuilder: (s) => AppConstants.isArabic ? s.arName : s.enName,
-          //   onSave: (result) {
-          //     // if (result.isNotEmpty &&
-          //     //     cubit.reservationObject.offer != null) {
-          //     //   cubit.removeSelectedOffer();
-          //     // }
-          //     // cubit.selectServices(result);
-          //   },
-          //   selectedBuilder: (context, items) => Column(
-          //     children: items
-          //         .map(
-          //           (service) => ReservationSelectedService(
-          //             service: service,
-          //             onRemove: () => selectService(null),
-          //           ),
-          //         )
-          //         .toList(),
-          //   ),
-          // ),
-          AppSize.s10.height,
-        ],
       ),
     );
   }
@@ -222,11 +238,11 @@ class _FilterWrapperSelector<T> extends StatelessWidget {
   const _FilterWrapperSelector(
       {super.key,
       required this.items,
-      this.groupValue,
+      required this.isSelected,
       required this.onChange,
       required this.labelBuilder});
   final List<T> items;
-  final T? groupValue;
+  final bool Function(T?) isSelected;
   final void Function(T?) onChange;
   final String Function(T?) labelBuilder;
 
@@ -248,11 +264,15 @@ class _FilterWrapperSelector<T> extends StatelessWidget {
               child: Row(
                 mainAxisSize: MainAxisSize.min,
                 children: [
-                  Radio<T>(
-                    value: item,
-                    groupValue: groupValue,
-                    onChanged: onChange,
+                  Checkbox(
+                    value: isSelected(item),
+                    onChanged: (_) => onChange(item),
                   ),
+                  // Radio<T>(
+                  //   value: item,
+                  //   groupValue: groupValue,
+                  //   onChanged: onChange,
+                  // ),
                   AppSize.s5.width,
                   Text(labelBuilder(item)),
                 ],
