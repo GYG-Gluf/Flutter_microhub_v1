@@ -20,6 +20,7 @@ import 'package:ionicons/ionicons.dart';
 import '../../../domain/models/backend_models.dart';
 import '../../common/widgets/app_list_tile.dart';
 import '../../common/widgets/items_sliding_selector.dart';
+import '../../common/widgets/search_field.dart';
 import '../../resources/color_manager.dart';
 import '../../resources/constants_manager.dart';
 import '../cubit/customers_cubit.dart';
@@ -111,21 +112,9 @@ class _CustomersViewBuilder extends StatelessWidget {
                   padding:
                       const EdgeInsets.symmetric(horizontal: AppPadding.p15),
                   sliver: SliverToBoxAdapter(
-                    child: TextField(
+                    child: SearchTextField(
                       onChanged: cubit.onTextSearch,
-                      decoration: InputDecoration(
-                        prefixIcon: const Icon(Ionicons.search_outline),
-                        labelText: AppStrings.search.tr(),
-                        hintText: AppStrings.searchHere.tr(),
-                        // suffixIcon: IconButton(
-                        //   onPressed: () {},
-                        //   icon: SvgPicture.asset(
-                        //     SvgAssets.filter,
-                        //     height: AppSize.s25,
-                        //     fit: BoxFit.contain,
-                        //   ),
-                        // ),
-                      ),
+                      autoFocus: true,
                     ),
                   ),
                 ),
@@ -143,7 +132,7 @@ class _CustomersViewBuilder extends StatelessWidget {
                         ),
                         AppSize.s20.height,
                         Text(
-                          AppStrings.noCustomers.tr(),
+                          "-",
                           style: context.textTheme.labelMedium,
                         ),
                       ],

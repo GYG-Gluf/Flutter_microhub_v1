@@ -158,17 +158,18 @@ class _BranchDetailsViewBuilder extends StatelessWidget {
                             ),
                           ),
                           AppSize.s20.width,
-                          IconButton(
-                            onPressed: () => context.push(
-                              Routes.branchCalendar,
-                              extra: cubit.branch,
+                          if (Constants.role != UserRole.COORDINATOR)
+                            IconButton(
+                              onPressed: () => context.push(
+                                Routes.branchCalendar,
+                                extra: cubit.branch,
+                              ),
+                              icon: Image.asset(
+                                IconsAssets.calendar,
+                                height: AppSize.s27,
+                                color: ColorManager.primary,
+                              ),
                             ),
-                            icon: Image.asset(
-                              IconsAssets.calendar,
-                              height: AppSize.s27,
-                              color: ColorManager.primary,
-                            ),
-                          ),
                         ],
                       ),
                     ),
@@ -510,7 +511,8 @@ class _BranchDetailsViewBuilder extends StatelessWidget {
                 /* -------------------------------------------------------------------------- */
                 /*                             Reservation Orders                             */
                 /* -------------------------------------------------------------------------- */
-                if (Constants.role != UserRole.ACCOUNTANT) ...[
+                // if (Constants.role != UserRole.ACCOUNTANT)
+                ...[
                   SliverPadding(
                     padding: const EdgeInsets.all(AppPadding.p15),
                     sliver: SliverToBoxAdapter(

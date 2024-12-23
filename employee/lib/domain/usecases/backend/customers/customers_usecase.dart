@@ -23,6 +23,7 @@ class CustomersUseCaseInputs {
   final int limit;
   final String? branch;
   final String? sortBy;
+  final String? keyword;
   final SortType? order;
 
   CustomersUseCaseInputs({
@@ -30,6 +31,7 @@ class CustomersUseCaseInputs {
     required this.limit,
     this.branch,
     this.sortBy,
+    this.keyword,
     this.order,
   });
 
@@ -39,5 +41,6 @@ class CustomersUseCaseInputs {
         branchId: branch,
         sortBy: sortBy,
         order: order,
+        keyword: keyword,
       );
 }

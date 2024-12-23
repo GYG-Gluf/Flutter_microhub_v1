@@ -212,6 +212,7 @@
     "usage": "Usage",
     "invalid": "Invalid",
     "free": "Free",
+    "action": "Action",
     "coupon": "Coupon",
     "openOnMap": "Open On Map",
     "amountProcess": "Amount Process",
@@ -232,6 +233,8 @@
     "noReceipts":"No Receipts Found",
     "noCustomers":"No Customers Found",
     "payment_method": "Payment Method",
+    "noAvailableSlots": "No Time Slots Available on This Day",
+    
     "noPositions": "No Positions Added",
     "noEmployeeTypes": "No Employee Types Added",
     "noPaymentTypes": "No Payment Types Added",
@@ -241,9 +244,15 @@
     "newestRatting": "Newest Rating",
     "takenServices" :"Taken Services",
     "abscent" :"Abscent",
+    "waitingTime" :"Waiting Time",
     "refund" :"Refund",
     "amount" :"Amount",
     "reason" :"Reason",
+    "confirmedBy" :"Confirmed By",
+    "receptionist" :"Receptionist",
     "refunded" :"Refunded",
+    "confirmedEmployee" :"Confirmation Employee",
+    "depositReceipt" :"Deposit Receipt",
+    "confirmationReceipt" :"Confirmation Receipt",
     "logout": "Log Out"
 }

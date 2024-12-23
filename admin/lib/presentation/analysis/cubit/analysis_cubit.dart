@@ -211,17 +211,22 @@ class AnalysisHomeCubit extends Cubit<AnalysisHomeStates> {
                   result.working +
                   result.completed +
                   result.canceled;
-                  
+
               if (total == 0) {
                 emit(GetReportSuccessState());
                 return;
               }
-              final done =
-                  (((result.completed + result.reviewed) / total) * 100)
+
+              final done = total == 0
+                  ? 0
+                  : (((result.completed + result.reviewed) / total) * 100)
                       .round();
-              final canceled = ((result.canceled / total) * 100).round();
-              final inProgress = (((result.working) / total) * 100).round();
-              final pending = 100 - done - canceled - inProgress;
+              final canceled =
+                  total == 0 ? 0 : (((result.canceled / total) * 100).round());
+              final inProgress =
+                  total == 0 ? 0 : ((((result.working) / total) * 100).round());
+              final pending =
+                  total == 0 ? 0 : (100 - done - canceled - inProgress);
 
               /* -------------------------------- Completed ------------------------------- */
               reports.add(
@@ -294,8 +299,7 @@ class AnalysisHomeCubit extends Cubit<AnalysisHomeStates> {
         );
   }
 
-
-    /* -------------------------------------------------------------------------- */
+  /* -------------------------------------------------------------------------- */
   /*                             Open Order Details                             */
   /* -------------------------------------------------------------------------- */
   openOrderDetails(BuildContext context, String orderId) {

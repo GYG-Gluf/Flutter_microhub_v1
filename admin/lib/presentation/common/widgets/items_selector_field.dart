@@ -1,5 +1,6 @@
 import 'package:easy_localization/easy_localization.dart';
 import 'package:easybook/app/extensions.dart';
+import 'package:easybook/presentation/resources/font_manager.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 
@@ -70,8 +71,10 @@ class ItemsFieldSelector<T> extends StatelessWidget {
             enabled: false,
             validator: validator,
             controller: controller,
-            style: context.theme.inputDecorationTheme.labelStyle
-                ?.copyWith(height: 2),
+            style: context.theme.inputDecorationTheme.labelStyle?.copyWith(
+              height: 2,
+              fontFamily: FontConstants.cairo,
+            ),
             decoration: InputDecoration(
               labelText: fieldLabel,
               hintText: fieldHint ?? AppStrings.select.tr(),

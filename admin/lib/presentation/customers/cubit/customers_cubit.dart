@@ -17,8 +17,10 @@ import 'customers_states.dart';
 
 class CustomersCubit extends Cubit<CustomersStates> {
   CustomersCubit(
-      this._employeesUseCase, this._branchesUseCase, this._getCustomerUseCase)
-      : super(CustomersInitState());
+    this._employeesUseCase,
+    this._branchesUseCase,
+    this._getCustomerUseCase,
+  ) : super(CustomersInitState());
   static CustomersCubit get(context) => BlocProvider.of(context);
   final CustomersUseCase _employeesUseCase;
   final BranchesUseCase _branchesUseCase;
@@ -66,6 +68,7 @@ class CustomersCubit extends Cubit<CustomersStates> {
     final input = CustomersUseCaseInputs(
       page: _paginationObject.currentPage,
       limit: _paginationObject.limit,
+      keyword: _paginationObject.employeeName,
       branch: selectedBranch?.id,
     );
 

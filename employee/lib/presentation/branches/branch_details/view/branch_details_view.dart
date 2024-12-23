@@ -138,18 +138,18 @@ class _BranchDetailsViewBuilder extends StatelessWidget {
                               height: AppSize.s25,
                             ),
                           ),
-                          AppSize.s20.width,
-                          IconButton(
-                            onPressed: () => context.push(
-                              Routes.branchCalendar,
-                              extra: cubit.branch,
-                            ),
-                            icon: Image.asset(
-                              IconsAssets.calendar,
-                              height: AppSize.s27,
-                              color: ColorManager.primary,
-                            ),
-                          ),
+                          // AppSize.s20.width,
+                          // IconButton(
+                          //   onPressed: () => context.push(
+                          //     Routes.branchCalendar,
+                          //     extra: cubit.branch,
+                          //   ),
+                          //   icon: Image.asset(
+                          //     IconsAssets.calendar,
+                          //     height: AppSize.s27,
+                          //     color: ColorManager.primary,
+                          //   ),
+                          // ),
                         ],
                       ),
                     ),

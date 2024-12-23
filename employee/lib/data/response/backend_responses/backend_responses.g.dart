@@ -426,9 +426,14 @@ OrderResponse _$OrderResponseFromJson(Map<String, dynamic> json) =>
       json['offerId'] as String?,
       json['sharableOfferId'] as String?,
       json['couponId'] as String?,
+      json['image_order_refund_reason'] as String?,
+      json['image_order_refund'] as String?,
+      json['image_order_payment_status_Url'] as String?,
       json['isReviewed'] as bool?,
       json['status'] as String?,
       json['paymentStatus'] as String?,
+      json['assignedAt'] as String?,
+      json['startWorkingAt'] as String?,
       json['payment'] == null
           ? null
           : PaymentMethodResponse.fromJson(
@@ -446,6 +451,9 @@ OrderResponse _$OrderResponseFromJson(Map<String, dynamic> json) =>
       json['artist'] == null
           ? null
           : EmployeeResponse.fromJson(json['artist'] as Map<String, dynamic>),
+      json['confirmedBy'] == null
+          ? null
+          : EmployeeResponse.fromJson(json['confirmedBy'] as Map<String, dynamic>),
       json['createdBy'] == null
           ? null
           : UserResponse.fromJson(json['createdBy'] as Map<String, dynamic>),
@@ -811,14 +819,12 @@ ReviewResponse _$ReviewResponseFromJson(Map<String, dynamic> json) =>
 OrderActionResponse _$OrderActionResponseFromJson(Map<String, dynamic> json) =>
     OrderActionResponse(
       json['id'] as String?,
-      json['action'] as String?,
+      json['actionAr'] as String?,
+      json['actionEn'] as String?,
       json['createdAt'] as String?,
       json['createdBy'] == null
           ? null
           : UserResponse.fromJson(json['createdBy'] as Map<String, dynamic>),
-      json['order'] == null
-          ? null
-          : OrderResponse.fromJson(json['order'] as Map<String, dynamic>),
     );
 
 Map<String, dynamic> _$ReviewResponseToJson(ReviewResponse instance) =>

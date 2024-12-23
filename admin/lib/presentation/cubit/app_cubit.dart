@@ -138,6 +138,7 @@ class AppCubit extends Cubit<AppStates> {
   /* -------------------------------------------------------------------------- */
   DateTime? cachedStartDate;
   DateTime? cachedEndDate;
+  final List<Branch> cachedBranchs = [];
   final List<ReservationOrder> cachedOrders = [];
   final List<TopReservation> cachedTopReserations = [];
   final List<ReportChart> cachedAnalysisReport = [];
@@ -147,6 +148,10 @@ class AppCubit extends Cubit<AppStates> {
     cachedEndDate = to;
   }
 
+  updateCachedBranchs(List<Branch> value) {
+    cachedBranchs.clear();
+    cachedBranchs.addAll(value);
+  }
   updateCachedOrders(List<ReservationOrder> value) {
     cachedOrders.clear();
     cachedOrders.addAll(value);

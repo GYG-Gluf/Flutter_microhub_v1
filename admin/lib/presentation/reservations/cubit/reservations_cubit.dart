@@ -32,11 +32,11 @@ class ReservationsCubit extends Cubit<ReservationsStates> {
     emit(RefreshViewState());
   }
 
-  changeOrderStatus(OrderStatus? status) {
+  changeOrderStatus(List<OrderStatus>? status) {
     paginationObject = paginationObject.copyWith(orderStatus: status);
   }
 
-  changePaymentStatus(OrderPaymentStatus? status) {
+  changePaymentStatus(List<OrderPaymentStatus>? status) {
     paginationObject = paginationObject.copyWith(paymentStatus: status);
   }
 
@@ -77,10 +77,10 @@ class ReservationsCubit extends Cubit<ReservationsStates> {
     final input = OrdersUseCaseInputs(
       page: paginationObject.currentPage,
       limit: paginationObject.limit,
-      filterText: paginationObject.filterText,
+      filterText: paginationObject.employeeName,
       branchId: selectedBranch?.id,
-      orderStatus: paginationObject.orderStatus?.serverName,
-      paymentStatus: paginationObject.paymentStatus?.serverName,
+      orderStatus: paginationObject.orderStatus?.map((item) => item.serverName).join(","),
+      paymentStatus: paginationObject.paymentStatus?.map((item) => item.serverName).join(","),
       serviceId: paginationObject.serviceId,
     );
 

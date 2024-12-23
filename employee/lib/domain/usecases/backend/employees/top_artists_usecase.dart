@@ -46,7 +46,7 @@ class TopArtistsUseCaseInputs {
         limit: limit,
         sortBy: sortBy,
         order: order,
-        employeeName: employeeName,
+        filterText: employeeName,
         branchId: branch,
         role: role?.name,
         // sort: SortType.DESC.name.toLowerCase(),

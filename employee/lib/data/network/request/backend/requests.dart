@@ -137,13 +137,14 @@ class PaginationRequest {
   final String? fromDate;
   final String? toDate;
   final String? orderId;
-  final String? employeeName;
+  final String? filterText;
   final String? orderStatus;
   final String? paymentStatus;
   final String? customerId;
   final String? serviceId;
   final SortType? order;
   final String? sort;
+  final String? keyword;
   final String? role;
 
   PaginationRequest({
@@ -158,12 +159,13 @@ class PaginationRequest {
     this.toDate,
     this.orderId,
     this.customerId,
-    this.employeeName,
+    this.filterText,
     this.orderStatus,
     this.paymentStatus,
     this.serviceId,
     this.order,
     this.sort,
+    this.keyword,
     this.role,
   });
 

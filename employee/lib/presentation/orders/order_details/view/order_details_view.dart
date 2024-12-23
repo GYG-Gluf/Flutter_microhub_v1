@@ -399,9 +399,14 @@ class _OrderDetailsViewBuilder extends StatelessWidget {
                         onPressed: () => DialogsHelper.showActionConfirm(
                           context,
                           message: AppStrings.startWorking.tr(),
-                          onConfirm: () => cubit.changeOrderStatus(
-                            OrderStatus.Working,
-                            null,
+                          onConfirm: () => cubit.scanQr(
+                            context,
+                            () {
+                              cubit.changeOrderStatus(
+                                OrderStatus.Working,
+                                null,
+                              );
+                            },
                           ),
                         ),
                       ),
@@ -446,7 +451,12 @@ class _OrderDetailsViewBuilder extends StatelessWidget {
                                 false
                             ? null
                             : () {
-                                cubit.showCommentTaker(context);
+                                cubit.scanQr(
+                                  context,
+                                  () {
+                                    cubit.showCommentTaker(context);
+                                  },
+                                );
                               },
                       ),
                     ),
@@ -462,16 +472,28 @@ class _OrderDetailsViewBuilder extends StatelessWidget {
                   child: Column(
                     mainAxisAlignment: MainAxisAlignment.start,
                     children: [
-                      const HorizontalSeperator(margin: AppSize.s10),
                       /* --------------------------------- Branch --------------------------------- */
-                      if (Constants.role != UserRole.ARTIST)
+
+                      if (Constants.role != UserRole.ARTIST) ...[
+                        const HorizontalSeperator(margin: AppSize.s10),
                         _OrderDetailRow(
                           svg: SvgAssets.userPlus,
                           titel: AppStrings.createdBy.tr(),
                           value: (cubit.order.createdBy?.username).orEmpty(),
                         ),
-                      if (Constants.role != UserRole.ARTIST)
                         const HorizontalSeperator(margin: AppSize.s20),
+                        const HorizontalSeperator(margin: AppSize.s20),
+                        if ((cubit.order.confirmedBy?.enName)
+                            .orEmpty()
+                            .isNotEmpty) ...[
+                          _OrderDetailRow(
+                            svg: SvgAssets.userPlus,
+                            titel: AppStrings.confirmedBy.tr(),
+                            value: (cubit.order.confirmedBy?.enName).orEmpty(),
+                          ),
+                          const HorizontalSeperator(margin: AppSize.s20),
+                        ],
+                      ],
 
                       /* --------------------------------- Branch --------------------------------- */
                       _OrderDetailRow(
@@ -529,9 +551,11 @@ class _OrderDetailsViewBuilder extends StatelessWidget {
                     onChange: cubit.changeSliderSelection,
                     children: [
                       AppStrings.services,
+                      AppStrings.confirmedEmployee,
                       AppStrings.artist,
                       AppStrings.comment,
                       AppStrings.receipt,
+                      AppStrings.attachments,
                       if (cubit.giftCoupon != null &&
                           cubit.giftCoupon!.leftServices.isNotEmpty)
                         AppStrings.coupon,
@@ -555,6 +579,11 @@ class _OrderDetailsViewBuilder extends StatelessWidget {
                       _ServicesBuilder(
                         services: cubit.order.reservation?.services ?? [],
                       ),
+                      /* -------------------------------------------------------------------------- */
+                      /*                                Receptionist                                */
+                      /* -------------------------------------------------------------------------- */
+                      _ArtistBuilder(artist: cubit.order.confirmedBy),
+
                       /* -------------------------------------------------------------------------- */
                       /*                                   Artist                                   */
                       /* -------------------------------------------------------------------------- */
@@ -653,6 +682,77 @@ class _OrderDetailsViewBuilder extends StatelessWidget {
                             ),
                         ],
                       ),
+
+
+                      /* -------------------------------------------------------------------------- */
+                      /*                                 Attachments                                */
+                      /* -------------------------------------------------------------------------- */
+                      Column(
+                        children: [
+                          /* -------------------------------------------------------------------------- */
+                          /*                              Confirm Paymemnt                              */
+                          /* -------------------------------------------------------------------------- */
+                          if ((cubit.order.confirmPayemntReceipt)
+                              .orEmpty()
+                              .isNotEmpty) ...[
+                            /* ----------------------------- Client Receipt ----------------------------- */
+                            ListTile(
+                              onTap: () => showImageViewer(
+                                  context,
+                                  CachedNetworkImageProvider(
+                                      cubit.order.confirmPayemntReceipt!)),
+                              shape: const RoundedRectangleBorder(),
+                              contentPadding: const EdgeInsets.symmetric(
+                                  horizontal: AppPadding.p20),
+                              leading: CircleAvatar(
+                                radius: AppSize.s25,
+                                backgroundColor: ColorManager.transparent,
+                                backgroundImage: CachedNetworkImageProvider(
+                                    cubit.order.confirmPayemntReceipt!),
+                              ),
+                              /* ---------------------------------- Title --------------------------------- */
+                              title: Text(AppStrings.confirmationReceipt.tr()),
+                              /* ------------------------------- Sub- Title ------------------------------- */
+                              // subtitle: Text(
+                              //     IntlFormatter.dateFormat(cubit.order.date)),
+                            ),
+                            HorizontalSeperator(),
+                          ],
+
+                          /* -------------------------------------------------------------------------- */
+                          /*                                   Depoist                                  */
+                          /* -------------------------------------------------------------------------- */
+                          if ((cubit.order.reservation?.depositContent)
+                              .orEmpty()
+                              .isNotEmpty) ...[
+                            /* ----------------------------- Client Receipt ----------------------------- */
+                            ListTile(
+                              onTap: () => showImageViewer(
+                                  context,
+                                  CachedNetworkImageProvider(
+                                      cubit.order.reservation!.depositContent)),
+                              shape: const RoundedRectangleBorder(),
+                              contentPadding: const EdgeInsets.symmetric(
+                                  horizontal: AppPadding.p20),
+                              leading: CircleAvatar(
+                                radius: AppSize.s25,
+                                backgroundColor: ColorManager.transparent,
+                                backgroundImage: CachedNetworkImageProvider(
+                                    cubit.order.reservation!.depositContent),
+                              ),
+                              /* ---------------------------------- Title --------------------------------- */
+                              title: Text(AppStrings.depositReceipt.tr()),
+                              /* ------------------------------- Sub- Title ------------------------------- */
+                              // subtitle: Text(
+                              //     IntlFormatter.dateFormat(cubit.order.date)),
+                            ),
+                            HorizontalSeperator(),
+                          ],
+                        ],
+                      ),
+
+
+
                       /* -------------------------------------------------------------------------- */
                       /*                                   Coupon                                   */
                       /* -------------------------------------------------------------------------- */

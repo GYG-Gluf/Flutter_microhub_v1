@@ -448,12 +448,21 @@ class OrderResponse {
   final String? offerId;
   final String? sharableOfferId;
   final String? couponId;
+  @JsonKey(name: "image_order_refund_reason")
+  final String? refundReason;
+  @JsonKey(name: "image_order_refund")
+  final String? refundReceipt;
+  @JsonKey(name: "image_order_payment_status_Url")
+  final String? confirmPayemntReceipt;
   final String? paymentStatus;
+  final String? assignedAt;
+  final String? startWorkingAt;
   final PaymentMethodResponse? payment;
   final ReservationResponse? reservation;
   final CustomerResponse? customer;
   final BranchResponse? branch;
   final EmployeeResponse? artist;
+  final EmployeeResponse? confirmedBy;
   final UserResponse? createdBy;
 
   OrderResponse(
@@ -465,14 +474,20 @@ class OrderResponse {
     this.offerId,
     this.sharableOfferId,
     this.couponId,
+    this.refundReason,
+    this.refundReceipt,
+    this.confirmPayemntReceipt,
     this.isReviewed,
     this.status,
     this.paymentStatus,
+    this.assignedAt,
+    this.startWorkingAt,
     this.payment,
     this.reservation,
     this.customer,
     this.branch,
     this.artist,
+    this.confirmedBy,
     this.createdBy,
   );
   factory OrderResponse.fromJson(Map<String, dynamic> json) =>
@@ -909,7 +924,6 @@ class GiftCouponResponse {
       _$GiftCouponResponseFromJson(json);
 }
 
-
 /* -------------------------------------------------------------------------- */
 /*                            Order Action History                            */
 /* -------------------------------------------------------------------------- */
@@ -917,18 +931,18 @@ class GiftCouponResponse {
 @JsonSerializable()
 class OrderActionResponse {
   final String? id;
-  final String? action;
+  final String? actionAr;
+  final String? actionEn;
   final String? createdAt;
   final UserResponse? createdBy;
-  final OrderResponse? order;
+  // final OrderResponse? order;
 
   OrderActionResponse(
     this.id,
-    this.action,
+    this.actionAr,
+    this.actionEn,
     this.createdAt,
     this.createdBy,
-    this.order,
-
   );
 
   factory OrderActionResponse.fromJson(Map<String, dynamic> json) =>

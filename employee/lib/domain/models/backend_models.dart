@@ -299,9 +299,15 @@ class ReservationOrder {
   String? offerId;
   String? sharableOfferId;
   String? couponId;
+  String? refundReason;
+  String? refundReceipt;
+  String? confirmPayemntReceipt;
   bool isReviewed;
+  DateTime? startedWorkingAt;
+  DateTime? assignedAt;
   PaymentMethod? paymentMethod;
   Employee? artist;
+  Employee? confirmedBy;
   OrderStatus? status;
   Reservation? reservation;
   OrderPaymentStatus? paymentStatus;
@@ -318,7 +324,12 @@ class ReservationOrder {
     this.offerId,
     this.sharableOfferId,
     this.couponId,
+    this.refundReason,
+    this.refundReceipt,
+    this.confirmPayemntReceipt,
     this.isReviewed,
+    this.startedWorkingAt ,
+    this.assignedAt ,
     this.status,
     this.paymentStatus,
     this.reservation,
@@ -326,6 +337,7 @@ class ReservationOrder {
     this.customer,
     this.branch,
     this.createdBy,
+    this.confirmedBy,
     this.paymentMethod,
   );
 }
@@ -718,26 +730,26 @@ class GiftCoupon {
   );
 }
 
-
-
-
 /* -------------------------------------------------------------------------- */
 /*                            Order Action History                            */
 /* -------------------------------------------------------------------------- */
 
 class OrderAction {
   final String id;
-  final String action;
+  final String arAction;
+  final String enAction;
   final DateTime createdAt;
   final User? createdBy;
-  final ReservationOrder? order;
+  // final ReservationOrder? order;
 
   OrderAction(
     this.id,
-    this.action,
+    this.arAction,
+    this.enAction,
     this.createdAt,
     this.createdBy,
-    this.order,
-
-  );
+  ) {
+    print(arAction);
+    print(enAction);
+  }
 }

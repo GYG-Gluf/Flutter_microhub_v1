@@ -1,6 +1,7 @@
 import 'package:conditional_builder_null_safety/conditional_builder_null_safety.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:easybook/app/extensions.dart';
+import 'package:easybook/presentation/orders/order_action_history/view/order_action_history_view.dart';
 import 'package:easybook/presentation/resources/constants_manager.dart';
 import 'package:easybook/presentation/resources/date_fromatter.dart';
 import 'package:flutter/cupertino.dart';
@@ -11,6 +12,7 @@ import 'package:go_router/go_router.dart';
 import 'package:ionicons/ionicons.dart';
 
 import '../../../../domain/models/backend_models.dart';
+import '../../../common/widgets/country_picker.dart';
 import '../../../common/widgets/items_selector_field.dart';
 import '../../../common/widgets/shimmers.dart';
 import '../../../resources/color_manager.dart';
@@ -90,13 +92,15 @@ class SelectClientPage extends StatelessWidget {
                   onChanged: cubit.onClientPhoneChanged,
                   inputFormatters: [
                     FilteringTextInputFormatter.digitsOnly,
-                    LengthLimitingTextInputFormatter(9),
+                    LengthLimitingTextInputFormatter(cubit.validPhoneLen),
                   ],
                   textInputAction: TextInputAction.next,
                   validator: cubit.fieldsValidator,
+                  // autofocus: true,
                   decoration: InputDecoration(
+                    floatingLabelBehavior: FloatingLabelBehavior.always,
                     labelText: AppStrings.phoneNumber.tr(),
-                    hintText: AppStrings.phoneNumber.tr(),
+                    hintText: cubit.phoneFieldHint,
                     suffixIcon: IconButton(
                       onPressed: () => cubit.getCustomer(),
                       icon: const Icon(
@@ -104,16 +108,21 @@ class SelectClientPage extends StatelessWidget {
                         color: ColorManager.primary,
                       ),
                     ),
-                    prefix: Row(
-                      mainAxisSize: MainAxisSize.min,
-                      children: [
-                        const Icon(
-                          CupertinoIcons.phone,
-                          color: ColorManager.grey2,
-                        ),
-                        Text("${cubit.reservationObject.countryCode} "),
-                      ],
+                    prefixIcon: AppCountryPicker(
+                      countryCode: cubit.countryCode,
+                      phoneCode: cubit.phoneCode,
+                      onChange: cubit.changeCountry,
                     ),
+                    // prefix: Row(
+                    //   mainAxisSize: MainAxisSize.min,
+                    //   children: [
+                    //     const Icon(
+                    //       CupertinoIcons.phone,
+                    //       color: ColorManager.grey2,
+                    //     ),
+                    //     Text("${cubit.reservationObject.countryCode} "),
+                    //   ],
+                    // ),
                   ),
                 ),
                 AppSize.s20.height,
@@ -136,9 +145,10 @@ class SelectClientPage extends StatelessWidget {
                       IntlFormatter.dateFormat(cubit.cuestomer!.dateOfBirth),
                       style: context.textTheme.labelMedium,
                     ),
-                    fallback: (context) => const Text("-- : -- : --"),
+                    fallback: (context) => Text("-- : -- : --"),
                   ),
-                  AppSize.s20.height,
+                  if (cubit.cuestomer!.dateOfBirth.year != 1)
+                    AppSize.s20.height,
                   for (var rotoosh in cubit.cuestomer!.lastRootoshes)
                     ServiceRootoshBuilder(
                       rootosh: rotoosh,
@@ -159,7 +169,8 @@ class SelectClientPage extends StatelessWidget {
                     textInputAction: TextInputAction.next,
                     decoration: InputDecoration(
                       floatingLabelBehavior: FloatingLabelBehavior.always,
-                      labelText: AppStrings.clientFullName.tr(),
+                      // labelText: AppStrings.clientFullName.tr(),
+                      // label: Text(AppStrings.clientFullName.tr()),
                       hintText: AppStrings.clientFullName.tr(),
                     ),
                   ),

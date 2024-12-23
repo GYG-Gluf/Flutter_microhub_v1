@@ -80,6 +80,23 @@ class _ReservationsViewBuilder extends StatelessWidget {
                       const EdgeInsets.symmetric(horizontal: AppPadding.p15),
                   sliver: SliverAppBar(
                     title: Text(AppStrings.reservations.tr()),
+                    actions: [
+                      /* -------------------------------------------------------------------------- */
+                      /*                             Add New Reservation                            */
+                      /* -------------------------------------------------------------------------- */
+                      TextButton.icon(
+                        onPressed: () => context.push(
+                          Routes.addReservation,
+                          extra: [
+                            null,
+                            (_) {},
+                            cubit.currentDate,
+                          ],
+                        ),
+                        label: Text(AppStrings.addReservation.tr()),
+                        icon: const Icon(CupertinoIcons.plus),
+                      ),
+                    ],
                   ),
                 ),
                 SliverToBoxAdapter(child: AppSize.s10.height),

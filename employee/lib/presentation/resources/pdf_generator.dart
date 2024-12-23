@@ -7,6 +7,7 @@ import 'package:open_file/open_file.dart';
 import 'package:path_provider/path_provider.dart';
 import 'package:pdf/pdf.dart';
 import 'package:pdf/widgets.dart';
+import 'package:qr_flutter/qr_flutter.dart';
 import 'package:share_plus/share_plus.dart';
 import 'assets_manager.dart';
 import 'color_manager.dart';
@@ -26,6 +27,20 @@ class AppPdfGenerator {
 
   static const PdfPageFormat _pageFormat =
       PdfPageFormat(120 * mm, double.infinity, marginAll: 0.2 * mm);
+  static late final Font _ttfBoldAr;
+  static late final TextStyle _arTextStyle;
+
+  static _initArabicFont() async {
+    _ttfBoldAr = Font.ttf(
+        (await rootBundle.load("assets/fonts/Cairo/Cairo-SemiBold.ttf")));
+
+    _arTextStyle = TextStyle(
+      fontSize: 9.5,
+      font: _ttfBoldAr,
+      height: 1,
+      color: PdfColor.fromInt(0xFF000000),
+    );
+  }
 
   static init() async {
     final ByteData byteList = (await rootBundle.load(ImageAssets.success));
@@ -35,6 +50,7 @@ class AppPdfGenerator {
     logoBytes = (byteList.buffer.asUint8List());
     alarmBytes = (alarmBytesList.buffer.asUint8List());
     sparkleBytes = (sparkleBytesList.buffer.asUint8List());
+    _initArabicFont();
   }
 
   static shareReceipt(OrderReceipt receipt) async {
@@ -131,6 +147,7 @@ class AppPdfGenerator {
                   ),
                   SizedBox(height: AppSize.s30),
                   /* ------------------------------- Recipe Type ------------------------------ */
+
                   Text(
                     "ACCOUNTANT RECIPE",
                     textAlign: TextAlign.center,
@@ -144,9 +161,8 @@ class AppPdfGenerator {
                   Text(
                     receipt.message,
                     textAlign: TextAlign.center,
-                    style: const TextStyle(
-                      fontSize: 13,
-                    ),
+                    textDirection: TextDirection.rtl,
+                    style: _arTextStyle,
                   ),
                   SizedBox(height: AppSize.s30),
                   if (receipt.showPrices) ...[
@@ -245,6 +261,17 @@ class AppPdfGenerator {
                       ],
                     ),
 
+                  SizedBox(height: AppSize.s5),
+                  if (receipt.order != null)
+                    BarcodeWidget(
+                      data: receipt.order!.id,
+                      height: AppSize.s80,
+                      width: AppSize.s80,
+                      // color: const PdfColor.fromInt(0xffd79961),
+                      barcode: Barcode.qrCode(
+                        errorCorrectLevel: BarcodeQRCorrectionLevel.low,
+                      ),
+                    ),
                   SizedBox(height: AppSize.s5),
                   /* -------------------------------------------------------------------------- */
                   /*                              Reservation date                              */

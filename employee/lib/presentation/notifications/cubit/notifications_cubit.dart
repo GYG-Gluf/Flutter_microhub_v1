@@ -25,9 +25,6 @@ class NotificationsCubit extends Cubit<NotificationsStates> {
   StreamSubscription? onNotificationListener;
   StreamSubscription? onNotificationOpenAppListener;
   initNotifications() async {
-    final isGranted = await Permission.notification.isGranted;
-
-    if (!isGranted) return;
 
     FirebaseMessaging.instance.requestPermission().then(
       (_) async {

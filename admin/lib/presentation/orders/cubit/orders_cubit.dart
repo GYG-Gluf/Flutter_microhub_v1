@@ -49,9 +49,21 @@ class OrdersCubit extends Cubit<OrdersStates> {
 
   late DateTime fromDate = startDate ?? DateTime.now();
   late DateTime toDate = endDate ?? DateTime.now();
+
+  DateTime? get newReservationDate {
+    var diff = toDate.difference(fromDate);
+    if (diff.isNegative) {
+      diff *= -1;
+    }
+    if (diff.inDays < 1) return fromDate;
+    return null;
+  }
+
   DateTime currentDate = DateTime.now();
   updateDate(DateTime value) {
     currentDate = value;
+    updateStartDate(value);
+    updateEndDate(value);
     onRefresh();
   }
 
@@ -82,11 +94,11 @@ class OrdersCubit extends Cubit<OrdersStates> {
     getOrders();
   }
 
-  changeOrderStatus(OrderStatus? status) {
+  changeOrderStatus(List<OrderStatus>? status) {
     paginationObject = paginationObject.copyWith(orderStatus: status);
   }
 
-  changePaymentStatus(OrderPaymentStatus? status) {
+  changePaymentStatus(List<OrderPaymentStatus>? status) {
     paginationObject = paginationObject.copyWith(paymentStatus: status);
   }
 
@@ -117,7 +129,7 @@ class OrdersCubit extends Cubit<OrdersStates> {
       limit: paginationObject.limit,
       branchId: branch,
       fromDate: fromDate,
-      filterText: paginationObject.filterText,
+      filterText: paginationObject.employeeName,
       toDate: toDate.copyWith(day: toDate.day + 1),
     );
 
@@ -151,8 +163,9 @@ class OrdersCubit extends Cubit<OrdersStates> {
     final input = OrdersUseCaseInputs(
       page: paginationObject.currentPage,
       limit: paginationObject.limit,
-      orderStatus: paginationObject.orderStatus?.serverName,
-      paymentStatus: paginationObject.paymentStatus?.serverName,
+      orderStatus: paginationObject.orderStatus
+          ?.map((item) => item.serverName)
+          .join(","),
       fromDate: fromDate,
       toDate: toDate.add(const Duration(days: 1)).copyWith(hour: 0, minute: 0),
     );
@@ -161,8 +174,9 @@ class OrdersCubit extends Cubit<OrdersStates> {
       page: paginationObject.currentPage,
       limit: paginationObject.limit,
       date: currentDate,
-      orderStatus: paginationObject.orderStatus?.serverName,
-      paymentStatus: paginationObject.paymentStatus?.serverName,
+      paymentStatus: paginationObject.paymentStatus
+          ?.map((item) => item.serverName)
+          .join(","),
     );
 
     (await (accessAllOrders

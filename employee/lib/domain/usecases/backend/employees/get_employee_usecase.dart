@@ -23,7 +23,7 @@ class EmployeesUseCaseInputs {
   final int limit;
   final String sortBy;
   final String? branch;
-  final String? employeeName;
+  final String? filterText;
   final SortType order;
   final UserRole? role;
 
@@ -32,7 +32,7 @@ class EmployeesUseCaseInputs {
     required this.limit,
     required this.sortBy,
     required this.branch,
-    required this.employeeName,
+    required this.filterText,
     required this.order,
     this.role,
   });
@@ -42,7 +42,7 @@ class EmployeesUseCaseInputs {
         limit: limit,
         sortBy: sortBy,
         order: order,
-        employeeName: employeeName,
+        filterText: filterText,
         branchId: branch,
         role: role?.name,
       );

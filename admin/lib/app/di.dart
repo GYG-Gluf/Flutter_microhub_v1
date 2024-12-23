@@ -5,7 +5,8 @@ import 'package:dio/dio.dart';
 import 'package:file_picker/file_picker.dart';
 import 'package:flutter/services.dart';
 import 'package:get_it/get_it.dart';
-import 'package:internet_connection_checker/internet_connection_checker.dart';
+
+import 'package:internet_connection_checker_plus/internet_connection_checker_plus.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../data/data_source/backend_data_source.dart';
@@ -58,6 +59,7 @@ import '../domain/usecases/backend/offers/offers_usecase.dart';
 import '../domain/usecases/backend/offers/update_offer_active_usecase.dart';
 import '../domain/usecases/backend/offers/update_offer_usecase.dart';
 import '../domain/usecases/backend/orders/cancel_coupon_usecase.dart';
+import '../domain/usecases/backend/orders/change_order_branch_usecase.dart';
 import '../domain/usecases/backend/orders/change_order_datetime_usecase.dart';
 import '../domain/usecases/backend/orders/first_time_order_usecase.dart';
 import '../domain/usecases/backend/orders/order_action_history.dart';
@@ -141,7 +143,7 @@ Future<void> initRemoteSourceModule() async {
   }
 
   instance.registerLazySingleton<NetworkInfo>(
-      () => NetworkInfoImp(InternetConnectionChecker()));
+      () => NetworkInfoImp(InternetConnection()));
 
   /* ------------------------------- Dio Factory ------------------------------ */
   instance.registerLazySingleton<DioFactory>(() => DioFactory(instance()));
@@ -387,6 +389,11 @@ initReservationsModule() {
   if (!instance.isRegistered<ChangeOrderDateTime>()) {
     instance.registerLazySingleton<ChangeOrderDateTime>(
       () => ChangeOrderDateTime(instance()),
+    );
+  }
+  if (!instance.isRegistered<ChangeOrderBranchUseCase>()) {
+    instance.registerLazySingleton<ChangeOrderBranchUseCase>(
+      () => ChangeOrderBranchUseCase(instance()),
     );
   }
   if (!instance.isRegistered<ChangeRootoshOrderTimeUseCase>()) {

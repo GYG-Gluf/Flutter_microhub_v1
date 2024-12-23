@@ -68,6 +68,20 @@ class _OrdersViewBuilder extends StatelessWidget {
           /* -------------------------------------------------------------------------- */
           appBar: AppBar(
             title: Text(AppStrings.orders.tr()),
+            actions: [
+              TextButton.icon(
+                onPressed: () => context.push(
+                  Routes.addReservation,
+                  extra: [
+                    null,
+                    (_) {},
+                    cubit.newReservationDate,
+                  ],
+                ),
+                label: Text(AppStrings.addReservation.tr()),
+                icon: const Icon(CupertinoIcons.plus),
+              ),
+            ],
           ),
           /* -------------------------------------------------------------------------- */
           /*                                    Body                                    */

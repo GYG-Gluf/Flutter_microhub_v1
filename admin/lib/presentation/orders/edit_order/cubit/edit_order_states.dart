@@ -31,10 +31,16 @@ class ChangePaymentMethodSuccessState extends EditOrderStates {}
 class ChangeDateState extends EditOrderStates {}
 
 class ChangeTimeState extends EditOrderStates {}
+class ChnageBranchState extends EditOrderStates {}
 
 
 class GetNearestSlotLoadingState  extends EditOrderStates {}
 class GetNearestSlotErrorState  extends EditOrderStates {}
 class GetNearestSlotSuccessState  extends EditOrderStates {}
+
+
+class GetBranchesLoadingState  extends EditOrderStates {}
+class GetBranchesErrorState  extends EditOrderStates {}
+class GetBranchesSuccessState  extends EditOrderStates {}
 class SelectDateState  extends EditOrderStates {}
 class SelectTimeState  extends EditOrderStates {}

@@ -216,6 +216,7 @@
     "refund": "Refund",
     "amount": "Amount",
     "reason": "Reason",
+    "noAvailableSlots": "No Time Slots Available on This Day",
     "daily": "Daily",
     "weekly": "Weekly",
     "monthly": "Monthly",
@@ -234,7 +235,13 @@
     
     "oldestRatting": "Oldest Rating",
     "newestRatting": "Newest Rating",
-    
+
+    "confirmedBy": "Confirmed By",    
+
+    "confirmedEmployee" :"Confirmation Employee",
+    "depositReceipt" :"Deposit Receipt",
+    "confirmationReceipt" :"Confirmation Receipt",
+
     "logout": "Log Out"
 }
 

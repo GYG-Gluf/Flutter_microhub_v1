@@ -17,7 +17,9 @@ class AppStrings {
   static const String share = "share";
   static const String reviewed = "reviewed";
   static const String createdBy = "createdBy";
+  static const String confirmedBy = "confirmedBy";
   static const String choose = "choose";
+  static const String action = "action";
   static const String confirm = "confirm";
   static const String settings = "settings";
   static const String shareApp = "share_app";
@@ -29,6 +31,7 @@ class AppStrings {
   static const String noOffers = "noOffers";
   static const String abscent = "abscent";
   static const String refunded = "refunded";
+  static const String waitingTime = "waitingTime";
   static const String takenServices = "takenServices";
   /* ------------------------------------ - ----------------------------------- */
   static const String invalid = "invalid";
@@ -229,8 +232,8 @@ class AppStrings {
   static const String employee = "employee";
   static const String addedSuccessfully = "added_successfully";
   static const String updatedSuccessfully = "updated_successfully";
-  
-static const String gettingOrderHistorySuc = "actions";
+
+  static const String gettingOrderHistorySuc = "actions";
   /* -------------------------------------------------------------------------- */
   /*                                  Settings                                  */
   /* -------------------------------------------------------------------------- */
@@ -256,6 +259,8 @@ static const String gettingOrderHistorySuc = "actions";
   static const String customerNotFound = "customer_not_found";
   static const String orders = "orders";
   static const String assignToArtist = "assign_to_artist";
+  static const String depositReceipt = "depositReceipt";
+  static const String confirmationReceipt = "confirmationReceipt";
   /* -------------------------------------------------------------------------- */
   /*                                   Comment                                  */
   /* -------------------------------------------------------------------------- */
@@ -285,6 +290,7 @@ static const String gettingOrderHistorySuc = "actions";
   static const String paymentStatus = "payment_status";
   static const String paymentMethod = "payment_method";
   static const String dateTime = "date_time";
+  static const String noAvailableSlots = "noAvailableSlots";
   static const String addReview = "add_review";
 
   /* -------------------------------------------------------------------------- */
@@ -319,6 +325,8 @@ static const String gettingOrderHistorySuc = "actions";
   static const String attachments = "attachments";
   static const String amountStatus = "amountStatus";
   static const String artist = "artist";
+  static const String receptionist = "receptionist";
+  static const String confirmedEmployee = "confirmedEmployee";
   static const String usage = "usage";
   static const String totalRevenue = "totalRevenue";
   static const String totalDeposits = "totalDeposits";

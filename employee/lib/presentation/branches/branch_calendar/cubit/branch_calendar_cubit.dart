@@ -120,26 +120,30 @@ class BranchCalendarCubit extends Cubit<BranchCalendarStates> {
           oldDate = currentDate;
 
           for (var item in events.items) {
-            calendarEventsController.add(
-              CalendarEventData(
-                title:
-                    "${(item.customer?.fullName).orEmpty()} ${(item.order?.status?.localName).orEmpty()} ${item.from.toLocal().localTimeFormat}",
-                event: item.order?.id,
-                date: item.from,
-                titleStyle: context.textTheme.headlineSmall
-                    ?.copyWith(color: ColorManager.white),
-                color: item.order?.status == null
-                    ? ColorManager.blue
-                    : getStatusColor(item.order!.status!),
-                startTime: item.from.toLocal(),
-                endTime: (item.to.compareTo(item.from) == 0
-                        ? item.to.copyWith(minute: item.to.minute + 15)
-                        : item.to)
-                    .toLocal(),
-              ),
-            );
+            addCalendarEvent(context, item);         
           }
         },
+      ),
+    );
+  }
+
+  addCalendarEvent(BuildContext context, ActiveTimeSlot event) {
+    calendarEventsController.add(
+      CalendarEventData(
+        title:
+            "${(event.customer?.fullName).orEmpty()} ${(event.order?.status?.localName).orEmpty()} ${event.from.toLocal().localTimeFormat}",
+        event: event.order?.id,
+        date: event.from,
+        titleStyle: context.textTheme.headlineSmall
+            ?.copyWith(color: ColorManager.white),
+        color: event.order?.status == null
+            ? ColorManager.blue
+            : getStatusColor(event.order!.status!),
+        startTime: event.from.toLocal(),
+        endTime: (event.to.compareTo(event.from) == 0
+                ? event.to.copyWith(minute: event.to.minute + 15)
+                : event.to)
+            .toLocal(),
       ),
     );
   }

@@ -138,8 +138,14 @@ class AuthCubit extends Cubit<AuthStates> {
             (_) {
               initAppModule().then(
                 (_) {
+                  if(userRole == UserRole.COORDINATOR){
+
+                  RouteGenerator.initRoute = Routes.branchCalendar;
+                  }else{
+
                   RouteGenerator.initRoute = Routes.adminMain;
-                  context.replace(Routes.adminMain);
+                  }
+                  context.replace(RouteGenerator.initRoute!);
                 },
               );
             },

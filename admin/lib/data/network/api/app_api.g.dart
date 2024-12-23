@@ -2808,6 +2808,38 @@ class _AppServiceClient implements AppServiceClient {
   }
 
   @override
+  Future<void> changeReservationBranch(
+    String reservationId,
+    String branch,
+    String startTime,
+  ) async {
+    final _extra = <String, dynamic>{};
+    final queryParameters = <String, dynamic>{};
+    final _headers = <String, dynamic>{};
+    final _data = {
+      'branch': branch,
+      "startTime": startTime,
+    };
+    final _options = _setStreamType<void>(Options(
+      method: 'PATCH',
+      headers: _headers,
+      extra: _extra,
+    )
+        .compose(
+          _dio.options,
+          'reservation/update-branch/${reservationId}',
+          queryParameters: queryParameters,
+          data: _data,
+        )
+        .copyWith(
+            baseUrl: _combineBaseUrls(
+          _dio.options.baseUrl,
+          baseUrl,
+        )));
+    await _dio.fetch<void>(_options);
+  }
+
+  @override
   Future<void> changeRootoshReservationTime(
     String reservationId,
     String dateTime,
@@ -3514,7 +3546,6 @@ class _AppServiceClient implements AppServiceClient {
 
   @override
   Future<PaginationResponse> getOrderActionHstory(String id) async {
-
     final _extra = <String, dynamic>{};
     final queryParameters = <String, dynamic>{};
     final _headers = <String, dynamic>{};
@@ -3539,7 +3570,6 @@ class _AppServiceClient implements AppServiceClient {
     late PaginationResponse _value;
     try {
       _value = PaginationResponse.fromJson(_result.data!);
-
     } on Object catch (e, s) {
       errorLogger?.logError(e, s, _options);
       rethrow;

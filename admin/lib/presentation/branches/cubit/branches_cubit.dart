@@ -2,6 +2,7 @@ import 'package:easy_localization/easy_localization.dart';
 import 'package:easybook/app/constants.dart';
 import 'package:easybook/app/di.dart';
 import 'package:easybook/presentation/common/freezed/freezed.dart';
+import 'package:easybook/presentation/cubit/app_cubit.dart';
 import 'package:easybook/presentation/resources/color_manager.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -18,8 +19,12 @@ import '../../resources/strings_manager.dart';
 import 'branches_states.dart';
 
 class BranchesCubit extends Cubit<BranchesStates> {
-  BranchesCubit(this._branchesUSeCase, this._branchesReportUseCase)
-      : super(HomeInitState());
+  BranchesCubit(
+    this._appCubit,
+    this._branchesUSeCase,
+    this._branchesReportUseCase,
+  ) : super(HomeInitState());
+  final AppCubit _appCubit;
   static BranchesCubit get(context) => BlocProvider.of(context);
 
   /* -------------------------------------------------------------------------- */
@@ -59,8 +64,8 @@ class BranchesCubit extends Cubit<BranchesStates> {
   bool loadingBranches = false;
   getBranches() async {
     if (_paginationObject.reachedMaxPages) return;
-    loadingBranches = true;
     branches.clear();
+    loadingBranches = true;
     emit(GetBranchesLoadingState());
 
     final input = BranchesUseCaseInputs(
@@ -82,7 +87,7 @@ class BranchesCubit extends Cubit<BranchesStates> {
         // _paginationObject = _paginationObject.copyWith(
         //   currentPage: result.currentPage,
         // );
-
+        _appCubit.updateCachedBranchs(result.items);
         branches.addAll(result.items);
         loadingBranches = false;
         emit(GetBranchesSuccessState());
@@ -115,8 +120,8 @@ class BranchesCubit extends Cubit<BranchesStates> {
   double totalDeposit = 0;
   double totalRemaining = 0;
   bool get seeReports => (Constants.role == UserRole.SUPERADMIN ||
-  Constants.role == UserRole.ACCOUNTANT ||
-        Constants.role == UserRole.ADMIN);
+      Constants.role == UserRole.ACCOUNTANT ||
+      Constants.role == UserRole.ADMIN);
   List<BranchReport> branchesReport = [];
   getReport() {
     if (!seeReports) return;
@@ -157,7 +162,7 @@ class BranchesCubit extends Cubit<BranchesStates> {
   bool get canAddBranch => (Constants.role == UserRole.ADMIN ||
       Constants.role == UserRole.SUPERADMIN);
 
-    /* -------------------------------------------------------------------------- */
+  /* -------------------------------------------------------------------------- */
   /*                               Serahc Customer                              */
   /* -------------------------------------------------------------------------- */
   final searchController = TextEditingController();
@@ -184,5 +189,4 @@ class BranchesCubit extends Cubit<BranchesStates> {
       getCustomer(context);
     }
   }
-
 }

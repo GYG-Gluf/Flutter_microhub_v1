@@ -41,7 +41,11 @@ class BranchesView extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return BlocProvider(
-      create: (context) => BranchesCubit(instance(), instance())
+      create: (context) => BranchesCubit(
+        AppCubit.get(context),
+        instance(),
+        instance(),
+      )
         ..getBranches()
         ..getReport(),
       child: const _HomeViewBuilder(),

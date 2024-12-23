@@ -91,9 +91,9 @@ class _TicketViewBuilder extends StatelessWidget {
                             ),
                             AppSize.s10.height,
                             Text(
-                              cubit.receipt.id,
+                              (cubit.receipt.order?.invoiceNumber).orEmpty(),
                               textAlign: TextAlign.center,
-                              style: context.textTheme.titleLarge
+                              style: context.textTheme.headlineSmall
                                   ?.copyWith(color: ColorManager.primary),
                             ),
                             AppSize.s30.height,

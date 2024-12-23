@@ -28,7 +28,7 @@ ThemeData get lightTheme => ThemeData(
         outline: Color(0xFFE2E1E1),
       ),
 
-      popupMenuTheme: const PopupMenuThemeData(
+      popupMenuTheme: PopupMenuThemeData(
         position: PopupMenuPosition.under,
         color: ColorManager.black,
       ),
@@ -62,6 +62,7 @@ ThemeData get lightTheme => ThemeData(
         surfaceTintColor: ColorManager.transparent,
         systemOverlayStyle: SystemUiOverlayStyle.dark.copyWith(
           statusBarColor: Colors.transparent,
+          systemNavigationBarColor: Colors.transparent,
         ),
         titleTextStyle: getMediumStyle(
           color: ColorManager.black,

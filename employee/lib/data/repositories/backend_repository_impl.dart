@@ -1204,6 +1204,26 @@ class BackendRepositoryImpl extends BackendRepository {
       return Left(DataSource.NO_INTERNET_CONNCETION.getFailure());
     }
   }
+  /* ------------------------------------ - ----------------------------------- */
+  @override
+  Future<Either<Failure, void>> changeReservationBranch(
+    String reservationId,
+    String branch,
+        String startTime,
+  ) async {
+    if (await _networkInfo.isConnected) {
+      try {
+        await _remoteDataSource.changeReservationBranch(reservationId, branch, startTime);
+        /* ------------------------------ Return Result ----------------------------- */
+        return const Right(null);
+      } catch (e) {
+        debugPrint(e.toString());
+        return Left(ErrorHandler.handle(e).failure);
+      }
+    } else {
+      return Left(DataSource.NO_INTERNET_CONNCETION.getFailure());
+    }
+  }
 
   /* ------------------------------------ - ----------------------------------- */
   @override

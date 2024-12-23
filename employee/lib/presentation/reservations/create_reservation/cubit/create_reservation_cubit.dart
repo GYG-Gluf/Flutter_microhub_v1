@@ -14,6 +14,7 @@ import 'package:easybook/presentation/resources/routes_manager.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_multi_formatter/flutter_multi_formatter.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../../app/app_enums.dart';
@@ -43,6 +44,7 @@ class CreateReservationCubit extends Cubit<CreateReservationStates> {
     this._availableTimeSlotsUseCase,
     this._paymentMethodsUseCase, {
     required this.initialBranch,
+    required this.initialDate,
     required this.onCreateReservation,
   }) : super(CreateReservationInitState());
   static CreateReservationCubit get(context) => BlocProvider.of(context);
@@ -58,6 +60,7 @@ class CreateReservationCubit extends Cubit<CreateReservationStates> {
   final CreateReservationReceiptUseCase _receiptUseCase;
   final depositController = TextEditingController();
   Branch? initialBranch;
+  DateTime? initialDate;
 
   late ReservationObject reservationObject = ReservationObject(
     "+966",
@@ -119,7 +122,7 @@ class CreateReservationCubit extends Cubit<CreateReservationStates> {
 
   goToCalendar() {
     selecTime(null);
-    selectDate(DateTime.now());
+    selectDate(initialDate ?? DateTime.now());
     getNearestTimeSlot();
     getAvailableTimeSlot();
     goNext();
@@ -130,6 +133,45 @@ class CreateReservationCubit extends Cubit<CreateReservationStates> {
   /* -------------------------------------------------------------------------- */
   Customer? cuestomer;
   bool searchedClient = false;
+  final List<String> _availableLocals = ["sa, eg"];
+  String countryCode = "sa";
+  String phoneCode = "+966";
+  init() {
+    /* --------------------------- Get Device Country --------------------------- */
+    String? countryCode =
+        WidgetsBinding.instance.platformDispatcher.locale.countryCode;
+    bool exist = _availableLocals.contains(countryCode);
+    if (!exist) {
+      countryCode = "sa";
+    }
+    /* ------------------------- Get Country Phone Code ------------------------- */
+    phoneCode =
+        PhoneCodes.getPhoneCountryDataByCountryCode(countryCode.orEmpty())
+                ?.phoneCode ??
+            "+966";
+  }
+
+  changeCountry(String countryC, String phoneC) {
+    countryCode = countryC;
+    phoneCode = phoneC;
+    emit(OnChangePhoneState());
+  }
+
+  /* -------------------------------------------------------------------------- */
+  /*                             Phone Verification                             */
+  /* -------------------------------------------------------------------------- */
+  final phoneFormKey = GlobalKey<FormState>();
+  String get phoneFieldHint =>
+      (PhoneCodes.getPhoneCountryDataByCountryCode(countryCode)
+              ?.phoneMaskWithoutCountryCode)
+          .orEmpty();
+
+  int get validPhoneLen => phoneFieldHint.replaceAll(" ", "").length;
+
+  String formatePhoneNumber(String phone) => '+$phoneCode$phone';
+  /* -------------------------------------------------------------------------- */
+  /*                                      -                                     */
+  /* -------------------------------------------------------------------------- */
 
   getCustomer() async {
     FocusManager.instance.primaryFocus?.unfocus();
@@ -152,6 +194,8 @@ class CreateReservationCubit extends Cubit<CreateReservationStates> {
               searchedClient = true;
               cuestomer = resut;
               reservationObject.clientNameController.text = resut.fullName;
+              reservationObject.notesController.text = getDefaultMessage();
+
               setBirthDate(resut.dateOfBirth);
               PopupsManager.dismiss();
             },
@@ -160,7 +204,7 @@ class CreateReservationCubit extends Cubit<CreateReservationStates> {
   }
 
   onClientPhoneChanged(String value) {
-    if (value.length == 9) {
+    if (value.length == validPhoneLen) {
       getCustomer();
     }
   }
@@ -170,7 +214,7 @@ class CreateReservationCubit extends Cubit<CreateReservationStates> {
 
     PopupsManager.showLoadingDialog();
     final input = CreateCustomerUseCaseInputs(
-      countryCode: "966",
+      countryCode: countryCode.replaceAll("+", ""),
       phoneNumber: reservationObject.phoneController.text.trim(),
       fullName: reservationObject.clientNameController.text.trim(),
       dateOfBirth: reservationObject.clientBirthdate ?? DateTime(1, 1, 1),
@@ -433,6 +477,14 @@ class CreateReservationCubit extends Cubit<CreateReservationStates> {
         );
   }
 
+  getDefaultMessage() {
+    return """
+مرحبًا ${(cuestomer?.fullName).orEmpty()}،
+🌸 تم تأكيد موعدك بنجاح
+💕 نتطلع لخدمتِك ومنحِك تجربة ممیزة!
+""";
+  }
+
   /* -------------------------------------------------------------------------- */
   /*                                   Rootsh                                   */
   /* -------------------------------------------------------------------------- */
@@ -687,7 +739,12 @@ class CreateReservationCubit extends Cubit<CreateReservationStates> {
               );
 
               result.orderDate = orderDate;
-              context.replace(Routes.employeeMain);
+              if (Constants.role == UserRole.COORDINATOR) {
+                Navigator.of(context).popUntil(
+                    (route) => route.settings.name == Routes.branchCalendar);
+              } else {
+                context.replace(Routes.employeeMain);
+              }
               context.push(Routes.ticket, extra: result);
             },
           ),
