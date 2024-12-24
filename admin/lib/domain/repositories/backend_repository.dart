@@ -139,6 +139,8 @@ abstract class BackendRepository {
       String id, RootoshRequest request);
   Future<Either<Failure, void>> deleteRootosh(String id);
 
+  Future<Either<Failure, SearchFilter>> searchFilter(
+      PaginationRequest request);
   /* ------------------------------------ - ----------------------------------- */
   /* ------------------------------ Reservations ------------------------------ */
   /* ------------------------------------ - ----------------------------------- */

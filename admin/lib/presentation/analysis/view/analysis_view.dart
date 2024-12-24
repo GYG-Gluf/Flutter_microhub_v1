@@ -3,6 +3,7 @@ import 'package:easybook/app/app_enums.dart';
 import 'package:easybook/app/di.dart';
 import 'package:easybook/app/extensions.dart';
 import 'package:easybook/domain/models/backend_models.dart';
+import 'package:easybook/presentation/common/widgets/search_field.dart';
 import 'package:easybook/presentation/resources/assets_manager.dart';
 import 'package:easybook/presentation/resources/constants_manager.dart';
 import 'package:easybook/presentation/resources/font_manager.dart';
@@ -98,6 +99,19 @@ class _AnalysisHomeViewBuilder extends StatelessWidget {
                     ),
                   ),
                 ),
+                SliverToBoxAdapter(child: AppSize.s20.height),
+                SliverPadding(
+                    padding:
+                        const EdgeInsets.symmetric(horizontal: AppPadding.p15),
+                    sliver: SliverToBoxAdapter(
+                      child: GestureDetector(
+                        onTap: () => context.push(Routes.search),
+                        child: SearchTextField(
+                          enabled: false,
+                          onChanged: (_) {},
+                        ),
+                      ),
+                    )),
                 SliverToBoxAdapter(child: AppSize.s20.height),
                 /* -------------------------------------------------------------------------- */
                 /*                                 Date Filter                                */

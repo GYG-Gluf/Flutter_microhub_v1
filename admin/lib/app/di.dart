@@ -37,6 +37,7 @@ import '../domain/usecases/backend/coupons/create_gift_coupon_usecase.dart';
 import '../domain/usecases/backend/coupons/update_coupon_usecase.dart';
 import '../domain/usecases/backend/customers/customer_comments_usecase.dart';
 import '../domain/usecases/backend/customers/customers_usecase.dart';
+import '../domain/usecases/backend/customers/searh_filter_usecase.dart';
 import '../domain/usecases/backend/employee_position/create_employee_position_usecase.dart';
 import '../domain/usecases/backend/employee_position/delete_employee_position_usecase.dart';
 import '../domain/usecases/backend/employee_position/edit_employee_position_usecase.dart';
@@ -472,6 +473,10 @@ initReservationsModule() {
 /*                                  Branches                                  */
 /* -------------------------------------------------------------------------- */
 initBranchesModule() {
+  if (!instance.isRegistered<SearchFilterUseCase>()) {
+    instance.registerLazySingleton<SearchFilterUseCase>(
+        () => SearchFilterUseCase(instance()));
+  }
   if (!instance.isRegistered<BranchesUseCase>()) {
     instance.registerLazySingleton<BranchesUseCase>(
         () => BranchesUseCase(instance()));

@@ -126,6 +126,7 @@ abstract class RemoteDataSource {
   /*                                  Customers                                 */
   /* -------------------------------------------------------------------------- */
   Future<PaginationResponse> getAllCustomers(PaginationRequest reuest);
+  Future<SearchFilterResponse> searchFilter(PaginationRequest reuest);
   Future<PaginationResponse> customerComments(
       String id, PaginationRequest reuest);
   Future<PaginationResponse> artistComments(
@@ -669,6 +670,9 @@ class RemoteDataSourceImpl implements RemoteDataSource {
   @override
   Future<PaginationResponse> getAllCustomers(PaginationRequest reuest) async =>
       _serviceClient.getAllCustomers(reuest);
+  @override
+  Future<SearchFilterResponse> searchFilter(PaginationRequest reuest) async =>
+      _serviceClient.searchFilter(reuest);
   @override
   Future<PaginationResponse> customerComments(
           String id, PaginationRequest reuest) async =>

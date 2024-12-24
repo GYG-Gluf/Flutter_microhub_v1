@@ -95,13 +95,10 @@ class FinancialCubit extends Cubit<FinancialStates> {
               totalCanceled =
                   (((report?.canceled).orZero() / total) * 100).round();
 
-              totalPending =
-                  ((((report?.pending).orZero()) / total) * 100).round();
-
               totalWorking =
                   ((((report?.working).orZero()) / total) * 100).round();
 
-              final pending = 100 - totalDone - totalCanceled - totalPending;
+              totalPending = 100 - totalDone - totalCanceled - totalWorking;
 
               /* -------------------------------- Completed ------------------------------- */
               reports.add(

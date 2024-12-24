@@ -29,6 +29,7 @@ import '../orders/order_details/view/order_details_view.dart';
 import '../receipts/view/receipts_view.dart';
 import '../reservations/create_reservation/view/create_reservation_view.dart';
 import '../reservations/reservation_details/view/reservation_details_view.dart';
+import '../search/view/search_view.dart';
 import '../services/edit_service/view/edit_service_view.dart';
 import '../admin_panel/pages/employees_types/view/employees_types_view.dart';
 import '../employees/employee_details/view/employee_details_view.dart';
@@ -90,6 +91,7 @@ class Routes {
   static const String customerDetails = "/customerDetails";
   static const String customerComments = "/customerComments";
   static const String analysisView = "/analysisView";
+  static const String search = "/search";
   static const String orderActionHistoryView = "/orderActionHistoryView";
 }
 
@@ -132,6 +134,12 @@ class RouteGenerator {
         path: Routes.branches,
         builder: (context, state) {
           return const BranchesView();
+        },
+      ),
+      GoRoute(
+        path: Routes.search,
+        builder: (context, state) {
+          return const SearchView();
         },
       ),
 

@@ -950,3 +950,19 @@ class OrderActionResponse {
   factory OrderActionResponse.fromJson(Map<String, dynamic> json) =>
       _$OrderActionResponseFromJson(json);
 }
+
+/* -------------------------------------------------------------------------- */
+/*                                Search Filter                               */
+/* -------------------------------------------------------------------------- */
+
+@JsonSerializable()
+class SearchFilterResponse {
+  final List<CustomerResponse>? customers;
+  final List<OrderResponse>? orders;
+  // final OrderResponse? order;
+
+  SearchFilterResponse(this.customers, this.orders);
+
+  factory SearchFilterResponse.fromJson(Map<String, dynamic> json) =>
+      _$SearchFilterResponseFromJson(json);
+}

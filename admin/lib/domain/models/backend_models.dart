@@ -752,3 +752,13 @@ class OrderAction {
     this.createdBy,
   );
 }
+
+
+
+class SearchFilter {
+  final List<Customer> customers;
+  final List<ReservationOrder> orders;
+
+  SearchFilter(this.customers, this.orders);
+
+}

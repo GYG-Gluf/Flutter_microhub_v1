@@ -1040,9 +1040,12 @@ class _ArtistBuilder extends StatelessWidget {
             contentPadding:
                 const EdgeInsets.symmetric(horizontal: AppPadding.p10),
             leading: CircleAvatar(
-              backgroundImage: CachedNetworkImageProvider(
-                (artist?.image).orEmpty(),
-              ),
+              backgroundColor: ColorManager.offWhite,
+              backgroundImage: (artist?.image).orEmpty().isEmpty
+                  ? null
+                  : CachedNetworkImageProvider(
+                      (artist?.image).orEmpty(),
+                    ),
             ),
             title: Text(
               (artist?.enName).orEmpty(),

@@ -868,3 +868,14 @@ GiftCouponResponse _$GiftCouponResponseFromJson(Map<String, dynamic> json) =>
           ?.map((e) => ServiceResponse.fromJson(e as Map<String, dynamic>))
           .toList(),
     );
+
+SearchFilterResponse _$SearchFilterResponseFromJson(Map<String, dynamic> json) =>
+    SearchFilterResponse(
+      (json['customers'] as List<dynamic>?)
+          ?.map((e) => CustomerResponse.fromJson(e as Map<String, dynamic>))
+          .toList(),
+      (json['orders'] as List<dynamic>?)
+          ?.map((e) => OrderResponse.fromJson(e as Map<String, dynamic>))
+          .toList(),
+  
+    );

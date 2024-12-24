@@ -190,6 +190,8 @@ class _CustomersViewBuilder extends StatelessWidget {
   }
 }
 
+
+
 class _CustomerItemBuilder extends StatelessWidget {
   const _CustomerItemBuilder({super.key, required this.customer});
   final Customer customer;

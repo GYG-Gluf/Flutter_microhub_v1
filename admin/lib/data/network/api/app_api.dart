@@ -457,6 +457,10 @@ abstract class AppServiceClient {
   Future<PaginationResponse> getAllCustomers(
       @Queries() PaginationRequest request);
   /* ------------------------------------ - ----------------------------------- */
+  @GET(ApiEndPoints.getAllCustomers)
+  Future<SearchFilterResponse> searchFilter(
+      @Queries() PaginationRequest request);
+  /* ------------------------------------ - ----------------------------------- */
   @GET("${ApiEndPoints.customerComments}/{id}")
   Future<PaginationResponse> customerComments(
     @Path() String id,
