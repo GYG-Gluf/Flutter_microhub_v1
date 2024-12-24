@@ -822,6 +822,9 @@ OrderActionResponse _$OrderActionResponseFromJson(Map<String, dynamic> json) =>
       json['actionAr'] as String?,
       json['actionEn'] as String?,
       json['createdAt'] as String?,
+      json['branch'] == null
+          ? null
+          : BranchResponse.fromJson(json['branch'] as Map<String, dynamic>),
       json['createdBy'] == null
           ? null
           : UserResponse.fromJson(json['createdBy'] as Map<String, dynamic>),

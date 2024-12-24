@@ -594,6 +594,7 @@ extension NunNullOrderAction on OrderActionResponse? {
         (this?.actionAr).orEmpty(),
         (this?.actionEn).orEmpty(),
         (this?.createdAt).dateTimeValue(),
+        this?.branch?.toDomain(),
         this?.createdBy?.toDomain(),
       );
 }

@@ -1,8 +1,11 @@
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:easy_localization/easy_localization.dart';
+import 'package:easybook/app/extensions.dart';
 import 'package:easybook/presentation/resources/strings_manager.dart';
 import 'package:easybook/presentation/resources/values_manager.dart';
 import 'package:flutter/material.dart';
+
+import '../../../../../domain/models/backend_models.dart';
 
 class CustomOrderActionHistory extends StatelessWidget {
   const CustomOrderActionHistory({
@@ -10,6 +13,7 @@ class CustomOrderActionHistory extends StatelessWidget {
     required this.createdAt,
     required this.action,
     required this.userName,
+    required this.branch,
     required this.image,
   });
 
@@ -17,6 +21,7 @@ class CustomOrderActionHistory extends StatelessWidget {
   final String action;
   final String userName;
   final String image;
+  final Branch? branch;
 
   @override
   Widget build(BuildContext context) {
@@ -72,8 +77,8 @@ class CustomOrderActionHistory extends StatelessWidget {
                   ),
                 ],
               ),
+              // Footer Section
               const SizedBox(height: AppPadding.p12),
-
               // Action Description
               Text(
                 AppStrings.action.tr(),
@@ -83,6 +88,17 @@ class CustomOrderActionHistory extends StatelessWidget {
                 ),
               ),
               const SizedBox(height: AppPadding.p4),
+              if (branch != null) ...[
+                Align(
+                  alignment: Alignment.bottomRight,
+                  child: Text(
+                    "${AppStrings.branchName.tr()} : ${branch!.name}",
+                    style: context.textTheme.titleMedium,
+                  ),
+                ),
+                const SizedBox(height: AppPadding.p4),
+              ],
+
               Text(
                 action,
                 style: const TextStyle(
@@ -92,12 +108,10 @@ class CustomOrderActionHistory extends StatelessWidget {
               ),
 
               const SizedBox(height: AppPadding.p12),
-
-              // Footer Section
               Align(
                 alignment: Alignment.bottomRight,
                 child: Text(
-                  'Created At: $createdAt',
+                  createdAt,
                   style: const TextStyle(
                     fontSize: AppSize.s12,
                     color: Colors.grey,

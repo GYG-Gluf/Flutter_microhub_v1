@@ -122,6 +122,7 @@ class OrdersActionHistoryViewBuilder extends StatelessWidget {
                 final action = orderActions[index];
                 return CustomOrderActionHistory(
                   createdAt: action.createdAt.toLocal().localDateTimeFormat,
+                  branch: action.branch,
                   action:
                       AppConstants.isArabic ? action.arAction : action.enAction,
                   userName: action.createdBy!.username,

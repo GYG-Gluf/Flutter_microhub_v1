@@ -934,6 +934,7 @@ class OrderActionResponse {
   final String? actionAr;
   final String? actionEn;
   final String? createdAt;
+  final BranchResponse? branch;
   final UserResponse? createdBy;
   // final OrderResponse? order;
 
@@ -942,6 +943,7 @@ class OrderActionResponse {
     this.actionAr,
     this.actionEn,
     this.createdAt,
+    this.branch,
     this.createdBy,
   );
 
