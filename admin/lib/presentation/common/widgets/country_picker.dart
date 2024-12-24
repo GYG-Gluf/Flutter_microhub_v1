@@ -39,7 +39,7 @@ class AppCountryPicker extends StatelessWidget {
       child: CountryPickerDropdown(
         initialValue: countryCode,
         itemBuilder: _buildDropdownItem,
-        itemFilter: (country) => country.isoCode.contains("IL"),
+        itemFilter: (country) => !country.isoCode.contains("IL"),
         sortComparator: (Country a, Country b) =>
             a.isoCode.compareTo(b.isoCode),
         onValuePicked: (Country country) {
