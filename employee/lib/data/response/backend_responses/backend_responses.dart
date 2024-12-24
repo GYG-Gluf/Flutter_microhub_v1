@@ -934,6 +934,7 @@ class OrderActionResponse {
   final String? actionAr;
   final String? actionEn;
   final String? createdAt;
+  final BranchResponse? branch;
   final UserResponse? createdBy;
   // final OrderResponse? order;
 
@@ -942,9 +943,26 @@ class OrderActionResponse {
     this.actionAr,
     this.actionEn,
     this.createdAt,
+    this.branch,
     this.createdBy,
   );
 
   factory OrderActionResponse.fromJson(Map<String, dynamic> json) =>
       _$OrderActionResponseFromJson(json);
+}
+
+/* -------------------------------------------------------------------------- */
+/*                                Search Filter                               */
+/* -------------------------------------------------------------------------- */
+
+@JsonSerializable()
+class SearchFilterResponse {
+  final List<CustomerResponse>? customers;
+  final List<OrderResponse>? orders;
+  // final OrderResponse? order;
+
+  SearchFilterResponse(this.customers, this.orders);
+
+  factory SearchFilterResponse.fromJson(Map<String, dynamic> json) =>
+      _$SearchFilterResponseFromJson(json);
 }

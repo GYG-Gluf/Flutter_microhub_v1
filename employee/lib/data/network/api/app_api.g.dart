@@ -2408,6 +2408,40 @@ class _AppServiceClient implements AppServiceClient {
   }
 
   @override
+  Future<SearchFilterResponse> searchFilter(PaginationRequest reuest) async {
+    final _extra = <String, dynamic>{};
+    final queryParameters = <String, dynamic>{};
+    queryParameters.addAll(reuest.toJson());
+    final _headers = <String, dynamic>{};
+    const Map<String, dynamic>? _data = null;
+    final _options = _setStreamType<SearchFilterResponse>(Options(
+      method: 'GET',
+      headers: _headers,
+      extra: _extra,
+    )
+        .compose(
+          _dio.options,
+          'customer/sorted',
+          queryParameters: queryParameters,
+          data: _data,
+        )
+        .copyWith(
+            baseUrl: _combineBaseUrls(
+          _dio.options.baseUrl,
+          baseUrl,
+        )));
+    final _result = await _dio.fetch<Map<String, dynamic>>(_options);
+    late SearchFilterResponse _value;
+    try {
+      _value = SearchFilterResponse.fromJson(_result.data!);
+    } on Object catch (e, s) {
+      errorLogger?.logError(e, s, _options);
+      rethrow;
+    }
+    return _value;
+  }
+
+  @override
   Future<PaginationResponse> customerComments(
       String id, PaginationRequest reuest) async {
     final _extra = <String, dynamic>{};
@@ -2739,6 +2773,7 @@ class _AppServiceClient implements AppServiceClient {
   Future<void> changeOrderPaymentStatus(
     String orderId,
     String status,
+    String paymentId,
     File? image,
   ) async {
     final _extra = <String, dynamic>{};
@@ -2749,6 +2784,10 @@ class _AppServiceClient implements AppServiceClient {
     _data.fields.add(MapEntry(
       'paymentStatus',
       status,
+    ));
+    _data.fields.add(MapEntry(
+      'paymentId',
+      paymentId,
     ));
     if (image != null) {
       _data.files.add(MapEntry(

@@ -7,6 +7,7 @@ import 'package:easybook/app/constants.dart';
 import 'package:easybook/app/di.dart';
 import 'package:easybook/app/extensions.dart';
 import 'package:easybook/presentation/common/widgets/reservation_item_builder.dart';
+import 'package:easybook/presentation/common/widgets/search_field.dart';
 import 'package:easybook/presentation/common/widgets/shimmers.dart';
 import 'package:easybook/presentation/cubit/app_cubit.dart';
 import 'package:easybook/presentation/branches/widgets/branch_item_builder.dart';
@@ -109,21 +110,21 @@ class _ArtistHomeViewBuilder extends StatelessWidget {
                     ),
                     sliver: SliverToBoxAdapter(
                       child: GestureDetector(
-                        onTap: () => context.push(Routes.customersFilter),
-                        child: TextFormField(
-                          keyboardType: TextInputType.phone,
-                          controller: cubit.searchController,
-                          enabled: false,
-                          decoration: InputDecoration(
-                            labelText: AppStrings.search.tr(),
-                            suffixIcon: IconButton(
-                              onPressed: () => {},
-                              icon: const Icon(
-                                Ionicons.search,
+                        onTap: () => context.push(Routes.search),
+                        child: Stack(
+                          alignment: AlignmentDirectional.centerEnd,
+                          children: [
+                            SearchTextField(
+                              enabled: false,
+                            ),
+                            IconButton(
+                              onPressed: () => cubit.openOrderWithQr(context),
+                              icon: Icon(
+                                Ionicons.qr_code_outline,
                                 color: ColorManager.primary,
                               ),
                             ),
-                          ),
+                          ],
                         ),
                       ),
                     ),

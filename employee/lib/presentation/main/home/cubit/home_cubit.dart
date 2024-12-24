@@ -1,3 +1,4 @@
+import 'package:dartz/dartz.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:easybook/app/constants.dart';
 import 'package:easybook/app/di.dart';
@@ -10,6 +11,7 @@ import 'package:easybook/presentation/resources/routes_manager.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
+import 'package:qr_bar_code_scanner_dialog/qr_bar_code_scanner_dialog.dart';
 
 import '../../../../app/app_enums.dart';
 import '../../../../domain/models/backend_models.dart';
@@ -17,6 +19,7 @@ import '../../../../domain/usecases/backend/branches/branches_usecase.dart';
 import '../../../../domain/usecases/backend/employees/get_profile_usecase.dart';
 import '../../../../domain/usecases/backend/employees/top_artists_usecase.dart';
 import '../../../../domain/usecases/backend/orders/artist_orders_usecase.dart';
+import '../../../../domain/usecases/backend/orders/order_details_usecase.dart';
 import '../../../../domain/usecases/backend/orders/orders_usecase.dart';
 import '../../../../domain/usecases/backend/reports/orders_financials_usecase.dart';
 import '../../../resources/popups_manager.dart';
@@ -268,6 +271,38 @@ class ArtistHomeCubit extends Cubit<ArtistHomeStates> {
         emit(GetEmployeesSuccessState());
       },
     );
+  }
+
+  /* -------------------------------------------------------------------------- */
+  /*                                Scan Order Qr                               */
+  /* -------------------------------------------------------------------------- */
+  final _qrBarCodeScannerDialogPlugin = QrBarCodeScannerDialog();
+  openOrderWithQr(BuildContext context) {
+    _qrBarCodeScannerDialogPlugin.getScannedQrBarCode(
+      context: context,
+      onCode: (orderId) {
+        if (orderId != null) {
+          openOrderDetails(context, orderId);
+        }
+      },
+    );
+  }
+
+  /* -------------------------------------------------------------------------- */
+  /*                             Open Order Details                             */
+  /* -------------------------------------------------------------------------- */
+  openOrderDetails(BuildContext context, String orderId) {
+    FocusManager.instance.primaryFocus?.unfocus();
+    PopupsManager.showLoadingDialog();
+    instance<OrderDetailsUseCase>().execute(orderId).then(
+          (usecase) => usecase.fold(
+            (failure) => PopupsManager.showExceptionDialog(failure.message),
+            (order) {
+              PopupsManager.dismiss();
+              context.push(Routes.orderDetails, extra: order);
+            },
+          ),
+        );
   }
 
   /* -------------------------------------------------------------------------- */

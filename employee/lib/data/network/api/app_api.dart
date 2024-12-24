@@ -404,6 +404,7 @@ abstract class AppServiceClient {
   Future<void> changeOrderPaymentStatus(
     @Path("id") String orderId,
     @Part(name: "paymentStatus") String status,
+    @Part(name: "paymentId") String paymentId,
     @Part() File? image,
   );
   /* ------------------------------------ - ----------------------------------- */
@@ -454,6 +455,10 @@ abstract class AppServiceClient {
   /* ------------------------------------ - ----------------------------------- */
   @GET(ApiEndPoints.getAllCustomers)
   Future<PaginationResponse> getAllCustomers(
+      @Queries() PaginationRequest request);
+  /* ------------------------------------ - ----------------------------------- */
+  @GET(ApiEndPoints.getAllCustomers)
+  Future<SearchFilterResponse> searchFilter(
       @Queries() PaginationRequest request);
   /* ------------------------------------ - ----------------------------------- */
   @GET("${ApiEndPoints.customerComments}/{id}")

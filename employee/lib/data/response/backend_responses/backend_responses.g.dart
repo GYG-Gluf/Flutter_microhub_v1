@@ -822,6 +822,9 @@ OrderActionResponse _$OrderActionResponseFromJson(Map<String, dynamic> json) =>
       json['actionAr'] as String?,
       json['actionEn'] as String?,
       json['createdAt'] as String?,
+      json['branch'] == null
+          ? null
+          : BranchResponse.fromJson(json['branch'] as Map<String, dynamic>),
       json['createdBy'] == null
           ? null
           : UserResponse.fromJson(json['createdBy'] as Map<String, dynamic>),
@@ -864,4 +867,15 @@ GiftCouponResponse _$GiftCouponResponseFromJson(Map<String, dynamic> json) =>
       (json['usedServices'] as List<dynamic>?)
           ?.map((e) => ServiceResponse.fromJson(e as Map<String, dynamic>))
           .toList(),
+    );
+
+SearchFilterResponse _$SearchFilterResponseFromJson(Map<String, dynamic> json) =>
+    SearchFilterResponse(
+      (json['customers'] as List<dynamic>?)
+          ?.map((e) => CustomerResponse.fromJson(e as Map<String, dynamic>))
+          .toList(),
+      (json['orders'] as List<dynamic>?)
+          ?.map((e) => OrderResponse.fromJson(e as Map<String, dynamic>))
+          .toList(),
+  
     );
