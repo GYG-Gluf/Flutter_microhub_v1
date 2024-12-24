@@ -145,7 +145,7 @@ abstract class RemoteDataSource {
   Future<void> changeReservationBranch(
     String reservationId,
     String branch,
-        String startTime,
+    String startTime,
   );
   Future<void> changeRootoshReservationTime(
       String reservationId, String dateTime);
@@ -159,7 +159,11 @@ abstract class RemoteDataSource {
   );
   Future<void> cancelCoupon(String orderId);
   Future<void> changeOrderPaymentStatus(
-      String orderId, String status, File? image);
+    String orderId,
+    String status,
+    String paymentId,
+    File? image,
+  );
   Future<void> addReview(ReviewRequest request);
   Future<OrderCommentResponse?> getOrderComment(String id);
   Future<OrderCommentResponse> addComment(
@@ -615,11 +619,13 @@ class RemoteDataSourceImpl implements RemoteDataSource {
   Future<void> changeOrderPaymentStatus(
     String orderId,
     String status,
+    String paymentId,
     File? image,
   ) async =>
       _serviceClient.changeOrderPaymentStatus(
         orderId,
         status,
+        paymentId,
         image,
       );
   /* ------------------------------------ - ----------------------------------- */

@@ -195,7 +195,9 @@ abstract class BackendRepository {
   Future<Either<Failure, void>> cancelCoupon(String couponCode);
   Future<Either<Failure, void>> changeOrderPaymentStatus(
     String orderId,
+    
     String status,
+    String paymentId,
     File? image,
   );
   Future<Either<Failure, PaginationResult<OrderAction>>> getOrderActionHistory(String id);

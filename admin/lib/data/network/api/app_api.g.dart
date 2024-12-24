@@ -2739,6 +2739,7 @@ class _AppServiceClient implements AppServiceClient {
   Future<void> changeOrderPaymentStatus(
     String orderId,
     String status,
+    String paymentId,
     File? image,
   ) async {
     final _extra = <String, dynamic>{};
@@ -2749,6 +2750,10 @@ class _AppServiceClient implements AppServiceClient {
     _data.fields.add(MapEntry(
       'paymentStatus',
       status,
+    ));
+    _data.fields.add(MapEntry(
+      'paymentId',
+      paymentId,
     ));
     if (image != null) {
       _data.files.add(MapEntry(

@@ -1346,12 +1346,13 @@ class BackendRepositoryImpl extends BackendRepository {
   Future<Either<Failure, void>> changeOrderPaymentStatus(
     String orderId,
     String status,
+    String paymentId,
     File? image,
   ) async {
     if (await _networkInfo.isConnected) {
       try {
         await _remoteDataSource.changeOrderPaymentStatus(
-            orderId, status, image);
+            orderId, status, paymentId,image);
         /* ------------------------------ Return Result ----------------------------- */
         return const Right(null);
       } catch (e) {

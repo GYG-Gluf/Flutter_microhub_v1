@@ -11,6 +11,7 @@ import 'package:go_router/go_router.dart';
 
 import '../../domain/usecases/backend/branches/branches_usecase.dart';
 import '../analysis/view/analysis_view.dart';
+import '../branches/branch_calendar/view/branch_calendar_view.dart';
 import '../employees/view/employees_view.dart';
 import '../branches/view/branches_view.dart';
 import '../financial/view/financial_view.dart';
@@ -103,8 +104,9 @@ class AppCubit extends Cubit<AppStates> {
   get adminMainViews => [
         /* ---------------------------------- home ---------------------------------- */
         if (!isAdmin && !isAccountant) const BranchesView(),
-        if (isAdmin || isAccountant) const AnalysisHomeView(),
-        if (isAdmin) const ReservationsView(),
+        if (isAdmin) const AnalysisHomeView(),
+        if (isAdmin && !isAccountant) const BranchCalendarView(branch: null),
+        // if (isAdmin) const ReservationsView(),
         if (isAdmin || isAccountant) const FinancialView(),
         // if (isAdmin) const EmployeesView(),
         // const ServicesView(),
@@ -152,6 +154,7 @@ class AppCubit extends Cubit<AppStates> {
     cachedBranchs.clear();
     cachedBranchs.addAll(value);
   }
+
   updateCachedOrders(List<ReservationOrder> value) {
     cachedOrders.clear();
     cachedOrders.addAll(value);

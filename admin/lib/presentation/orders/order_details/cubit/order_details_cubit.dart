@@ -31,6 +31,7 @@ import '../../../../domain/usecases/backend/orders/order_comments_usecase.dart';
 import '../../../../domain/usecases/backend/orders/order_review_usecase.dart';
 import '../../../../domain/usecases/backend/orders/refund_order_usecase.dart';
 import '../../../../domain/usecases/backend/orders/review_comment_usecase.dart';
+import '../../../../domain/usecases/backend/payment_methods/get_payment_method_usecase.dart';
 import '../../../../domain/usecases/backend/receipts/get_reservation_receipt_usecase.dart';
 import '../../../../domain/usecases/backend/receipts/get_reservation_refnud_usecase.dart';
 import '../../../common/freezed/freezed.dart';
@@ -268,15 +269,31 @@ class OrderDetailsCubit extends Cubit<OrderDetailsStates> {
   /* -------------------------------------------------------------------------- */
   /*                            Change Payment Status                           */
   /* -------------------------------------------------------------------------- */
+  List<PaymentMethod> paymentTypes = [];
+  getPaymentTypes(BuildContext context) async {
+    PopupsManager.showLoadingDialog();
+    return (await instance<PaymentMethodsUseCase>().execute(null)).fold(
+      (failure) {
+        PopupsManager.showExceptionDialog(failure.message);
+        context.pop();
+      },
+      (result) {
+        PopupsManager.dismiss();
+        paymentTypes.clear();
+        paymentTypes.addAll(result);
+      },
+    );
+  }
 
   /* -------------------------------------------------------------------------- */
   /*                            Change Payment Status                           */
   /* -------------------------------------------------------------------------- */
-  changPaymentStatus(OrderPaymentStatus value, File? image) {
+  changPaymentStatus(OrderPaymentStatus value, String paymentId, File? image) {
     PopupsManager.showLoadingDialog();
 
     final input = ChangeOrderPaymentStatusUseCaseInputs(
       orderId: order.id,
+      paymentId: paymentId,
       status: value,
       image: image,
     );
@@ -291,27 +308,6 @@ class OrderDetailsCubit extends Cubit<OrderDetailsStates> {
                 PopupsManager.showSuccessDialog(
                     AppStrings.updatedSuccessfully.tr());
               }
-              // if (value == OrderPaymentStatus.Paid) {
-              //   order.confirmedBy = Employee(
-              //     id,
-              //     enName,
-              //     arName,
-              //     role,
-              //     image,
-              //     workingHours,
-              //     email,
-              //     countryCode,
-              //     phoneNumber,
-              //     status,
-              //     completedOrdersCount,
-              //     totalReviews,
-              //     newestAvgRating,
-              //     oldestAvgRating,
-              //     branch,
-              //     position,
-              //     type,
-              //   );
-              // }
 
               emit(ChangePaymentStatusSuccessState());
             },
