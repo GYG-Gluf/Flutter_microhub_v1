@@ -133,22 +133,25 @@ class CreateReservationCubit extends Cubit<CreateReservationStates> {
   /* -------------------------------------------------------------------------- */
   Customer? cuestomer;
   bool searchedClient = false;
-  final List<String> _availableLocals = ["sa, eg"];
+  // final List<String> _availableLocals = ["sa, eg"];
   String countryCode = "sa";
   String phoneCode = "+966";
   init() {
-    /* --------------------------- Get Device Country --------------------------- */
-    String? countryCode =
-        WidgetsBinding.instance.platformDispatcher.locale.countryCode;
-    bool exist = _availableLocals.contains(countryCode);
-    if (!exist) {
-      countryCode = "sa";
-    }
-    /* ------------------------- Get Country Phone Code ------------------------- */
-    phoneCode =
-        PhoneCodes.getPhoneCountryDataByCountryCode(countryCode.orEmpty())
-                ?.phoneCode ??
-            "+966";
+    // /* --------------------------- Get Device Country --------------------------- */
+    // String? countryCode =
+    //     WidgetsBinding.instance.platformDispatcher.locale.countryCode;
+    // if (countryCode != "sa") {
+    //   countryCode = "sa";
+    // }
+    // // bool exist = _availableLocals.contains(countryCode);
+    // // if (!exist) {
+    // //   countryCode = "sa";
+    // // }
+    // /* ------------------------- Get Country Phone Code ------------------------- */
+    // phoneCode =
+    //     PhoneCodes.getPhoneCountryDataByCountryCode(countryCode.orEmpty())
+    //             ?.phoneCode ??
+    //         "+966";
   }
 
   changeCountry(String countryC, String phoneC) {
