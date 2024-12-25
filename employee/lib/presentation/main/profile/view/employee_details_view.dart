@@ -43,6 +43,7 @@ class MyProfileView extends StatelessWidget {
         instance(),
         instance(),
         instance(),
+        instance(),
       )
         // ..getOrdersFinancialReport()
         ..getProfie(),

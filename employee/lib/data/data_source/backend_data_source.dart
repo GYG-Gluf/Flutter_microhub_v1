@@ -179,6 +179,7 @@ abstract class RemoteDataSource {
   /*                                   Reports                                  */
   /* -------------------------------------------------------------------------- */
   Future<ReportResponse> getOrdersReport(PaginationRequest request);
+  Future<ReportResponse> getArtistReport(PaginationRequest request);
   /* ------------------------------------ - ----------------------------------- */
   Future<List<TopReservationResponse>> getTopReservations(
       PaginationRequest request);
@@ -734,6 +735,9 @@ class RemoteDataSourceImpl implements RemoteDataSource {
   @override
   Future<ReportResponse> getOrdersReport(PaginationRequest request) async =>
       _serviceClient.getOrdersReport(request);
+  @override
+  Future<ReportResponse> getArtistReport(PaginationRequest request) async =>
+      _serviceClient.getArtistReport(request);
   /* ------------------------------------ - ----------------------------------- */
   @override
   Future<List<TopReservationResponse>> getTopReservations(

@@ -480,6 +480,9 @@ abstract class AppServiceClient {
   /* -------------------------------------------------------------------------- */
   @GET(ApiEndPoints.ordersStatusReport)
   Future<ReportResponse> getOrdersReport(@Queries() PaginationRequest request);
+  /* ------------------------------ Artist Report ----------------------------- */
+  @GET("employee/artist-order")
+  Future<ReportResponse> getArtistReport(@Queries() PaginationRequest request);
   /* ------------------------------------ - ----------------------------------- */
   @GET(ApiEndPoints.topReservations)
   Future<List<TopReservationResponse>> getTopReservations(

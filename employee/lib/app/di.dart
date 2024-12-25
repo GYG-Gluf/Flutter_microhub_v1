@@ -82,6 +82,7 @@ import '../domain/usecases/backend/receipts/create_reservation_receipt_usecase.d
 import '../domain/usecases/backend/receipts/get_receipts_usecase.dart';
 import '../domain/usecases/backend/receipts/get_reservation_receipt_usecase.dart';
 import '../domain/usecases/backend/receipts/get_reservation_refnud_usecase.dart';
+import '../domain/usecases/backend/reports/artist_report_usecase.dart';
 import '../domain/usecases/backend/reports/branch_count_usecase.dart';
 import '../domain/usecases/backend/reports/branches_report_usecase.dart';
 import '../domain/usecases/backend/reports/customer_count_usecase.dart';
@@ -641,6 +642,11 @@ initReportsModule() {
   if (!instance.isRegistered<OrdersReportUseCase>()) {
     instance.registerLazySingleton<OrdersReportUseCase>(
       () => OrdersReportUseCase(instance()),
+    );
+  }
+  if (!instance.isRegistered<ArtistReportUseCase>()) {
+    instance.registerLazySingleton<ArtistReportUseCase>(
+      () => ArtistReportUseCase(instance()),
     );
   }
   if (!instance.isRegistered<TopReservationsUseCase>()) {

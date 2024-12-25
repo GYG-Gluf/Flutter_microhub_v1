@@ -1592,6 +1592,25 @@ class BackendRepositoryImpl extends BackendRepository {
     }
   }
   /* ------------------------------------ - ----------------------------------- */
+  @override
+  Future<Either<Failure, Report>> getArtistReport(
+      PaginationRequest request) async {
+    if (await _networkInfo.isConnected) {
+      try {
+        final response = await _remoteDataSource.getArtistReport(request);
+        /* ----------------------------- Response Mapper ---------------------------- */
+        final result = response.toDomain();
+        /* ------------------------------ Return Result ----------------------------- */
+        return Right(result);
+      } catch (e) {
+        debugPrint(e.toString());
+        return Left(ErrorHandler.handle(e).failure);
+      }
+    } else {
+      return Left(DataSource.NO_INTERNET_CONNCETION.getFailure());
+    }
+  }
+  /* ------------------------------------ - ----------------------------------- */
 
   @override
   Future<Either<Failure, SystemServicesReport>> getSerivcesReport() async {
