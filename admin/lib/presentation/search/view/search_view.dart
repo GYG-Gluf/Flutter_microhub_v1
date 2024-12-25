@@ -53,6 +53,7 @@ class _SearchView extends StatelessWidget {
               title: Padding(
                 padding: const EdgeInsets.only(bottom: AppPadding.p0),
                 child: SearchTextField(
+                  autoFocus: true,
                   initialValue: state.filterText,
                   cursorColor: ColorManager.white,
                   hintColor: ColorManager.white,

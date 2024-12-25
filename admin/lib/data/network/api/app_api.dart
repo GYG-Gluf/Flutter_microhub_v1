@@ -457,7 +457,7 @@ abstract class AppServiceClient {
   Future<PaginationResponse> getAllCustomers(
       @Queries() PaginationRequest request);
   /* ------------------------------------ - ----------------------------------- */
-  @GET(ApiEndPoints.getAllCustomers)
+  @GET("customer/search")
   Future<SearchFilterResponse> searchFilter(
       @Queries() PaginationRequest request);
   /* ------------------------------------ - ----------------------------------- */

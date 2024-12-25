@@ -348,9 +348,12 @@ class _EmployeeDetailsBuilder extends StatelessWidget {
                   /* -------------------------------------------------------------------------- */
                   CircleAvatar(
                     radius: AppSize.s50,
-                    backgroundImage: CachedNetworkImageProvider(
-                      employee.image,
-                    ),
+                    backgroundColor: ColorManager.offWhite,
+                    backgroundImage: employee.image.isEmpty
+                        ? null
+                        : CachedNetworkImageProvider(
+                            employee.image,
+                          ),
                   ),
                   AppSize.s15.height,
                   /* -------------------------------------------------------------------------- */

@@ -2421,7 +2421,7 @@ class _AppServiceClient implements AppServiceClient {
     )
         .compose(
           _dio.options,
-          'customer/sorted',
+          'customer/search',
           queryParameters: queryParameters,
           data: _data,
         )
