@@ -328,7 +328,7 @@ ThemeData get lightTheme => ThemeData(
       inputDecorationTheme: InputDecorationTheme(
         constraints:
             const BoxConstraints(maxWidth: AppConstants.maxScreenWidth),
-        floatingLabelBehavior: FloatingLabelBehavior.always,
+        // floatingLabelBehavior: FloatingLabelBehavior.always,
         contentPadding: const EdgeInsets.symmetric(vertical: AppPadding.p15),
 
         labelStyle: getRegularStyle(

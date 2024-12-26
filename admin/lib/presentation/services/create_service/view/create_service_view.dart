@@ -151,7 +151,7 @@ class _CreateServiceViewBuilder extends StatelessWidget {
                         onConfirm: cubit.setRootoshNumber,
                       ),
                       child: TextFormField(
-                        validator: cubit.fieldsValidator,
+                        // validator: cubit.fieldsValidator,
                         controller: cubit.serviceObject.rootoshNumber,
                         keyboardType: TextInputType.number,
                         textInputAction: TextInputAction.next,

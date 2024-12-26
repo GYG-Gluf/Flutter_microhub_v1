@@ -143,6 +143,7 @@ class BackendRepositoryImpl extends BackendRepository {
   @override
   Future<Either<Failure, Branch>> createBranch(
       BranchRequest request, File image) async {
+        
     if (await _networkInfo.isConnected) {
       try {
         final response = await _remoteDataSource.createBranch(request, image);

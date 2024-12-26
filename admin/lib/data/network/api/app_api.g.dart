@@ -29,7 +29,9 @@ class _AppServiceClient implements AppServiceClient {
     final queryParameters = <String, dynamic>{};
     final _headers = <String, dynamic>{};
     final _data = <String, dynamic>{};
+
     _data.addAll(request.toJson());
+    
     final _options = _setStreamType<AuthenticationResponse>(Options(
       method: 'POST',
       headers: _headers,

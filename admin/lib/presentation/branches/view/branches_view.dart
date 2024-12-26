@@ -307,6 +307,9 @@ class _HomeViewBuilder extends StatelessWidget {
                       childAspectRatio: 1.2,
                     ),
                     delegate: SliverChildBuilderDelegate(
+                      childCount: cubit.loadingBranches
+                          ? cubit.branches.length + 3
+                          : cubit.branches.length,
                       (BuildContext context, int index) {
                         /* ----------------------------- Loading Handler ---------------------------- */
                         if (index > cubit.branches.length - 1) {
@@ -350,9 +353,6 @@ class _HomeViewBuilder extends StatelessWidget {
                           branch: cubit.branches[index],
                         );
                       },
-                      childCount: cubit.loadingBranches
-                          ? cubit.branches.length + 3
-                          : cubit.branches.length,
                     ),
                   ),
                 ),

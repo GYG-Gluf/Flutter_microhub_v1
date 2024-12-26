@@ -170,7 +170,7 @@ class SelectClientPage extends StatelessWidget {
                     decoration: InputDecoration(
                       floatingLabelBehavior: FloatingLabelBehavior.always,
                       // labelText: AppStrings.clientFullName.tr(),
-                      // label: Text(AppStrings.clientFullName.tr()),
+                      label: Text(AppStrings.clientFullName.tr()),
                       hintText: AppStrings.clientFullName.tr(),
                     ),
                   ),

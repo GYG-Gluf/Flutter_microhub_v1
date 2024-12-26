@@ -2,8 +2,6 @@ import 'dart:convert';
 import 'dart:io';
 
 import 'package:dio/dio.dart';
-import 'package:easybook/domain/models/backend_models.dart';
-import 'package:retrofit/http.dart';
 import 'package:retrofit/retrofit.dart';
 
 import '../../../app/constants.dart';
@@ -54,7 +52,7 @@ abstract class AppServiceClient {
   Future<PaginationResponse> getBranches(@Queries() PaginationRequest reuest);
 
   /* ------------------------------------ - ----------------------------------- */
-  @POST(ApiEndPoints.branch)
+  @POST("branch")
   @MultiPart()
   Future<BranchResponse> createBranch(
     @Part() String name,
