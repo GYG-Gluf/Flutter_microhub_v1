@@ -6,6 +6,7 @@ import 'package:easybook/app/extensions.dart';
 import 'package:firebase_app_check/firebase_app_check.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:firebase_messaging/firebase_messaging.dart';
+import 'package:flutter/foundation.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:permission_handler/permission_handler.dart';
 
@@ -38,7 +39,7 @@ class NotificationsCubit extends Cubit<NotificationsStates> {
               if (token == null) return;
               instance<DioFactory>()
                   .dio
-                  .post("${Constants.baseUrl}notification/save",
+                  .post("${kDebugMode ? Constants.testingBaseUrl : Constants.baseUrl}notification/save",
                       options: Options(
                         headers: {
                           AUTHORIZATION: "Bearer ${Constants.token}",

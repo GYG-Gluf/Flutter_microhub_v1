@@ -65,13 +65,11 @@ Map<String, dynamic> _$EmployeePositionRequestToJson(
 const _$UserRoleEnumMap = {
   UserRole.SUPERADMIN: 'SUPERADMIN',
   UserRole.ADMIN: 'ADMIN',
-  UserRole.BRANCHMANAGER: 'BRANCHMANAGER',
+  UserRole.ARTISTMANAGER: 'BRANCHMANAGER',
   UserRole.COORDINATOR: 'COORDINATOR',
   UserRole.RECEPTIONIST: 'RECEPTIONIST',
   UserRole.ACCOUNTANT: 'ACCOUNTANT',
   UserRole.ARTIST: 'ARTIST',
-  UserRole.ARTISTMANAGER: 'ARTISTMANAGER',
-  UserRole.TABLEMANAGER: 'TABLEMANAGER',
 };
 
 EmployeeRequest _$EmployeeRequestFromJson(Map<String, dynamic> json) =>

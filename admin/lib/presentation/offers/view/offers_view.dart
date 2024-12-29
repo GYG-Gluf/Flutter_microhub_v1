@@ -113,23 +113,23 @@ class _OffersViewBuilder extends StatelessWidget {
                     ),
                   ),
                 ),
-                SliverToBoxAdapter(child: AppSize.s10.height),
-                /* -------------------------------------------------------------------------- */
-                /*                                 Search Bar                                 */
-                /* -------------------------------------------------------------------------- */
-                SliverPadding(
-                  padding:
-                      const EdgeInsets.symmetric(horizontal: AppPadding.p10),
-                  sliver: SliverToBoxAdapter(
-                    child: TextField(
-                      decoration: InputDecoration(
-                        prefixIcon: const Icon(Ionicons.search_outline),
-                        labelText: AppStrings.search.tr(),
-                        hintText: AppStrings.searchHere.tr(),
-                      ),
-                    ),
-                  ),
-                ),
+                // SliverToBoxAdapter(child: AppSize.s10.height),
+                // /* -------------------------------------------------------------------------- */
+                // /*                                 Search Bar                                 */
+                // /* -------------------------------------------------------------------------- */
+                // SliverPadding(
+                //   padding:
+                //       const EdgeInsets.symmetric(horizontal: AppPadding.p10),
+                //   sliver: SliverToBoxAdapter(
+                //     child: TextField(
+                //       decoration: InputDecoration(
+                //         prefixIcon: const Icon(Ionicons.search_outline),
+                //         labelText: AppStrings.search.tr(),
+                //         hintText: AppStrings.searchHere.tr(),
+                //       ),
+                //     ),
+                //   ),
+                // ),
                 SliverToBoxAdapter(child: AppSize.s20.height),
                 /* -------------------------------------------------------------------------- */
                 /*                                Items Builder                               */

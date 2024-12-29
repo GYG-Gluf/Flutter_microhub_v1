@@ -2,7 +2,9 @@ import 'dart:convert';
 import 'dart:isolate';
 
 import 'package:dio/dio.dart';
+import 'package:easybook/app/constants.dart';
 import 'package:file_picker/file_picker.dart';
+import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 import 'package:get_it/get_it.dart';
 
@@ -120,7 +122,6 @@ import 'app_preferences.dart';
 var instance = GetIt.instance;
 
 Future<void> initAppModule() async {
-  
   /* -------------------------- System Look Up Module ------------------------- */
   await initSystemLookUpModule();
   /* ------------------------------ Cache Module ------------------------------ */
@@ -152,12 +153,14 @@ Future<void> initRemoteSourceModule() async {
   Dio dio = instance<DioFactory>().dio;
 
   /* ------------------------------- API Client ------------------------------- */
-  instance.registerLazySingleton<AppServiceClient>(() => AppServiceClient(dio));
+  instance.registerLazySingleton<AppServiceClient>(
+    () => AppServiceClient(dio,
+        baseUrl: kDebugMode ? Constants.testingBaseUrl : Constants.baseUrl),
+  );
 
   /* --------------------------- Remote Data Source --------------------------- */
   instance.registerLazySingleton<RemoteDataSource>(
       () => RemoteDataSourceImpl(instance()));
-  
 
   /* ------------------------------- Repository ------------------------------- */
   instance.registerLazySingleton<BackendRepository>(
@@ -207,7 +210,6 @@ Future<void> initForgetPasswordModule() async {
 /*                                 Main Module                                */
 /* -------------------------------------------------------------------------- */
 initMainModule() {
-  
   initBranchesModule();
   initRootoshModule();
   initOffersModule();

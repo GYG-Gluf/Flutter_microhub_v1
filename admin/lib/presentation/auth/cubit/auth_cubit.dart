@@ -121,6 +121,7 @@ class AuthCubit extends Cubit<AuthStates> {
       (failure) => PopupsManager.showExceptionDialog(failure.message),
       (result) {
         final userRole = initUserRole(result.accessToken);
+
         if (userRole != null &&
             (userRole == UserRole.ADMIN ||
                 userRole == UserRole.SUPERADMIN ||
