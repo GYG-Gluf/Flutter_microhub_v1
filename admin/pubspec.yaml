@@ -134,6 +134,7 @@ flutter:
     # ---------------------------------- Images ---------------------------------- #
     - assets/lottie/congratulations.json
     # ---------------------------------- Icons ---------------------------------- #
+    - assets/images/gehan-logo.png
     - assets/images/analysis.png
     - assets/images/home.png
     - assets/images/users.png
