@@ -7,6 +7,7 @@ const String SVG_PATH = "assets/svg";
 
 class ImageAssets {
   static const String logo = "$IMAGES_PATH/logo.png";
+  static const String gehanLogo = "$IMAGES_PATH/gehan-logo.png";
   static const String success = "$IMAGES_PATH/success.png";
   static const String alarm = "$IMAGES_PATH/alarm.png";
   static const String sparkle = "$IMAGES_PATH/sparkle.png";

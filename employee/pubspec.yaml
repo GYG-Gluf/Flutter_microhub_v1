@@ -147,6 +147,7 @@ flutter:
     - assets/images/offer.png
     - assets/images/success.png
     - assets/images/analysis.png
+    - assets/images/gehan-logo.png
     # - assets/images/1.5x/gihan_logo.png
     # ----------------------------------- SVGs ----------------------------------- #
     - assets/svg/power_off.svg
