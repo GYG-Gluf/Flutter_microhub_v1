@@ -392,6 +392,7 @@ abstract class AppServiceClient {
     @Path("id") String orderId,
     @Part(name: "refundAmount") String amount,
     @Part(name: "refundReason") String reason,
+    @Part(name: "paymentId") String? paymentMethodId,
     @Part() File? image,
   );
   /* ------------------------------------ - ----------------------------------- */

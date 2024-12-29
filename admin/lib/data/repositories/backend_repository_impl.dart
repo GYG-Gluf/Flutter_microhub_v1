@@ -1289,6 +1289,7 @@ class BackendRepositoryImpl extends BackendRepository {
     String orderId,
     String amount,
     String reason,
+    String? paymentMethodId,
     File? image,
   ) async {
     if (await _networkInfo.isConnected) {
@@ -1297,6 +1298,7 @@ class BackendRepositoryImpl extends BackendRepository {
           orderId,
           amount,
           reason,
+          paymentMethodId,
           image,
         );
         /* ------------------------------ Return Result ----------------------------- */

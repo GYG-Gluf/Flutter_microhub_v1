@@ -229,10 +229,6 @@ class _OrderDetailsViewBuilder extends StatelessWidget {
                             cubit.order.status != OrderStatus.Canceled &&
                             cubit.order.status != OrderStatus.Abscent,
                         builder: (context) => _ChangeOrderStatusBuilder(
-                          // onPaid: (image) => cubit.changPaymentStatus(
-                          //   OrderPaymentStatus.Paid,
-                          //   image,
-                          // ),
                           onPaid: (image) async {
                             if (cubit.paymentTypes.isEmpty) {
                               await cubit.getPaymentTypes(context);
@@ -328,7 +324,62 @@ class _OrderDetailsViewBuilder extends StatelessWidget {
                                             barrierColor: ColorManager.primary,
                                             builder: (context) =>
                                                 RefundViewBuilder(
-                                              onConfirm: cubit.refundOrder,
+                                              onConfirm:
+                                                  (amout, reason, image) async {
+                                                /* -------------------------------------------------------------------------- */
+                                                /*                                 No Receipt                                 */
+                                                /* -------------------------------------------------------------------------- */
+                                                if (image == null) {
+                                                  cubit.refundOrder(
+                                                    amout,
+                                                    reason,
+                                                    null,
+                                                    image,
+                                                  );
+                                                  return;
+                                                }
+
+                                                /* -------------------------------------------------------------------------- */
+                                                /*                         Choose Payment Method First                        */
+                                                /* -------------------------------------------------------------------------- */
+                                                if (cubit
+                                                    .paymentTypes.isEmpty) {
+                                                  await cubit
+                                                      .getPaymentTypes(context);
+                                                }
+                                                showModalBottomSheet<
+                                                    PaymentMethod>(
+                                                  context: context,
+                                                  isScrollControlled: true,
+                                                  useSafeArea: true,
+                                                  barrierColor:
+                                                      ColorManager.primary,
+                                                  builder: (context) =>
+                                                      ItemsSelectorBuilder<
+                                                          PaymentMethod>(
+                                                    title: AppStrings
+                                                        .paymentMethod
+                                                        .tr(),
+                                                    values: cubit.paymentTypes,
+                                                    singleSelection: true,
+                                                    selected: [],
+                                                    textBuilder: (item) =>
+                                                        AppConstants.isArabic
+                                                            ? item.arName
+                                                            : item.enName,
+                                                    onSave: (result) {
+                                                      if (result.isNotEmpty) {
+                                                        cubit.refundOrder(
+                                                          amout,
+                                                          reason,
+                                                          result.first.id,
+                                                          image,
+                                                        );
+                                                      }
+                                                    },
+                                                  ),
+                                                );
+                                              },
                                             ),
                                           );
                                         },
@@ -357,8 +408,40 @@ class _OrderDetailsViewBuilder extends StatelessWidget {
                     child: ReservationImagePicker(
                       title: cubit.order.refundReason.orEmpty(),
                       enabled: cubit.order.refundReceipt == null,
-                      onPick: (pickedFile) => cubit.refundOrder(
-                          "0", cubit.order.refundReason.orEmpty(), pickedFile),
+                      onPick: (pickedFile) async {
+                        /* -------------------------------------------------------------------------- */
+                        /*                         Choose Payment Method First                        */
+                        /* -------------------------------------------------------------------------- */
+                        if (cubit.paymentTypes.isEmpty) {
+                          await cubit.getPaymentTypes(context);
+                        }
+                        showModalBottomSheet<PaymentMethod>(
+                          context: context,
+                          isScrollControlled: true,
+                          useSafeArea: true,
+                          barrierColor: ColorManager.primary,
+                          builder: (context) =>
+                              ItemsSelectorBuilder<PaymentMethod>(
+                            title: AppStrings.paymentMethod.tr(),
+                            values: cubit.paymentTypes,
+                            singleSelection: true,
+                            selected: [],
+                            textBuilder: (item) => AppConstants.isArabic
+                                ? item.arName
+                                : item.enName,
+                            onSave: (result) {
+                              if (result.isNotEmpty) {
+                                cubit.refundOrder(
+                                  "0",
+                                  cubit.order.refundReason.orEmpty(),
+                                  result.first.id,
+                                  pickedFile,
+                                );
+                              }
+                            },
+                          ),
+                        );
+                      },
                     ),
                   ),
                 ),
@@ -1202,7 +1285,6 @@ class _ConfrimByImageBuilderState extends State<_ConfrimByImageBuilder> {
 
 class _ChangeOrderStatusBuilder extends StatelessWidget {
   const _ChangeOrderStatusBuilder({
-    super.key,
     required this.onPaid,
     required this.onAbscent,
     required this.onCancel,

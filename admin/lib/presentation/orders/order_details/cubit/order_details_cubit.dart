@@ -244,13 +244,15 @@ class OrderDetailsCubit extends Cubit<OrderDetailsStates> {
   /* -------------------------------------------------------------------------- */
   /*                                Refuns Order                                */
   /* -------------------------------------------------------------------------- */
-  refundOrder(String amount, String reason, File? image) {
+  refundOrder(
+      String amount, String reason, String? paymentMethod, File? image) {
     PopupsManager.showLoadingDialog();
 
     final input = RefundOrderUseCaseInputs(
       orderId: order.id,
       amount: amount,
       reason: reason,
+      paymentMethodId: paymentMethod,
       image: image,
     );
     instance<RefundOrderUseCase>().execute(input).then(

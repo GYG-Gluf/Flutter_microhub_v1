@@ -156,6 +156,7 @@ abstract class RemoteDataSource {
     String orderId,
     String amount,
     String reason,
+    String? paymentMethodId,
     File? image,
   );
   Future<void> cancelCoupon(String orderId);
@@ -603,12 +604,14 @@ class RemoteDataSourceImpl implements RemoteDataSource {
     String orderId,
     String amount,
     String reason,
+    String? paymentMethodId,
     File? image,
   ) async =>
       _serviceClient.refundOrderStatus(
         orderId,
         amount,
         reason,
+        paymentMethodId,
         image,
       );
   /* ------------------------------------ - ----------------------------------- */

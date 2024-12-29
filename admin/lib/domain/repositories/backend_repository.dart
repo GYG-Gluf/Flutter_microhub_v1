@@ -192,6 +192,7 @@ abstract class BackendRepository {
     String orderId,
     String amount,
     String reason,
+    String? paymentMethodId,
     File? image,
   );
   Future<Either<Failure, void>> cancelCoupon(String couponCode);

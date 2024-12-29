@@ -2699,6 +2699,7 @@ class _AppServiceClient implements AppServiceClient {
     String orderId,
     String amount,
     String reason,
+    String? paymentId,
     File? image,
   ) async {
     final _extra = <String, dynamic>{};
@@ -2714,6 +2715,12 @@ class _AppServiceClient implements AppServiceClient {
       'refundReason',
       reason,
     ));
+    if (paymentId != null) {
+      _data.fields.add(MapEntry(
+        'paymentId',
+        paymentId,
+      ));
+    }
     if (image != null) {
       _data.files.add(MapEntry(
         'image',
