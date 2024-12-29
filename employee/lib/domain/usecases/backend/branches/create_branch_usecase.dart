@@ -15,7 +15,9 @@ class CreateBranchUseCase
   CreateBranchUseCase(this._repository);
   @override
   Future<Either<Failure, Branch>> execute(
-          CreateBranchUseCaseInputs input) async =>
+          CreateBranchUseCaseInputs input) 
+          
+          async =>
       _repository.createBranch(input.request, input.image);
 }
 

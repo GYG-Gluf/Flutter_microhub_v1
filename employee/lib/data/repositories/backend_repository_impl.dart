@@ -143,6 +143,7 @@ class BackendRepositoryImpl extends BackendRepository {
   @override
   Future<Either<Failure, Branch>> createBranch(
       BranchRequest request, File image) async {
+        
     if (await _networkInfo.isConnected) {
       try {
         final response = await _remoteDataSource.createBranch(request, image);
@@ -1288,6 +1289,7 @@ class BackendRepositoryImpl extends BackendRepository {
     String orderId,
     String amount,
     String reason,
+    String? paymentMethodId,
     File? image,
   ) async {
     if (await _networkInfo.isConnected) {
@@ -1296,6 +1298,7 @@ class BackendRepositoryImpl extends BackendRepository {
           orderId,
           amount,
           reason,
+          paymentMethodId,
           image,
         );
         /* ------------------------------ Return Result ----------------------------- */
@@ -1579,25 +1582,6 @@ class BackendRepositoryImpl extends BackendRepository {
     if (await _networkInfo.isConnected) {
       try {
         final response = await _remoteDataSource.getOrdersReport(request);
-        /* ----------------------------- Response Mapper ---------------------------- */
-        final result = response.toDomain();
-        /* ------------------------------ Return Result ----------------------------- */
-        return Right(result);
-      } catch (e) {
-        debugPrint(e.toString());
-        return Left(ErrorHandler.handle(e).failure);
-      }
-    } else {
-      return Left(DataSource.NO_INTERNET_CONNCETION.getFailure());
-    }
-  }
-  /* ------------------------------------ - ----------------------------------- */
-  @override
-  Future<Either<Failure, Report>> getArtistReport(
-      PaginationRequest request) async {
-    if (await _networkInfo.isConnected) {
-      try {
-        final response = await _remoteDataSource.getArtistReport(request);
         /* ----------------------------- Response Mapper ---------------------------- */
         final result = response.toDomain();
         /* ------------------------------ Return Result ----------------------------- */

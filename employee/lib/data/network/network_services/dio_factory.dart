@@ -31,7 +31,7 @@ class DioFactory {
       AUTHORIZATION: "Bearer $token",
     };
     dio.options = BaseOptions(
-      baseUrl: Constants.baseUrl,
+      baseUrl: kDebugMode ? Constants.testingBaseUrl : Constants.baseUrl,
       headers: headers,
       sendTimeout: const Duration(seconds: Constants.apiTimeOut),
       receiveTimeout: const Duration(seconds: Constants.apiTimeOut),

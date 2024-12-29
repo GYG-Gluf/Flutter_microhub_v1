@@ -14,7 +14,7 @@ class _AppServiceClient implements AppServiceClient {
     this.baseUrl,
     this.errorLogger,
   }) {
-    baseUrl ??= 'https://easy-book-backend-two.vercel.app/';
+    baseUrl ??= 'https://easy-book-backend-seven.vercel.app/';
   }
 
   final Dio _dio;
@@ -29,7 +29,9 @@ class _AppServiceClient implements AppServiceClient {
     final queryParameters = <String, dynamic>{};
     final _headers = <String, dynamic>{};
     final _data = <String, dynamic>{};
+
     _data.addAll(request.toJson());
+
     final _options = _setStreamType<AuthenticationResponse>(Options(
       method: 'POST',
       headers: _headers,
@@ -2421,7 +2423,7 @@ class _AppServiceClient implements AppServiceClient {
     )
         .compose(
           _dio.options,
-          'customer/sorted',
+          'customer/search',
           queryParameters: queryParameters,
           data: _data,
         )
@@ -2697,6 +2699,7 @@ class _AppServiceClient implements AppServiceClient {
     String orderId,
     String amount,
     String reason,
+    String? paymentId,
     File? image,
   ) async {
     final _extra = <String, dynamic>{};
@@ -2712,6 +2715,12 @@ class _AppServiceClient implements AppServiceClient {
       'refundReason',
       reason,
     ));
+    if (paymentId != null) {
+      _data.fields.add(MapEntry(
+        'paymentId',
+        paymentId,
+      ));
+    }
     if (image != null) {
       _data.files.add(MapEntry(
         'image',
@@ -3093,40 +3102,6 @@ class _AppServiceClient implements AppServiceClient {
         .compose(
           _dio.options,
           'order/status/count',
-          queryParameters: queryParameters,
-          data: _data,
-        )
-        .copyWith(
-            baseUrl: _combineBaseUrls(
-          _dio.options.baseUrl,
-          baseUrl,
-        )));
-    final _result = await _dio.fetch<Map<String, dynamic>>(_options);
-    late ReportResponse _value;
-    try {
-      _value = ReportResponse.fromJson(_result.data!);
-    } on Object catch (e, s) {
-      errorLogger?.logError(e, s, _options);
-      rethrow;
-    }
-    return _value;
-  }
-
-  @override
-  Future<ReportResponse> getArtistReport(PaginationRequest request) async {
-    final _extra = <String, dynamic>{};
-    final queryParameters = <String, dynamic>{};
-    queryParameters.addAll(request.toJson());
-    final _headers = <String, dynamic>{};
-    const Map<String, dynamic>? _data = null;
-    final _options = _setStreamType<ReportResponse>(Options(
-      method: 'GET',
-      headers: _headers,
-      extra: _extra,
-    )
-        .compose(
-          _dio.options,
-          'employee/artist-order',
           queryParameters: queryParameters,
           data: _data,
         )

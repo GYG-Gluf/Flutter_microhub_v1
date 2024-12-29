@@ -192,6 +192,7 @@ abstract class BackendRepository {
     String orderId,
     String amount,
     String reason,
+    String? paymentMethodId,
     File? image,
   );
   Future<Either<Failure, void>> cancelCoupon(String couponCode);
@@ -207,7 +208,6 @@ abstract class BackendRepository {
   /*                                   Reports                                  */
   /* -------------------------------------------------------------------------- */
   Future<Either<Failure, Report>> getOrdersReport(PaginationRequest request);
-  Future<Either<Failure, Report>> getArtistReport(PaginationRequest request);
   /* ------------------------------------ - ----------------------------------- */
   Future<Either<Failure, List<TopReservation>>> getTopReservations(
       PaginationRequest request);

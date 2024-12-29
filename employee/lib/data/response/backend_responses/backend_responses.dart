@@ -46,6 +46,9 @@ class BranchResponse {
   factory BranchResponse.fromJson(Map<String, dynamic> json) =>
       _$BranchResponseFromJson(json);
 
+
+     
+
   BranchResponse(this.id, this.name, this.location, this.image);
 }
 

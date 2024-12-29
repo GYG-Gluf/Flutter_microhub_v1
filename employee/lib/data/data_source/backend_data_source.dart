@@ -156,6 +156,7 @@ abstract class RemoteDataSource {
     String orderId,
     String amount,
     String reason,
+    String? paymentMethodId,
     File? image,
   );
   Future<void> cancelCoupon(String orderId);
@@ -179,7 +180,6 @@ abstract class RemoteDataSource {
   /*                                   Reports                                  */
   /* -------------------------------------------------------------------------- */
   Future<ReportResponse> getOrdersReport(PaginationRequest request);
-  Future<ReportResponse> getArtistReport(PaginationRequest request);
   /* ------------------------------------ - ----------------------------------- */
   Future<List<TopReservationResponse>> getTopReservations(
       PaginationRequest request);
@@ -604,12 +604,14 @@ class RemoteDataSourceImpl implements RemoteDataSource {
     String orderId,
     String amount,
     String reason,
+    String? paymentMethodId,
     File? image,
   ) async =>
       _serviceClient.refundOrderStatus(
         orderId,
         amount,
         reason,
+        paymentMethodId,
         image,
       );
   /* ------------------------------------ - ----------------------------------- */
@@ -735,9 +737,6 @@ class RemoteDataSourceImpl implements RemoteDataSource {
   @override
   Future<ReportResponse> getOrdersReport(PaginationRequest request) async =>
       _serviceClient.getOrdersReport(request);
-  @override
-  Future<ReportResponse> getArtistReport(PaginationRequest request) async =>
-      _serviceClient.getArtistReport(request);
   /* ------------------------------------ - ----------------------------------- */
   @override
   Future<List<TopReservationResponse>> getTopReservations(

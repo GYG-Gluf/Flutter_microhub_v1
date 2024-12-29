@@ -2,8 +2,7 @@ import 'dart:convert';
 import 'dart:io';
 
 import 'package:dio/dio.dart';
-import 'package:easybook/domain/models/backend_models.dart';
-import 'package:retrofit/http.dart';
+import 'package:flutter/foundation.dart';
 import 'package:retrofit/retrofit.dart';
 
 import '../../../app/constants.dart';
@@ -13,7 +12,7 @@ import '../request/backend/requests.dart';
 
 part 'app_api.g.dart';
 
-@RestApi(baseUrl: Constants.baseUrl)
+@RestApi(baseUrl: kDebugMode ? Constants.testingBaseUrl : Constants.baseUrl)
 abstract class AppServiceClient {
   factory AppServiceClient(Dio dio, {String baseUrl}) = _AppServiceClient;
   /* -------------------------------------------------------------------------- */
@@ -54,7 +53,7 @@ abstract class AppServiceClient {
   Future<PaginationResponse> getBranches(@Queries() PaginationRequest reuest);
 
   /* ------------------------------------ - ----------------------------------- */
-  @POST(ApiEndPoints.branch)
+  @POST("branch")
   @MultiPart()
   Future<BranchResponse> createBranch(
     @Part() String name,
@@ -393,6 +392,7 @@ abstract class AppServiceClient {
     @Path("id") String orderId,
     @Part(name: "refundAmount") String amount,
     @Part(name: "refundReason") String reason,
+    @Part(name: "paymentId") String? paymentMethodId,
     @Part() File? image,
   );
   /* ------------------------------------ - ----------------------------------- */
@@ -457,7 +457,7 @@ abstract class AppServiceClient {
   Future<PaginationResponse> getAllCustomers(
       @Queries() PaginationRequest request);
   /* ------------------------------------ - ----------------------------------- */
-  @GET(ApiEndPoints.getAllCustomers)
+  @GET("customer/search")
   Future<SearchFilterResponse> searchFilter(
       @Queries() PaginationRequest request);
   /* ------------------------------------ - ----------------------------------- */
@@ -480,9 +480,6 @@ abstract class AppServiceClient {
   /* -------------------------------------------------------------------------- */
   @GET(ApiEndPoints.ordersStatusReport)
   Future<ReportResponse> getOrdersReport(@Queries() PaginationRequest request);
-  /* ------------------------------ Artist Report ----------------------------- */
-  @GET("employee/artist-order")
-  Future<ReportResponse> getArtistReport(@Queries() PaginationRequest request);
   /* ------------------------------------ - ----------------------------------- */
   @GET(ApiEndPoints.topReservations)
   Future<List<TopReservationResponse>> getTopReservations(
