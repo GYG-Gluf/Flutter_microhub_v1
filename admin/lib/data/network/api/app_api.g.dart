@@ -2695,7 +2695,7 @@ class _AppServiceClient implements AppServiceClient {
   }
 
   @override
-  Future<void> refundOrderStatus(
+  Future<OrderResponse> refundOrderStatus(
     String orderId,
     String amount,
     String reason,
@@ -2730,7 +2730,7 @@ class _AppServiceClient implements AppServiceClient {
         ),
       ));
     }
-    final _options = _setStreamType<void>(Options(
+    final _options = _setStreamType<OrderResponse>(Options(
       method: 'PATCH',
       headers: _headers,
       extra: _extra,
@@ -2747,7 +2747,15 @@ class _AppServiceClient implements AppServiceClient {
           _dio.options.baseUrl,
           baseUrl,
         )));
-    await _dio.fetch<void>(_options);
+    final _result = await _dio.fetch<Map<String, dynamic>?>(_options);
+    late OrderResponse _value;
+    try {
+      _value = OrderResponse.fromJson(_result.data!);
+    } on Object catch (e, s) {
+      errorLogger?.logError(e, s, _options);
+      rethrow;
+    }
+    return _value;
   }
 
   @override

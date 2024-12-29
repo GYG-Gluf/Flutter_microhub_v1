@@ -143,7 +143,6 @@ class BackendRepositoryImpl extends BackendRepository {
   @override
   Future<Either<Failure, Branch>> createBranch(
       BranchRequest request, File image) async {
-        
     if (await _networkInfo.isConnected) {
       try {
         final response = await _remoteDataSource.createBranch(request, image);
@@ -1285,7 +1284,7 @@ class BackendRepositoryImpl extends BackendRepository {
 
   /* ------------------------------------ - ----------------------------------- */
   @override
-  Future<Either<Failure, void>> refundOrder(
+  Future<Either<Failure, ReservationOrder>> refundOrder(
     String orderId,
     String amount,
     String reason,
@@ -1294,15 +1293,15 @@ class BackendRepositoryImpl extends BackendRepository {
   ) async {
     if (await _networkInfo.isConnected) {
       try {
-        await _remoteDataSource.refundOrderStatus(
+        final response = await _remoteDataSource.refundOrderStatus(
           orderId,
           amount,
           reason,
           paymentMethodId,
           image,
         );
-        /* ------------------------------ Return Result ----------------------------- */
-        return const Right(null);
+
+        return Right(response.toDomain());
       } catch (e) {
         debugPrint(e.toString());
         return Left(ErrorHandler.handle(e).failure);

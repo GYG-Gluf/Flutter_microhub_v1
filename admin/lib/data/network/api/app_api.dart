@@ -388,7 +388,7 @@ abstract class AppServiceClient {
   /* ------------------------------------ - ----------------------------------- */
   @PATCH("${ApiEndPoints.refundOrder}/{id}")
   @MultiPart()
-  Future<void> refundOrderStatus(
+  Future<OrderResponse> refundOrderStatus(
     @Path("id") String orderId,
     @Part(name: "refundAmount") String amount,
     @Part(name: "refundReason") String reason,

@@ -408,6 +408,27 @@ class _OrderDetailsViewBuilder extends StatelessWidget {
                     child: ReservationImagePicker(
                       title: cubit.order.refundReason.orEmpty(),
                       enabled: cubit.order.refundReceipt == null,
+                      leading: cubit.order.refundReceipt == null
+                          ? null
+                          : GestureDetector(
+                              onTap: () => showImageViewer(
+                                context,
+                                CachedNetworkImageProvider(
+                                    cubit.order.refundReceipt!),
+                              ),
+                              child: Container(
+                                width: AppSize.s50,
+                                height: AppSize.s50,
+                                decoration: BoxDecoration(
+                                    color: ColorManager.offWhite,
+                                    borderRadius:
+                                        BorderRadius.circular(AppSize.s10),
+                                    image: DecorationImage(
+                                      image: CachedNetworkImageProvider(
+                                          cubit.order.refundReceipt!),
+                                    )),
+                              ),
+                            ),
                       onPick: (pickedFile) async {
                         /* -------------------------------------------------------------------------- */
                         /*                         Choose Payment Method First                        */

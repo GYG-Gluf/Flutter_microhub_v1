@@ -260,6 +260,8 @@ class OrderDetailsCubit extends Cubit<OrderDetailsStates> {
             (failure) => PopupsManager.showExceptionDialog(failure.message),
             (result) {
               order.status = OrderStatus.Refuneded;
+              order.refundReason = result.refundReason;
+              order.refundReceipt = result.refundReceipt;
               PopupsManager.showSuccessDialog(
                   AppStrings.updatedSuccessfully.tr());
               emit(ChangeOrderStatusSuccessState());

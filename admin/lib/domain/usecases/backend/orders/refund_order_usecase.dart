@@ -9,12 +9,12 @@ import '../../../models/backend_models.dart';
 import '../../../repositories/backend_repository.dart';
 import '../../base_usecase.dart';
 
-class RefundOrderUseCase extends BaseUseCase<RefundOrderUseCaseInputs, void> {
+class RefundOrderUseCase extends BaseUseCase<RefundOrderUseCaseInputs, ReservationOrder> {
   final BackendRepository _repository;
 
   RefundOrderUseCase(this._repository);
   @override
-  Future<Either<Failure, void>> execute(RefundOrderUseCaseInputs input) async =>
+  Future<Either<Failure, ReservationOrder>> execute(RefundOrderUseCaseInputs input) async =>
       _repository.refundOrder(
         input.orderId,
         input.amount,

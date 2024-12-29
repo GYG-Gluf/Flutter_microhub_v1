@@ -188,7 +188,7 @@ abstract class BackendRepository {
     String status,
     File? image,
   );
-  Future<Either<Failure, void>> refundOrder(
+  Future<Either<Failure, ReservationOrder>> refundOrder(
     String orderId,
     String amount,
     String reason,

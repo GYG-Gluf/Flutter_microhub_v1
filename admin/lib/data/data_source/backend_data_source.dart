@@ -152,7 +152,7 @@ abstract class RemoteDataSource {
       String reservationId, String dateTime);
   Future<void> assignOrder(String orderId, String artistId);
   Future<void> changeOrderStatus(String orderId, String status, File? image);
-  Future<void> refundOrderStatus(
+  Future<OrderResponse> refundOrderStatus(
     String orderId,
     String amount,
     String reason,
@@ -600,7 +600,7 @@ class RemoteDataSourceImpl implements RemoteDataSource {
       );
   /* ------------------------------------ - ----------------------------------- */
   @override
-  Future<void> refundOrderStatus(
+  Future<OrderResponse> refundOrderStatus(
     String orderId,
     String amount,
     String reason,

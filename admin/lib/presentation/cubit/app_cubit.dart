@@ -104,14 +104,9 @@ class AppCubit extends Cubit<AppStates> {
   get adminMainViews => [
         /* ---------------------------------- home ---------------------------------- */
         if (!isAdmin && !isAccountant) const BranchesView(),
-        if (isAdmin) const AnalysisHomeView(),
+        if (isAdmin || isAccountant) const AnalysisHomeView(),
         if (isAdmin && !isAccountant) const BranchCalendarView(branch: null),
-        // if (isAdmin) const ReservationsView(),
         if (isAdmin || isAccountant) const FinancialView(),
-        // if (isAdmin) const EmployeesView(),
-        // const ServicesView(),
-        // const OffersView(),
-        // const SettingsView(),
       ];
 
   /* -------------------------------------------------------------------------- */

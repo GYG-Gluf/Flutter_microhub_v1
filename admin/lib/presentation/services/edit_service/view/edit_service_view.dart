@@ -184,7 +184,7 @@ class _EditServiceViewBuilder extends StatelessWidget {
                                 onConfirm: cubit.setRootoshNumber,
                               ),
                       child: TextFormField(
-                        validator: cubit.fieldsValidator,
+                        // validator: cubit.fieldsValidator,
                         controller: cubit.serviceObject.rootoshNumber,
                         keyboardType: TextInputType.number,
                         textInputAction: TextInputAction.next,
@@ -209,7 +209,7 @@ class _EditServiceViewBuilder extends StatelessWidget {
                         onConfirm: cubit.setMonthsToExpire,
                       ),
                       child: TextFormField(
-                        validator: cubit.fieldsValidator,
+                        // validator: cubit.fieldsValidator,
                         controller: cubit.serviceObject.expiresAt,
                         textInputAction: TextInputAction.done,
                         enabled: false,
