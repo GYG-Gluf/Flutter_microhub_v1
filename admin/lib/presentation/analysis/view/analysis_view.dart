@@ -15,6 +15,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:go_router/go_router.dart';
+
 import '../../../app/app_preferences.dart';
 import '../../../app/constants.dart';
 import '../../admin_panel/view/admin_panel_view.dart';
@@ -340,7 +341,6 @@ class _AnalysisNumbersBuilder extends StatelessWidget {
     return BlocBuilder<AnalysisHomeCubit, AnalysisHomeStates>(
         builder: (context, state) {
       final cubit = AnalysisHomeCubit.get(context);
-      ;
       return Column(
         children: [
           Row(
@@ -526,10 +526,16 @@ class _HeaderBuilder extends StatelessWidget {
                 /* -------------------------------------------------------------------------- */
                 Align(
                   alignment: AlignmentDirectional.centerStart,
-                  child: Text(
-                    "${AppStrings.welcome.tr()} ${instance<AppPreferences>().name}",
-                    textAlign: TextAlign.start,
-                    style: context.textTheme.headlineMedium,
+                  child: InkWell(
+                    onTap: () => DialogsHelper.showEditFieldDialog(context,
+                        initialValue: instance<AppPreferences>().name,
+                        title: AppStrings.editName.tr(),
+                        onConfirm: (value) {}),
+                    child: Text(
+                      "${AppStrings.welcome.tr()} ${instance<AppPreferences>().name}",
+                      textAlign: TextAlign.start,
+                      style: context.textTheme.headlineMedium,
+                    ),
                   ),
                 ),
                 Align(
