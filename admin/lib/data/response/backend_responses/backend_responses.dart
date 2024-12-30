@@ -445,7 +445,7 @@ class OrderResponse {
   final String? date;
   final String? serviceEnglish;
   final String? serviceArabic;
-  final dynamic invoiceNumber;
+  final dynamic orderInvoice;
   final bool? isReviewed;
   final String? status;
   final String? offerId;
@@ -473,7 +473,7 @@ class OrderResponse {
     this.date,
     this.serviceEnglish,
     this.serviceArabic,
-    this.invoiceNumber,
+    this.orderInvoice,
     this.offerId,
     this.sharableOfferId,
     this.couponId,

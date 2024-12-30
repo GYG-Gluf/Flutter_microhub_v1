@@ -422,7 +422,7 @@ OrderResponse _$OrderResponseFromJson(Map<String, dynamic> json) =>
       json['date'] as String?,
       json['serviceEnglish'] as String?,
       json['serviceArabic'] as String?,
-      json['invoiceNumber'],
+      json['orderInvoice'],
       json['offerId'] as String?,
       json['sharableOfferId'] as String?,
       json['couponId'] as String?,
@@ -453,7 +453,8 @@ OrderResponse _$OrderResponseFromJson(Map<String, dynamic> json) =>
           : EmployeeResponse.fromJson(json['artist'] as Map<String, dynamic>),
       json['confirmedBy'] == null
           ? null
-          : EmployeeResponse.fromJson(json['confirmedBy'] as Map<String, dynamic>),
+          : EmployeeResponse.fromJson(
+              json['confirmedBy'] as Map<String, dynamic>),
       json['createdBy'] == null
           ? null
           : UserResponse.fromJson(json['createdBy'] as Map<String, dynamic>),
@@ -465,7 +466,7 @@ Map<String, dynamic> _$OrderResponseToJson(OrderResponse instance) =>
       'date': instance.date,
       'serviceEnglish': instance.serviceEnglish,
       'serviceArabic': instance.serviceArabic,
-      'invoiceNumber': instance.invoiceNumber,
+      'invoiceNumber': instance.orderInvoice,
       'isReviewed': instance.isReviewed,
       'status': instance.status,
       'offerId': instance.offerId,
@@ -869,7 +870,8 @@ GiftCouponResponse _$GiftCouponResponseFromJson(Map<String, dynamic> json) =>
           .toList(),
     );
 
-SearchFilterResponse _$SearchFilterResponseFromJson(Map<String, dynamic> json) =>
+SearchFilterResponse _$SearchFilterResponseFromJson(
+        Map<String, dynamic> json) =>
     SearchFilterResponse(
       (json['customers'] as List<dynamic>?)
           ?.map((e) => CustomerResponse.fromJson(e as Map<String, dynamic>))
@@ -877,5 +879,4 @@ SearchFilterResponse _$SearchFilterResponseFromJson(Map<String, dynamic> json) =
       (json['orders'] as List<dynamic>?)
           ?.map((e) => OrderResponse.fromJson(e as Map<String, dynamic>))
           .toList(),
-  
     );
