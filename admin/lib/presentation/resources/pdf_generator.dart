@@ -195,7 +195,9 @@ class AppPdfGenerator {
                       message[0],
                       textAlign: TextAlign.center,
                       textDirection: TextDirection.rtl,
-                      style: _arTextStyle,
+                      style: _arTextStyle.copyWith(
+                        color: PdfColor.fromInt(0xFF8f92a1),
+                      ),
                     ),
                     /* ------------------------------------ - ----------------------------------- */
                     Padding(
@@ -216,7 +218,9 @@ class AppPdfGenerator {
                       message[2],
                       textAlign: TextAlign.center,
                       textDirection: TextDirection.rtl,
-                      style: _arTextStyle,
+                      style: _arTextStyle.copyWith(
+                        color: PdfColor.fromInt(0xFF8f92a1),
+                      ),
                     ),
                     /* ------------------------------------ - ----------------------------------- */
                   ],
