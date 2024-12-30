@@ -126,21 +126,20 @@ class ReservationCaledarPage extends StatelessWidget {
                 /*                                 Next Button                                */
                 /* -------------------------------------------------------------------------- */
                 ReservationButton(
-                  text: AppStrings.next.tr(),
-                  isFree: cubit.giftCoupon != null,
-                  servicesCount: cubit.reservationObject.services.length,
-                  totalBeforeDiscount: cubit.totalBeforeDisount,
-                  totalCost: cubit.reservationObject.totalCost,
-                  totalPeriod: cubit.reservationObject.totalDuration,
-                  onPressed: cubit.reservationObject.date == null ||
-                          cubit.reservationObject.time == null
-                      ? null
-                      : (cubit.selectedRootosh.isNotEmpty
-                           ||
-                          cubit.giftCoupon != null
-                          ? () => cubit.createReservation(context)
-                          : cubit.goNext),
-                ),
+                    text: AppStrings.next.tr(),
+                    isFree: cubit.giftCoupon != null,
+                    servicesCount: cubit.reservationObject.services.length,
+                    totalBeforeDiscount: cubit.totalBeforeDisount,
+                    totalCost: cubit.reservationObject.totalCost,
+                    totalPeriod: cubit.reservationObject.totalDuration,
+                    onPressed: cubit.reservationObject.date == null ||
+                            cubit.reservationObject.time == null
+                        ? null
+                        : () {
+                            cubit.initializeDefaultMessage();
+                            cubit.goNext();
+                          }),
+
                 /* -------------------------------------------------------------------------- */
                 /*                                  Safe Area                                 */
                 /* -------------------------------------------------------------------------- */

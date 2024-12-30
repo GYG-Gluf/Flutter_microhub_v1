@@ -190,14 +190,12 @@ class CreateReservationCubit extends Cubit<CreateReservationStates> {
               reservationObject.clientNameController.clear();
               setBirthDate(null);
               PopupsManager.dismiss();
-              // PopupsManager.showExceptionDialog(
-              //     AppStrings.customerNotFound.tr());
             },
             (resut) {
               searchedClient = true;
               cuestomer = resut;
               reservationObject.clientNameController.text = resut.fullName;
-              reservationObject.notesController.text = getDefaultMessage();
+              // reservationObject.notesController.text = getDefaultMessage();
 
               setBirthDate(resut.dateOfBirth);
               PopupsManager.dismiss();
@@ -228,6 +226,7 @@ class CreateReservationCubit extends Cubit<CreateReservationStates> {
             (resut) {
               cuestomer = resut;
               reservationObject.clientNameController.text = resut.fullName;
+              // reservationObject.notesController.text = getDefaultMessage();
               setBirthDate(resut.dateOfBirth);
               PopupsManager.dismiss();
               if (selectedRootosh.isNotEmpty) {
@@ -480,11 +479,10 @@ class CreateReservationCubit extends Cubit<CreateReservationStates> {
         );
   }
 
-  getDefaultMessage() {
-    return """
+  initializeDefaultMessage() {
+    reservationObject.notesController.text = """
 مرحبًا ${(cuestomer?.fullName).orEmpty()}،
-🌸 تم تأكيد موعدك بنجاح
-💕 نتطلع لخدمتِك ومنحِك تجربة ممیزة!
+تم تأكيد موعدك بنجاح بتاريخ ${(reservationObject.date?.localFormat).orEmpty()} الساعه ${(reservationObject.time?.toLocal().localTimeFormat).orEmpty()} 🌸\nنتطلع لخدمتِك ومنحِك تجربة ممیزة! 💕
 """;
   }
 
@@ -515,6 +513,7 @@ class CreateReservationCubit extends Cubit<CreateReservationStates> {
           reservationObject.copyWith(date: suggestedTimeSlot!.from);
       getAvailableTimeSlot().then((_) {
         selecTime(suggestedTimeSlot!.from);
+        // reservationObject.notesController.text = getDefaultMessage();
         emit(SelectDateState());
       });
     } else {
@@ -789,9 +788,9 @@ class CreateReservationCubit extends Cubit<CreateReservationStates> {
 
   removeSelectedGiftCoupon() {
     if (giftCoupon?.leftServices != null) {
-      final couponServices = giftCoupon!.leftServices!.toList();
+      final couponServices = giftCoupon!.leftServices.toList();
       couponServices.removeWhere((item) =>
-          giftCoupon!.leftServices!.map((s) => s.id).contains(item.id));
+          giftCoupon!.leftServices.map((s) => s.id).contains(item.id));
       selectServices(couponServices);
     }
     giftCoupon = null;

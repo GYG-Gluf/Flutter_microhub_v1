@@ -55,7 +55,9 @@ class ReservationDepositPage extends StatelessWidget {
                   subTitle: AppStrings.addDepositMsg.tr(),
                 ),
                 AppSize.s40.height,
-                if (cubit.reservationObject.totalCost != 0) ...[
+                if (cubit.reservationObject.totalCost != 0 &&
+                    (cubit.selectedRootosh.isEmpty &&
+                        cubit.giftCoupon == null)) ...[
                   /* -------------------------------------------------------------------------- */
                   /*                               Payment Method                               */
                   /* -------------------------------------------------------------------------- */
@@ -99,15 +101,14 @@ class ReservationDepositPage extends StatelessWidget {
                   ),
                   AppSize.s30.height,
 
-                /* -------------------------------------------------------------------------- */
-                /*                                Image Picker                                */
-                /* -------------------------------------------------------------------------- */
-                ReservationImagePicker(
-                  selected: cubit.reservationObject.deposit,
-                  onPick: cubit.onPickDeposit,
-                ),
-                AppSize.s40.height,
-
+                  /* -------------------------------------------------------------------------- */
+                  /*                                Image Picker                                */
+                  /* -------------------------------------------------------------------------- */
+                  ReservationImagePicker(
+                    selected: cubit.reservationObject.deposit,
+                    onPick: cubit.onPickDeposit,
+                  ),
+                  AppSize.s40.height,
                 ],
 
                 /* -------------------------------------------------------------------------- */
@@ -117,6 +118,7 @@ class ReservationDepositPage extends StatelessWidget {
                   controller: cubit.reservationObject.notesController,
                   maxLines: 4,
                   // validator: cubit.fieldsValidator,
+
                   decoration: InputDecoration(
                     contentPadding: const EdgeInsets.all(AppPadding.p20),
                     hintText: AppStrings.notes.tr(),
@@ -136,7 +138,9 @@ class ReservationDepositPage extends StatelessWidget {
                   totalBeforeDiscount: cubit.totalBeforeDisount,
                   totalPeriod: cubit.reservationObject.totalDuration,
                   onPressed: (cubit.reservationObject.deposit == null &&
-                          cubit.reservationObject.totalCost != 0)
+                          cubit.reservationObject.totalCost != 0 &&
+                          cubit.selectedRootosh.isEmpty &&
+                          cubit.giftCoupon == null)
                       ? null
                       : () {
                           cubit.createReservation(context);

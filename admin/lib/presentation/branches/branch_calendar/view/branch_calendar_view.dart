@@ -14,7 +14,9 @@ import 'package:easybook/presentation/resources/values_manager.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+
 import 'package:go_router/go_router.dart';
+import 'package:month_picker_dialog/month_picker_dialog.dart';
 
 import '../../../../app/constants.dart';
 import '../../../resources/routes_manager.dart';
@@ -54,23 +56,25 @@ class _BranchCalendarViewBuilder extends StatelessWidget {
           child: Scaffold(
               appBar: AppBar(
                 leadingWidth: AppSize.s75,
-                leading: Padding(
-                  padding: EdgeInsets.only(
-                    left: AppPadding.p10,
-                    right: AppPadding.p10,
-                    bottom: AppPadding.p15,
-                  ),
-                  child: Constants.role == UserRole.COORDINATOR
-                      ? IconButton(
-                          onPressed: () => context.push(Routes.adminMain),
-                          icon: Image.asset(
-                            IconsAssets.home,
-                            height: AppSize.s25,
-                            color: ColorManager.white,
-                          ),
-                        )
-                      : BackButton(),
-                ),
+                leading: context.canPop()
+                    ? Padding(
+                        padding: EdgeInsets.only(
+                          left: AppPadding.p10,
+                          right: AppPadding.p10,
+                          bottom: AppPadding.p15,
+                        ),
+                        child: Constants.role == UserRole.COORDINATOR
+                            ? IconButton(
+                                onPressed: () => context.push(Routes.adminMain),
+                                icon: Image.asset(
+                                  IconsAssets.home,
+                                  height: AppSize.s25,
+                                  color: ColorManager.white,
+                                ),
+                              )
+                            : BackButton(),
+                      )
+                    : null,
                 actions: [
                   /* -------------------------------------------------------------------------- */
                   /*                           Period Button Buyilder                           */
@@ -83,9 +87,11 @@ class _BranchCalendarViewBuilder extends StatelessWidget {
                           cubit.periodFilter.localName,
                           style: context.textTheme.titleLarge,
                         ),
-                        SizedBox(width: AppSize.s10),
-                        Icon(Icons.keyboard_arrow_down_rounded),
-                        SizedBox(width: AppSize.s10),
+                        Padding(
+                          padding: const EdgeInsets.symmetric(
+                              horizontal: AppPadding.p10),
+                          child: Icon(Icons.keyboard_arrow_down_rounded),
+                        ),
                       ],
                     ),
                     onSelected: (value) =>
@@ -99,6 +105,15 @@ class _BranchCalendarViewBuilder extends StatelessWidget {
                         )
                         .toList(),
                   ),
+                  SizedBox(width: AppSize.s20),
+                  /* -------------------------------------------------------------------------- */
+                  /*                               Refresh Button                               */
+                  /* -------------------------------------------------------------------------- */
+                  IconButton(
+                    onPressed: () => cubit.initCalendar(context),
+                    icon: Icon(Icons.refresh),
+                  ),
+                  SizedBox(width: AppSize.s10),
                 ],
                 /* -------------------------------------------------------------------------- */
                 /*                                Title Builder                               */
@@ -142,6 +157,9 @@ class _BranchCalendarViewBuilder extends StatelessWidget {
                 ),
                 toolbarHeight: AppSize.s70,
                 backgroundColor: ColorManager.primary,
+                /* -------------------------------------------------------------------------- */
+                /*                               Add Reservation                              */
+                /* -------------------------------------------------------------------------- */
                 bottom: Constants.role == UserRole.ACCOUNTANT
                     ? null
                     : PreferredSize(
@@ -186,7 +204,7 @@ class _DailyBuilder extends StatelessWidget {
         builder: (context, state) {
       final cubit = BranchCalendarCubit.get(context);
       return DayView(
-        // startDay: WeekDays.saturday,
+        initialDay: cubit.currentDate,
         startHour: 8,
         heightPerMinute: 3.5,
         showHalfHours: true,
@@ -197,10 +215,10 @@ class _DailyBuilder extends StatelessWidget {
           }
         },
         controller: cubit.calendarEventsController,
-        onDateTap: (date) => cubit.onChangeDate(context, date),
+        // onDateTap: (date) => cubit.onChangeDate(context, date),
         onPageChange: (date, index) => cubit.onChangeDate(context, date),
         headerStyle: const HeaderStyle(
-          leftIconVisible: false,
+          leftIconConfig: null,
           decoration: BoxDecoration(color: ColorManager.backgroundColor),
         ),
       );
@@ -236,16 +254,17 @@ class _WeeklyBuilder extends StatelessWidget {
           }
         },
         controller: cubit.calendarEventsController,
-        onDateTap: cubit.branch == null
-            ? null
-            : (date) => context.push(Routes.orders,
-                    extra: [cubit.branch?.id, date, date]).then(
-                  (_) => cubit.initCalendar(context),
-                ),
+        onDateTap: (date) {
+          cubit.changePeriodFilter(context, FilterPeriod.daily,
+              updateCalendar: false);
+          cubit.onChangeDate(context, date.subtract(Duration(days: 1)),
+              updateCalendar: false);
+          cubit.initCalendar(context);
+        },
         onPageChange: (date, index) => cubit.onChangeDate(context, date),
         // pageViewPhysics: NeverScrollableScrollPhysics(),
 
-        onHeaderTitleTap: (date) async => print(date),
+        // onHeaderTitleTap: (date) async => print(date),
         headerStyle: const HeaderStyle(
           decoration: BoxDecoration(color: ColorManager.backgroundColor),
         ),
@@ -268,11 +287,14 @@ class _MonthlyBuilder extends StatelessWidget {
       return MonthView(
         headerBuilder: (date) => GestureDetector(
           onTap: () {
-            showDatePicker(
+            showMonthPicker(
               context: context,
               initialDate: cubit.currentDate,
+
               firstDate: DateTime(1900),
               lastDate: DateTime(3000),
+              // initialEntryMode: DatePickerEntryMode.calendarOnly,
+              // initialDatePickerMode: DatePickerMode.year,
             ).then((date) {
               if (date != null) {
                 cubit.onChangeDate(context, date);
@@ -284,7 +306,7 @@ class _MonthlyBuilder extends StatelessWidget {
             padding: EdgeInsets.symmetric(vertical: AppPadding.p20),
             child: Center(
               child: Text(
-                "${cubit.currentDate.localFormat} -> ${cubit.nextDate.localFormat}",
+                "${cubit.dateFilter.$1.localFormat} -> ${cubit.dateFilter.$2.localFormat}",
                 style: context.textTheme.titleLarge
                     ?.copyWith(color: ColorManager.white),
               ),
@@ -298,12 +320,13 @@ class _MonthlyBuilder extends StatelessWidget {
             cubit.openOrderDetails(context, event.event as String);
           }
         },
-        onCellTap: cubit.branch == null
-            ? null
-            : (events, date) => context.push(Routes.orders,
-                    extra: [cubit.branch?.id, date, date]).then(
-                  (_) => cubit.initCalendar(context),
-                ),
+        onCellTap: (events, date) {
+          // print(date);
+          cubit.changePeriodFilter(context, FilterPeriod.daily,
+              updateCalendar: false);
+          cubit.onChangeDate(context, date, updateCalendar: false);
+          cubit.initCalendar(context);
+        },
         controller: cubit.calendarEventsController,
         onPageChange: (date, index) => cubit.onChangeDate(context, date),
         headerStyle: const HeaderStyle(

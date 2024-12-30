@@ -144,7 +144,7 @@ class SelectServicesPage extends StatelessWidget {
                       (offer) => cubit.selectOffer(offer, false),
                     ],
                   ),
-                  child: Text("${AppStrings.seeAvailableOffers.tr()}?"),
+                  child: Text("${AppStrings.seeAvailableOffers.tr()}${"?".tr()}"),
                 ),
               ),
 
@@ -161,7 +161,7 @@ class SelectServicesPage extends StatelessWidget {
                       (offer) => cubit.selectOffer(offer, true),
                     ],
                   ),
-                  child: Text("${AppStrings.sharableOffers.tr()}?"),
+                  child: Text("${AppStrings.sharableOffers.tr()}${"?".tr()}"),
                 ),
               ),
               AppSize.s20.height,

@@ -87,26 +87,11 @@ extension DateTimeHelper on DateTime {
   String get localDateTimeFormat => IntlFormatter.dateTimeFormat(this);
   String get enDateTimeFormat =>
       IntlFormatter.dateTimeFormat(this, local: ENGLISH_LOCALE);
-  // String getDiffString(DateTime date) {
-  //   final diff = DateTime.now().difference(date);
-  //   String result = '';
-  //   /* ------------------------------- Is Comming ------------------------------- */
-  //   if (diff.isNegative) {
-  //     result =
-  //         '${AppStrings.inPeriod.tr()} ${diff.inDays * -1 + 1} ${AppStrings.days.tr()}';
-  //   } else if (diff.inDays == 0) {
-  //     /* ------------------------------- Today ------------------------------- */
-  //     result = AppStrings.today.tr();
-  //   } else if (diff.inDays > 30) {
-  //     /* ------------------------------- More Than Month ------------------------------- */
-  //     result =~
-  //         '${(diff.inDays / 30).ceil()} ${AppStrings.month.tr()} ${AppStrings.ago.tr()}';
-  //   } else {
-  //     /* ------------------------------- Less Than Month ------------------------------- */
-  //     result = '${diff.inDays} ${AppStrings.days.tr()} ${AppStrings.ago.tr()}';
-  //   }
-  //   return result;
-  // }
+  String get enDateFormat =>
+      IntlFormatter.dateFormat(this, local: ENGLISH_LOCALE);
+  String get enTomeFormat =>
+      IntlFormatter.timeFormat(this, local: ENGLISH_LOCALE);
+      
 
   String get remainingTime {
     Duration remainingTime = difference(DateTime.now());
@@ -123,4 +108,44 @@ extension DateTimeHelper on DateTime {
     result = result.replaceAll(".", Constants.empty);
     return result;
   }
+
+
+
+  (DateTime, DateTime) get firstAndLastMonthDay {
+
+    final  DateTime firstDay = copyWith(day: 1, hour: 0, minute: 0);
+    final  DateTime lastDay = firstDay
+        .copyWith(month: firstDay.month + 1, hour: 23, minute: 59)
+        .subtract(const Duration(days: 1));
+    return (firstDay, lastDay);
+  }
+
+  (DateTime, DateTime) get firstAndLastDayOfWeek {
+  // final now = date ?? DateTime.now();
+
+  // Calculate the difference between the current weekday and Saturday (6).
+  int diff = weekday - DateTime.saturday;
+  if (diff < 0) {
+    diff += 7; // Adjust for negative differences.
+  }
+
+  final firstDay = subtract(Duration(days: diff)).copyWith(
+        hour: 0,
+        minute: 0,
+        second: 0,
+        millisecond: 0,
+        microsecond: 0,
+      );
+
+  final lastDay = firstDay.add(const Duration(days: 6)).copyWith(
+        hour: 23,
+        minute: 59,
+        second: 59,
+        millisecond: 999,
+        microsecond: 999,
+      );
+
+  return (firstDay, lastDay);
+}
+
 }

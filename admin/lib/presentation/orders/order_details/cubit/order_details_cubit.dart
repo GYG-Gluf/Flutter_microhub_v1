@@ -28,6 +28,7 @@ import '../../../../domain/usecases/backend/orders/change_order_status_usecase.d
 import '../../../../domain/usecases/backend/orders/change_payment_status_usecase.dart';
 import '../../../../domain/usecases/backend/orders/first_time_order_usecase.dart';
 import '../../../../domain/usecases/backend/orders/order_comments_usecase.dart';
+import '../../../../domain/usecases/backend/orders/order_details_usecase.dart';
 import '../../../../domain/usecases/backend/orders/order_review_usecase.dart';
 import '../../../../domain/usecases/backend/orders/refund_order_usecase.dart';
 import '../../../../domain/usecases/backend/orders/review_comment_usecase.dart';
@@ -645,5 +646,33 @@ class OrderDetailsCubit extends Cubit<OrderDetailsStates> {
         }
       },
     );
+  }
+
+  /* -------------------------------------------------------------------------- */
+  /*                             Open Order Details                             */
+  /* -------------------------------------------------------------------------- */
+  refreshOrderDetails(BuildContext context) {
+    PopupsManager.showLoadingDialog();
+    instance<OrderDetailsUseCase>().execute(order.id).then(
+          (usecase) => usecase.fold(
+            (failure) => PopupsManager.showExceptionDialog(failure.message),
+            (updated) {
+              PopupsManager.dismiss();
+              order.status = updated.status;
+              order.paymentMethod = updated.paymentMethod;
+              order.paymentStatus = updated.paymentStatus;
+              order.refundReason = updated.refundReason;
+              order.refundReceipt = updated.refundReceipt;
+              order.artist = updated.artist;
+              order.confirmedBy = updated.confirmedBy;
+              order.confirmPayemntReceipt = updated.confirmPayemntReceipt;
+              order.assignedAt = updated.assignedAt;
+              order.isReviewed = updated.isReviewed;
+              order.startedWorkingAt = updated.startedWorkingAt;
+              emit(state);
+              // context.push(Routes.orderDetails, extra: order);
+            },
+          ),
+        );
   }
 }

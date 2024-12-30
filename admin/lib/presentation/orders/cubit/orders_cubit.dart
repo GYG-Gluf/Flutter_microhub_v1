@@ -1,4 +1,5 @@
 import 'package:easybook/app/di.dart';
+import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../../../app/app_enums.dart';
@@ -6,9 +7,11 @@ import '../../../app/constants.dart';
 import '../../../domain/models/backend_models.dart';
 import '../../../domain/usecases/backend/branches/branches_usecase.dart';
 import '../../../domain/usecases/backend/orders/artist_orders_usecase.dart';
+import '../../../domain/usecases/backend/orders/order_details_usecase.dart';
 import '../../../domain/usecases/backend/orders/orders_usecase.dart';
 import '../../../domain/usecases/backend/reservations/reservations_usecase.dart';
 import '../../common/freezed/freezed.dart';
+import '../../resources/popups_manager.dart';
 import 'orders_states.dart';
 
 class OrdersCubit extends Cubit<OrdersStates> {
@@ -204,4 +207,5 @@ class OrdersCubit extends Cubit<OrdersStates> {
   onPopOrderDetails() {
     emit(PopOrderState());
   }
+
 }

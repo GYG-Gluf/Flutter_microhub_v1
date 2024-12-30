@@ -245,6 +245,7 @@
     "depositReceipt" :"ايصال العربون",
     "confirmedEmployee" :"موظف التأكيد",
     "confirmationReceipt" :"ايصال التاكيد",
+    "?" : "؟",
     "select_service": "اختر"
 }
 
