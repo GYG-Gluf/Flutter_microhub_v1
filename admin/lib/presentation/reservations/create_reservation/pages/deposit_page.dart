@@ -118,12 +118,13 @@ class ReservationDepositPage extends StatelessWidget {
                   controller: cubit.reservationObject.notesController,
                   maxLines: 4,
                   // validator: cubit.fieldsValidator,
-
+                  style: context.textTheme.titleMedium,
                   decoration: InputDecoration(
                     contentPadding: const EdgeInsets.all(AppPadding.p20),
                     hintText: AppStrings.notes.tr(),
                     filled: true,
                     fillColor: ColorManager.offWhite,
+                    enabled: false,
                   ),
                 ),
                 AppSize.s30.height,
