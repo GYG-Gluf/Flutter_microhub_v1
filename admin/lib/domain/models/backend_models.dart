@@ -164,6 +164,19 @@ class PaginationResult<T> {
 }
 
 /* -------------------------------------------------------------------------- */
+/*                              UnPagination Result                             */
+/* -------------------------------------------------------------------------- */
+class UnPaginationResult<T> {
+  final int total;
+  final int ?currentPage;
+  final int ?totalPages;
+  final List<T> items;
+
+  UnPaginationResult(this.total, this.currentPage, this.totalPages, this.items);
+}
+
+
+/* -------------------------------------------------------------------------- */
 /*                                Employee Type                               */
 /* -------------------------------------------------------------------------- */
 class EmployeeType {

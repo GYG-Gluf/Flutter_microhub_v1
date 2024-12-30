@@ -121,7 +121,7 @@ class OrderDetailsCubit extends Cubit<OrderDetailsStates> {
       limit: _paginationObject.limit,
       sortBy: _paginationObject.sortBy,
       order: _paginationObject.order,
-      filterText: _paginationObject.employeeName,
+      filterText: _paginationObject.filterText,
       branch: null,
     );
 

@@ -29,7 +29,6 @@ class EmployeesCubit extends Cubit<EmployeesStates> {
     null,
   );
 
-
   onRefresh() {
     employees.clear();
     _paginationObject = _paginationObject.copyWith(
@@ -40,7 +39,7 @@ class EmployeesCubit extends Cubit<EmployeesStates> {
   }
 
   onTextSearch(String text) {
-    _paginationObject = _paginationObject.copyWith(employeeName: text);
+    _paginationObject = _paginationObject.copyWith(filterText: text);
     onRefresh();
   }
 
@@ -62,7 +61,7 @@ class EmployeesCubit extends Cubit<EmployeesStates> {
       limit: _paginationObject.limit,
       sortBy: _paginationObject.sortBy,
       order: _paginationObject.order,
-      filterText: _paginationObject.employeeName,
+      filterText: _paginationObject.filterText,
       branch: initialBranch?.id ?? selectedBranch?.id,
     );
 

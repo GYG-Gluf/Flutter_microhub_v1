@@ -247,6 +247,7 @@
     "confirmationReceipt" :"ايصال التاكيد",
     "select_service": "اختر",
     "cancel": "إلغاء",
-    "editName": "تعديل الاسم"
+    "editName": "تعديل الاسم",
+    "refunded_orders" :"الطلبات المسترجعة"
 }
 

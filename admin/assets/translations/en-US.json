@@ -256,5 +256,6 @@
     "confirmationReceipt" :"Confirmation Receipt",
     "logout": "Log Out",
     "cancel": "Cancel",
-    "editName": "Edit Name"
+    "editName": "Edit Name",
+    "refunded_orders": "Refunded Orders"
 }

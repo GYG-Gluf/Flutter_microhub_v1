@@ -140,6 +140,7 @@ abstract class RemoteDataSource {
       ReservationRequest request, File? image);
   Future<PaginationResponse> getReservations(PaginationRequest request);
   Future<PaginationResponse> getOrders(PaginationRequest request);
+  Future<PaginationResponse> getRefundedOrders(DateRangeRequest request);
   Future<OrderResponse> getOrder(String id);
   Future<PaginationResponse> getArtistOrders(PaginationRequest request);
   Future<void> changeReservationTime(String reservationId, String dateTime);
@@ -578,6 +579,11 @@ class RemoteDataSourceImpl implements RemoteDataSource {
   @override
   Future<PaginationResponse> getOrders(PaginationRequest request) async =>
       _serviceClient.getOrders(request);
+
+        /* ------------------------------------ - ----------------------------------- */
+  @override
+  Future<PaginationResponse> getRefundedOrders(DateRangeRequest request) async =>
+      _serviceClient.getRefundedOrders(request);
   /* ------------------------------------ - ----------------------------------- */
   @override
   Future<OrderResponse> getOrder(String id) async =>

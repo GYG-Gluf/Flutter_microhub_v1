@@ -178,6 +178,27 @@ class PaginationRequest {
 }
 
 /* -------------------------------------------------------------------------- */
+/*                             Date Range Request                             */
+/* -------------------------------------------------------------------------- */
+@JsonSerializable()
+class DateRangeRequest {
+  final String? fromDate;
+  final String? toDate;
+
+  DateRangeRequest({
+    this.fromDate,
+    this.toDate,
+  });
+
+  Map<String, dynamic> toJson() {
+    final result = _$DateRangeRequestToJson(this);
+    result
+        .removeWhere((key, value) => value == null || value.toString().isEmpty);
+    return result;
+  }
+}
+
+/* -------------------------------------------------------------------------- */
 /*                                  Register                                  */
 /* -------------------------------------------------------------------------- */
 @JsonSerializable()
