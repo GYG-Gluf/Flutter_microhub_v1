@@ -254,6 +254,14 @@
     "confirmedEmployee" :"Confirmation Employee",
     "depositReceipt" :"Deposit Receipt",
     "confirmationReceipt" :"Confirmation Receipt",
-    "?" : "?",
-    "logout": "Log Out"
+
+    "logout": "Log Out",
+    "cancel": "Cancel",
+    "editName": "Edit Name",
+      "?" : "?",
+    "refunded_orders": "Refunded Orders"
+
+
+
+
 }

@@ -33,6 +33,7 @@ class AppStrings {
   static const String refunded = "refunded";
   static const String waitingTime = "waitingTime";
   static const String takenServices = "takenServices";
+  static const String cancel = "cancel";
   /* ------------------------------------ - ----------------------------------- */
   static const String invalid = "invalid";
   static const String free = "free";
@@ -121,6 +122,7 @@ class AppStrings {
   /*                                   Account                                  */
   /* -------------------------------------------------------------------------- */
   static const String logout = "logout";
+  static const String editName = "editName";
 
   /* -------------------------------------------------------------------------- */
   /*                              Super Admin Home                              */
@@ -258,6 +260,7 @@ class AppStrings {
   static const String orderActionHistory = "orderActionHistory";
   static const String customerNotFound = "customer_not_found";
   static const String orders = "orders";
+  static const String refundedOrders = "refunded_orders";
   static const String assignToArtist = "assign_to_artist";
   static const String depositReceipt = "depositReceipt";
   static const String confirmationReceipt = "confirmationReceipt";

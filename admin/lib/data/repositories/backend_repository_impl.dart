@@ -1,4 +1,3 @@
-import 'dart:convert';
 import 'dart:io';
 
 import 'package:dartz/dartz.dart';
@@ -1108,6 +1107,27 @@ class BackendRepositoryImpl extends BackendRepository {
         final response = await _remoteDataSource.getOrders(request);
         /* ----------------------------- Response Mapper ---------------------------- */
         final result = NunNullPagination<ReservationOrder>(response)
+            .toDomain((item) => OrderResponse.fromJson(item).toDomain());
+        /* ------------------------------ Return Result ----------------------------- */
+        return Right(result);
+      } catch (e) {
+        debugPrint(e.toString());
+        return Left(ErrorHandler.handle(e).failure);
+      }
+    } else {
+      return Left(DataSource.NO_INTERNET_CONNCETION.getFailure());
+    }
+  }
+
+  /* ------------------------------------ - ----------------------------------- */
+  @override
+  Future<Either<Failure, UnPaginationResult<ReservationOrder>>>
+      getRefundedOrders(DateRangeRequest request) async {
+    if (await _networkInfo.isConnected) {
+      try {
+        final response = await _remoteDataSource.getRefundedOrders(request);
+        /* ----------------------------- Response Mapper ---------------------------- */
+        final result = NunNullUnPagination<ReservationOrder>(response)
             .toDomain((item) => OrderResponse.fromJson(item).toDomain());
         /* ------------------------------ Return Result ----------------------------- */
         return Right(result);

@@ -63,13 +63,13 @@ Map<String, dynamic> _$EmployeePositionRequestToJson(
     };
 
 const _$UserRoleEnumMap = {
-  UserRole.SUPERADMIN: 'SUPERADMIN',
   UserRole.ADMIN: 'ADMIN',
-  UserRole.ARTISTMANAGER: 'BRANCHMANAGER',
+  UserRole.SUPERADMIN: 'SUPERADMIN',
   UserRole.COORDINATOR: 'COORDINATOR',
   UserRole.RECEPTIONIST: 'RECEPTIONIST',
   UserRole.ACCOUNTANT: 'ACCOUNTANT',
   UserRole.ARTIST: 'ARTIST',
+  UserRole.ARTISTMANAGER: 'ARTISTMANAGER',
 };
 
 EmployeeRequest _$EmployeeRequestFromJson(Map<String, dynamic> json) =>
@@ -139,11 +139,14 @@ PaginationRequest _$PaginationRequestFromJson(Map<String, dynamic> json) =>
       toDate: json['toDate'] as String?,
       orderId: json['orderId'] as String?,
       customerId: json['customerId'] as String?,
-      filterText: json['employeeName'] as String?,
+      filterText: json['filterText'] as String?,
       orderStatus: json['orderStatus'] as String?,
       paymentStatus: json['paymentStatus'] as String?,
       serviceId: json['serviceId'] as String?,
       order: $enumDecodeNullable(_$SortTypeEnumMap, json['order']),
+      sort: json['sort'] as String?,
+      keyword: json['keyword'] as String?,
+      role: json['role'] as String?,
     );
 
 Map<String, dynamic> _$PaginationRequestToJson(PaginationRequest instance) =>
@@ -162,17 +165,29 @@ Map<String, dynamic> _$PaginationRequestToJson(PaginationRequest instance) =>
       'orderStatus': instance.orderStatus,
       'paymentStatus': instance.paymentStatus,
       'customerId': instance.customerId,
-      'role': instance.role,
       'serviceId': instance.serviceId,
-      'keyword': instance.keyword,
       'order': _$SortTypeEnumMap[instance.order],
       'sort': instance.sort,
+      'keyword': instance.keyword,
+      'role': instance.role,
     };
 
 const _$SortTypeEnumMap = {
   SortType.ASC: 'ASC',
   SortType.DESC: 'DESC',
 };
+
+DateRangeRequest _$DateRangeRequestFromJson(Map<String, dynamic> json) =>
+    DateRangeRequest(
+      fromDate: json['fromDate'] as String?,
+      toDate: json['toDate'] as String?,
+    );
+
+Map<String, dynamic> _$DateRangeRequestToJson(DateRangeRequest instance) =>
+    <String, dynamic>{
+      'fromDate': instance.fromDate,
+      'toDate': instance.toDate,
+    };
 
 RegisterRequest _$RegisterRequestFromJson(Map<String, dynamic> json) =>
     RegisterRequest(

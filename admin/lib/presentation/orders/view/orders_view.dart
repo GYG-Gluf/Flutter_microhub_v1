@@ -1,27 +1,19 @@
-import 'package:conditional_builder_null_safety/conditional_builder_null_safety.dart';
-import 'package:easy_date_timeline/easy_date_timeline.dart';
 import 'package:easy_localization/easy_localization.dart';
+import 'package:easybook/app/app_enums.dart';
 import 'package:easybook/app/constants.dart';
 import 'package:easybook/app/di.dart';
 import 'package:easybook/app/extensions.dart';
-import 'package:easybook/presentation/orders/order_action_history/view/order_action_history_view.dart';
 import 'package:easybook/presentation/resources/assets_manager.dart';
-import 'package:easybook/presentation/resources/date_fromatter.dart';
 import 'package:easybook/presentation/resources/routes_manager.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:flutter_rating_bar/flutter_rating_bar.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:go_router/go_router.dart';
 import 'package:ionicons/ionicons.dart';
-import 'package:calendar_timeline/calendar_timeline.dart';
 
-import '../../../domain/models/backend_models.dart';
 import '../../analysis/view/analysis_view.dart';
-import '../../common/widgets/horizontal_seperator.dart';
-import '../../common/widgets/items_sliding_selector.dart';
 import '../../common/widgets/reservation_item_builder.dart';
 import '../../common/widgets/shimmers.dart';
 import '../../filters/filters_view.dart';
@@ -31,7 +23,6 @@ import '../../resources/strings_manager.dart';
 import '../../resources/values_manager.dart';
 import '../cubit/orders_cubit.dart';
 import '../cubit/orders_states.dart';
-import '../add_order_comment/view/add_comment_view.dart';
 
 class OrdersView extends StatelessWidget {
   const OrdersView({super.key, this.branch, this.startDate, this.endDate});
@@ -43,6 +34,7 @@ class OrdersView extends StatelessWidget {
   Widget build(BuildContext context) {
     return BlocProvider(
       create: (context) => OrdersCubit(
+        instance(),
         instance(),
         instance(),
         branch,
@@ -67,20 +59,23 @@ class _OrdersViewBuilder extends StatelessWidget {
           /*                                   App Bar                                  */
           /* -------------------------------------------------------------------------- */
           appBar: AppBar(
-            title: Text(AppStrings.orders.tr()),
+            title: Text(Constants.role == UserRole.ACCOUNTANT
+                ? AppStrings.refundedOrders.tr()
+                : AppStrings.orders.tr()),
             actions: [
-              TextButton.icon(
-                onPressed: () => context.push(
-                  Routes.addReservation,
-                  extra: [
-                    null,
-                    (_) {},
-                    cubit.newReservationDate,
-                  ],
+              if (Constants.role != UserRole.ACCOUNTANT)
+                TextButton.icon(
+                  onPressed: () => context.push(
+                    Routes.addReservation,
+                    extra: [
+                      null,
+                      (_) {},
+                      cubit.newReservationDate,
+                    ],
+                  ),
+                  label: Text(AppStrings.addReservation.tr()),
+                  icon: const Icon(CupertinoIcons.plus),
                 ),
-                label: Text(AppStrings.addReservation.tr()),
-                icon: const Icon(CupertinoIcons.plus),
-              ),
             ],
           ),
           /* -------------------------------------------------------------------------- */
@@ -212,7 +207,8 @@ class _OrdersViewBuilder extends StatelessWidget {
                       }
 
                       if (!cubit.loadingOrders &&
-                          index == cubit.availableOrders.length - 2) {
+                          index == cubit.availableOrders.length - 2 &&
+                          Constants.role != UserRole.ACCOUNTANT) {
                         cubit.getOrders();
                       }
 

@@ -4,19 +4,15 @@ import 'package:easybook/app/app_preferences.dart';
 import 'package:easybook/app/constants.dart';
 import 'package:easybook/app/di.dart';
 import 'package:easybook/domain/models/backend_models.dart';
-import 'package:easybook/presentation/offers/view/offers_view.dart';
+import 'package:easybook/presentation/orders/view/orders_view.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 
-import '../../domain/usecases/backend/branches/branches_usecase.dart';
 import '../analysis/view/analysis_view.dart';
 import '../branches/branch_calendar/view/branch_calendar_view.dart';
-import '../employees/view/employees_view.dart';
 import '../branches/view/branches_view.dart';
 import '../financial/view/financial_view.dart';
-import '../reservations/view/reservations_view.dart';
-import '../admin_panel/view/admin_panel_view.dart';
 import '../resources/assets_manager.dart';
 import '../resources/color_manager.dart';
 import '../resources/constants_manager.dart';
@@ -24,9 +20,6 @@ import '../resources/language_manager.dart';
 import '../resources/routes_manager.dart';
 import '../resources/strings_manager.dart';
 import '../resources/values_manager.dart';
-import '../services/view/services_view.dart';
-import '../settings/view/settings_view.dart';
-import '../shareble_offers/view/offers_view.dart';
 import 'app_states.dart';
 
 class AppCubit extends Cubit<AppStates> {
@@ -74,6 +67,13 @@ class AppCubit extends Cubit<AppStates> {
           icon: IconsAssets.analysis,
           isSelected: _bnbIndex == (!isAdmin ? 1 : 2),
         ),
+        /* -------------------------------- Refunded Orders -------------------------------- */
+        if (isAccountant)
+          _getBnbItem(
+            label: AppStrings.refundedOrders.tr(),
+            icon: IconsAssets.offer,
+            isSelected: _bnbIndex == 2,
+          ),
 
         // /* --------------------------------- Settings -------------------------------- */
         // _getBnbItem(
@@ -107,6 +107,7 @@ class AppCubit extends Cubit<AppStates> {
         if (isAdmin || isAccountant) const AnalysisHomeView(),
         if (isAdmin && !isAccountant) const BranchCalendarView(branch: null),
         if (isAdmin || isAccountant) const FinancialView(),
+        if (isAccountant) const OrdersView(),
       ];
 
   /* -------------------------------------------------------------------------- */

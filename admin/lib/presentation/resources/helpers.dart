@@ -14,6 +14,80 @@ import 'color_manager.dart';
 import 'values_manager.dart';
 
 class DialogsHelper {
+/* -------------------------------------------------------------------------- */
+/*                            Show Edit Felid                                 */
+/* -------------------------------------------------------------------------- */
+  static Future<void> showEditFieldDialog(
+    BuildContext context, {
+    required String initialValue,
+    required String title,
+    required Function(String) onConfirm,
+    String hintText = '',
+    TextInputType inputType = TextInputType.text,
+  }) async {
+    final TextEditingController controller = TextEditingController(text: initialValue);
+
+    await showModalBottomSheet(
+      context: context,
+      isScrollControlled: true,
+      backgroundColor: Colors.white,
+      builder: (ctx) => Padding(
+        padding: EdgeInsets.only(
+          left: AppPadding.p20,
+          right: AppPadding.p20,
+          top: AppPadding.p20,
+          bottom: MediaQuery.of(ctx).viewInsets.bottom + AppPadding.p20,
+        ),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text(
+              title,
+              style: context.textTheme.headlineMedium,
+            ),
+            const SizedBox(height: AppSize.s20),
+            TextField(
+              controller: controller,
+              decoration: InputDecoration(
+                hintText: hintText,
+                border: OutlineInputBorder(
+                  borderRadius: BorderRadius.circular(AppSize.s8),
+                ),
+              ),
+              keyboardType: inputType,
+            ),
+            const SizedBox(height: AppSize.s20),
+            Row(
+              children: [
+                Expanded(
+                  child: AppButton(
+                    text: AppStrings.cancel.tr(),
+                    background: ColorManager.grey1,
+                    textColor: ColorManager.grey4,
+                    onPressed: () => Navigator.pop(ctx),
+                  ),
+                ),
+                const SizedBox(width: AppSize.s10),
+                Expanded(
+                  child: AppButton(
+                    text: AppStrings.save.tr(),
+                    onPressed: () {
+                      onConfirm(controller.text);
+                      Navigator.pop(ctx);
+                    },
+                  ),
+                ),
+              ],
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+/* -------------------------------------------------------------------------- */
+/*                            Show Confirm                                    */
+/* -------------------------------------------------------------------------- */
   static showActionConfirm(BuildContext context,
           {required String message, required VoidCallback onConfirm}) =>
       showModalBottomSheet(

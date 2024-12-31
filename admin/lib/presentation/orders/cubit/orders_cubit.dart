@@ -1,15 +1,14 @@
+
+import 'package:easybook/domain/usecases/backend/orders/refunded_orders_usecase.dart';
 import 'package:easybook/app/di.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-
 import '../../../app/app_enums.dart';
 import '../../../app/constants.dart';
 import '../../../domain/models/backend_models.dart';
-import '../../../domain/usecases/backend/branches/branches_usecase.dart';
 import '../../../domain/usecases/backend/orders/artist_orders_usecase.dart';
 import '../../../domain/usecases/backend/orders/order_details_usecase.dart';
 import '../../../domain/usecases/backend/orders/orders_usecase.dart';
-import '../../../domain/usecases/backend/reservations/reservations_usecase.dart';
 import '../../common/freezed/freezed.dart';
 import '../../resources/popups_manager.dart';
 import 'orders_states.dart';
@@ -18,6 +17,7 @@ class OrdersCubit extends Cubit<OrdersStates> {
   OrdersCubit(
     this._ordersUseCase,
     this._artistOrdersUseCase,
+    this._refundedOrdersUseCase,
     this.branch,
     this.startDate,
     this.endDate,
@@ -28,6 +28,7 @@ class OrdersCubit extends Cubit<OrdersStates> {
   final DateTime? endDate;
   final ArtistOrdersUseCase _artistOrdersUseCase;
   final OrdersUseCase _ordersUseCase;
+  final RefundedOrdersUseCase _refundedOrdersUseCase;
 
   /* -------------------------------------------------------------------------- */
   /*                               Can Add Branch                               */
@@ -81,7 +82,9 @@ class OrdersCubit extends Cubit<OrdersStates> {
   }
 
   getOrders() {
-    if (accessAllOrders) {
+    if (Constants.role == UserRole.ACCOUNTANT) {
+      getRefundedOrders();
+    } else if (accessAllOrders) {
       getAllOrders();
     } else {
       getMyOrders();
@@ -110,7 +113,7 @@ class OrdersCubit extends Cubit<OrdersStates> {
   }
 
   onTextSearch(String text) {
-    paginationObject = paginationObject.copyWith(employeeName: text);
+    paginationObject = paginationObject.copyWith(filterText: text);
     onRefresh();
   }
 
@@ -132,7 +135,7 @@ class OrdersCubit extends Cubit<OrdersStates> {
       limit: paginationObject.limit,
       branchId: branch,
       fromDate: fromDate,
-      filterText: paginationObject.employeeName,
+      filterText: paginationObject.filterText,
       toDate: toDate.copyWith(day: toDate.day + 1),
     );
 
@@ -196,6 +199,29 @@ class OrdersCubit extends Cubit<OrdersStates> {
           paginationObject = paginationObject.copyWith(reachedMaxPages: true);
         }
         availableOrders.addAll(result.items);
+        emit(GetOrdersSuccessState());
+      },
+    );
+  }
+
+  getRefundedOrders() async {
+    emit(GetOrdersLoadingState());
+    if (loadingOrders) return;
+    loadingOrders = true;
+    final input = RefundedOrdersUseCaseInputs(
+      fromDate: fromDate,
+      toDate: toDate.copyWith(day: toDate.day + 1),
+    );
+
+    (await _refundedOrdersUseCase.execute(input)).fold(
+      (failure) {
+        emit(GetOrdersErrorState());
+      },
+      (result) {
+        loadingOrders = false;
+        availableOrders.clear();
+        availableOrders.addAll(result.items);
+
         emit(GetOrdersSuccessState());
       },
     );

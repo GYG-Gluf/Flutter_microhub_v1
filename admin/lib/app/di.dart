@@ -3,11 +3,11 @@ import 'dart:isolate';
 
 import 'package:dio/dio.dart';
 import 'package:easybook/app/constants.dart';
+import 'package:easybook/domain/usecases/backend/orders/refunded_orders_usecase.dart';
 import 'package:file_picker/file_picker.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 import 'package:get_it/get_it.dart';
-
 import 'package:internet_connection_checker_plus/internet_connection_checker_plus.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -37,8 +37,10 @@ import '../domain/usecases/backend/coupons/coupon_by_code_usecase.dart';
 import '../domain/usecases/backend/coupons/coupon_by_id_usecase.dart';
 import '../domain/usecases/backend/coupons/create_gift_coupon_usecase.dart';
 import '../domain/usecases/backend/coupons/update_coupon_usecase.dart';
+import '../domain/usecases/backend/customers/create_cutomer_usecase.dart';
 import '../domain/usecases/backend/customers/customer_comments_usecase.dart';
 import '../domain/usecases/backend/customers/customers_usecase.dart';
+import '../domain/usecases/backend/customers/get_cutomer_usecase.dart';
 import '../domain/usecases/backend/customers/searh_filter_usecase.dart';
 import '../domain/usecases/backend/employee_position/create_employee_position_usecase.dart';
 import '../domain/usecases/backend/employee_position/delete_employee_position_usecase.dart';
@@ -61,22 +63,23 @@ import '../domain/usecases/backend/offers/delete_offer_usecase.dart';
 import '../domain/usecases/backend/offers/offers_usecase.dart';
 import '../domain/usecases/backend/offers/update_offer_active_usecase.dart';
 import '../domain/usecases/backend/offers/update_offer_usecase.dart';
-import '../domain/usecases/backend/orders/cancel_coupon_usecase.dart';
-import '../domain/usecases/backend/orders/change_order_branch_usecase.dart';
-import '../domain/usecases/backend/orders/change_order_datetime_usecase.dart';
-import '../domain/usecases/backend/orders/first_time_order_usecase.dart';
-import '../domain/usecases/backend/orders/order_action_history.dart';
-import '../domain/usecases/backend/orders/order_details_usecase.dart';
-import '../domain/usecases/backend/orders/order_review_usecase.dart';
-import '../domain/usecases/backend/orders/refund_order_usecase.dart';
-import '../domain/usecases/backend/orders/review_comment_usecase.dart';
 import '../domain/usecases/backend/orders/add_comment_usecase.dart';
 import '../domain/usecases/backend/orders/artist_orders_usecase.dart';
 import '../domain/usecases/backend/orders/assign_order_usecase.dart';
+import '../domain/usecases/backend/orders/cancel_coupon_usecase.dart';
+import '../domain/usecases/backend/orders/change_order_branch_usecase.dart';
+import '../domain/usecases/backend/orders/change_order_datetime_usecase.dart';
 import '../domain/usecases/backend/orders/change_order_status_usecase.dart';
 import '../domain/usecases/backend/orders/change_payment_status_usecase.dart';
+import '../domain/usecases/backend/orders/change_rootosh_order_datetime_usecase.dart';
+import '../domain/usecases/backend/orders/first_time_order_usecase.dart';
+import '../domain/usecases/backend/orders/order_action_history.dart';
 import '../domain/usecases/backend/orders/order_comments_usecase.dart';
+import '../domain/usecases/backend/orders/order_details_usecase.dart';
+import '../domain/usecases/backend/orders/order_review_usecase.dart';
 import '../domain/usecases/backend/orders/orders_usecase.dart';
+import '../domain/usecases/backend/orders/refund_order_usecase.dart';
+import '../domain/usecases/backend/orders/review_comment_usecase.dart';
 import '../domain/usecases/backend/payment_methods/create_payment_method_usecase.dart';
 import '../domain/usecases/backend/payment_methods/delete_payment_method_usecase.dart';
 import '../domain/usecases/backend/payment_methods/edit_payment_method_usecase.dart';
@@ -98,10 +101,7 @@ import '../domain/usecases/backend/reports/service_count_usecase.dart';
 import '../domain/usecases/backend/reports/services_report_usecase.dart';
 import '../domain/usecases/backend/reports/sharable_offers_report_usecase.dart';
 import '../domain/usecases/backend/reports/top_reservations_usecase.dart';
-import '../domain/usecases/backend/orders/change_rootosh_order_datetime_usecase.dart';
-import '../domain/usecases/backend/customers/create_cutomer_usecase.dart';
 import '../domain/usecases/backend/reservations/create_reservation_usecase.dart';
-import '../domain/usecases/backend/customers/get_cutomer_usecase.dart';
 import '../domain/usecases/backend/reservations/reservations_usecase.dart';
 import '../domain/usecases/backend/rootosh/create_rootosh_usecase.dart';
 import '../domain/usecases/backend/rootosh/delete_rootosh_usecase.dart';
@@ -377,6 +377,11 @@ initReservationsModule() {
   if (!instance.isRegistered<OrdersUseCase>()) {
     instance.registerLazySingleton<OrdersUseCase>(
       () => OrdersUseCase(instance()),
+    );
+  }
+  if (!instance.isRegistered<RefundedOrdersUseCase>()) {
+    instance.registerLazySingleton<RefundedOrdersUseCase>(
+      () => RefundedOrdersUseCase(instance()),
     );
   }
   if (!instance.isRegistered<OrderDetailsUseCase>()) {

@@ -48,7 +48,7 @@ class CustomersCubit extends Cubit<CustomersStates> {
   }
 
   onTextSearch(String text) {
-    _paginationObject = _paginationObject.copyWith(employeeName: text);
+    _paginationObject = _paginationObject.copyWith(filterText: text);
     onRefresh();
   }
 
@@ -68,7 +68,7 @@ class CustomersCubit extends Cubit<CustomersStates> {
     final input = CustomersUseCaseInputs(
       page: _paginationObject.currentPage,
       limit: _paginationObject.limit,
-      keyword: _paginationObject.employeeName,
+      keyword: _paginationObject.filterText,
       branch: selectedBranch?.id,
     );
 

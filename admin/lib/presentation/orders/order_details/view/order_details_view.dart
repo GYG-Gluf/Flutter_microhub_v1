@@ -9,12 +9,9 @@ import 'package:easybook/app/constants.dart';
 import 'package:easybook/app/di.dart';
 import 'package:easybook/app/extensions.dart';
 import 'package:easybook/presentation/common/widgets/app_button.dart';
-import 'package:easybook/presentation/common/widgets/app_list_tile.dart';
-import 'package:easybook/presentation/common/widgets/expandable_scaffold_page_builder.dart';
 import 'package:easybook/presentation/common/widgets/horizontal_seperator.dart';
 import 'package:easybook/presentation/common/widgets/shimmers.dart';
 import 'package:easybook/presentation/orders/order_action_history/view/order_action_history_view.dart';
-import 'package:easybook/presentation/orders/view/orders_view.dart';
 import 'package:easybook/presentation/reservations/reservation_details/widgets/reservation_service_builder.dart';
 import 'package:easybook/presentation/resources/assets_manager.dart';
 import 'package:easybook/presentation/resources/color_manager.dart';
@@ -22,7 +19,6 @@ import 'package:easybook/presentation/resources/constants_manager.dart';
 import 'package:easybook/presentation/resources/date_fromatter.dart';
 import 'package:easybook/presentation/resources/font_manager.dart';
 import 'package:easybook/presentation/resources/helpers.dart';
-import 'package:easybook/presentation/resources/popups_manager.dart';
 import 'package:easybook/presentation/resources/routes_manager.dart';
 import 'package:easybook/presentation/resources/strings_manager.dart';
 import 'package:easybook/presentation/resources/values_manager.dart';
@@ -30,16 +26,11 @@ import 'package:expandable_page_view/expandable_page_view.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:flutter_rating_bar/flutter_rating_bar.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:go_router/go_router.dart';
-import 'package:ionicons/ionicons.dart';
 import 'package:share_plus/share_plus.dart';
 
 import '../../../../../../domain/models/backend_models.dart';
-import '../../../common/widgets/comment_row_builder.dart';
-import '../../../common/widgets/items_selector_field.dart';
 import '../../../common/widgets/items_selector_selector.dart';
 import '../../../common/widgets/items_sliding_selector.dart';
 import '../../../common/widgets/reservation_item_builder.dart';
@@ -87,6 +78,9 @@ class _OrderDetailsViewBuilder extends StatelessWidget {
     return BlocBuilder<OrderDetailsCubit, OrderDetailsStates>(
       builder: (context, state) {
         final cubit = OrderDetailsCubit.get(context);
+        if (cubit.paymentTypes.isEmpty) {
+          cubit.getPaymentTypes(context);
+        }
         return Scaffold(
           /* -------------------------------------------------------------------------- */
           /*                                   App Bar                                  */
@@ -233,7 +227,7 @@ class _OrderDetailsViewBuilder extends StatelessWidget {
                                   OrderPaymentStatus.Paid &&
                               cubit.order.status != OrderStatus.Canceled &&
                               cubit.order.status != OrderStatus.Abscent,
-                          builder: (context) => _ChangeOrderStatusBuilder(
+                          builder: (context) => _ChangeOrderStatusBuilder(.
                             onPaid: (image) async {
                               if (cubit.paymentTypes.isEmpty) {
                                 await cubit.getPaymentTypes(context);

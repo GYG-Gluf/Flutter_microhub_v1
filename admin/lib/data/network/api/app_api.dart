@@ -23,6 +23,8 @@ abstract class AppServiceClient {
   /* ------------------------------------ - ----------------------------------- */
   @GET(ApiEndPoints.getProfile)
   Future<EmployeeResponse> getProfile();
+
+  
   /* -------------------------------------------------------------------------- */
   /*                               Forget Passwrod                              */
   /* -------------------------------------------------------------------------- */
@@ -358,6 +360,10 @@ abstract class AppServiceClient {
   /* ------------------------------------ - ----------------------------------- */
   @GET(ApiEndPoints.orders)
   Future<PaginationResponse> getOrders(@Queries() PaginationRequest reuest);
+
+  /* ------------------------------------ - ----------------------------------- */
+  @GET(ApiEndPoints.refundedOrders)
+  Future<PaginationResponse>getRefundedOrders(@Queries() DateRangeRequest reuest);
   /* ------------------------------------ - ----------------------------------- */
   @GET("order/{id}")
   Future<OrderResponse> getOrder(@Path("id") String id);
@@ -621,6 +627,7 @@ class ApiEndPoints {
   static const String changeRootoshReservationTime = "reservation/rootosh/time";
   static const String refundOrder = "order/refund";
   static const String orders = "order/sorted";
+  static const String refundedOrders = "order/refunded";
   static const String artistOrders = "order/filterd";
   static const String assignOrder = "order/assign";
   static const String addComment = "artist/comment";

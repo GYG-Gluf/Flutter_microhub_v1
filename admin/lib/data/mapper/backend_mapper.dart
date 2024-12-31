@@ -124,6 +124,19 @@ extension NunNullPagination<T> on PaginationResponse? {
 }
 
 /* -------------------------------------------------------------------------- */
+/*                                 UnPagination                                 */
+/* -------------------------------------------------------------------------- */
+extension NunNullUnPagination<T> on PaginationResponse? {
+  UnPaginationResult<T> toDomain(T Function(Map<String, dynamic>) itemMapper) =>
+      UnPaginationResult<T>(
+        this?.total ?? Constants.zero,
+        this?.currentPage ?? Constants.zero,
+        this?.totalPages ?? Constants.zero,
+        this?.items?.map((item) => itemMapper(item)).toList() ?? [],
+      );
+}
+
+/* -------------------------------------------------------------------------- */
 /*                              Employee Position                             */
 /* -------------------------------------------------------------------------- */
 extension NunNullEmployeeType on EmployeeTypeResponse? {

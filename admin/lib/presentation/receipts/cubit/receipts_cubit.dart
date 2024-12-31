@@ -60,7 +60,7 @@ class ReceiptsCubit extends Cubit<ReceiptsStates> {
   }
 
   onTextSearch(String text) {
-    _paginationObject = _paginationObject.copyWith(employeeName: text);
+    _paginationObject = _paginationObject.copyWith(filterText: text);
     onRefresh();
   }
 
