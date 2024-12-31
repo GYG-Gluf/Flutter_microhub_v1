@@ -29,6 +29,16 @@ class TicketCubit extends Cubit<TicketStates> {
     emit(HideLottieState());
   }
 
+  List<String> getMessage() {
+    if (receipt.message.contains("\n")) {
+      final result = receipt.message.split("\n");
+      if (result.length == 3) {
+        return result;
+      }
+    }
+    return [receipt.message];
+  }
+
   /* -------------------------------------------------------------------------- */
   /*                                Share as PDF                                */
   /* -------------------------------------------------------------------------- */

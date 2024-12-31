@@ -434,7 +434,7 @@ OrderResponse _$OrderResponseFromJson(Map<String, dynamic> json) =>
       json['date'] as String?,
       json['serviceEnglish'] as String?,
       json['serviceArabic'] as String?,
-      json['invoiceNumber'],
+      json['orderInvoice'],
       json['offerId'] as String?,
       json['sharableOfferId'] as String?,
       json['couponId'] as String?,
@@ -478,7 +478,7 @@ Map<String, dynamic> _$OrderResponseToJson(OrderResponse instance) =>
       'date': instance.date,
       'serviceEnglish': instance.serviceEnglish,
       'serviceArabic': instance.serviceArabic,
-      'invoiceNumber': instance.invoiceNumber,
+      'invoiceNumber': instance.orderInvoice,
       'isReviewed': instance.isReviewed,
       'status': instance.status,
       'offerId': instance.offerId,
@@ -892,6 +892,7 @@ GiftCouponResponse _$GiftCouponResponseFromJson(Map<String, dynamic> json) =>
           ?.map((e) => ServiceResponse.fromJson(e as Map<String, dynamic>))
           .toList(),
     );
+
 
 Map<String, dynamic> _$GiftCouponResponseToJson(GiftCouponResponse instance) =>
     <String, dynamic>{

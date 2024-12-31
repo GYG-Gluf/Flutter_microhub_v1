@@ -224,6 +224,7 @@ extension NunNullReservation on ReservationResponse? {
         this?.rootoshes?.map((item) => item.toDomain()).toList() ?? [],
       );
 }
+
 extension NunNullSearchFilter on SearchFilterResponse? {
   SearchFilter toDomain() => SearchFilter(
         this?.customers?.map((item) => item.toDomain()).toList() ?? [],
@@ -343,7 +344,7 @@ extension NunNullOrder on OrderResponse? {
         (this?.date).dateTimeValue(),
         (this?.serviceEnglish).orEmpty(),
         (this?.serviceArabic).orEmpty(),
-        (this?.invoiceNumber?.toString()).orEmpty(),
+        (this?.orderInvoice?.toString()).orEmpty(),
         this?.offerId,
         this?.sharableOfferId,
         this?.couponId,
