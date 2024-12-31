@@ -227,7 +227,7 @@ class _OrderDetailsViewBuilder extends StatelessWidget {
                                   OrderPaymentStatus.Paid &&
                               cubit.order.status != OrderStatus.Canceled &&
                               cubit.order.status != OrderStatus.Abscent,
-                          builder: (context) => _ChangeOrderStatusBuilder(.
+                          builder: (context) => _ChangeOrderStatusBuilder(
                             onPaid: (image) async {
                               if (cubit.paymentTypes.isEmpty) {
                                 await cubit.getPaymentTypes(context);
