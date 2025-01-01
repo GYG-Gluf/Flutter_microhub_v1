@@ -141,6 +141,7 @@ flutter:
     - assets/images/sparkle.png
     - assets/images/alarm.png
     - assets/images/users.png
+    - assets/images/user.png
     - assets/images/calendar.png
     - assets/images/services.png
     - assets/images/settings.png

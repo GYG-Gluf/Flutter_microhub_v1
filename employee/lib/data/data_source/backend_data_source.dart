@@ -471,7 +471,7 @@ class RemoteDataSourceImpl implements RemoteDataSource {
       _serviceClient.createEmployee(
         reuest.arabicName,
         reuest.englishName,
-        reuest.branchId,
+        reuest.branchId!,
         reuest.position,
         reuest.employeeType,
         reuest.email,
@@ -493,7 +493,7 @@ class RemoteDataSourceImpl implements RemoteDataSource {
         id,
         reuest.arabicName,
         reuest.englishName,
-        reuest.branchId,
+        reuest.branchId!,
         reuest.position,
         reuest.employeeType,
         reuest.email,

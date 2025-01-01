@@ -16,12 +16,12 @@ class ImageAssets {
 class IconsAssets {
   static const String home = "$IMAGES_PATH/home.png";
   static const String users = "$IMAGES_PATH/users.png";
+  static const String user = "$IMAGES_PATH/user.png";
   static const String calendar = "$IMAGES_PATH/calendar.png";
   static const String services = "$IMAGES_PATH/services.png";
   static const String settings = "$IMAGES_PATH/settings.png";
   static const String offer = "$IMAGES_PATH/offer.png";
   static const String analysis = "$IMAGES_PATH/analysis.png";
-  
 }
 
 class SvgAssets {

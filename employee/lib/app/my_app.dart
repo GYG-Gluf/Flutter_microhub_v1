@@ -62,11 +62,12 @@ class _MyAppState extends State<MyApp> {
       _preferences.init();
       RouteGenerator.initRoute = Routes.auth;
     } else {
+      
       final userRole = JwtDecoder.tryDecode(_preferences.token)?["role"];
-
       if (userRole != null) {
         for (var item in UserRole.values) {
           if (item.name == userRole) {
+
             Constants.role = item;
             break;
           }

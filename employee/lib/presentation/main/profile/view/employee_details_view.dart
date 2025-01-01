@@ -1,6 +1,5 @@
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:conditional_builder_null_safety/conditional_builder_null_safety.dart';
-import 'package:easy_image_viewer/easy_image_viewer.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:easybook/app/app_enums.dart';
 import 'package:easybook/app/constants.dart';
@@ -9,7 +8,6 @@ import 'package:easybook/app/extensions.dart';
 import 'package:easybook/presentation/common/widgets/horizontal_seperator.dart';
 import 'package:easybook/presentation/resources/assets_manager.dart';
 import 'package:easybook/presentation/resources/constants_manager.dart';
-import 'package:easybook/presentation/resources/date_fromatter.dart';
 import 'package:easybook/presentation/resources/font_manager.dart';
 import 'package:easybook/presentation/resources/strings_manager.dart';
 import 'package:easybook/presentation/resources/values_manager.dart';
@@ -26,10 +24,8 @@ import '../../../common/widgets/chart_builder.dart';
 import '../../../common/widgets/header_report_builder.dart';
 import '../../../common/widgets/shimmers.dart';
 import '../../../orders/order_details/widgets/image_box.dart';
-import '../../../orders/order_details/widgets/past_comments_builder.dart';
 import '../../../orders/order_details/widgets/rating_bar.dart';
 import '../../../resources/color_manager.dart';
-
 import '../cubit/employee_details_cubit.dart';
 import '../cubit/employee_details_states.dart';
 

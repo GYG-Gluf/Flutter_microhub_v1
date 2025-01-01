@@ -139,6 +139,7 @@ flutter:
     - assets/images/analysis.png
     - assets/images/home.png
     - assets/images/users.png
+    - assets/images/user.png
     - assets/images/calendar.png
     - assets/images/services.png
     - assets/images/settings.png

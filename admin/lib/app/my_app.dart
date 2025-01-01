@@ -75,11 +75,10 @@ class _MyAppState extends State<MyApp> {
         if ((Constants.role == UserRole.ADMIN ||
             Constants.role == UserRole.SUPERADMIN ||
             Constants.role == UserRole.ARTISTMANAGER ||
-            Constants.role == UserRole.ACCOUNTANT)) {
+            Constants.role == UserRole.ACCOUNTANT||
+            Constants.role == UserRole.COORDINATOR)) {
           RouteGenerator.initRoute = Routes.adminMain;
-        } else if (Constants.role == UserRole.COORDINATOR) {
-          RouteGenerator.initRoute = Routes.branchCalendar;
-        } else {
+        }  else {
           RouteGenerator.initRoute = Routes.auth;
         }
       }

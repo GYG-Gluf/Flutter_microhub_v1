@@ -4,6 +4,7 @@ import 'package:easybook/app/app_preferences.dart';
 import 'package:easybook/app/constants.dart';
 import 'package:easybook/app/di.dart';
 import 'package:easybook/domain/models/backend_models.dart';
+import 'package:easybook/presentation/main/profile/view/employee_details_view.dart';
 import 'package:easybook/presentation/orders/view/orders_view.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -46,33 +47,46 @@ class AppCubit extends Cubit<AppStates> {
 
   bool get isAccountant => Constants.role == UserRole.ACCOUNTANT;
 
+  bool get isCoordinator => Constants.role == UserRole.COORDINATOR;
+
   List<BottomNavigationBarItem> get bnbItems => [
         /* ---------------------------------- Home ---------------------------------- */
-        _getBnbItem(
-          label: AppStrings.home.tr(),
-          icon: IconsAssets.home,
-          isSelected: _bnbIndex == 0,
-        ),
+        if (!isCoordinator)
+          _getBnbItem(
+            label: AppStrings.home.tr(),
+            icon: IconsAssets.home,
+            isSelected: _bnbIndex == 0,
+          ),
         /* -------------------------------- Reservations -------------------------------- */
-        if (isAdmin)
+        if (isAdmin || isCoordinator)
           _getBnbItem(
             label: AppStrings.reservations.tr(),
             icon: IconsAssets.calendar,
-            isSelected: _bnbIndex == 1,
+            isSelected: _bnbIndex == (isAdmin ? 1 : 0),
           ),
+
         /* -------------------------------- Financial ------------------------------- */
-        _getBnbItem(
-          label: "",
-          size: AppSize.s23,
-          icon: IconsAssets.analysis,
-          isSelected: _bnbIndex == (!isAdmin ? 1 : 2),
-        ),
+        if (!isCoordinator)
+          _getBnbItem(
+            label: "",
+            size: AppSize.s23,
+            icon: IconsAssets.analysis,
+            isSelected: _bnbIndex == (!isAdmin ? 1 : 2),
+          ),
         /* -------------------------------- Refunded Orders -------------------------------- */
         if (isAccountant)
           _getBnbItem(
             label: AppStrings.refundedOrders.tr(),
             icon: IconsAssets.offer,
             isSelected: _bnbIndex == 2,
+          ),
+        /* -------------------------------- Profile -------------------------------- */
+
+        if (isCoordinator)
+          _getBnbItem(
+            label: AppStrings.personalInfo.tr(),
+            icon: IconsAssets.user,
+            isSelected: _bnbIndex == 1,
           ),
 
         // /* --------------------------------- Settings -------------------------------- */
@@ -103,11 +117,13 @@ class AppCubit extends Cubit<AppStates> {
 
   get adminMainViews => [
         /* ---------------------------------- home ---------------------------------- */
-        if (!isAdmin && !isAccountant) const BranchesView(),
+        if (!isAdmin && !isAccountant && !isCoordinator) const BranchesView(),
         if (isAdmin || isAccountant) const AnalysisHomeView(),
-        if (isAdmin && !isAccountant) const BranchCalendarView(branch: null),
+        if (isAdmin && !isAccountant || isCoordinator)
+          const BranchCalendarView(branch: null),
         if (isAdmin || isAccountant) const FinancialView(),
         if (isAccountant) const OrdersView(),
+        if (isCoordinator) const MyProfileView(),
       ];
 
   /* -------------------------------------------------------------------------- */
