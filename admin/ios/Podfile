@@ -31,6 +31,7 @@ target 'Runner' do
   use_modular_headers! # Ensure modular headers are used for compatibility
   pod 'FirebaseAnalytics' # Replaces Firebase/Core
   pod 'FirebaseCrashlytics'
+  
   flutter_install_all_ios_pods File.dirname(File.realpath(__FILE__))
 
   # Enable RunnerTests
