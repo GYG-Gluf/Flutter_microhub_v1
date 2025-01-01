@@ -9,16 +9,11 @@ plugins {
     id "dev.flutter.flutter-gradle-plugin"
 }
 
-
-
 def keystoreProperties = new Properties()
 def keystorePropertiesFile = rootProject.file('key.properties')
 if (keystorePropertiesFile.exists()) {
     keystoreProperties.load(new FileInputStream(keystorePropertiesFile))
 }
-
-
-
 
 android {
     namespace = "com.ams.employee"
@@ -28,23 +23,20 @@ android {
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_1_8
         targetCompatibility = JavaVersion.VERSION_1_8
+        coreLibraryDesugaringEnabled true // Ensure this is enabled
     }
 
     kotlinOptions {
-        jvmTarget = JavaVersion.VERSION_1_8
+        jvmTarget = "1.8"
     }
 
     defaultConfig {
         applicationId = "com.ams.employee"
-        // You can update the following values to match your application needs.
-        // For more information, see: https://flutter.dev/to/review-gradle-config.
         minSdk = 23
         targetSdk = flutter.targetSdkVersion
-        versionCode = 1 // Replace this with your actual version code
-        versionName = "1.0" // Replace this with your actual version name
-
+        versionCode = 1
+        versionName = "1.0"
     }
-
 
     signingConfigs {
         release {
@@ -57,11 +49,17 @@ android {
     buildTypes {
         release {
             signingConfig = signingConfigs.release
+            minifyEnabled false
+            shrinkResources false
         }
     }
-
 }
 
 flutter {
     source = "../.."
+}
+
+dependencies {
+    coreLibraryDesugaring 'com.android.tools:desugar_jdk_libs:2.0.3' // Correct dependency scope
+    // Add other dependencies here
 }
