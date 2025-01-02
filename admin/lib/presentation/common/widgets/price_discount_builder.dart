@@ -1,4 +1,6 @@
+import 'package:easy_localization/easy_localization.dart';
 import 'package:easybook/app/extensions.dart';
+import 'package:easybook/presentation/resources/strings_manager.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
@@ -32,6 +34,80 @@ class PriceDiscountBuilder extends StatelessWidget {
             decoration: TextDecoration.lineThrough,
             fontSize: FontSize.s15.sp,
           ),
+        ),
+      ],
+    );
+  }
+}
+
+
+ 
+class PriceDiscountBuilderEditable extends StatefulWidget {
+  const PriceDiscountBuilderEditable({
+    super.key,
+    required this.priceValue,
+    required this.discountValue,
+    required this.onDiscountChanged,
+  });
+
+  final String priceValue;
+  final String discountValue;
+  final ValueChanged<String> onDiscountChanged;
+
+  @override
+  State<PriceDiscountBuilderEditable> createState() => _PriceDiscountBuilderEditableState();
+}
+
+class _PriceDiscountBuilderEditableState extends State<PriceDiscountBuilderEditable> {
+  TextEditingController priceController = TextEditingController();
+
+  TextEditingController discountController = TextEditingController();
+  @override
+  void initState() {
+    priceController.text = widget.priceValue;
+    discountController.text = widget.discountValue;
+    super.initState();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        // Original Price Input
+        TextFormField(
+          controller: priceController,
+          textInputAction: TextInputAction.next,
+          keyboardType: TextInputType.number,
+          enabled: false,
+          decoration: InputDecoration(
+            labelText: AppStrings.originalPrice.tr(),
+          ),
+        ),
+        SizedBox(height: AppSize.s10.h),
+
+        // Discount Percentage Input
+        TextFormField(
+          controller: discountController,
+          onChanged: widget.onDiscountChanged,
+          decoration: InputDecoration(
+            labelText: AppStrings.discountedPrice.tr(),
+          ),
+        ),
+        SizedBox(height: AppSize.s20.h),
+
+        // Calculated Price
+        Builder(
+          builder: (_) {
+            final price = double.tryParse(priceController.text) ?? 0.0;
+            final discount =
+                (double.tryParse(discountController.text) ?? 0.0) / 100.0;
+            final priceAfterDiscount = (price - (price * discount)).fixed(2);
+            return Text(
+              "${AppStrings.discountValue.tr()}: $priceAfterDiscount",
+              style: context.textTheme.headlineSmall,
+            );
+          },
         ),
       ],
     );

@@ -14,7 +14,7 @@ class _AppServiceClient implements AppServiceClient {
     this.baseUrl,
     this.errorLogger,
   }) {
-    baseUrl ??= 'https://easy-book-backend-two.vercel.app/';
+    baseUrl ??= 'https://easy-book-backend-seven.vercel.app/';
   }
 
   final Dio _dio;
