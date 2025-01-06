@@ -1,5 +1,3 @@
-import 'dart:ui';
-
 import 'package:calendar_view/calendar_view.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:easybook/app/app_enums.dart';
@@ -14,7 +12,6 @@ import 'package:easybook/presentation/resources/values_manager.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-
 import 'package:go_router/go_router.dart';
 import 'package:month_picker_dialog/month_picker_dialog.dart';
 
@@ -193,7 +190,7 @@ class _BranchCalendarViewBuilder extends StatelessWidget {
 }
 
 //      ┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓
-//      ┃                      Daily Builder                       ┃
+//      ┃                      Daily Builder                      ┃
 //      ┗━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┛
 class _DailyBuilder extends StatelessWidget {
   const _DailyBuilder({super.key});
@@ -203,23 +200,31 @@ class _DailyBuilder extends StatelessWidget {
     return BlocBuilder<BranchCalendarCubit, BranchCalendarStates>(
         builder: (context, state) {
       final cubit = BranchCalendarCubit.get(context);
-      return DayView(
-        initialDay: cubit.currentDate,
-        startHour: 8,
-        heightPerMinute: 3.5,
-        showHalfHours: true,
-        /* ------------------------------ On OPen Order ----------------------------- */
-        onEventTap: (event, date) {
-          if (event.isNotEmpty) {
-            cubit.openOrderDetails(context, event.first.event as String);
-          }
-        },
-        controller: cubit.calendarEventsController,
-        // onDateTap: (date) => cubit.onChangeDate(context, date),
-        onPageChange: (date, index) => cubit.onChangeDate(context, date),
-        headerStyle: const HeaderStyle(
-          leftIconConfig: null,
-          decoration: BoxDecoration(color: ColorManager.backgroundColor),
+      return RefreshIndicator(
+        onRefresh: () async => cubit.initCalendar(context),
+        child: SingleChildScrollView(
+          // Ensures scrollability for RefreshIndicator
+          child: SizedBox(
+            height: MediaQuery.of(context).size.height,
+            child: DayView(
+              initialDay: cubit.currentDate,
+              startHour: 8,
+              heightPerMinute: 3.5,
+              showHalfHours: true,
+              /* ------------------------------ On Open Order ----------------------------- */
+              onEventTap: (event, date) {
+                if (event.isNotEmpty) {
+                  cubit.openOrderDetails(context, event.first.event as String);
+                }
+              },
+              controller: cubit.calendarEventsController,
+              onPageChange: (date, index) => cubit.onChangeDate(context, date),
+              headerStyle: const HeaderStyle(
+                leftIconConfig: null,
+                decoration: BoxDecoration(color: ColorManager.backgroundColor),
+              ),
+            ),
+          ),
         ),
       );
     });
@@ -239,15 +244,11 @@ class _WeeklyBuilder extends StatelessWidget {
       final cubit = BranchCalendarCubit.get(context);
       return WeekView(
         showLiveTimeLineInAllDays: true,
-        // startDay: WeekDays.saturday,
-        // showWeekends: true,
+        startDay: WeekDays.saturday,
         startHour: 8,
         heightPerMinute: 5,
-        startDay: WeekDays.saturday,
-
         showHalfHours: true,
         /* ------------------------------ On Open Order ----------------------------- */
-
         onEventTap: (event, date) {
           if (event.isNotEmpty) {
             cubit.openOrderDetails(context, event.first.event as String);
@@ -255,16 +256,19 @@ class _WeeklyBuilder extends StatelessWidget {
         },
         controller: cubit.calendarEventsController,
         onDateTap: (date) {
-          cubit.changePeriodFilter(context, FilterPeriod.daily,
-              updateCalendar: false);
-          cubit.onChangeDate(context, date.subtract(Duration(days: 1)),
-              updateCalendar: false);
+          cubit.changePeriodFilter(
+            context,
+            FilterPeriod.daily,
+            updateCalendar: false,
+          );
+          cubit.onChangeDate(
+            context,
+            date.subtract(const Duration(days: 1)),
+            updateCalendar: false,
+          );
           cubit.initCalendar(context);
         },
         onPageChange: (date, index) => cubit.onChangeDate(context, date),
-        // pageViewPhysics: NeverScrollableScrollPhysics(),
-
-        // onHeaderTitleTap: (date) async => print(date),
         headerStyle: const HeaderStyle(
           decoration: BoxDecoration(color: ColorManager.backgroundColor),
         ),
@@ -274,7 +278,7 @@ class _WeeklyBuilder extends StatelessWidget {
 }
 
 //      ┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓
-//      ┃                     monthly Builder                      ┃
+//      ┃                      Monthly Builder                     ┃
 //      ┗━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┛
 class _MonthlyBuilder extends StatelessWidget {
   const _MonthlyBuilder({super.key});
@@ -290,11 +294,8 @@ class _MonthlyBuilder extends StatelessWidget {
             showMonthPicker(
               context: context,
               initialDate: cubit.currentDate,
-
               firstDate: DateTime(1900),
               lastDate: DateTime(3000),
-              // initialEntryMode: DatePickerEntryMode.calendarOnly,
-              // initialDatePickerMode: DatePickerMode.year,
             ).then((date) {
               if (date != null) {
                 cubit.onChangeDate(context, date);
@@ -303,7 +304,7 @@ class _MonthlyBuilder extends StatelessWidget {
           },
           child: Container(
             color: ColorManager.primary,
-            padding: EdgeInsets.symmetric(vertical: AppPadding.p20),
+            padding: const EdgeInsets.symmetric(vertical: AppPadding.p20),
             child: Center(
               child: Text(
                 "${cubit.dateFilter.$1.localFormat} -> ${cubit.dateFilter.$2.localFormat}",
@@ -312,25 +313,6 @@ class _MonthlyBuilder extends StatelessWidget {
               ),
             ),
           ),
-        ),
-
-        /* ------------------------------ On OPen Order ----------------------------- */
-        onEventTap: (event, date) {
-          if (event.event != null) {
-            cubit.openOrderDetails(context, event.event as String);
-          }
-        },
-        onCellTap: (events, date) {
-          // print(date);
-          cubit.changePeriodFilter(context, FilterPeriod.daily,
-              updateCalendar: false);
-          cubit.onChangeDate(context, date, updateCalendar: false);
-          cubit.initCalendar(context);
-        },
-        controller: cubit.calendarEventsController,
-        onPageChange: (date, index) => cubit.onChangeDate(context, date),
-        headerStyle: const HeaderStyle(
-          decoration: BoxDecoration(color: ColorManager.backgroundColor),
         ),
       );
     });

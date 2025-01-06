@@ -285,7 +285,11 @@ class _CreateSharableOfferViewBuilder extends StatelessWidget {
                   Center(
                     child: AppButton(
                       text: AppStrings.addSharableOffer.tr(),
-                      onPressed: () => cubit.createSharableOffer(context),
+                      onPressed: () => DialogsHelper.showActionConfirm(
+                        context,
+                        message: AppStrings.addSharableOffer.tr(),
+                        onConfirm: () => cubit.createSharableOffer(context),
+                      ),
                     ),
                   ),
                 ],

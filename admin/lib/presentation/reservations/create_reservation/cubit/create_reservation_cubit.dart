@@ -1,4 +1,3 @@
-import 'dart:ffi';
 import 'dart:io';
 
 import 'package:easy_localization/easy_localization.dart';
@@ -6,7 +5,6 @@ import 'package:easybook/app/constants.dart';
 import 'package:easybook/app/extensions.dart';
 import 'package:easybook/domain/usecases/backend/branches/branch_available_time_usecase.dart';
 import 'package:easybook/domain/usecases/backend/branches/branch_nearest_slot_usecase.dart';
-import 'package:easybook/domain/usecases/backend/offers/offers_usecase.dart';
 import 'package:easybook/domain/usecases/backend/customers/create_cutomer_usecase.dart';
 import 'package:easybook/presentation/resources/date_fromatter.dart';
 import 'package:easybook/presentation/resources/popups_manager.dart';
@@ -22,11 +20,10 @@ import '../../../../app/di.dart';
 import '../../../../domain/models/backend_models.dart';
 import '../../../../domain/usecases/backend/branches/branches_usecase.dart';
 import '../../../../domain/usecases/backend/coupons/coupon_by_code_usecase.dart';
-import '../../../../domain/usecases/backend/coupons/coupon_by_id_usecase.dart';
+import '../../../../domain/usecases/backend/customers/get_cutomer_usecase.dart';
 import '../../../../domain/usecases/backend/payment_methods/get_payment_method_usecase.dart';
 import '../../../../domain/usecases/backend/receipts/create_reservation_receipt_usecase.dart';
 import '../../../../domain/usecases/backend/reservations/create_reservation_usecase.dart';
-import '../../../../domain/usecases/backend/customers/get_cutomer_usecase.dart';
 import '../../../../domain/usecases/backend/services/available_services_usecase.dart';
 import '../../../common/freezed/freezed.dart';
 import '../../../resources/strings_manager.dart';
@@ -743,7 +740,7 @@ class CreateReservationCubit extends Cubit<CreateReservationStates> {
               result.orderDate = orderDate;
               if (Constants.role == UserRole.COORDINATOR) {
                 Navigator.of(context).popUntil(
-                    (route) => route.settings.name == Routes.branchCalendar);
+                    (route) => route.settings.name == Routes.adminMain);
               } else {
                 context.replace(Routes.adminMain);
               }

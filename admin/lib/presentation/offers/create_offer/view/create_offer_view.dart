@@ -287,7 +287,11 @@ class _CreateOfferViewBuilder extends StatelessWidget {
                   Center(
                     child: AppButton(
                       text: AppStrings.addOffer.tr(),
-                      onPressed: () => cubit.createOffer(context),
+                      onPressed: () => DialogsHelper.showActionConfirm(
+                        context,
+                        message: AppStrings.addOffer.tr(),
+                        onConfirm: () => cubit.createOffer(context),
+                      ),
                     ),
                   ),
                 ],

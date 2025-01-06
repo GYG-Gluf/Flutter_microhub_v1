@@ -8,7 +8,6 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../../../../app/app_enums.dart';
 import '../../../../domain/usecases/backend/branches/branches_usecase.dart';
-import '../../../../domain/usecases/backend/offers/create_offer_usecase.dart';
 import '../../../../domain/usecases/backend/services/available_services_usecase.dart';
 import '../../../../domain/usecases/backend/sharable_offers/create_offer_usecase.dart';
 import '../../../common/freezed/freezed.dart';
