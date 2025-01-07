@@ -80,13 +80,22 @@ class AppCubit extends Cubit<AppStates> {
             icon: IconsAssets.offer,
             isSelected: _bnbIndex == 2,
           ),
+
+        /* --------------------------------  Orders -------------------------------- */
+        if (isCoordinator)
+          _getBnbItem(
+            label: AppStrings.refundedOrders.tr(),
+            icon: IconsAssets.offer,
+            isSelected: _bnbIndex == 1,
+          ),
+
         /* -------------------------------- Profile -------------------------------- */
 
         if (isCoordinator)
           _getBnbItem(
             label: AppStrings.personalInfo.tr(),
             icon: IconsAssets.user,
-            isSelected: _bnbIndex == 1,
+            isSelected: _bnbIndex == 2,
           ),
 
         // /* --------------------------------- Settings -------------------------------- */
@@ -122,7 +131,7 @@ class AppCubit extends Cubit<AppStates> {
         if (isAdmin && !isAccountant || isCoordinator)
           const BranchCalendarView(branch: null),
         if (isAdmin || isAccountant) const FinancialView(),
-        if (isAccountant) const OrdersView(),
+        if (isAccountant || isCoordinator) const OrdersView(),
         if (isCoordinator) const MyProfileView(),
       ];
 

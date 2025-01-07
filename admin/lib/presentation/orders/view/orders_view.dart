@@ -153,32 +153,36 @@ class _OrdersViewBuilder extends StatelessWidget {
                         prefixIcon: const Icon(Ionicons.search_outline),
                         labelText: AppStrings.search.tr(),
                         hintText: AppStrings.searchHere.tr(),
-                        suffixIcon: IconButton(
-                          onPressed: () {
-                            showModalBottomSheet(
-                              context: context,
-                              isScrollControlled: true,
-                              useSafeArea: true,
-                              isDismissible: true,
-                              barrierColor: ColorManager.primary,
-                              builder: (context) => FiltersView(
-                                onSelectOrderStatus: cubit.changeOrderStatus,
-                                onSelectPaymentStatus:
-                                    cubit.changePaymentStatus,
-                                orderStatus: cubit.paginationObject.orderStatus,
-                                paymentStatus:
-                                    cubit.paginationObject.paymentStatus,
+                        suffixIcon: Constants.role == UserRole.COORDINATOR
+                            ? null
+                            : IconButton(
+                                onPressed: () {
+                                  showModalBottomSheet(
+                                    context: context,
+                                    isScrollControlled: true,
+                                    useSafeArea: true,
+                                    isDismissible: true,
+                                    barrierColor: ColorManager.primary,
+                                    builder: (context) => FiltersView(
+                                      onSelectOrderStatus:
+                                          cubit.changeOrderStatus,
+                                      onSelectPaymentStatus:
+                                          cubit.changePaymentStatus,
+                                      orderStatus:
+                                          cubit.paginationObject.orderStatus,
+                                      paymentStatus:
+                                          cubit.paginationObject.paymentStatus,
+                                    ),
+                                  ).whenComplete(
+                                    () => cubit.onRefresh(),
+                                  );
+                                },
+                                icon: SvgPicture.asset(
+                                  SvgAssets.filter,
+                                  height: AppSize.s25,
+                                  fit: BoxFit.contain,
+                                ),
                               ),
-                            ).whenComplete(
-                              () => cubit.onRefresh(),
-                            );
-                          },
-                          icon: SvgPicture.asset(
-                            SvgAssets.filter,
-                            height: AppSize.s25,
-                            fit: BoxFit.contain,
-                          ),
-                        ),
                       ),
                     ),
                   ),

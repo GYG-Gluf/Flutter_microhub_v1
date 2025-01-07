@@ -25,8 +25,7 @@ class _MainView extends StatelessWidget {
     return BlocBuilder<AppCubit, AppStates>(
       builder: (context, state) {
         final cubit = AppCubit.get(context);
-        print("isAdmin: ${cubit.isAdmin}");
-        return Scaffold(
+      return Scaffold(
           extendBody: true,
           /* ------------------------------ Body Builder ------------------------------ */
           body: cubit.isAdmin || cubit.isAccountant || cubit.isCoordinator
