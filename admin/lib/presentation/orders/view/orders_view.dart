@@ -61,7 +61,9 @@ class _OrdersViewBuilder extends StatelessWidget {
           appBar: AppBar(
             title: Text(Constants.role == UserRole.ACCOUNTANT
                 ? AppStrings.refundedOrders.tr()
-                : AppStrings.orders.tr()),
+                : Constants.role == UserRole.COORDINATOR
+                    ? AppStrings.absentOrders.tr()
+                    : AppStrings.orders.tr()),
             actions: [
               if (Constants.role != UserRole.ACCOUNTANT)
                 TextButton.icon(

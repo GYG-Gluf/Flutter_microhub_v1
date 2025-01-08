@@ -254,7 +254,8 @@
     "?" : "؟",
     "discount_value":  "قيمة الخصم",
     "original_price" : "السعر الأصلي",
-    "discounted_price" : "السعر المخفض"
+    "discounted_price" : "السعر المخفض",
+    "absent_orders" : "الطلبات الغائبة"
 
 
 }

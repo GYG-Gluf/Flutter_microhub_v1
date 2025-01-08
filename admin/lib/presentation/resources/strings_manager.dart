@@ -264,6 +264,7 @@ class AppStrings {
   static const String customerNotFound = "customer_not_found";
   static const String orders = "orders";
   static const String refundedOrders = "refunded_orders";
+  static const String absentOrders = "absent_orders";
   static const String assignToArtist = "assign_to_artist";
   static const String depositReceipt = "depositReceipt";
   static const String confirmationReceipt = "confirmationReceipt";

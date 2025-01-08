@@ -22,8 +22,9 @@ class IconsAssets {
   static const String services = "$IMAGES_PATH/services.png";
   static const String settings = "$IMAGES_PATH/settings.png";
   static const String offer = "$IMAGES_PATH/offer.png";
+  static const String absent = "$IMAGES_PATH/absent.png";
+
   static const String analysis = "$IMAGES_PATH/analysis.png";
-  
 }
 
 class SvgAssets {

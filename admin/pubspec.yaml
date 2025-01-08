@@ -148,6 +148,7 @@ flutter:
     - assets/images/alarm.png
     - assets/images/sparkle.png
     - assets/images/logo.png
+    - assets/images/absent.png
 
     # ----------------------------------- SVGs ----------------------------------- #
     - assets/svg/coin.svg

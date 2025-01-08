@@ -84,8 +84,8 @@ class AppCubit extends Cubit<AppStates> {
         /* --------------------------------  Orders -------------------------------- */
         if (isCoordinator)
           _getBnbItem(
-            label: AppStrings.refundedOrders.tr(),
-            icon: IconsAssets.offer,
+            label: AppStrings.absentOrders.tr(),
+            icon: IconsAssets.absent,
             isSelected: _bnbIndex == 1,
           ),
 
