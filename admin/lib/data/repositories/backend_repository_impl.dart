@@ -1712,6 +1712,27 @@ class BackendRepositoryImpl extends BackendRepository {
     }
   }
 
+    /* ------------------------------------ - ----------------------------------- */
+  @override
+  Future<Either<Failure, List<EmployeeOrdersReport>>> getCurrentEmployeeOrdersreport(
+      PaginationRequest request) async {
+    if (await _networkInfo.isConnected) {
+      try {
+        final response =
+            await _remoteDataSource.getCurrentEmployeeOrdersreport(request);
+        /* ----------------------------- Response Mapper ---------------------------- */
+        final result = response.map((type) => type.toDomain()).toList();
+        /* ------------------------------ Return Result ----------------------------- */
+        return Right(result);
+      } catch (e) {
+        debugPrint(e.toString());
+        return Left(ErrorHandler.handle(e).failure);
+      }
+    } else {
+      return Left(DataSource.NO_INTERNET_CONNCETION.getFailure());
+    }
+  }
+
   /* ------------------------------------ - ----------------------------------- */
   @override
   Future<Either<Failure, FinancialOrders>> ordersFinancials(

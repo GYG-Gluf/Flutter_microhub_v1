@@ -236,6 +236,8 @@ abstract class BackendRepository {
   /* ------------------------------------ - ----------------------------------- */
   Future<Either<Failure, List<EmployeeOrdersReport>>> getEmployeeOrdersreport(
       PaginationRequest request);
+  Future<Either<Failure, List<EmployeeOrdersReport>>>
+      getCurrentEmployeeOrdersreport(PaginationRequest request);
   /* ------------------------------------ - ----------------------------------- */
   Future<Either<Failure, FinancialOrders>> ordersFinancials(
       PaginationRequest request);

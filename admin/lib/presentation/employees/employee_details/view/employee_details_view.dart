@@ -82,8 +82,7 @@ class _EmployeeDetailsViewBuilder extends StatelessWidget {
                     actions: [
                       if (Constants.role == UserRole.ADMIN ||
                           Constants.role == UserRole.SUPERADMIN ||
-                          Constants.role == UserRole.ARTISTMANAGER
-                          )
+                          Constants.role == UserRole.ARTISTMANAGER)
                         IconButton(
                           onPressed: () => showModalBottomSheet(
                             context: context,

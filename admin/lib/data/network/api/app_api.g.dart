@@ -14,7 +14,7 @@ class _AppServiceClient implements AppServiceClient {
     this.baseUrl,
     this.errorLogger,
   }) {
-    baseUrl ??= 'https://easy-book-backend-seven.vercel.app/';
+    baseUrl ??= 'https://easy-book-backend-two.vercel.app/';
   }
 
   final Dio _dio;
@@ -2356,6 +2356,44 @@ class _AppServiceClient implements AppServiceClient {
         .compose(
           _dio.options,
           'analysis/employee',
+          queryParameters: queryParameters,
+          data: _data,
+        )
+        .copyWith(
+            baseUrl: _combineBaseUrls(
+          _dio.options.baseUrl,
+          baseUrl,
+        )));
+    final _result = await _dio.fetch<List<dynamic>>(_options);
+    late List<EmployeeOrdersResponse> _value;
+    try {
+      _value = _result.data!
+          .map((dynamic i) =>
+              EmployeeOrdersResponse.fromJson(i as Map<String, dynamic>))
+          .toList();
+    } on Object catch (e, s) {
+      errorLogger?.logError(e, s, _options);
+      rethrow;
+    }
+    return _value;
+  }
+
+  @override
+  Future<List<EmployeeOrdersResponse>> getCurrentEmployeeOrdersreport(
+      PaginationRequest reuest) async {
+    final _extra = <String, dynamic>{};
+    final queryParameters = <String, dynamic>{};
+    queryParameters.addAll(reuest.toJson());
+    final _headers = <String, dynamic>{};
+    const Map<String, dynamic>? _data = null;
+    final _options = _setStreamType<List<EmployeeOrdersResponse>>(Options(
+      method: 'GET',
+      headers: _headers,
+      extra: _extra,
+    )
+        .compose(
+          _dio.options,
+          'employee/count-order-profile',
           queryParameters: queryParameters,
           data: _data,
         )

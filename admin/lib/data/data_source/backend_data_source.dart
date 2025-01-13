@@ -196,6 +196,8 @@ abstract class RemoteDataSource {
   /* ------------------------------------ - ----------------------------------- */
   Future<List<EmployeeOrdersResponse>> getEmployeeOrdersreport(
       PaginationRequest reuest);
+  Future<List<EmployeeOrdersResponse>> getCurrentEmployeeOrdersreport(
+      PaginationRequest reuest);
   /* ------------------------------------ - ----------------------------------- */
   Future<SystemServicesReportResponse> getServicesAnalysis();
   /* ------------------------------------ - ----------------------------------- */
@@ -580,9 +582,10 @@ class RemoteDataSourceImpl implements RemoteDataSource {
   Future<PaginationResponse> getOrders(PaginationRequest request) async =>
       _serviceClient.getOrders(request);
 
-        /* ------------------------------------ - ----------------------------------- */
+  /* ------------------------------------ - ----------------------------------- */
   @override
-  Future<PaginationResponse> getRefundedOrders(DateRangeRequest request) async =>
+  Future<PaginationResponse> getRefundedOrders(
+          DateRangeRequest request) async =>
       _serviceClient.getRefundedOrders(request);
   /* ------------------------------------ - ----------------------------------- */
   @override
@@ -769,6 +772,11 @@ class RemoteDataSourceImpl implements RemoteDataSource {
   Future<List<EmployeeOrdersResponse>> getEmployeeOrdersreport(
           PaginationRequest request) async =>
       _serviceClient.getEmployeeOrdersreport(request);
+
+  @override
+  Future<List<EmployeeOrdersResponse>> getCurrentEmployeeOrdersreport(
+          PaginationRequest request) async =>
+      _serviceClient.getCurrentEmployeeOrdersreport(request);
 
   /* ------------------------------------ - ----------------------------------- */
   @override

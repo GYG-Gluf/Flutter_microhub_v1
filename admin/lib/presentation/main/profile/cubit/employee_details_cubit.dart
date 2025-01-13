@@ -2,13 +2,11 @@ import 'package:easy_localization/easy_localization.dart';
 import 'package:easybook/app/app_enums.dart';
 import 'package:easybook/app/constants.dart';
 import 'package:easybook/domain/models/backend_models.dart';
+import 'package:easybook/domain/usecases/backend/reports/current_employee_orders_report_usecase.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../../../../domain/usecases/backend/employees/artist_comments_usecase.dart';
 import '../../../../domain/usecases/backend/employees/get_profile_usecase.dart';
-import '../../../../domain/usecases/backend/employees/my_reviews_usecase.dart';
-// import '../../../../domain/usecases/backend/reports/artist_report_usecase.dart';
-import '../../../../domain/usecases/backend/reports/employee_orders_report_usecase.dart';
 import '../../../../domain/usecases/backend/reports/orders_report_usecase.dart';
 import '../../../common/freezed/freezed.dart';
 import '../../../resources/color_manager.dart';
@@ -20,11 +18,11 @@ class MyProfileCubit extends Cubit<MyProfileStates> {
     this._myProfile,
     this._ordersReportUseCase,
     this._myReviewsUseCase,
-    // this._artistReportUseCase,
+    this._currentEmployeeOrdersReportUseCase,
   ) : super(MyProfileInitState());
 
   final OrdersReportUseCase _ordersReportUseCase;
-  // final ArtistReportUseCase _artistReportUseCase;
+  final CurrentEmployeeOrdersReportUseCase _currentEmployeeOrdersReportUseCase;
   static MyProfileCubit get(context) => BlocProvider.of(context);
   final EmployeeProfileUseCase _myProfile;
   final ArtistCommentsUseCase _myReviewsUseCase;
@@ -109,7 +107,6 @@ class MyProfileCubit extends Cubit<MyProfileStates> {
   final List<ReportChart> reports = [];
 
   getEmployeeReport() {
-    if (Constants.role == UserRole.COORDINATOR) return;
     reports.clear();
     loadingReports = true;
     emit(GetReportLoadingState());
@@ -119,9 +116,7 @@ class MyProfileCubit extends Cubit<MyProfileStates> {
       toDate: toDate,
     );
 
-    (_ordersReportUseCase)
-        .execute(input)
-        .then(
+    (_ordersReportUseCase).execute(input).then(
           (usecase) => usecase.fold(
             (failure) {
               loadingReports = false;
@@ -136,16 +131,17 @@ class MyProfileCubit extends Cubit<MyProfileStates> {
                   result.completed +
                   result.canceled;
               totalOrders = total;
-              if (total == 0) {
-                emit(GetReportSuccessState());
-                return;
-              }
-              final done =
-                  (((result.completed + result.reviewed) / total) * 100)
+
+              final done = total == 0
+                  ? 0
+                  : (((result.completed + result.reviewed) / total) * 100)
                       .round();
-              final canceled = ((result.canceled / total) * 100).round();
-              final inProgress = (((result.working) / total) * 100).round();
-              final int pending = (100 - done - canceled - inProgress).toInt();
+              final canceled =
+                  total == 0 ? 0 : ((result.canceled / total) * 100).round();
+              final inProgress =
+                  total == 0 ? 0 : (((result.working) / total) * 100).round();
+              final int pending =
+                  total == 0 ? 0 : (100 - done - canceled - inProgress).toInt();
 
               /* -------------------------------- Completed ------------------------------- */
               reports.add(
@@ -192,33 +188,33 @@ class MyProfileCubit extends Cubit<MyProfileStates> {
   // /*                                Orders Cound                                */
   // /* -------------------------------------------------------------------------- */
   int totalOrders = 0;
-  // getOrdersFinancialReport({bool force = false}) async {
-  //   loadingReports = true;
-  //   emit(GetReportLoadingState());
-  //   final input = EmployeeOrderReportUseCaseInputs(
-  //     employeeId: employee.id,
-  //     fromDate: fromDate.copyWith(hour: 0),
-  //     toDate: toDate.copyWith(hour: 23, minute: 59),
-  //   );
+  getOrdersFinancialReport({bool force = false}) async {
+    loadingReports = true;
+    emit(GetReportLoadingState());
+    final input = CurrentEmployeeOrderReportUseCaseInputs(
+      employeeId: employee!.id,
+      fromDate: fromDate.copyWith(hour: 0),
+      toDate: toDate.copyWith(hour: 23, minute: 59),
+    );
 
-  //   _employeeOrderReportUseCase.execute(input).then(
-  //         (usecase) => usecase.fold(
-  //           (failure) {
-  //             loadingReports = false;
-  //             emit(GetReportErrorState());
-  //           },
-  //           (result) {
-  //             totalOrders = 0;
-  //             for (var item in result) {
-  //               totalOrders += int.tryParse(item.orderCount) ?? 0;
-  //             }
-  //             loadingReports = false;
+    _currentEmployeeOrdersReportUseCase.execute(input).then(
+          (usecase) => usecase.fold(
+            (failure) {
+              loadingReports = false;
+              emit(GetReportErrorState());
+            },
+            (result) {
+              totalOrders = 0;
+              for (var item in result) {
+                totalOrders += int.tryParse(item.orderCount) ?? 0;
+              }
+              loadingReports = false;
 
-  //             emit(GetReportSuccessState());
-  //           },
-  //         ),
-  //       );
-  // }
+              emit(GetReportSuccessState());
+            },
+          ),
+        );
+  }
 
   /* -------------------------------------------------------------------------- */
   /*                                 Get Profile                                */
@@ -244,6 +240,7 @@ class MyProfileCubit extends Cubit<MyProfileStates> {
                 reachedMaxPages: false,
               );
               getReviews();
+
               emit(ProfileSuccessState());
             },
           ),

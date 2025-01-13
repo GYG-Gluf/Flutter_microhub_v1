@@ -4,6 +4,7 @@ import 'dart:isolate';
 import 'package:dio/dio.dart';
 import 'package:easybook/app/constants.dart';
 import 'package:easybook/domain/usecases/backend/orders/refunded_orders_usecase.dart';
+import 'package:easybook/domain/usecases/backend/reports/current_employee_orders_report_usecase.dart';
 import 'package:file_picker/file_picker.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
@@ -392,6 +393,11 @@ initReservationsModule() {
   if (!instance.isRegistered<EmployeeOrderReportUseCase>()) {
     instance.registerLazySingleton<EmployeeOrderReportUseCase>(
       () => EmployeeOrderReportUseCase(instance()),
+    );
+  }
+    if (!instance.isRegistered<CurrentEmployeeOrdersReportUseCase>()) {
+    instance.registerLazySingleton<CurrentEmployeeOrdersReportUseCase>(
+      () => CurrentEmployeeOrdersReportUseCase(instance()),
     );
   }
   if (!instance.isRegistered<ChangeOrderDateTime>()) {

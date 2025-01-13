@@ -41,10 +41,8 @@ class MyProfileView extends StatelessWidget {
         instance(),
         instance(),
         instance(),
-        // instance(),
-      )
-        // ..getOrdersFinancialReport()
-        ..getProfie(),
+        instance(),
+      )..getProfie(),
       child: const _MyProfileViewBuilder(),
     );
   }
@@ -58,6 +56,8 @@ class _MyProfileViewBuilder extends StatelessWidget {
     return BlocBuilder<MyProfileCubit, MyProfileStates>(
       builder: (context, state) {
         final cubit = MyProfileCubit.get(context);
+        print('${cubit.reports.length} reports');
+
         return Scaffold(
           /* -------------------------------------------------------------------------- */
           /*                                    Body                                    */
@@ -197,7 +197,7 @@ class _MyProfileViewBuilder extends StatelessWidget {
                           spacing: AppSize.s10,
                           runSpacing: AppSize.s10,
                           children: List.generate(
-                            4,
+                            cubit.reports.length,
                             (index) {
                               /* ----------------------------- Loading Handler ---------------------------- */
                               if (index > cubit.reports.length - 1) {

@@ -377,6 +377,10 @@ abstract class AppServiceClient {
   Future<List<EmployeeOrdersResponse>> getEmployeeOrdersreport(
     @Queries() PaginationRequest reuest,
   );
+    @GET("employee/count-order-profile")
+  Future<List<EmployeeOrdersResponse>> getCurrentEmployeeOrdersreport(
+    @Queries() PaginationRequest reuest,
+  );
   /* ------------------------------------ - ----------------------------------- */
   @PATCH(ApiEndPoints.assignOrder)
   Future<void> assignOrder(
