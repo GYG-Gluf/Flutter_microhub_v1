@@ -263,7 +263,9 @@
     "discount_value": "Discount Value",
     "original_price" : "Original Price",
     "discounted_price" : "Discounted Price",
-    "absent_orders": "Absent Orders"
+    "absent_orders": "Absent Orders",
+    "totalRefund" : "Total Refund",
+    "totalIncome" : "Total Income"
 
 
 

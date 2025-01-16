@@ -125,7 +125,9 @@ class LoginRequest {
 /* -------------------------------------------------------------------------- */
 /*                             Pagination Request                             */
 /* -------------------------------------------------------------------------- */
-@JsonSerializable()
+@JsonSerializable(
+  includeIfNull: false,
+)
 class PaginationRequest {
   final int? page;
   final int? limit;
@@ -139,7 +141,9 @@ class PaginationRequest {
   final String? orderId;
   final String? filterText;
   final String? orderStatus;
+  final String? payment;
   final String? paymentStatus;
+  final String? branch;
   final String? customerId;
   final String? serviceId;
   final SortType? order;
@@ -161,7 +165,9 @@ class PaginationRequest {
     this.customerId,
     this.filterText,
     this.orderStatus,
+    this.payment,
     this.paymentStatus,
+    this.branch,
     this.serviceId,
     this.order,
     this.sort,

@@ -140,6 +140,10 @@ abstract class RemoteDataSource {
       ReservationRequest request, File? image);
   Future<PaginationResponse> getReservations(PaginationRequest request);
   Future<PaginationResponse> getOrders(PaginationRequest request);
+    Future<PaginationResponse> getServicesReport(PaginationRequest request);
+  Future<PaginationResponse> getOrdersByEmployee(
+      DateRangeRequest request, String empId);
+  Future<PaginationResponse> getPaymentGetawayReport();
   Future<PaginationResponse> getRefundedOrders(DateRangeRequest request);
   Future<OrderResponse> getOrder(String id);
   Future<PaginationResponse> getArtistOrders(PaginationRequest request);
@@ -202,6 +206,8 @@ abstract class RemoteDataSource {
   Future<SystemServicesReportResponse> getServicesAnalysis();
   /* ------------------------------------ - ----------------------------------- */
   Future<HomeAnalysisResponse> getHomeAnalysis();
+  /* ------------------------------------ - ----------------------------------- */
+  Future<PaginationResponse> getAdminReport(PaginationRequest request);
   /* ------------------------------------ - ----------------------------------- */
   Future<List<BranchReportResponse>> branchsReport(PaginationRequest request);
   /* ------------------------------------ - ----------------------------------- */
@@ -581,6 +587,31 @@ class RemoteDataSourceImpl implements RemoteDataSource {
   @override
   Future<PaginationResponse> getOrders(PaginationRequest request) async =>
       _serviceClient.getOrders(request);
+  /* ------------------------------------ - ----------------------------------- */
+  @override
+  Future<PaginationResponse> getOrdersByEmployee(
+          DateRangeRequest request, String empId) async =>
+      _serviceClient.getOrdersByEmployee(
+        empId,
+        request,
+      );
+        /* ------------------------------------ - ----------------------------------- */
+  @override
+  Future<PaginationResponse> getServicesReport(
+          PaginationRequest request, ) async =>
+      _serviceClient.getServicesReport(
+        request,
+      );
+
+ 
+    /* ------------------------------------ - ----------------------------------- */
+  @override
+  Future<PaginationResponse> getPaymentGetawayReport(
+    ) async =>
+      _serviceClient.getPaymentGetawayReport(
+   
+      );
+  
 
   /* ------------------------------------ - ----------------------------------- */
   @override
@@ -786,6 +817,10 @@ class RemoteDataSourceImpl implements RemoteDataSource {
   @override
   Future<HomeAnalysisResponse> getHomeAnalysis() async =>
       _serviceClient.getHomeAnalysis();
+  /* ------------------------------------ - ----------------------------------- */
+  @override
+  Future<PaginationResponse> getAdminReport(PaginationRequest request) async =>
+      _serviceClient.getAdminReport(request);
   /* ------------------------------------ - ----------------------------------- */
   @override
   Future<List<BranchReportResponse>> branchsReport(

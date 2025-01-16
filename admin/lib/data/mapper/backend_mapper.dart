@@ -336,6 +336,37 @@ extension NunNullOrderComment on OrderCommentResponse? {
 }
 
 /* -------------------------------------------------------------------------- */
+/*                                Order Comment                               */
+/* -------------------------------------------------------------------------- */
+extension NunNullServicesReport on ServicesReportResponse? {
+  ServicesReport toDomain() => ServicesReport(
+        (this?.id).orEmpty(),
+        (this?.arabic_Name).orEmpty(),
+        (this?.duration_Mins).orZero(),
+        (this?.imageUrl).orEmpty(),
+        (this?.english_Name).orEmpty(),
+        (this?.months_To_Expire).orZero(),
+        (this?.price).orEmpty(),
+        (this?.reservationCount).orZero(),
+        (this?.rootosh_Number).orZero(),
+      );
+}
+
+/* -------------------------------------------------------------------------- */
+/*                                Order Comment                               */
+/* -------------------------------------------------------------------------- */
+extension NunNullOrderPaymentGetawayReport on PaymentGetawayReportResponse? {
+  PaymentGetawayReport toDomain() => PaymentGetawayReport(
+        (this?.paymentId).orEmpty(),
+        (this?.methodName).orEmpty(),
+        (this?.methodImage).orEmpty(),
+        (this?.numberOfTransactions).orEmpty(),
+        (this?.totalIncome).orZero(),
+        (this?.totalRefund).orZero(),
+      );
+}
+
+/* -------------------------------------------------------------------------- */
 /*                                Order Mapper                                */
 /* -------------------------------------------------------------------------- */
 extension NunNullOrder on OrderResponse? {
@@ -415,6 +446,20 @@ extension NunNullHomeAnalysis on HomeAnalysisResponse? {
         (this?.serviceCount).orZero(),
         (this?.activeOffersCount).orZero(),
         (this?.activeSharableOffersCount).orZero(),
+      );
+}
+
+/* -------------------------------------------------------------------------- */
+/*                                Home Analysis                               */
+/* -------------------------------------------------------------------------- */
+extension NunNullAdminReport on AdminReportResponse? {
+  AdminReport toDomain() => AdminReport(
+        (this?.userId).orEmpty(),
+        (this?.userName).orEmpty(),
+        (this?.userEmail).orEmpty(),
+        (this?.orderCount).orZero(),
+        (this?.totalIncome).orZero(),
+        (this?.totalRefund).orZero(),
       );
 }
 

@@ -3,8 +3,13 @@ import 'dart:isolate';
 
 import 'package:dio/dio.dart';
 import 'package:easybook/app/constants.dart';
+import 'package:easybook/domain/usecases/backend/orders/orders_by_employee_usecase.dart';
+import 'package:easybook/domain/usecases/backend/orders/payment_getaway_report_usecase.dart';
 import 'package:easybook/domain/usecases/backend/orders/refunded_orders_usecase.dart';
+import 'package:easybook/domain/usecases/backend/orders/services_report_usecase.dart';
+import 'package:easybook/domain/usecases/backend/reports/admin_report_usecase.dart';
 import 'package:easybook/domain/usecases/backend/reports/current_employee_orders_report_usecase.dart';
+import 'package:easybook/domain/usecases/backend/reports/services_report_usecase.dart';
 import 'package:file_picker/file_picker.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
@@ -99,7 +104,6 @@ import '../domain/usecases/backend/reports/offers_report_usecase.dart';
 import '../domain/usecases/backend/reports/orders_financials_usecase.dart';
 import '../domain/usecases/backend/reports/orders_report_usecase.dart';
 import '../domain/usecases/backend/reports/service_count_usecase.dart';
-import '../domain/usecases/backend/reports/services_report_usecase.dart';
 import '../domain/usecases/backend/reports/sharable_offers_report_usecase.dart';
 import '../domain/usecases/backend/reports/top_reservations_usecase.dart';
 import '../domain/usecases/backend/reservations/create_reservation_usecase.dart';
@@ -385,6 +389,22 @@ initReservationsModule() {
       () => RefundedOrdersUseCase(instance()),
     );
   }
+  if (!instance.isRegistered<OrdersByEmployeeUseCase>()) {
+    instance.registerLazySingleton<OrdersByEmployeeUseCase>(
+      () => OrdersByEmployeeUseCase(instance()),
+    );
+  }
+
+  if (!instance.isRegistered<ServicesReportUseCase>()) {
+    instance.registerLazySingleton<ServicesReportUseCase>(
+      () => ServicesReportUseCase(instance()),
+    );
+  }
+  if (!instance.isRegistered<PaymentGetawayReportUseCase>()) {
+    instance.registerLazySingleton<PaymentGetawayReportUseCase>(
+      () => PaymentGetawayReportUseCase(instance()),
+    );
+  }
   if (!instance.isRegistered<OrderDetailsUseCase>()) {
     instance.registerLazySingleton<OrderDetailsUseCase>(
       () => OrderDetailsUseCase(instance()),
@@ -395,7 +415,7 @@ initReservationsModule() {
       () => EmployeeOrderReportUseCase(instance()),
     );
   }
-    if (!instance.isRegistered<CurrentEmployeeOrdersReportUseCase>()) {
+  if (!instance.isRegistered<CurrentEmployeeOrdersReportUseCase>()) {
     instance.registerLazySingleton<CurrentEmployeeOrdersReportUseCase>(
       () => CurrentEmployeeOrdersReportUseCase(instance()),
     );
@@ -703,9 +723,14 @@ initReportsModule() {
       () => HomeAnalysisUseCase(instance()),
     );
   }
-  if (!instance.isRegistered<ServicesReportUseCase>()) {
-    instance.registerLazySingleton<ServicesReportUseCase>(
-      () => ServicesReportUseCase(instance()),
+  if (!instance.isRegistered<AdminReportUseCase>()) {
+    instance.registerLazySingleton<AdminReportUseCase>(
+      () => AdminReportUseCase(instance()),
+    );
+  }
+  if (!instance.isRegistered<ServicesReportsUseCase>()) {
+    instance.registerLazySingleton<ServicesReportsUseCase>(
+      () => ServicesReportsUseCase(instance()),
     );
   }
   if (!instance.isRegistered<BranchesReportUseCase>()) {

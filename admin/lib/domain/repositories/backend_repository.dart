@@ -149,6 +149,15 @@ abstract class BackendRepository {
       PaginationRequest request);
   Future<Either<Failure, UnPaginationResult<ReservationOrder>>>
       getRefundedOrders(DateRangeRequest request);
+
+  Future<Either<Failure, UnPaginationResult<ReservationOrder>>>
+      getOrdersByEmployee(DateRangeRequest request, String empId);
+  Future<Either<Failure, PaginationResult<ServicesReport>>>
+      getServicesReportEmployee(
+    PaginationRequest request,
+  );
+  Future<Either<Failure, UnPaginationResult<PaymentGetawayReport>>>
+      getPaymentGetawayReport();
   Future<Either<Failure, PaginationResult<ReservationOrder>>> getArtistOrders(
       PaginationRequest request);
   Future<Either<Failure, OrderComment>> getOrderComment(String id);
@@ -229,6 +238,9 @@ abstract class BackendRepository {
 
   /* ------------------------------------ - ----------------------------------- */
   Future<Either<Failure, HomeAnalysis>> getHomeAnalysis();
+  /* ------------------------------------ - ----------------------------------- */
+  Future<Either<Failure, PaginationResult<AdminReport>>> getAdminReport(
+      PaginationRequest request);
   /* ------------------------------------ - ----------------------------------- */
   Future<Either<Failure, List<OfferReport>>> offerReport();
   /* ------------------------------------ - ----------------------------------- */

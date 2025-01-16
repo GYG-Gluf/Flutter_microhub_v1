@@ -272,7 +272,7 @@ class OrderDetailsCubit extends Cubit<OrderDetailsStates> {
   }
 
   /* -------------------------------------------------------------------------- */
-  /*                            Change Payment Status                           */
+  /*                            Get Payment Types                               */
   /* -------------------------------------------------------------------------- */
   List<PaymentMethod> paymentTypes = [];
   getPaymentTypes(BuildContext context) async {

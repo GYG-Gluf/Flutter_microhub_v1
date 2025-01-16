@@ -255,7 +255,9 @@
     "discount_value":  "قيمة الخصم",
     "original_price" : "السعر الأصلي",
     "discounted_price" : "السعر المخفض",
-    "absent_orders" : "الطلبات الغائبة"
+    "absent_orders" : "الطلبات الغائبة",
+    "totalRefund" : "إجمالي الاسترجاع",
+    "totalIncome" : "إجمالي الدخل"
 
 
 }

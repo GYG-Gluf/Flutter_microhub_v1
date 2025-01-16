@@ -338,6 +338,8 @@ class AppStrings {
   static const String totalRevenue = "totalRevenue";
   static const String totalDeposits = "totalDeposits";
   static const String totalRemaining = "totalRemaining";
+  static const String totalIncome = "totalIncome";
+  static const String totalRefund = "totalRefund";
   static const String topEmployees = "topEmployees";
   static const String latestTransactions = "latestTransactions";
   static const String allRating = "allRating";

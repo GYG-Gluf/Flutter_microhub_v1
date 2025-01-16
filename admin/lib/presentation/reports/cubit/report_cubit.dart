@@ -1,0 +1,249 @@
+import 'package:easybook/app/app_enums.dart';
+import 'package:easybook/app/constants.dart';
+import 'package:easybook/app/di.dart';
+import 'package:easybook/data/network/request/backend/requests.dart';
+import 'package:easybook/domain/usecases/backend/branches/branches_usecase.dart';
+import 'package:easybook/domain/usecases/backend/orders/orders_by_employee_usecase.dart';
+import 'package:easybook/domain/usecases/backend/orders/payment_getaway_report_usecase.dart';
+import 'package:easybook/domain/usecases/backend/orders/services_report_usecase.dart';
+import 'package:easybook/domain/usecases/backend/reports/admin_report_usecase.dart';
+import 'package:easybook/presentation/common/freezed/freezed.dart';
+import 'package:easybook/presentation/cubit/app_cubit.dart';
+import 'package:easybook/presentation/resources/popups_manager.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:go_router/go_router.dart';
+
+import '../../../../../../domain/models/backend_models.dart';
+import '../../../../domain/usecases/backend/payment_methods/get_payment_method_usecase.dart';
+import 'report_states.dart';
+
+class ReportCubit extends Cubit<ReportStates> {
+  ReportCubit(
+    this._appCubit,
+    this._branchesUseCase,
+    this._ordersByEmployeeUseCase,
+    this._paymentGetawayReportUseCase,
+    this._servicesReportUseCase,
+  ) : super(AnalysisHomeInitState());
+  static ReportCubit get(context) => BlocProvider.of(context);
+  final AppCubit _appCubit;
+  final OrdersByEmployeeUseCase _ordersByEmployeeUseCase;
+  final PaymentGetawayReportUseCase _paymentGetawayReportUseCase;
+  final ServicesReportsUseCase _servicesReportUseCase;
+
+  bool loadingOrders = false;
+  final List<ReservationOrder> availableOrders = [];
+  bool loadingPaymentGetaway = false;
+  final List<PaymentGetawayReport> availablePaymentGetaway = [];
+
+  bool loadingServices = false;
+  final List<ServicesReport> availableServices = [];
+
+/* -------------------------------------------------------------------------- */
+/*                               Get Branches                                 */
+/* -------------------------------------------------------------------------- */
+
+  final BranchesUseCase _branchesUseCase;
+  Branch? branch;
+  changeBranch(BuildContext context, Branch b) async {
+    branch = b;
+    await getAdminReport();
+    emit(ChangeBranchState());
+  }
+
+  bool loadingBranches = false;
+  final List<Branch> availableBranches = [];
+  getBranches(BuildContext context) async {
+    loadingBranches = true;
+    emit(GetBranchesLoadingState());
+    final input = BranchesUseCaseInputs(
+      page: 1,
+      limit: 1000,
+      sortBy: Constants.empty,
+      order: SortType.DESC,
+    );
+    (await _branchesUseCase.execute(input)).fold(
+      (failure) {
+        loadingBranches = false;
+        emit(GetBranchesErrorState());
+      },
+      (result) {
+        _appCubit.updateCachedBranchs(result.items);
+        availableBranches.addAll(result.items);
+        if (availableBranches.isNotEmpty) {
+          changeBranch(context, availableBranches.first);
+        }
+        loadingBranches = false;
+        emit(GetBranchesSuccessState());
+      },
+    );
+  }
+
+  /* -------------------------------------------------------------------------- */
+  /*                            Get Payment Types                               */
+  /* -------------------------------------------------------------------------- */
+  List<PaymentMethod> paymentTypes = [];
+  getPaymentTypes(BuildContext context) async {
+    PopupsManager.showLoadingDialog();
+    return (await instance<PaymentMethodsUseCase>().execute(null)).fold(
+      (failure) {
+        PopupsManager.showExceptionDialog(failure.message);
+        context.pop();
+      },
+      (result) {
+        PopupsManager.dismiss();
+        paymentTypes.clear();
+        paymentTypes.addAll(result);
+      },
+    );
+  }
+
+/* -------------------------------------------------------------------------- */
+/*                               Get Admin Report                             */
+/* -------------------------------------------------------------------------- */
+  bool loadingAdminReports = false;
+  PaginationObject _adminReportPaginationObject = PaginationObject(
+    10,
+    0,
+    false,
+    Constants.empty,
+    SortType.DESC,
+    null,
+    null,
+    null,
+    null,
+  );
+
+  List<AdminReport> adminReports = [];
+
+  getAdminReport() async {
+    if (_adminReportPaginationObject.reachedMaxPages || loadingAdminReports)
+      return;
+
+    // Increment the page in the pagination object
+    _adminReportPaginationObject = _adminReportPaginationObject.copyWith(
+      currentPage: _adminReportPaginationObject.currentPage + 1,
+    );
+
+    loadingAdminReports = true;
+    emit(GetAdminReportLoadingState());
+
+    final input = AdminReportUseCaseInputs(
+      page: _adminReportPaginationObject.currentPage,
+      limit: _adminReportPaginationObject.limit,
+      fromDate: fromDate,
+      toDate: toDate,
+      branch: branch!.id,
+    );
+
+    (await instance<AdminReportUseCase>().execute(input)).fold(
+      (failure) {
+        loadingAdminReports = false;
+        emit(GetAdminReportErrorState());
+      },
+      (result) {
+        if (result.items.length < _adminReportPaginationObject.limit) {
+          _adminReportPaginationObject = _adminReportPaginationObject.copyWith(
+            reachedMaxPages: true,
+          );
+        }
+
+        adminReports.addAll(result.items);
+        loadingAdminReports = false;
+        emit(GetAdminReportSuccessState());
+      },
+    );
+  }
+
+  late DateTime fromDate = _appCubit.cachedStartDate != null
+      ? _appCubit.cachedStartDate!
+      : DateTime.now();
+  late DateTime toDate = _appCubit.cachedEndDate != null
+      ? _appCubit.cachedEndDate!
+      : DateTime.now().add(const Duration(days: 7));
+
+  updateStartDate(DateTime value) {
+    fromDate = value;
+    onUpdateDate();
+  }
+
+  updateEndDate(DateTime value) {
+    toDate = value;
+    onUpdateDate();
+  }
+
+  onUpdateDate() {
+    _appCubit.cachedStartDate = fromDate;
+    _appCubit.cachedEndDate = toDate;
+    getAdminReport();
+    emit(AnalysisHomeInitState());
+  }
+
+  getOrdersByEmployee(String empId) async {
+    emit(GetOrdersLoadingState());
+    if (loadingOrders) return;
+    loadingOrders = true;
+    final input = OrdersByEmployeeUseCaseInputs(
+      fromDate: fromDate,
+      toDate: toDate,
+      empId: empId,
+    );
+
+    (await _ordersByEmployeeUseCase.execute(input)).fold(
+      (failure) {
+        emit(GetOrdersErrorState());
+      },
+      (result) {
+        loadingOrders = false;
+        availableOrders.clear();
+        availableOrders.addAll(result.items);
+
+        emit(GetOrdersSuccessState());
+      },
+    );
+  }
+
+  getPaymentGetawayReport() async {
+    emit(GetPaymentGetawayReportLoadingState());
+    if (loadingPaymentGetaway) return;
+    loadingPaymentGetaway = true;
+
+    (await _paymentGetawayReportUseCase.execute(null)).fold(
+      (failure) {
+        emit(GetPaymentGetawayReportErrorState());
+      },
+      (result) {
+        loadingPaymentGetaway = false;
+        availablePaymentGetaway.clear();
+        availablePaymentGetaway.addAll(result.items);
+
+        emit(GetPaymentGetawayReportSuccessState());
+      },
+    );
+  }
+
+  getServicesReport() async {
+    emit(GetServicesReportLoadingState());
+    if (loadingServices) return;
+    loadingOrders = true;
+    final input = PaginationRequest(
+      limit: 1000,
+      page: 1,
+    );
+
+    (await _servicesReportUseCase.execute(input)).fold(
+      (failure) {
+        emit(GetServicesReportErrorState());
+      },
+      (result) {
+        loadingServices = false;
+        availableServices.clear();
+        availableServices.addAll(result.items);
+
+        emit(GetServicesReportSuccessState());
+      },
+    );
+  }
+}

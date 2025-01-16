@@ -1,4 +1,3 @@
-import 'dart:convert';
 import 'dart:io';
 
 import 'package:dio/dio.dart';
@@ -6,7 +5,6 @@ import 'package:flutter/foundation.dart';
 import 'package:retrofit/retrofit.dart';
 
 import '../../../app/constants.dart';
-
 import '../../response/backend_responses/backend_responses.dart';
 import '../request/backend/requests.dart';
 
@@ -24,7 +22,6 @@ abstract class AppServiceClient {
   @GET(ApiEndPoints.getProfile)
   Future<EmployeeResponse> getProfile();
 
-  
   /* -------------------------------------------------------------------------- */
   /*                               Forget Passwrod                              */
   /* -------------------------------------------------------------------------- */
@@ -362,8 +359,26 @@ abstract class AppServiceClient {
   Future<PaginationResponse> getOrders(@Queries() PaginationRequest reuest);
 
   /* ------------------------------------ - ----------------------------------- */
+  @GET(ApiEndPoints.ordersByEmployee)
+  Future<PaginationResponse> getOrdersByEmployee(
+    @Path("id") String id,
+    @Queries() DateRangeRequest request,
+  );
+    /* ------------------------------------ - ----------------------------------- */
+  @GET(ApiEndPoints.getServicesReport)
+  Future<PaginationResponse> getServicesReport(
+     @Queries() PaginationRequest request,
+  );
+  /* ------------------------------------ - ----------------------------------- */
+  @GET(ApiEndPoints.getPaymentGetawayReport)
+  Future<PaginationResponse> getPaymentGetawayReport(
+ 
+  );
+
+  /* ------------------------------------ - ----------------------------------- */
   @GET(ApiEndPoints.refundedOrders)
-  Future<PaginationResponse>getRefundedOrders(@Queries() DateRangeRequest reuest);
+  Future<PaginationResponse> getRefundedOrders(
+      @Queries() DateRangeRequest reuest);
   /* ------------------------------------ - ----------------------------------- */
   @GET("order/{id}")
   Future<OrderResponse> getOrder(@Path("id") String id);
@@ -377,7 +392,7 @@ abstract class AppServiceClient {
   Future<List<EmployeeOrdersResponse>> getEmployeeOrdersreport(
     @Queries() PaginationRequest reuest,
   );
-    @GET("employee/count-order-profile")
+  @GET("employee/count-order-profile")
   Future<List<EmployeeOrdersResponse>> getCurrentEmployeeOrdersreport(
     @Queries() PaginationRequest reuest,
   );
@@ -524,6 +539,11 @@ abstract class AppServiceClient {
   @GET(ApiEndPoints.homeAnalysis)
   Future<HomeAnalysisResponse> getHomeAnalysis();
   /* ------------------------------------ - ----------------------------------- */
+  @GET(ApiEndPoints.adminReport)
+  Future<PaginationResponse> getAdminReport(
+    @Queries() PaginationRequest request,
+  );
+  /* ------------------------------------ - ----------------------------------- */
   @GET(ApiEndPoints.analysisService)
   Future<SystemServicesReportResponse> getServicesAnalysis({
     @Query("limit") int limit = 200,
@@ -631,6 +651,9 @@ class ApiEndPoints {
   static const String changeRootoshReservationTime = "reservation/rootosh/time";
   static const String refundOrder = "order/refund";
   static const String orders = "order/sorted";
+  static const String ordersByEmployee = "order/created/{id}";
+  static const String getServicesReport = "service/with-reservation-count";
+  static const String getPaymentGetawayReport = "transaction/statistics";
   static const String refundedOrders = "order/refunded";
   static const String artistOrders = "order/filterd";
   static const String assignOrder = "order/assign";
@@ -666,6 +689,7 @@ class ApiEndPoints {
   static const String customersCount = "customer/count";
   static const String servicesCount = "service/count";
   static const String homeAnalysis = "analysis/count";
+  static const String adminReport = "transaction/employee";
   static const String analysisService = "analysis/service";
   static const String branchsReport = "analysis/total/deposit";
   static const String ordersFinancials = "analysis/order";

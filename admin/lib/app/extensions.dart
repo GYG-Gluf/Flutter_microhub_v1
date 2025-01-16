@@ -22,6 +22,7 @@ extension NonNullString on String? {
   TextAlign get textAlign => isEnglish ? TextAlign.left : TextAlign.right;
 }
 
+ 
 extension NonNullInt on int? {
   int orZero() => this ?? Constants.zero;
 
