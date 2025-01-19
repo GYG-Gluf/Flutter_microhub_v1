@@ -34,6 +34,21 @@ class PaginationResponse {
 }
 
 /* -------------------------------------------------------------------------- */
+/*                             Pagination Response                            */
+/* -------------------------------------------------------------------------- */
+@JsonSerializable()
+class ExcelResponse {
+  final String? fileUrl;
+
+  ExcelResponse(
+    this.fileUrl,
+  );
+
+  factory ExcelResponse.fromJson(Map<String, dynamic> json) =>
+      _$ExcelResponseFromJson(json);
+}
+
+/* -------------------------------------------------------------------------- */
 /*                               Branch Response                              */
 /* -------------------------------------------------------------------------- */
 @JsonSerializable()
@@ -493,6 +508,7 @@ class OrderResponse {
   factory OrderResponse.fromJson(Map<String, dynamic> json) =>
       _$OrderResponseFromJson(json);
 }
+
 @JsonSerializable()
 class ServicesReportResponse {
   final String? id;

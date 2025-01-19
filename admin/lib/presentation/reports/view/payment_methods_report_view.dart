@@ -29,7 +29,9 @@ class PaymentMethodsReportView extends StatelessWidget {
         AppCubit.get(context),
         instance(),
         instance(),
-        instance(),  instance(),
+        instance(),
+        instance(),
+        instance(),
       )..getPaymentGetawayReport(),
       child: _PaymentMethodsReportViewBuilder(),
     );
@@ -55,6 +57,13 @@ class _PaymentMethodsReportViewBuilder extends StatelessWidget {
             titleTextStyle: context.theme.appBarTheme.titleTextStyle?.copyWith(
               color: ColorManager.white,
             ),
+            actions: [
+              IconButton(
+                onPressed: () => cubit.getPaymentGetawayReportExcel(),
+                icon: Icon(Icons.description, color: Colors.white),
+              ),
+              SizedBox(width: AppSize.s10),
+            ],
             toolbarHeight: AppSize.s70,
           ),
           /* -------------------------------------------------------------------------- */

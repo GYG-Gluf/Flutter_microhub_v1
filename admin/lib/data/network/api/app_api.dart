@@ -364,16 +364,14 @@ abstract class AppServiceClient {
     @Path("id") String id,
     @Queries() DateRangeRequest request,
   );
-    /* ------------------------------------ - ----------------------------------- */
+  /* ------------------------------------ - ----------------------------------- */
   @GET(ApiEndPoints.getServicesReport)
   Future<PaginationResponse> getServicesReport(
-     @Queries() PaginationRequest request,
+    @Queries() PaginationRequest request,
   );
   /* ------------------------------------ - ----------------------------------- */
   @GET(ApiEndPoints.getPaymentGetawayReport)
-  Future<PaginationResponse> getPaymentGetawayReport(
- 
-  );
+  Future<PaginationResponse> getPaymentGetawayReport();
 
   /* ------------------------------------ - ----------------------------------- */
   @GET(ApiEndPoints.refundedOrders)
@@ -560,6 +558,15 @@ abstract class AppServiceClient {
   /* ------------------------------------ - ----------------------------------- */
   @GET(ApiEndPoints.receipts)
   Future<PaginationResponse> getReceipts(@Queries() PaginationRequest reuest);
+  /* ------------------------------------ - ----------------------------------- */
+  @GET(ApiEndPoints.getAdminReportExcel)
+  Future<ExcelResponse> getAdminReportExcel(@Queries() PaginationRequest reuest);
+  /* ------------------------------------ - ----------------------------------- */
+  @GET(ApiEndPoints.getServicesReportExcel)
+  Future<ExcelResponse> getServicesReportExcel(@Queries() PaginationRequest reuest);
+  /* ------------------------------------ - ----------------------------------- */
+  @GET(ApiEndPoints.getPaymentGetawayReportExcel)
+  Future<ExcelResponse> getPaymentGetawayReportExcel(@Queries() PaginationRequest reuest);
 
   /* ------------------------------------ - ----------------------------------- */
   @GET("${ApiEndPoints.reservationReceipt}/{id}")
@@ -654,6 +661,10 @@ class ApiEndPoints {
   static const String ordersByEmployee = "order/created/{id}";
   static const String getServicesReport = "service/with-reservation-count";
   static const String getPaymentGetawayReport = "transaction/statistics";
+  static const String getAdminReportExcel = 'transaction/transaction-excel';
+    static const String getPaymentGetawayReportExcel = 'transaction/statistics-excel';
+    static const String getServicesReportExcel = 'service/with-reservation-count-excel';
+
   static const String refundedOrders = "order/refunded";
   static const String artistOrders = "order/filterd";
   static const String assignOrder = "order/assign";

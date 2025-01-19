@@ -2,6 +2,7 @@ import 'package:easybook/app/app_enums.dart';
 import 'package:easybook/app/constants.dart';
 import 'package:easybook/app/di.dart';
 import 'package:easybook/data/network/request/backend/requests.dart';
+import 'package:easybook/domain/repositories/backend_repository.dart';
 import 'package:easybook/domain/usecases/backend/branches/branches_usecase.dart';
 import 'package:easybook/domain/usecases/backend/orders/orders_by_employee_usecase.dart';
 import 'package:easybook/domain/usecases/backend/orders/payment_getaway_report_usecase.dart';
@@ -14,6 +15,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
+import 'package:url_launcher/url_launcher.dart';
 
 import '../../../../../../domain/models/backend_models.dart';
 import '../../../../domain/usecases/backend/payment_methods/get_payment_method_usecase.dart';
@@ -26,12 +28,14 @@ class ReportCubit extends Cubit<ReportStates> {
     this._ordersByEmployeeUseCase,
     this._paymentGetawayReportUseCase,
     this._servicesReportUseCase,
+    this._backendRepository,
   ) : super(AnalysisHomeInitState());
   static ReportCubit get(context) => BlocProvider.of(context);
   final AppCubit _appCubit;
   final OrdersByEmployeeUseCase _ordersByEmployeeUseCase;
   final PaymentGetawayReportUseCase _paymentGetawayReportUseCase;
   final ServicesReportsUseCase _servicesReportUseCase;
+  final BackendRepository _backendRepository;
 
   bool loadingOrders = false;
   final List<ReservationOrder> availableOrders = [];
@@ -159,7 +163,7 @@ class ReportCubit extends Cubit<ReportStates> {
 
   late DateTime fromDate = _appCubit.cachedStartDate != null
       ? _appCubit.cachedStartDate!
-      : DateTime.now();
+      : DateTime.now().subtract(const Duration(days: 30));
   late DateTime toDate = _appCubit.cachedEndDate != null
       ? _appCubit.cachedEndDate!
       : DateTime.now().add(const Duration(days: 7));
@@ -243,6 +247,54 @@ class ReportCubit extends Cubit<ReportStates> {
         availableServices.addAll(result.items);
 
         emit(GetServicesReportSuccessState());
+      },
+    );
+  }
+
+  getAdminReportExcel() async {
+    final input = PaginationRequest(
+      limit: 100,
+      page: 1,
+      fromDate: fromDate.toString(),
+      toDate: toDate.toString(),
+    );
+
+    (await _backendRepository.getAdminReportExcel(input)).fold(
+      (failure) {},
+      (result) async {
+        await launchUrl(Uri.parse(result.fileUrl));
+      },
+    );
+  }
+
+  getServicesReportExcel() async {
+    final input = PaginationRequest(
+      limit: 100,
+      page: 1,
+      fromDate: fromDate.toString(),
+      toDate: toDate.toString(),
+    );
+
+    (await _backendRepository.getServicesReportExcel(input)).fold(
+      (failure) {},
+      (result) async {
+        await launchUrl(Uri.parse(result.fileUrl));
+      },
+    );
+  }
+
+  getPaymentGetawayReportExcel() async {
+    final input = PaginationRequest(
+      limit: 100,
+      page: 1,
+      fromDate: fromDate.toString(),
+      toDate: toDate.toString(),
+    );
+
+    (await _backendRepository.getPaymentGetawayReportExcel(input)).fold(
+      (failure) {},
+      (result) async {
+        await launchUrl(Uri.parse(result.fileUrl));
       },
     );
   }

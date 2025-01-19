@@ -156,6 +156,12 @@ abstract class BackendRepository {
       getServicesReportEmployee(
     PaginationRequest request,
   );
+  Future<Either<Failure, ExcelReport>> getAdminReportExcel(
+      PaginationRequest request);
+  Future<Either<Failure, ExcelReport>> getServicesReportExcel(
+      PaginationRequest request);
+  Future<Either<Failure, ExcelReport>> getPaymentGetawayReportExcel(
+      PaginationRequest request);
   Future<Either<Failure, UnPaginationResult<PaymentGetawayReport>>>
       getPaymentGetawayReport();
   Future<Either<Failure, PaginationResult<ReservationOrder>>> getArtistOrders(

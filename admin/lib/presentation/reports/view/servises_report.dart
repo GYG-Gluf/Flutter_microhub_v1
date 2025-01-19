@@ -31,6 +31,7 @@ class ServicesReportView extends StatelessWidget {
         instance(),
         instance(),
         instance(),
+        instance(),
       )..getServicesReport(),
       child: _ServicesReportViewBuilder(),
     );
@@ -56,6 +57,13 @@ class _ServicesReportViewBuilder extends StatelessWidget {
             titleTextStyle: context.theme.appBarTheme.titleTextStyle?.copyWith(
               color: ColorManager.white,
             ),
+            actions: [
+              IconButton(
+                onPressed: () => cubit.getServicesReportExcel(),
+                icon: Icon(Icons.description, color: Colors.white),
+              ),
+              SizedBox(width: AppSize.s10),
+            ],
             toolbarHeight: AppSize.s70,
           ),
           /* -------------------------------------------------------------------------- */

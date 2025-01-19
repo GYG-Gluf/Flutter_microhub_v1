@@ -625,8 +625,6 @@ class ServiceReport {
   final String usagecount;
   final String customercount;
   final String totalrevenue;
-  
-
 
   ServiceReport(
     this.serviceId,
@@ -746,6 +744,17 @@ class EmployeeOrdersReport {
 
   EmployeeOrdersReport(this.userId, this.username, this.email, this.role,
       this.orderCount, this.branchName, this.branchId);
+}
+
+/* -------------------------------------------------------------------------- */
+/*                           Employee Orders Report                           */
+/* -------------------------------------------------------------------------- */
+class ExcelReport {
+  final String fileUrl;
+
+  ExcelReport(
+    this.fileUrl,
+  );
 }
 
 /* -------------------------------------------------------------------------- */

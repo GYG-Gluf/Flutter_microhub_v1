@@ -1821,6 +1821,74 @@ class BackendRepositoryImpl extends BackendRepository {
     }
   }
 
+    /* ------------------------------------ - ----------------------------------- */
+  @override
+  Future<Either<Failure, ExcelReport>>
+      getAdminReportExcel(PaginationRequest request) async {
+    if (await _networkInfo.isConnected) {
+      try {
+        final response =
+            await _remoteDataSource.getAdminReportExcel(request);
+        /* ----------------------------- Response Mapper ---------------------------- */
+            final result = NunNullExcel<ExcelReport>(response)
+            .toDomain( );
+        /* ------------------------------ Return Result ----------------------------- */
+        return Right(result);
+      } catch (e) {
+        debugPrint(e.toString());
+        return Left(ErrorHandler.handle(e).failure);
+      }
+    } else {
+      return Left(DataSource.NO_INTERNET_CONNCETION.getFailure());
+    }
+  }
+    /* ------------------------------------ - ----------------------------------- */
+  @override
+  Future<Either<Failure, ExcelReport>>
+      getServicesReportExcel(PaginationRequest request) 
+      async {
+    if (await _networkInfo.isConnected) {
+      try {
+        final response =
+            await _remoteDataSource.getServicesReportExcel(request);
+        /* ----------------------------- Response Mapper ---------------------------- */
+            final result = NunNullExcel<ExcelReport>(response)
+            .toDomain( );
+        /* ------------------------------ Return Result ----------------------------- */
+        return Right(result);
+      } catch (e) {
+        debugPrint(e.toString());
+        return Left(ErrorHandler.handle(e).failure);
+      }
+    } else {
+      return Left(DataSource.NO_INTERNET_CONNCETION.getFailure());
+    }
+  }
+
+    /* ------------------------------------ - ----------------------------------- */
+  @override
+  Future<Either<Failure, ExcelReport>>
+      getPaymentGetawayReportExcel(PaginationRequest request) async {
+    if (await _networkInfo.isConnected) {
+      try {
+        final response =
+            await _remoteDataSource.getPaymentGetawayReportExcel(request);
+        /* ----------------------------- Response Mapper ---------------------------- */
+            final result = NunNullExcel<ExcelReport>(response)
+            .toDomain( );
+        /* ------------------------------ Return Result ----------------------------- */
+        return Right(result);
+      } catch (e) {
+        debugPrint(e.toString());
+        return Left(ErrorHandler.handle(e).failure);
+      }
+    } else {
+      return Left(DataSource.NO_INTERNET_CONNCETION.getFailure());
+    }
+  }
+
+
+
   /* ------------------------------------ - ----------------------------------- */
   @override
   Future<Either<Failure, FinancialOrders>> ordersFinancials(

@@ -6,11 +6,13 @@ import 'package:easybook/presentation/common/widgets/shimmers.dart';
 import 'package:easybook/presentation/resources/assets_manager.dart';
 import 'package:easybook/presentation/resources/constants_manager.dart';
 import 'package:easybook/presentation/resources/font_manager.dart';
+import 'package:easybook/presentation/resources/routes_manager.dart';
 import 'package:easybook/presentation/resources/strings_manager.dart';
 import 'package:easybook/presentation/resources/values_manager.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:go_router/go_router.dart';
 
 import '../../cubit/app_cubit.dart';
 import '../../resources/color_manager.dart';
@@ -27,7 +29,9 @@ class EmployeeOrdersView extends StatelessWidget {
         AppCubit.get(context),
         instance(),
         instance(),
-        instance(),  instance(),
+        instance(),
+        instance(),        instance(),
+
       )..getOrdersByEmployee(
           empId,
         ),
@@ -101,7 +105,12 @@ class _ReportViewViewBuilder extends StatelessWidget {
                       /* ------------------------------ View Builder ------------------------------ */
                       return ReservationOrderListTime(
                         reservation: cubit.availableOrders[index],
-                        onTap: () {},
+                        onTap: () {
+                          context.push(
+                            Routes.orderDetails,
+                            extra: cubit.availableOrders[index],
+                          );
+                        },
                       );
                     }),
                   ),

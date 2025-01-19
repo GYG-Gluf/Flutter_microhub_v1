@@ -38,6 +38,16 @@ Map<String, dynamic> _$PaginationResponseToJson(PaginationResponse instance) =>
       'items': instance.items,
     };
 
+ExcelResponse _$ExcelResponseFromJson(Map<String, dynamic> json) =>
+    ExcelResponse(
+      json['fileUrl'] as String?,
+    );
+
+Map<String, dynamic> _$ExcelResponseToJson(ExcelResponse instance) =>
+    <String, dynamic>{
+      'fileUrl': instance.fileUrl,
+    };
+
 BranchResponse _$BranchResponseFromJson(Map<String, dynamic> json) =>
     BranchResponse(
       json['id'] as String?,

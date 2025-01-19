@@ -1,7 +1,7 @@
 import 'app_enums.dart';
 
 class Constants {
-  static const String baseUrl = "https://easy-book-backend-two.vercel.app/";
+  static const String baseUrl = "https://easy-book-backend-ahmeds-projects-c0b330d5.vercel.app/";
   // https://easy-book-backend-two.vercel.app/
   // https://easy-book-backend-seven.vercel.app/
   // static const String testingBaseUrl = "https://easy-book-backend-two.vercel.app/";

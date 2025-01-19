@@ -122,6 +122,16 @@ extension NunNullPagination<T> on PaginationResponse? {
         this?.items?.map((item) => itemMapper(item)).toList() ?? [],
       );
 }
+/* -------------------------------------------------------------------------- */
+
+/*                                 Pagination                                 */
+/* -------------------------------------------------------------------------- */
+extension NunNullExcel<T> on ExcelResponse? {
+  ExcelReport toDomain( ) =>
+      ExcelReport(
+        this?.fileUrl ?? Constants.empty,
+      );
+}
 
 /* -------------------------------------------------------------------------- */
 /*                                 UnPagination                                 */

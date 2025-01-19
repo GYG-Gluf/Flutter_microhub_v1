@@ -1,4 +1,6 @@
 import 'package:easy_localization/easy_localization.dart';
+import 'package:easybook/app/app_enums.dart';
+import 'package:easybook/app/constants.dart';
 import 'package:easybook/app/di.dart';
 import 'package:easybook/app/extensions.dart';
 import 'package:easybook/domain/models/backend_models.dart';
@@ -27,6 +29,7 @@ class ReportView extends StatelessWidget {
     return BlocProvider(
       create: (context) => ReportCubit(
         AppCubit.get(context),
+        instance(),
         instance(),
         instance(),
         instance(),
@@ -97,8 +100,8 @@ class _ReportViewViewBuilder extends StatelessWidget {
               /*                               Refresh Button                               */
               /* -------------------------------------------------------------------------- */
               IconButton(
-                onPressed: () => cubit.getAdminReport(),
-                icon: Icon(Icons.refresh),
+                onPressed: () => cubit.getAdminReportExcel(),
+                icon: Icon(Icons.description, color: Colors.white),
               ),
               SizedBox(width: AppSize.s10),
             ],
@@ -108,7 +111,7 @@ class _ReportViewViewBuilder extends StatelessWidget {
           /* -------------------------------------------------------------------------- */
           body: RefreshIndicator(
             onRefresh: () async => {
-              cubit.getPaymentTypes(context),
+              cubit.getAdminReport(),
             },
             child: CustomScrollView(
               slivers: [
@@ -135,20 +138,22 @@ class _ReportViewViewBuilder extends StatelessWidget {
                               ),
                             ),
                           ),
-                          AppSize.s20.width,
-                          Expanded(
-                            child: ElevatedButton(
-                              onPressed: () {
-                                context.push(Routes.servicesReport);
-                              },
-                              child: Text(
-                                AppStrings.services.tr(),
-                                style: context.textTheme.labelLarge!.copyWith(
-                                  color: Colors.white,
+                          if (Constants.role != UserRole.ACCOUNTANT)
+                            AppSize.s20.width,
+                          if (Constants.role != UserRole.ACCOUNTANT)
+                            Expanded(
+                              child: ElevatedButton(
+                                onPressed: () {
+                                  context.push(Routes.servicesReport);
+                                },
+                                child: Text(
+                                  AppStrings.services.tr(),
+                                  style: context.textTheme.labelLarge!.copyWith(
+                                    color: Colors.white,
+                                  ),
                                 ),
                               ),
                             ),
-                          ),
                         ],
                       ),
                     ),
