@@ -99,10 +99,11 @@ class _ReportViewViewBuilder extends StatelessWidget {
               /* -------------------------------------------------------------------------- */
               /*                               Refresh Button                               */
               /* -------------------------------------------------------------------------- */
-              IconButton(
-                onPressed: () => cubit.getAdminReportExcel(),
-                icon: Icon(Icons.description, color: Colors.white),
-              ),
+              if (Constants.role == UserRole.SUPERADMIN)
+                IconButton(
+                  onPressed: () => cubit.getAdminReportExcel(),
+                  icon: Icon(Icons.description, color: Colors.white),
+                ),
               SizedBox(width: AppSize.s10),
             ],
           ),

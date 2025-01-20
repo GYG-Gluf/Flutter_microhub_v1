@@ -53,6 +53,12 @@ class ReportCubit extends Cubit<ReportStates> {
   Branch? branch;
   changeBranch(BuildContext context, Branch b) async {
     branch = b;
+    loadingAdminReports = false;
+    adminReports.clear();
+    _adminReportPaginationObject = _adminReportPaginationObject.copyWith(
+      reachedMaxPages: false,
+      currentPage: 0,
+    );
     await getAdminReport();
     emit(ChangeBranchState());
   }
@@ -123,8 +129,7 @@ class ReportCubit extends Cubit<ReportStates> {
   List<AdminReport> adminReports = [];
 
   getAdminReport() async {
-    if (_adminReportPaginationObject.reachedMaxPages || loadingAdminReports)
-      return;
+    if (loadingAdminReports) return;
 
     // Increment the page in the pagination object
     _adminReportPaginationObject = _adminReportPaginationObject.copyWith(

@@ -1,4 +1,6 @@
 import 'package:easy_localization/easy_localization.dart';
+import 'package:easybook/app/app_enums.dart';
+import 'package:easybook/app/constants.dart';
 import 'package:easybook/app/di.dart';
 import 'package:easybook/app/extensions.dart';
 import 'package:easybook/presentation/common/widgets/reservation_item_builder.dart';
@@ -58,10 +60,11 @@ class _PaymentMethodsReportViewBuilder extends StatelessWidget {
               color: ColorManager.white,
             ),
             actions: [
-              IconButton(
-                onPressed: () => cubit.getPaymentGetawayReportExcel(),
-                icon: Icon(Icons.description, color: Colors.white),
-              ),
+              if (Constants.role == UserRole.SUPERADMIN)
+                IconButton(
+                  onPressed: () => cubit.getPaymentGetawayReportExcel(),
+                  icon: Icon(Icons.description, color: Colors.white),
+                ),
               SizedBox(width: AppSize.s10),
             ],
             toolbarHeight: AppSize.s70,
