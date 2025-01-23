@@ -60,12 +60,41 @@ class _ServicesReportViewBuilder extends StatelessWidget {
               color: ColorManager.white,
             ),
             actions: [
-
-                     if (Constants.role == UserRole.SUPERADMIN)
-              IconButton(
-                onPressed: () => cubit.getServicesReportExcel(),
-                icon: Icon(Icons.description, color: Colors.white),
-              ),
+              if (Constants.role == UserRole.SUPERADMIN)
+                PopupMenuButton<String>(
+                  color: ColorManager.white,
+                  surfaceTintColor: ColorManager.white,
+                  onSelected: (value) {
+                    if (value == 'excel') {
+                      cubit.getServicesReportExcel(false);
+                    } else if (value == 'pdf') {
+                      cubit.getServicesReportExcel(true);
+                    }
+                  },
+                  icon: Icon(Icons.description, color: Colors.white),
+                  itemBuilder: (context) => [
+                    PopupMenuItem(
+                      value: 'excel',
+                      child: Row(
+                        children: [
+                          Icon(Icons.table_chart, color: Colors.green),
+                          SizedBox(width: 8),
+                          Text('Export to Excel'),
+                        ],
+                      ),
+                    ),
+                    PopupMenuItem(
+                      value: 'pdf',
+                      child: Row(
+                        children: [
+                          Icon(Icons.picture_as_pdf, color: Colors.red),
+                          SizedBox(width: 8),
+                          Text('Export to PDF'),
+                        ],
+                      ),
+                    ),
+                  ],
+                ),
               SizedBox(width: AppSize.s10),
             ],
             toolbarHeight: AppSize.s70,

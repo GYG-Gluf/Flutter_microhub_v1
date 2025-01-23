@@ -256,13 +256,15 @@ class ReportCubit extends Cubit<ReportStates> {
     );
   }
 
-  getAdminReportExcel() async {
+  getAdminReportExcel(
+    bool isPdf,
+  ) async {
     final input = PaginationRequest(
         limit: 100,
         page: 1,
         fromDate: fromDate.toString(),
         toDate: toDate.toString(),
-        file: 'excel');
+        file: isPdf ? 'pdf' : 'excel');
 
     (await _backendRepository.getAdminReportExcel(input)).fold(
       (failure) {},
@@ -326,13 +328,15 @@ class ReportCubit extends Cubit<ReportStates> {
     );
   }
 
-  getServicesReportExcel() async {
+  getServicesReportExcel(    bool isPdf,) async {
     final input = PaginationRequest(
         limit: 100,
         page: 1,
         fromDate: fromDate.toString(),
         toDate: toDate.toString(),
-        file: 'excel');
+        file:
+        isPdf ? 'pdf' :
+         'excel');
 
     (await _backendRepository.getServicesReportExcel(input)).fold(
       (failure) {},
@@ -342,13 +346,17 @@ class ReportCubit extends Cubit<ReportStates> {
     );
   }
 
-  getPaymentGetawayReportExcel() async {
+  getPaymentGetawayReportExcel(
+        bool isPdf,
+  ) async {
     final input = PaginationRequest(
         limit: 100,
         page: 1,
         fromDate: fromDate.toString(),
         toDate: toDate.toString(),
-        file: 'excel');
+        file:
+        isPdf ? 'pdf' :
+         'excel');
 
     (await _backendRepository.getPaymentGetawayReportExcel(input)).fold(
       (failure) {},
