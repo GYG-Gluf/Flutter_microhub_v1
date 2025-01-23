@@ -560,13 +560,20 @@ abstract class AppServiceClient {
   Future<PaginationResponse> getReceipts(@Queries() PaginationRequest reuest);
   /* ------------------------------------ - ----------------------------------- */
   @GET(ApiEndPoints.getAdminReportExcel)
-  Future<ExcelResponse> getAdminReportExcel(@Queries() PaginationRequest reuest);
+  Future<ExcelResponse> getAdminReportExcel(
+      @Queries() PaginationRequest reuest);
+  /* ------------------------------------ - ----------------------------------- */
+  @GET(ApiEndPoints.getAdminReportExcelHistory)
+  Future<PaginationResponse> getAdminReportExcelHistory(
+      @Queries() PaginationRequest reuest);
   /* ------------------------------------ - ----------------------------------- */
   @GET(ApiEndPoints.getServicesReportExcel)
-  Future<ExcelResponse> getServicesReportExcel(@Queries() PaginationRequest reuest);
+  Future<ExcelResponse> getServicesReportExcel(
+      @Queries() PaginationRequest reuest);
   /* ------------------------------------ - ----------------------------------- */
   @GET(ApiEndPoints.getPaymentGetawayReportExcel)
-  Future<ExcelResponse> getPaymentGetawayReportExcel(@Queries() PaginationRequest reuest);
+  Future<ExcelResponse> getPaymentGetawayReportExcel(
+      @Queries() PaginationRequest reuest);
 
   /* ------------------------------------ - ----------------------------------- */
   @GET("${ApiEndPoints.reservationReceipt}/{id}")
@@ -661,9 +668,12 @@ class ApiEndPoints {
   static const String ordersByEmployee = "order/created/{id}";
   static const String getServicesReport = "service/with-reservation-count";
   static const String getPaymentGetawayReport = "transaction/statistics";
-  static const String getAdminReportExcel = 'transaction/transaction-excel';
-    static const String getPaymentGetawayReportExcel = 'transaction/statistics-excel';
-    static const String getServicesReportExcel = 'service/with-reservation-count-excel';
+  static const String getAdminReportExcel = 'transaction/transaction-file';
+  static const String getAdminReportExcelHistory = 'report-history';
+  static const String getPaymentGetawayReportExcel =
+      'transaction/statistics-file';
+  static const String getServicesReportExcel =
+      'service/with-reservation-count-file';
 
   static const String refundedOrders = "order/refunded";
   static const String artistOrders = "order/filterd";

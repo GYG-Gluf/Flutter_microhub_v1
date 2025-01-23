@@ -14,7 +14,8 @@ class _AppServiceClient implements AppServiceClient {
     this.baseUrl,
     this.errorLogger,
   }) {
-    baseUrl ??= 'https://easy-book-backend-two.vercel.app/';
+    baseUrl ??=
+        'https://easy-book-backend-ahmeds-projects-c0b330d5.vercel.app/';
   }
 
   final Dio _dio;
@@ -3720,7 +3721,7 @@ class _AppServiceClient implements AppServiceClient {
     )
         .compose(
           _dio.options,
-          'transaction/transaction-excel',
+          'transaction/transaction-file',
           queryParameters: queryParameters,
           data: _data,
         )
@@ -3733,6 +3734,41 @@ class _AppServiceClient implements AppServiceClient {
     late ExcelResponse _value;
     try {
       _value = ExcelResponse.fromJson(_result.data!);
+    } on Object catch (e, s) {
+      errorLogger?.logError(e, s, _options);
+      rethrow;
+    }
+    return _value;
+  }
+
+  @override
+  Future<PaginationResponse> getAdminReportExcelHistory(
+      PaginationRequest reuest) async {
+    final _extra = <String, dynamic>{};
+    final queryParameters = <String, dynamic>{};
+    queryParameters.addAll(reuest.toJson());
+    final _headers = <String, dynamic>{};
+    const Map<String, dynamic>? _data = null;
+    final _options = _setStreamType<PaginationResponse>(Options(
+      method: 'GET',
+      headers: _headers,
+      extra: _extra,
+    )
+        .compose(
+          _dio.options,
+          'report-history',
+          queryParameters: queryParameters,
+          data: _data,
+        )
+        .copyWith(
+            baseUrl: _combineBaseUrls(
+          _dio.options.baseUrl,
+          baseUrl,
+        )));
+    final _result = await _dio.fetch<Map<String, dynamic>>(_options);
+    late PaginationResponse _value;
+    try {
+      _value = PaginationResponse.fromJson(_result.data!);
     } on Object catch (e, s) {
       errorLogger?.logError(e, s, _options);
       rethrow;
@@ -3754,7 +3790,7 @@ class _AppServiceClient implements AppServiceClient {
     )
         .compose(
           _dio.options,
-          'service/with-reservation-count-excel',
+          'service/with-reservation-count-file',
           queryParameters: queryParameters,
           data: _data,
         )
@@ -3789,7 +3825,7 @@ class _AppServiceClient implements AppServiceClient {
     )
         .compose(
           _dio.options,
-          'transaction/statistics-excel',
+          'transaction/statistics-file',
           queryParameters: queryParameters,
           data: _data,
         )

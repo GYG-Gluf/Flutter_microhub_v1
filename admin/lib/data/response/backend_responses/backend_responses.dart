@@ -49,6 +49,27 @@ class ExcelResponse {
 }
 
 /* -------------------------------------------------------------------------- */
+/*                             Pagination Response                            */
+/* -------------------------------------------------------------------------- */
+@JsonSerializable()
+class ExcelHistoryResponse {
+  final String? id;
+  final String? type;
+  final String? link;
+  final String? createdAt;
+
+  ExcelHistoryResponse(
+    this.id,
+    this.type,
+    this.link,
+    this.createdAt,
+  );
+
+  factory ExcelHistoryResponse.fromJson(Map<String, dynamic> json) =>
+      _$ExcelHistoryResponseFromJson(json);
+}
+
+/* -------------------------------------------------------------------------- */
 /*                               Branch Response                              */
 /* -------------------------------------------------------------------------- */
 @JsonSerializable()

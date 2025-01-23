@@ -4,6 +4,7 @@ import 'package:easybook/app/extensions.dart';
 import 'package:easybook/presentation/resources/constants_manager.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
+import 'package:url_launcher/url_launcher.dart';
 
 import '../../../app/app_enums.dart';
 import '../../../domain/models/backend_models.dart';
@@ -360,6 +361,57 @@ class PaymentMethodReportListTime extends StatelessWidget {
   }
 }
 
+class ExcelHistoryListTime extends StatelessWidget {
+  const ExcelHistoryListTime({
+    super.key,
+    required this.excelHistory,
+  });
+  final ExcelHistory excelHistory;
+
+  @override
+  Widget build(BuildContext context) {
+    return InkWell(
+      onTap: () => launchUrl(Uri.parse(excelHistory.link)),
+      borderRadius: BorderRadius.circular(AppSize.s15),
+      child: Padding(
+        padding: const EdgeInsets.symmetric(horizontal: AppPadding.p5),
+        child: Row(
+          crossAxisAlignment: CrossAxisAlignment.center,
+          children: [
+            ServiceIconSigma(),
+            AppSize.s10.width,
+            /* ------------------------------- First Part ------------------------------- */
+            Expanded(
+              flex: 3,
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  Text(
+                    DateFormat('yyyy-MM-dd hh:mm a')
+                        .format(DateTime.parse(excelHistory.createdAt)),
+                    style: context.textTheme.titleLarge,
+                  ),
+                  AppSize.s5.height,
+                  Text(
+                    excelHistory.type,
+                    style: context.textTheme.titleSmall,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                  ),
+                ],
+              ),
+            ),
+            /* -------------------------------------------------------------------------- */
+            /*                               Statuc Builder                               */
+            /* -------------------------------------------------------------------------- */
+          ],
+        ),
+      ),
+    );
+  }
+}
+
 class ServicesReportListTime extends StatelessWidget {
   const ServicesReportListTime(
       {super.key, required this.serviceReport, required this.onTap});
@@ -377,9 +429,9 @@ class ServicesReportListTime extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.center,
           children: [
             ServiceIconSigma(
-              child: serviceReport.imageUrl! != ''
+              child: serviceReport.imageUrl != ''
                   ? CachedNetworkImage(
-                      imageUrl: serviceReport.imageUrl!,
+                      imageUrl: serviceReport.imageUrl,
                       height: AppSize.s40,
                       width: AppSize.s40,
                     )
@@ -393,7 +445,7 @@ class ServicesReportListTime extends StatelessWidget {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
-                   Text(
+                  Text(
                     (context.locale == const Locale('ar')
                             ? serviceReport.arabic_Name
                             : serviceReport.english_Name)
@@ -407,7 +459,6 @@ class ServicesReportListTime extends StatelessWidget {
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
                   ),
-                 
                 ],
               ),
             ),
@@ -420,6 +471,7 @@ class ServicesReportListTime extends StatelessWidget {
     );
   }
 }
+
 class AdminReportListItem extends StatelessWidget {
   const AdminReportListItem({super.key, required this.adminReport, this.onTap});
 

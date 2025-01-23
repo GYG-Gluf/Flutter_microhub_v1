@@ -48,6 +48,24 @@ Map<String, dynamic> _$ExcelResponseToJson(ExcelResponse instance) =>
       'fileUrl': instance.fileUrl,
     };
 
+ExcelHistoryResponse _$ExcelHistoryResponseFromJson(
+        Map<String, dynamic> json) =>
+    ExcelHistoryResponse(
+      json['id'] as String?,
+      json['type'] as String?,
+      json['link'] as String?,
+      json['createdAt'] as String?,
+    );
+
+Map<String, dynamic> _$ExcelHistoryResponseToJson(
+        ExcelHistoryResponse instance) =>
+    <String, dynamic>{
+      'id': instance.id,
+      'type': instance.type,
+      'link': instance.link,
+      'createdAt': instance.createdAt,
+    };
+
 BranchResponse _$BranchResponseFromJson(Map<String, dynamic> json) =>
     BranchResponse(
       json['id'] as String?,

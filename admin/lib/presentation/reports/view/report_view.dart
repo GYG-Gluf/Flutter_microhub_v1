@@ -101,6 +101,12 @@ class _ReportViewViewBuilder extends StatelessWidget {
               /* -------------------------------------------------------------------------- */
               if (Constants.role == UserRole.SUPERADMIN)
                 IconButton(
+                  onPressed: () => context.push(Routes.reportsHistoryView),
+                  icon: Icon(Icons.history, color: Colors.white),
+                ),
+              SizedBox(width: AppSize.s10),
+              if (Constants.role == UserRole.SUPERADMIN)
+                IconButton(
                   onPressed: () => cubit.getAdminReportExcel(),
                   icon: Icon(Icons.description, color: Colors.white),
                 ),

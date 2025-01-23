@@ -217,6 +217,8 @@ class AppStrings {
   static const String active = "active";
   static const String inactive = "inactive";
   static const String viewHistory = "View History";
+    static const String reportsHistory = "reportsHistory";
+
   static const String discountValue = "discount_value";
   static const String originalPrice = "original_price";
   static const String discountedPrice = "discounted_price";

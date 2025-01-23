@@ -1,6 +1,7 @@
 import 'dart:io';
 
 import 'package:dartz/dartz.dart';
+import 'package:easybook/data/response/backend_responses/backend_responses.dart';
 
 import '../../data/network/handlers/failure.dart';
 import '../../data/network/request/backend/requests.dart';
@@ -158,6 +159,8 @@ abstract class BackendRepository {
   );
   Future<Either<Failure, ExcelReport>> getAdminReportExcel(
       PaginationRequest request);
+  Future<Either<Failure, PaginationResult<ExcelHistory>>>
+      getAdminReportExcelHistory(PaginationRequest request);
   Future<Either<Failure, ExcelReport>> getServicesReportExcel(
       PaginationRequest request);
   Future<Either<Failure, ExcelReport>> getPaymentGetawayReportExcel(

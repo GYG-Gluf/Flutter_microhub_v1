@@ -265,7 +265,8 @@
     "discounted_price" : "Discounted Price",
     "absent_orders": "Absent Orders",
     "totalRefund" : "Total Refund",
-    "totalIncome" : "Total Income"
+    "totalIncome" : "Total Income",
+    "reportsHistory" : "Reports History"
 
 
 

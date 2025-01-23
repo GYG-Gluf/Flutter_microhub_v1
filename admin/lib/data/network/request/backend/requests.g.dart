@@ -129,6 +129,7 @@ Map<String, dynamic> _$LoginRequestToJson(LoginRequest instance) =>
 PaginationRequest _$PaginationRequestFromJson(Map<String, dynamic> json) =>
     PaginationRequest(
       page: (json['page'] as num?)?.toInt(),
+      file: json['file'] as String?,
       limit: (json['limit'] as num?)?.toInt(),
       sortBy: json['sortBy'] as String?,
       branchId: json['branchId'] as String?,
@@ -153,6 +154,7 @@ PaginationRequest _$PaginationRequestFromJson(Map<String, dynamic> json) =>
 
 Map<String, dynamic> _$PaginationRequestToJson(PaginationRequest instance) =>
     <String, dynamic>{
+      if (instance.file case final value?) 'file': value,
       if (instance.page case final value?) 'page': value,
       if (instance.limit case final value?) 'limit': value,
       if (instance.sortBy case final value?) 'sortBy': value,

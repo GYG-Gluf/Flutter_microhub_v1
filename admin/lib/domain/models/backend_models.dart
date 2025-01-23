@@ -757,6 +757,20 @@ class ExcelReport {
   );
 }
 
+class ExcelHistory {
+  final String id;
+  final String type;
+  final String link;
+  final String createdAt;
+
+  ExcelHistory(
+    this.id,
+    this.type,
+    this.link,
+    this.createdAt,
+  );
+}
+
 /* -------------------------------------------------------------------------- */
 /*                                   Review                                   */
 /* -------------------------------------------------------------------------- */

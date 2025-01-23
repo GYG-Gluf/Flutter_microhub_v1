@@ -204,6 +204,8 @@ abstract class RemoteDataSource {
       PaginationRequest reuest);
   /* ------------------------------------ - ----------------------------------- */
   Future<ExcelResponse> getAdminReportExcel(PaginationRequest reuest);
+    /* ------------------------------------ - ----------------------------------- */
+  Future<PaginationResponse> getAdminReportExcelHistory(PaginationRequest reuest);
   /* ------------------------------------ - ----------------------------------- */
 
   Future<ExcelResponse> getServicesReportExcel(PaginationRequest reuest);
@@ -859,6 +861,10 @@ class RemoteDataSourceImpl implements RemoteDataSource {
   @override
   Future<ExcelResponse> getAdminReportExcel(PaginationRequest reuest) =>
       _serviceClient.getAdminReportExcel(reuest);
+        /* ------------------------------------ - ----------------------------------- */
+  @override
+  Future<PaginationResponse> getAdminReportExcelHistory(PaginationRequest reuest) =>
+      _serviceClient.getAdminReportExcelHistory(reuest);
   /* ------------------------------------ - ----------------------------------- */
   @override
   Future<ExcelResponse> getServicesReportExcel(PaginationRequest reuest) =>

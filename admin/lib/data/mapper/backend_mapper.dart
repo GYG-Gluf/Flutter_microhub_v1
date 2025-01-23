@@ -127,9 +127,17 @@ extension NunNullPagination<T> on PaginationResponse? {
 /*                                 Pagination                                 */
 /* -------------------------------------------------------------------------- */
 extension NunNullExcel<T> on ExcelResponse? {
-  ExcelReport toDomain( ) =>
-      ExcelReport(
+  ExcelReport toDomain() => ExcelReport(
         this?.fileUrl ?? Constants.empty,
+      );
+}
+
+extension NunNullExcelHistory<T> on ExcelHistoryResponse? {
+  ExcelHistory toDomain() => ExcelHistory(
+        this?.id ?? Constants.empty,
+        this?.type ?? Constants.empty,
+        this?.link ?? Constants.empty,
+        this?.createdAt ?? Constants.empty,
       );
 }
 

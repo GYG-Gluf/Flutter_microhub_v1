@@ -258,11 +258,11 @@ class ReportCubit extends Cubit<ReportStates> {
 
   getAdminReportExcel() async {
     final input = PaginationRequest(
-      limit: 100,
-      page: 1,
-      fromDate: fromDate.toString(),
-      toDate: toDate.toString(),
-    );
+        limit: 100,
+        page: 1,
+        fromDate: fromDate.toString(),
+        toDate: toDate.toString(),
+        file: 'excel');
 
     (await _backendRepository.getAdminReportExcel(input)).fold(
       (failure) {},
@@ -272,13 +272,67 @@ class ReportCubit extends Cubit<ReportStates> {
     );
   }
 
-  getServicesReportExcel() async {
+  PaginationObject _excelHistoryPaginationObject = PaginationObject(
+    10,
+    0,
+    false,
+    Constants.empty,
+    SortType.DESC,
+    null,
+    null,
+    null,
+    null,
+  );
+
+  bool loadingExcelHistory = false;
+  List<ExcelHistory> excelHistory = [];
+
+  getAdminReportExcelHistory() async {
+    if (loadingExcelHistory || _excelHistoryPaginationObject.reachedMaxPages)
+      return;
+
+    // Increment the page in the pagination object
+    _excelHistoryPaginationObject = _excelHistoryPaginationObject.copyWith(
+      currentPage: _excelHistoryPaginationObject.currentPage + 1,
+    );
+
+    loadingExcelHistory = true;
+    emit(GetAdminReportExcelHistoryLoadingState());
+
     final input = PaginationRequest(
-      limit: 100,
-      page: 1,
+      page: _excelHistoryPaginationObject.currentPage,
+      limit: _excelHistoryPaginationObject.limit,
       fromDate: fromDate.toString(),
       toDate: toDate.toString(),
     );
+
+    (await _backendRepository.getAdminReportExcelHistory(input)).fold(
+      (failure) {
+        loadingExcelHistory = false;
+        emit(GetAdminReportExcelHistoryErrorState());
+      },
+      (result) {
+        if (result.items.length < _excelHistoryPaginationObject.limit) {
+          _excelHistoryPaginationObject =
+              _excelHistoryPaginationObject.copyWith(
+            reachedMaxPages: true,
+          );
+        }
+        print(result.items);
+        excelHistory.addAll(result.items);
+        loadingExcelHistory = false;
+        emit(GetAdminReportExcelHistorySuccessState());
+      },
+    );
+  }
+
+  getServicesReportExcel() async {
+    final input = PaginationRequest(
+        limit: 100,
+        page: 1,
+        fromDate: fromDate.toString(),
+        toDate: toDate.toString(),
+        file: 'excel');
 
     (await _backendRepository.getServicesReportExcel(input)).fold(
       (failure) {},
@@ -290,11 +344,11 @@ class ReportCubit extends Cubit<ReportStates> {
 
   getPaymentGetawayReportExcel() async {
     final input = PaginationRequest(
-      limit: 100,
-      page: 1,
-      fromDate: fromDate.toString(),
-      toDate: toDate.toString(),
-    );
+        limit: 100,
+        page: 1,
+        fromDate: fromDate.toString(),
+        toDate: toDate.toString(),
+        file: 'excel');
 
     (await _backendRepository.getPaymentGetawayReportExcel(input)).fold(
       (failure) {},

@@ -33,3 +33,9 @@ class GetServicesReportLoadingState extends ReportStates {}
 class GetServicesReportSuccessState extends ReportStates {}
 
 class GetServicesReportErrorState extends ReportStates {}
+
+class GetAdminReportExcelHistoryLoadingState extends ReportStates {}
+
+class GetAdminReportExcelHistoryErrorState extends ReportStates {}
+
+class GetAdminReportExcelHistorySuccessState extends ReportStates {}

@@ -4,6 +4,7 @@ import 'package:easybook/presentation/orders/view/orders_view.dart';
 import 'package:easybook/presentation/reports/view/employee_orders_view.dart';
 import 'package:easybook/presentation/reports/view/payment_methods_report_view.dart';
 import 'package:easybook/presentation/reports/view/report_view.dart';
+import 'package:easybook/presentation/reports/view/reports_history_view.dart';
 import 'package:easybook/presentation/reports/view/servises_report.dart';
 import 'package:flutter/widgets.dart';
 import 'package:go_router/go_router.dart';
@@ -90,6 +91,7 @@ class Routes {
   static const String analysisView = "/analysisView";
   static const String search = "/search";
   static const String reportView = "/reportView";
+  static const String reportsHistoryView = "/reportsHistoryView";
   static const String employeeOrdersView = "/employeeOrdersView";
   static const String paymentMethodsReport = "/paymentMethodsReport";
   static const String servicesReport = "/servicesReport";
@@ -147,6 +149,12 @@ class RouteGenerator {
         path: Routes.reportView,
         builder: (context, state) {
           return const ReportView();
+        },
+      ),
+       GoRoute(
+        path: Routes.reportsHistoryView,
+        builder: (context, state) {
+          return const ReportsHistoryView();
         },
       ),
       GoRoute(

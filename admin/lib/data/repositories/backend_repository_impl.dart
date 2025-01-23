@@ -1118,16 +1118,17 @@ class BackendRepositoryImpl extends BackendRepository {
       return Left(DataSource.NO_INTERNET_CONNCETION.getFailure());
     }
   }
-    /* ------------------------------------ - ----------------------------------- */
+
+  /* ------------------------------------ - ----------------------------------- */
   @override
-  Future<Either<Failure, PaginationResult<ServicesReport>>> getServicesReportEmployee(
-      PaginationRequest request) async {
+  Future<Either<Failure, PaginationResult<ServicesReport>>>
+      getServicesReportEmployee(PaginationRequest request) async {
     if (await _networkInfo.isConnected) {
       try {
         final response = await _remoteDataSource.getServicesReport(request);
         /* ----------------------------- Response Mapper ---------------------------- */
-        final result = NunNullPagination<ServicesReport>(response)
-            .toDomain((item) => ServicesReportResponse.fromJson(item).toDomain());
+        final result = NunNullPagination<ServicesReport>(response).toDomain(
+            (item) => ServicesReportResponse.fromJson(item).toDomain());
         /* ------------------------------ Return Result ----------------------------- */
         return Right(result);
       } catch (e) {
@@ -1138,7 +1139,6 @@ class BackendRepositoryImpl extends BackendRepository {
       return Left(DataSource.NO_INTERNET_CONNCETION.getFailure());
     }
   }
- 
 
   /* ------------------------------------ - ----------------------------------- */
   @override
@@ -1821,17 +1821,15 @@ class BackendRepositoryImpl extends BackendRepository {
     }
   }
 
-    /* ------------------------------------ - ----------------------------------- */
+  /* ------------------------------------ - ----------------------------------- */
   @override
-  Future<Either<Failure, ExcelReport>>
-      getAdminReportExcel(PaginationRequest request) async {
+  Future<Either<Failure, ExcelReport>> getAdminReportExcel(
+      PaginationRequest request) async {
     if (await _networkInfo.isConnected) {
       try {
-        final response =
-            await _remoteDataSource.getAdminReportExcel(request);
+        final response = await _remoteDataSource.getAdminReportExcel(request);
         /* ----------------------------- Response Mapper ---------------------------- */
-            final result = NunNullExcel<ExcelReport>(response)
-            .toDomain( );
+        final result = NunNullExcel<ExcelReport>(response).toDomain();
         /* ------------------------------ Return Result ----------------------------- */
         return Right(result);
       } catch (e) {
@@ -1842,18 +1840,40 @@ class BackendRepositoryImpl extends BackendRepository {
       return Left(DataSource.NO_INTERNET_CONNCETION.getFailure());
     }
   }
-    /* ------------------------------------ - ----------------------------------- */
+
+  /* ------------------------------------ - ----------------------------------- */
   @override
-  Future<Either<Failure, ExcelReport>>
-      getServicesReportExcel(PaginationRequest request) 
-      async {
+  Future<Either<Failure, PaginationResult<ExcelHistory>>>
+      getAdminReportExcelHistory(PaginationRequest request) async {
+    if (await _networkInfo.isConnected) {
+      try {
+        final response =
+            await _remoteDataSource.getAdminReportExcelHistory(request);
+        /* ----------------------------- Response Mapper ---------------------------- */
+
+        final result = NunNullPagination<ExcelHistory>(response)
+            .toDomain((item) => ExcelHistoryResponse.fromJson(item).toDomain());
+        /* ------------------------------ Return Result ----------------------------- */
+        return Right(result);
+      } catch (e) {
+        debugPrint(e.toString());
+        return Left(ErrorHandler.handle(e).failure);
+      }
+    } else {
+      return Left(DataSource.NO_INTERNET_CONNCETION.getFailure());
+    }
+  }
+
+  /* ------------------------------------ - ----------------------------------- */
+  @override
+  Future<Either<Failure, ExcelReport>> getServicesReportExcel(
+      PaginationRequest request) async {
     if (await _networkInfo.isConnected) {
       try {
         final response =
             await _remoteDataSource.getServicesReportExcel(request);
         /* ----------------------------- Response Mapper ---------------------------- */
-            final result = NunNullExcel<ExcelReport>(response)
-            .toDomain( );
+        final result = NunNullExcel<ExcelReport>(response).toDomain();
         /* ------------------------------ Return Result ----------------------------- */
         return Right(result);
       } catch (e) {
@@ -1865,17 +1885,16 @@ class BackendRepositoryImpl extends BackendRepository {
     }
   }
 
-    /* ------------------------------------ - ----------------------------------- */
+  /* ------------------------------------ - ----------------------------------- */
   @override
-  Future<Either<Failure, ExcelReport>>
-      getPaymentGetawayReportExcel(PaginationRequest request) async {
+  Future<Either<Failure, ExcelReport>> getPaymentGetawayReportExcel(
+      PaginationRequest request) async {
     if (await _networkInfo.isConnected) {
       try {
         final response =
             await _remoteDataSource.getPaymentGetawayReportExcel(request);
         /* ----------------------------- Response Mapper ---------------------------- */
-            final result = NunNullExcel<ExcelReport>(response)
-            .toDomain( );
+        final result = NunNullExcel<ExcelReport>(response).toDomain();
         /* ------------------------------ Return Result ----------------------------- */
         return Right(result);
       } catch (e) {
@@ -1886,8 +1905,6 @@ class BackendRepositoryImpl extends BackendRepository {
       return Left(DataSource.NO_INTERNET_CONNCETION.getFailure());
     }
   }
-
-
 
   /* ------------------------------------ - ----------------------------------- */
   @override

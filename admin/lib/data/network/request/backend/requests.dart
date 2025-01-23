@@ -129,6 +129,7 @@ class LoginRequest {
   includeIfNull: false,
 )
 class PaginationRequest {
+  final String ?file;
   final int? page;
   final int? limit;
   final String? sortBy;
@@ -153,6 +154,7 @@ class PaginationRequest {
 
   PaginationRequest({
     this.page,
+    this.file,  
     this.limit,
     this.sortBy,
     this.branchId,
