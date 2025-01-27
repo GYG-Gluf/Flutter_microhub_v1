@@ -38,10 +38,10 @@ class PaginationResponse {
 /* -------------------------------------------------------------------------- */
 @JsonSerializable()
 class ExcelResponse {
-  final String? fileUrl;
+  final String? url;
 
   ExcelResponse(
-    this.fileUrl,
+    this.url,
   );
 
   factory ExcelResponse.fromJson(Map<String, dynamic> json) =>

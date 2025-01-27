@@ -117,7 +117,7 @@ class _MyAppState extends State<MyApp> {
           useInheritedMediaQuery: true,
           /* ------------------------------- App Builder ------------------------------ */
           builder: (context, child) => MaterialApp.router(
-            debugShowCheckedModeBanner: false,
+            debugShowCheckedModeBanner: true,
             routerConfig: RouteGenerator.router,
             localizationsDelegates: context.localizationDelegates,
             supportedLocales: context.supportedLocales,

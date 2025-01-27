@@ -40,12 +40,12 @@ Map<String, dynamic> _$PaginationResponseToJson(PaginationResponse instance) =>
 
 ExcelResponse _$ExcelResponseFromJson(Map<String, dynamic> json) =>
     ExcelResponse(
-      json['fileUrl'] as String?,
+      json['url'] as String?,
     );
 
 Map<String, dynamic> _$ExcelResponseToJson(ExcelResponse instance) =>
     <String, dynamic>{
-      'fileUrl': instance.fileUrl,
+      'url': instance.url,
     };
 
 ExcelHistoryResponse _$ExcelHistoryResponseFromJson(

@@ -128,7 +128,7 @@ extension NunNullPagination<T> on PaginationResponse? {
 /* -------------------------------------------------------------------------- */
 extension NunNullExcel<T> on ExcelResponse? {
   ExcelReport toDomain() => ExcelReport(
-        this?.fileUrl ?? Constants.empty,
+        this?.url ?? Constants.empty,
       );
 }
 

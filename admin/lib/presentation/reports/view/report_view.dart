@@ -111,9 +111,9 @@ class _ReportViewViewBuilder extends StatelessWidget {
                   surfaceTintColor: ColorManager.white,
                   onSelected: (value) {
                     if (value == 'excel') {
-                      cubit.getAdminReportExcel(false);
+                      cubit.getAdminReportExcel(context, false);
                     } else if (value == 'pdf') {
-                      cubit.getAdminReportExcel(true);
+                      cubit.getAdminReportExcel(context, true);
                     }
                   },
                   icon: Icon(Icons.description, color: Colors.white),

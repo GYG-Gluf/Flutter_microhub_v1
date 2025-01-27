@@ -10,9 +10,9 @@ import 'package:easybook/domain/usecases/backend/orders/services_report_usecase.
 import 'package:easybook/domain/usecases/backend/reports/admin_report_usecase.dart';
 import 'package:easybook/presentation/common/freezed/freezed.dart';
 import 'package:easybook/presentation/cubit/app_cubit.dart';
+import 'package:easybook/presentation/reports/view/pdf_view.dart';
 import 'package:easybook/presentation/resources/popups_manager.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter/widgets.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 import 'package:url_launcher/url_launcher.dart';
@@ -257,6 +257,7 @@ class ReportCubit extends Cubit<ReportStates> {
   }
 
   getAdminReportExcel(
+    BuildContext context,
     bool isPdf,
   ) async {
     final input = PaginationRequest(
@@ -269,7 +270,12 @@ class ReportCubit extends Cubit<ReportStates> {
     (await _backendRepository.getAdminReportExcel(input)).fold(
       (failure) {},
       (result) async {
-        await launchUrl(Uri.parse(result.fileUrl));
+        isPdf
+            ? Navigator.of(context).push(MaterialPageRoute(
+                builder: (context) => HtmlToPdfExample(
+                      pdf: result.url,
+                    )))
+            : await launchUrl(Uri.parse(result.url));
       },
     );
   }
@@ -328,40 +334,51 @@ class ReportCubit extends Cubit<ReportStates> {
     );
   }
 
-  getServicesReportExcel(    bool isPdf,) async {
-    final input = PaginationRequest(
-        limit: 100,
-        page: 1,
-        fromDate: fromDate.toString(),
-        toDate: toDate.toString(),
-        file:
-        isPdf ? 'pdf' :
-         'excel');
+  getServicesReportExcel(    BuildContext context,
 
-    (await _backendRepository.getServicesReportExcel(input)).fold(
-      (failure) {},
-      (result) async {
-        await launchUrl(Uri.parse(result.fileUrl));
-      },
-    );
-  }
+    bool isPdf,
 
-  getPaymentGetawayReportExcel(
-        bool isPdf,
   ) async {
     final input = PaginationRequest(
         limit: 100,
         page: 1,
         fromDate: fromDate.toString(),
         toDate: toDate.toString(),
-        file:
-        isPdf ? 'pdf' :
-         'excel');
+        file: isPdf ? 'pdf' : 'excel');
+
+    (await _backendRepository.getServicesReportExcel(input)).fold(
+      (failure) {},
+      (result) async {  isPdf
+            ? Navigator.of(context).push(MaterialPageRoute(
+                builder: (context) => HtmlToPdfExample(
+                      pdf: result.url,
+                    )))
+            :
+        await launchUrl(Uri.parse(result.url));
+      },
+    );
+  }
+
+  getPaymentGetawayReportExcel(    BuildContext context,
+
+    bool isPdf,
+  ) async {
+    final input = PaginationRequest(
+        limit: 100,
+        page: 1,
+        fromDate: fromDate.toString(),
+        toDate: toDate.toString(),
+        file: isPdf ? 'pdf' : 'excel');
 
     (await _backendRepository.getPaymentGetawayReportExcel(input)).fold(
       (failure) {},
-      (result) async {
-        await launchUrl(Uri.parse(result.fileUrl));
+      (result) async {  isPdf
+            ? Navigator.of(context).push(MaterialPageRoute(
+                builder: (context) => HtmlToPdfExample(
+                      pdf: result.url,
+                    )))
+            :
+        await launchUrl(Uri.parse(result.url));
       },
     );
   }

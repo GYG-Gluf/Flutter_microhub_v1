@@ -66,9 +66,9 @@ class _PaymentMethodsReportViewBuilder extends StatelessWidget {
                   surfaceTintColor: ColorManager.white,
                   onSelected: (value) {
                     if (value == 'excel') {
-                      cubit.getPaymentGetawayReportExcel(false);
+                      cubit.getPaymentGetawayReportExcel(context,false);
                     } else if (value == 'pdf') {
-                      cubit.getPaymentGetawayReportExcel(true);
+                      cubit.getPaymentGetawayReportExcel(context,true);
                     }
                   },
                   icon: Icon(Icons.description, color: Colors.white),

@@ -750,10 +750,10 @@ class EmployeeOrdersReport {
 /*                           Employee Orders Report                           */
 /* -------------------------------------------------------------------------- */
 class ExcelReport {
-  final String fileUrl;
+  final String url;
 
   ExcelReport(
-    this.fileUrl,
+    this.url,
   );
 }
 
