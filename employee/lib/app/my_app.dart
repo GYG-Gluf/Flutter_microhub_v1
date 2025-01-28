@@ -6,6 +6,7 @@ import 'package:easybook/app/di.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_dotenv/flutter_dotenv.dart';
 import 'package:flutter_easyloading/flutter_easyloading.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:go_router/go_router.dart';
@@ -97,6 +98,8 @@ class _MyAppState extends State<MyApp> {
 
   @override
   Widget build(BuildContext context) {
+        Constants.baseUrl =dotenv.get('BASE_URL');
+
     return MultiBlocProvider(
       providers: [
         BlocProvider(
@@ -115,7 +118,9 @@ class _MyAppState extends State<MyApp> {
           useInheritedMediaQuery: true,
           /* ------------------------------- App Builder ------------------------------ */
           builder: (context, child) => MaterialApp.router(
-            debugShowCheckedModeBanner: false,
+            debugShowCheckedModeBanner:
+            Constants.currentFlavor == "production" ? false : true,
+      
             routerConfig: RouteGenerator.router,
             localizationsDelegates: context.localizationDelegates,
             supportedLocales: context.supportedLocales,

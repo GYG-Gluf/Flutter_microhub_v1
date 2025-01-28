@@ -11,7 +11,6 @@ import 'package:easybook/domain/usecases/backend/reports/admin_report_usecase.da
 import 'package:easybook/domain/usecases/backend/reports/current_employee_orders_report_usecase.dart';
 import 'package:easybook/domain/usecases/backend/reports/services_report_usecase.dart';
 import 'package:file_picker/file_picker.dart';
-import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 import 'package:get_it/get_it.dart';
 import 'package:internet_connection_checker_plus/internet_connection_checker_plus.dart';
@@ -127,6 +126,8 @@ import 'app_preferences.dart';
 var instance = GetIt.instance;
 
 Future<void> initAppModule() async {
+  await GetIt.I.allReady(); // Wait for all services to be ready
+
   /* -------------------------- System Look Up Module ------------------------- */
   await initSystemLookUpModule();
   /* ------------------------------ Cache Module ------------------------------ */
@@ -159,8 +160,7 @@ Future<void> initRemoteSourceModule() async {
 
   /* ------------------------------- API Client ------------------------------- */
   instance.registerLazySingleton<AppServiceClient>(
-    () => AppServiceClient(dio,
-        baseUrl: kDebugMode ? Constants.testingBaseUrl : Constants.baseUrl),
+    () => AppServiceClient(dio, baseUrl: Constants.baseUrl),
   );
 
   /* --------------------------- Remote Data Source --------------------------- */

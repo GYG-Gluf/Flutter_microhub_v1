@@ -37,7 +37,23 @@ android {
         versionCode = 1
         versionName = "1.0"
     }
-
+    flavorDimensions "default"
+    productFlavors {
+      production {
+          dimension "default"
+          resValue "string", "app_name", "Employee"
+      }
+      development {
+          dimension "default"
+          applicationIdSuffix ".dev"
+          resValue "string", "app_name", "Employee Development"
+      }
+        staging {  // Renamed from 'testing' to 'staging'
+            dimension "default"
+            applicationIdSuffix ".staging"
+            resValue "string", "app_name", "Employee Staging"
+        }
+  }
     signingConfigs {
         release {
             keyAlias = keystoreProperties['keyAlias']

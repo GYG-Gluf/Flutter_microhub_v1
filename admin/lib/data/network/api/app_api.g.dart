@@ -13,10 +13,7 @@ class _AppServiceClient implements AppServiceClient {
     this._dio, {
     this.baseUrl,
     this.errorLogger,
-  }) {
-    baseUrl ??=
-        'https://easy-book-backend-ahmeds-projects-c0b330d5.vercel.app/';
-  }
+  });
 
   final Dio _dio;
 

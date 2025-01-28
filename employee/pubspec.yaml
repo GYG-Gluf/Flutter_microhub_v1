@@ -15,6 +15,7 @@ dependencies:
   cupertino_icons: ^1.0.8
   # ----------------------------- Management ----------------------------- #
   flutter_bloc: ^8.1.6
+  flutter_dotenv: ^5.2.1
   bloc: ^8.1.4
   dartz: ^0.10.1
   freezed: ^2.5.7
@@ -73,7 +74,7 @@ dependencies:
   firebase_core: ^3.9.0
   firebase_messaging: ^15.1.6
   firebase_app_check: ^0.3.1+7
-  firebase_crashlytics: ^4.2.0
+  firebase_crashlytics: ^4.3.1
   firebase_analytics: ^11.3.6
   qr_code_scanner_plus: ^2.0.6
   qr_flutter: ^4.1.0
@@ -129,6 +130,9 @@ flutter:
   #                                    Assets                                    #
   # ---------------------------------------------------------------------------- #
   assets:
+    - assets/.env.production
+    - assets/.env.development
+    - assets/.env.staging
     # ------------------------------- System Lookup ------------------------------ #ƒ
     - assets/lookup/lookup.json
     # ------------------------------- Translations ------------------------------- #

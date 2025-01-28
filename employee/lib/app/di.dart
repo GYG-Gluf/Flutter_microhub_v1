@@ -155,7 +155,7 @@ Future<void> initRemoteSourceModule() async {
   /* ------------------------------- API Client ------------------------------- */
 
   instance.registerLazySingleton<AppServiceClient>(() => AppServiceClient(dio,
-      baseUrl: kDebugMode ? Constants.testingBaseUrl : Constants.baseUrl));
+      baseUrl:   Constants.baseUrl));
 
   /* --------------------------- Remote Data Source --------------------------- */
   instance.registerLazySingleton<RemoteDataSource>(
