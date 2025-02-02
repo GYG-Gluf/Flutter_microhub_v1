@@ -94,9 +94,9 @@ dev_dependencies:
 # ---------------------------------------------------------------------------- #
 # dart run flutter_native_splash:create
 flutter_native_splash:
-  image: assets/images/logo.png
+  image: assets/images/gehan_app_icon.png
   # image_dark: assets/images/splash_dark.png
-  color: "#ffffff"
+  color: "#050505"
   # color_dark: "#000000"
   ios: true
   android: true
@@ -107,7 +107,7 @@ flutter_native_splash:
 # ---------------------------------------------------------------------------- #
 #  dart run icons_launcher:create
 icons_launcher:
-  image_path: "assets/images/ios-icon.png"
+  image_path: "assets/images/gehan_app_icon.png"
   platforms:
     android:
       enable: false

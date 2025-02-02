@@ -40,8 +40,6 @@ class PriceDiscountBuilder extends StatelessWidget {
   }
 }
 
-
- 
 class PriceDiscountBuilderEditable extends StatefulWidget {
   const PriceDiscountBuilderEditable({
     super.key,
@@ -55,22 +53,20 @@ class PriceDiscountBuilderEditable extends StatefulWidget {
   final ValueChanged<String> onDiscountChanged;
 
   @override
-  State<PriceDiscountBuilderEditable> createState() => _PriceDiscountBuilderEditableState();
+  State<PriceDiscountBuilderEditable> createState() =>
+      _PriceDiscountBuilderEditableState();
 }
 
-class _PriceDiscountBuilderEditableState extends State<PriceDiscountBuilderEditable> {
+class _PriceDiscountBuilderEditableState
+    extends State<PriceDiscountBuilderEditable> {
   TextEditingController priceController = TextEditingController();
 
   TextEditingController discountController = TextEditingController();
   @override
-  void initState() {
-    priceController.text = widget.priceValue;
-    discountController.text = widget.discountValue;
-    super.initState();
-  }
-
   @override
   Widget build(BuildContext context) {
+    priceController.text = widget.priceValue;
+    discountController.text = widget.discountValue;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -100,9 +96,9 @@ class _PriceDiscountBuilderEditableState extends State<PriceDiscountBuilderEdita
         Builder(
           builder: (_) {
             final price = double.tryParse(priceController.text) ?? 0.0;
-            final discount =
-                (double.tryParse(discountController.text) ?? 0.0) / 100.0;
-            final priceAfterDiscount = (price - (price * discount)).fixed(2);
+            final discount = (double.tryParse(discountController.text) ?? 0.0);
+
+            final priceAfterDiscount = (price - (discount));
             return Text(
               "${AppStrings.discountValue.tr()}: $priceAfterDiscount",
               style: context.textTheme.headlineSmall,

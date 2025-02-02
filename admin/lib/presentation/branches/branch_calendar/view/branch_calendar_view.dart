@@ -242,35 +242,44 @@ class _WeeklyBuilder extends StatelessWidget {
     return BlocBuilder<BranchCalendarCubit, BranchCalendarStates>(
         builder: (context, state) {
       final cubit = BranchCalendarCubit.get(context);
-      return WeekView(
-        showLiveTimeLineInAllDays: true,
-        startDay: WeekDays.saturday,
-        startHour: 8,
-        heightPerMinute: 5,
-        showHalfHours: true,
-        /* ------------------------------ On Open Order ----------------------------- */
-        onEventTap: (event, date) {
-          if (event.isNotEmpty) {
-            cubit.openOrderDetails(context, event.first.event as String);
-          }
-        },
-        controller: cubit.calendarEventsController,
-        onDateTap: (date) {
-          cubit.changePeriodFilter(
-            context,
-            FilterPeriod.daily,
-            updateCalendar: false,
-          );
-          cubit.onChangeDate(
-            context,
-            date.subtract(const Duration(days: 1)),
-            updateCalendar: false,
-          );
-          cubit.initCalendar(context);
-        },
-        onPageChange: (date, index) => cubit.onChangeDate(context, date),
-        headerStyle: const HeaderStyle(
-          decoration: BoxDecoration(color: ColorManager.backgroundColor),
+      return RefreshIndicator(
+        onRefresh: () async => cubit.initCalendar(context),
+        child: SingleChildScrollView(
+          // Ensures scrollability for RefreshIndicator
+          child: SizedBox(
+            height: MediaQuery.of(context).size.height,
+            child: WeekView(
+              showLiveTimeLineInAllDays: true,
+              startDay: WeekDays.saturday,
+              startHour: 8,
+              heightPerMinute: 5,
+              showHalfHours: true,
+              /* ------------------------------ On Open Order ----------------------------- */
+              onEventTap: (event, date) {
+                if (event.isNotEmpty) {
+                  cubit.openOrderDetails(context, event.first.event as String);
+                }
+              },
+              controller: cubit.calendarEventsController,
+              onDateTap: (date) {
+                cubit.changePeriodFilter(
+                  context,
+                  FilterPeriod.daily,
+                  updateCalendar: false,
+                );
+                cubit.onChangeDate(
+                  context,
+                  date.subtract(const Duration(days: 1)),
+                  updateCalendar: false,
+                );
+                cubit.initCalendar(context);
+              },
+              onPageChange: (date, index) => cubit.onChangeDate(context, date),
+              headerStyle: const HeaderStyle(
+                decoration: BoxDecoration(color: ColorManager.backgroundColor),
+              ),
+            ),
+          ),
         ),
       );
     });
@@ -288,28 +297,53 @@ class _MonthlyBuilder extends StatelessWidget {
     return BlocBuilder<BranchCalendarCubit, BranchCalendarStates>(
         builder: (context, state) {
       final cubit = BranchCalendarCubit.get(context);
-      return MonthView(
-        headerBuilder: (date) => GestureDetector(
-          onTap: () {
-            showMonthPicker(
-              context: context,
-              initialDate: cubit.currentDate,
-              firstDate: DateTime(1900),
-              lastDate: DateTime(3000),
-            ).then((date) {
-              if (date != null) {
-                cubit.onChangeDate(context, date);
-              }
-            });
-          },
-          child: Container(
-            color: ColorManager.primary,
-            padding: const EdgeInsets.symmetric(vertical: AppPadding.p20),
-            child: Center(
-              child: Text(
-                "${cubit.dateFilter.$1.localFormat} -> ${cubit.dateFilter.$2.localFormat}",
-                style: context.textTheme.titleLarge
-                    ?.copyWith(color: ColorManager.white),
+      return RefreshIndicator(
+        onRefresh: () async => cubit.initCalendar(context),
+        child: SingleChildScrollView(
+          // Ensures scrollability for RefreshIndicator
+          child: SizedBox(
+            height: MediaQuery.of(context).size.height,
+            child: MonthView(
+              headerBuilder: (date) => GestureDetector(
+                onTap: () {
+                  showMonthPicker(
+                    context: context,
+                    initialDate: cubit.currentDate,
+                    firstDate: DateTime(1900),
+                    lastDate: DateTime(3000),
+                  ).then((date) {
+                    if (date != null) {
+                      cubit.onChangeDate(context, date);
+                    }
+                  });
+                },
+                child: Container(
+                  color: ColorManager.primary,
+                  padding: const EdgeInsets.symmetric(vertical: AppPadding.p20),
+                  child: Center(
+                    child: Text(
+                      "${cubit.dateFilter.$1.localFormat} -> ${cubit.dateFilter.$2.localFormat}",
+                      style: context.textTheme.titleLarge
+                          ?.copyWith(color: ColorManager.white),
+                    ),
+                  ),
+                ),
+              ),
+              onEventTap: (event, date) {
+                if (event.event != null) {
+                  cubit.openOrderDetails(context, event.event as String);
+                }
+              },
+              onCellTap: cubit.branch == null
+                  ? null
+                  : (events, date) => context.push(Routes.orders,
+                          extra: [cubit.branch?.id, date, date]).then(
+                        (_) => cubit.initCalendar(context),
+                      ),
+              controller: cubit.calendarEventsController,
+              onPageChange: (date, index) => cubit.onChangeDate(context, date),
+              headerStyle: const HeaderStyle(
+                decoration: BoxDecoration(color: ColorManager.backgroundColor),
               ),
             ),
           ),

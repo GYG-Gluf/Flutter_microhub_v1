@@ -214,6 +214,32 @@ class CreateSharableOfferCubit extends Cubit<CreateSharableOfferStates> {
     emit(SetPercentageState());
   }
 
+/* -------------------------------------------------------------------------- */
+/*                              Calculate Percentage                          */
+/* -------------------------------------------------------------------------- */
+  double calculatePercentage(double totalValue, String totalAfterDiscount) {
+    if (totalValue == 0) return 0.0;
+    final percentage = (double.parse(totalAfterDiscount) / totalValue) * 100;
+    return percentage;
+  }
+
+/* -------------------------------------------------------------------------- */
+/*                              Set Price                                     */
+/* -------------------------------------------------------------------------- */
+  setPrices(double totalValue, String totalAfterDiscount) {
+    final percentage = calculatePercentage(totalValue, totalAfterDiscount);
+
+    // Update the offerObject and UI accordingly
+    offerObject.percentageController.text = "${percentage.toStringAsFixed(1)}%";
+    offerObject = offerObject.copyWith(
+      totalValue: totalValue,
+      totalAfterDiscount: double.parse(totalAfterDiscount),
+      percentage: percentage.toInt(),
+    );
+
+    emit(SetPercentageState());
+  }
+
   /* -------------------------------------------------------------------------- */
   /*                              Calculate Prices                              */
   /* -------------------------------------------------------------------------- */

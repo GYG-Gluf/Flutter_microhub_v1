@@ -192,6 +192,7 @@ class CreateOfferCubit extends Cubit<CreateOfferStates> {
   /* -------------------------------------------------------------------------- */
   saveServices(List<SystemService> result) {
     offerObject = offerObject.copyWith(services: result);
+
     calculatePrices();
     emit(SelectServicesState());
   }
@@ -209,7 +210,8 @@ class CreateOfferCubit extends Cubit<CreateOfferStates> {
   /* -------------------------------------------------------------------------- */
   setPercentage(int percent) {
     offerObject.percentageController.text = "$percent %";
-    offerObject = offerObject.copyWith(percentage:percent);
+    offerObject = offerObject.copyWith(percentage: percent);
+
     calculatePrices();
     emit(SetPercentageState());
   }
@@ -219,8 +221,7 @@ class CreateOfferCubit extends Cubit<CreateOfferStates> {
 /* -------------------------------------------------------------------------- */
   double calculatePercentage(double totalValue, String totalAfterDiscount) {
     if (totalValue == 0) return 0.0;
-    final discountValue = totalValue - double.parse(totalAfterDiscount);
-    final percentage = (discountValue / totalValue) * 100;
+    final percentage = (double.parse(totalAfterDiscount) / totalValue) * 100;
     return percentage;
   }
 
@@ -255,6 +256,8 @@ class CreateOfferCubit extends Cubit<CreateOfferStates> {
         services.map((item) => item.price).reduce((a, b) => a + b);
     final percent = offerObject.percentage / 100;
     final totalAfterDiscount = totalValue - totalValue * percent;
+    print('totalValue: $totalValue');
+    print('totalAfterDiscount: $totalAfterDiscount');
     offerObject = offerObject.copyWith(
       totalValue: totalValue,
       totalAfterDiscount: totalAfterDiscount < 0 ? 0 : totalAfterDiscount,

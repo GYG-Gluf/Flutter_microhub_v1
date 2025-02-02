@@ -77,6 +77,7 @@ Future<void> initializeFirebase(String flavor) async {
     // Initialize Firebase with the default app name
     await Firebase.initializeApp(
       options: DefaultFirebaseOptions.currentPlatform,
+      name: flavor,
     );
 
     log("Firebase initialized successfully for $flavor flavor.");
