@@ -2,25 +2,19 @@ import 'package:conditional_builder_null_safety/conditional_builder_null_safety.
 import 'package:easy_localization/easy_localization.dart';
 import 'package:easybook/app/extensions.dart';
 import 'package:easybook/presentation/resources/constants_manager.dart';
-import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:flutter_svg/svg.dart';
 
 import '../../../../domain/models/backend_models.dart';
-import '../../../common/widgets/app_button.dart';
 import '../../../common/widgets/items_selector_field.dart';
 import '../../../common/widgets/shimmers.dart';
-import '../../../resources/assets_manager.dart';
 import '../../../resources/color_manager.dart';
-import '../../../resources/helpers.dart';
 import '../../../resources/strings_manager.dart';
 import '../../../resources/values_manager.dart';
 import '../cubit/create_reservation_cubit.dart';
 import '../cubit/create_reservation_states.dart';
 import '../widgets/reservation_button.dart';
-import '../../../common/widgets/app_calendar.dart';
 import '../widgets/reservation_header.dart';
 import '../widgets/reservation_image_picker.dart';
 
@@ -135,7 +129,8 @@ class ReservationDepositPage extends StatelessWidget {
                   text: AppStrings.next.tr(),
                   isFree: cubit.giftCoupon != null,
                   servicesCount: cubit.reservationObject.services.length,
-                  totalCost: cubit.reservationObject.totalCost,
+                  totalCost: double.parse(
+                      cubit.reservationObject.totalCost.toStringAsFixed(2)),
                   totalBeforeDiscount: cubit.totalBeforeDisount,
                   totalPeriod: cubit.reservationObject.totalDuration,
                   onPressed: (cubit.reservationObject.deposit == null &&

@@ -11,7 +11,9 @@ class TicketCubit extends Cubit<TicketStates> {
 
   double get discount => receipt.discount <= 0
       ? 0
-      : ((receipt.discount / 100) * receipt.totalPayment).roundToDouble();
+      : ((receipt.services.fold(0.0, (sum, service) => sum + service.price) -
+              receipt.totalPayment))
+          .roundToDouble();
 
   double get totalPaymentValue => isRefund ? totalRefund : receipt.totalPayment;
   double get totalRefund => receipt.totalPayment * -1;

@@ -1102,7 +1102,7 @@ mixin _$OfferObject {
       throw _privateConstructorUsedError;
   TextEditingController get percentageController =>
       throw _privateConstructorUsedError;
-  int get percentage => throw _privateConstructorUsedError;
+  double get percentage => throw _privateConstructorUsedError;
   double get totalValue => throw _privateConstructorUsedError;
   double get totalAfterDiscount => throw _privateConstructorUsedError;
   DateTime? get startsDate => throw _privateConstructorUsedError;
@@ -1133,7 +1133,7 @@ abstract class $OfferObjectCopyWith<$Res> {
       TextEditingController startsTimeController,
       TextEditingController expiresTimeController,
       TextEditingController percentageController,
-      int percentage,
+      double percentage,
       double totalValue,
       double totalAfterDiscount,
       DateTime? startsDate,
@@ -1208,7 +1208,7 @@ class _$OfferObjectCopyWithImpl<$Res, $Val extends OfferObject>
       percentage: null == percentage
           ? _value.percentage
           : percentage // ignore: cast_nullable_to_non_nullable
-              as int,
+              as double,
       totalValue: null == totalValue
           ? _value.totalValue
           : totalValue // ignore: cast_nullable_to_non_nullable
@@ -1261,7 +1261,7 @@ abstract class _$$OfferObjectImplCopyWith<$Res>
       TextEditingController startsTimeController,
       TextEditingController expiresTimeController,
       TextEditingController percentageController,
-      int percentage,
+      double percentage,
       double totalValue,
       double totalAfterDiscount,
       DateTime? startsDate,
@@ -1334,7 +1334,7 @@ class __$$OfferObjectImplCopyWithImpl<$Res>
       null == percentage
           ? _value.percentage
           : percentage // ignore: cast_nullable_to_non_nullable
-              as int,
+              as double,
       null == totalValue
           ? _value.totalValue
           : totalValue // ignore: cast_nullable_to_non_nullable
@@ -1409,7 +1409,7 @@ class _$OfferObjectImpl implements _OfferObject {
   @override
   final TextEditingController percentageController;
   @override
-  final int percentage;
+  final double percentage;
   @override
   final double totalValue;
   @override
@@ -1518,7 +1518,7 @@ abstract class _OfferObject implements OfferObject {
       final TextEditingController startsTimeController,
       final TextEditingController expiresTimeController,
       final TextEditingController percentageController,
-      final int percentage,
+      final double percentage,
       final double totalValue,
       final double totalAfterDiscount,
       final DateTime? startsDate,
@@ -1543,7 +1543,7 @@ abstract class _OfferObject implements OfferObject {
   @override
   TextEditingController get percentageController;
   @override
-  int get percentage;
+  double get percentage;
   @override
   double get totalValue;
   @override

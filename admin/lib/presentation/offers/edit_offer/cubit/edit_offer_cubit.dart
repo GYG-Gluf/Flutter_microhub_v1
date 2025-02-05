@@ -1,7 +1,6 @@
 import 'package:easy_localization/easy_localization.dart';
 import 'package:easybook/app/constants.dart';
 import 'package:easybook/domain/models/backend_models.dart';
-import 'package:easybook/domain/usecases/backend/sharable_offers/update_offer_usecase.dart';
 import 'package:easybook/presentation/resources/date_fromatter.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -39,7 +38,7 @@ class EditOfferCubit extends Cubit<EditOfferStates> {
     TextEditingController(),
     TextEditingController(),
     TextEditingController(),
-    Constants.zero,
+    Constants.zeroD,
     Constants.zeroD,
     Constants.zeroD,
     null,
@@ -54,6 +53,7 @@ class EditOfferCubit extends Cubit<EditOfferStates> {
   /*                                  Init View                                 */
   /* -------------------------------------------------------------------------- */
   init() {
+    print("Offer: ${offer.percentage}");
     offerObject.arNameController.text = offer.arName;
     offerObject.enNameController.text = offer.enName;
     /* ----------------------------- Start Date/Time ---------------------------- */
@@ -65,7 +65,7 @@ class EditOfferCubit extends Cubit<EditOfferStates> {
     setStartTime(startDate);
     setEndDate(endDate);
     setEndTime(endDate);
-    setPercentage((offer.percentage * 100).toInt());
+    setPercentage((offer.percentage * 100));
 
     getBranches();
     getServices();
@@ -243,9 +243,9 @@ class EditOfferCubit extends Cubit<EditOfferStates> {
   /* -------------------------------------------------------------------------- */
   /*                                 Percentage                                 */
   /* -------------------------------------------------------------------------- */
-  setPercentage(int percent) {
+  setPercentage(percent) {
     offerObject.percentageController.text = "$percent %";
-    offerObject = offerObject.copyWith(percentage:percent);
+    offerObject = offerObject.copyWith(percentage: percent.toDouble());
     calculatePrices();
     emit(SetPercentageState());
   }
@@ -271,7 +271,7 @@ class EditOfferCubit extends Cubit<EditOfferStates> {
     offerObject = offerObject.copyWith(
       totalValue: totalValue,
       totalAfterDiscount: double.parse(totalAfterDiscount),
-      percentage: percentage.toInt(),
+      percentage: percentage,
     );
 
     emit(SetPercentageState());

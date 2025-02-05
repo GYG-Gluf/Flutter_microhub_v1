@@ -33,7 +33,7 @@ class CreateSharableOfferCubit extends Cubit<CreateSharableOfferStates> {
     TextEditingController(),
     TextEditingController(),
     TextEditingController(),
-    Constants.zero,
+    Constants.zeroD,
     Constants.zeroD,
     Constants.zeroD,
     null,
@@ -209,7 +209,8 @@ class CreateSharableOfferCubit extends Cubit<CreateSharableOfferStates> {
   /* -------------------------------------------------------------------------- */
   setPercentage(int percent) {
     offerObject.percentageController.text = "$percent %";
-    offerObject = offerObject.copyWith(percentage: percent);
+    offerObject = offerObject.copyWith(percentage: percent.toDouble());
+
     calculatePrices();
     emit(SetPercentageState());
   }
@@ -217,24 +218,39 @@ class CreateSharableOfferCubit extends Cubit<CreateSharableOfferStates> {
 /* -------------------------------------------------------------------------- */
 /*                              Calculate Percentage                          */
 /* -------------------------------------------------------------------------- */
-  double calculatePercentage(double totalValue, String totalAfterDiscount) {
+  double calculatePercentage(double totalValue, double totalAfterDiscount) {
     if (totalValue == 0) return 0.0;
-    final percentage = (double.parse(totalAfterDiscount) / totalValue) * 100;
+    print('totalValue: $totalValue');
+    print('totalAfterDiscount: $totalAfterDiscount');
+    final percentage = ((totalValue - totalAfterDiscount) / totalValue) * 100;
+    offerObject = offerObject.copyWith(
+      percentage: percentage ,
+    );
+
+    offerObject = offerObject.copyWith(
+      totalValue: totalValue,
+      totalAfterDiscount: totalAfterDiscount,
+      percentageController: offerObject.percentageController
+        ..text = "${percentage.toStringAsFixed(1)}%",
+      percentage: percentage ,
+    );
+    emit(SetPercentageState());
     return percentage;
   }
 
 /* -------------------------------------------------------------------------- */
 /*                              Set Price                                     */
 /* -------------------------------------------------------------------------- */
-  setPrices(double totalValue, String totalAfterDiscount) {
-    final percentage = calculatePercentage(totalValue, totalAfterDiscount);
+  void setPrices(double totalValue, String totalAfterDiscount) {
+    final parsedDiscount = double.tryParse(totalAfterDiscount) ?? 0.0;
+    final percentage = calculatePercentage(totalValue, parsedDiscount);
 
     // Update the offerObject and UI accordingly
     offerObject.percentageController.text = "${percentage.toStringAsFixed(1)}%";
     offerObject = offerObject.copyWith(
       totalValue: totalValue,
-      totalAfterDiscount: double.parse(totalAfterDiscount),
-      percentage: percentage.toInt(),
+      totalAfterDiscount: parsedDiscount,
+      percentage: percentage ,
     );
 
     emit(SetPercentageState());
@@ -254,6 +270,8 @@ class CreateSharableOfferCubit extends Cubit<CreateSharableOfferStates> {
         services.map((item) => item.price).reduce((a, b) => a + b);
     final percent = offerObject.percentage / 100;
     final totalAfterDiscount = totalValue - totalValue * percent;
+    print('totalValue: $totalValue');
+    print('totalAfterDiscount: $totalAfterDiscount');
     offerObject = offerObject.copyWith(
       totalValue: totalValue,
       totalAfterDiscount: totalAfterDiscount < 0 ? 0 : totalAfterDiscount,

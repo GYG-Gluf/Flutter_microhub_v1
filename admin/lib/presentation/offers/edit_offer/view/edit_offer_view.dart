@@ -151,8 +151,8 @@ class _EditOfferViewBuilder extends StatelessWidget {
                   if (cubit.offerObject.totalValue != 0) ...[
                     PriceDiscountBuilderEditable(
                       priceValue: cubit.offerObject.totalValue.toString() ?? '',
-                      discountValue:
-                          cubit.offerObject.totalAfterDiscount.toString(),
+                      discountValue: cubit.offerObject.totalAfterDiscount
+                          .toStringAsFixed(2),
                       onDiscountChanged: (value) =>
                           cubit.setPrices(cubit.offerObject.totalValue, value),
                     ),

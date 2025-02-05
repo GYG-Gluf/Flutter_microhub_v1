@@ -47,7 +47,7 @@ class _EditSharableOfferViewBuilder extends StatelessWidget {
       builder: (context, state) {
         final cubit = EditSharableOfferCubit.get(context);
 
-        return Form(
+         return Form(
           key: cubit.formKey,
           child: Scaffold(
             body: SingleChildScrollView(
@@ -149,10 +149,12 @@ class _EditSharableOfferViewBuilder extends StatelessWidget {
                   ),
                   AppSize.s20.height,
                   if (cubit.offerObject.totalValue != 0) ...[
-                    PriceDiscountBuilder(
-                      discountPercent: cubit.offerObject.percentage / 100,
-                      price: cubit.offerObject.totalValue,
-                      hozontalAlignment: CrossAxisAlignment.start,
+                    PriceDiscountBuilderEditable(
+                      priceValue: cubit.offerObject.totalValue.toString() ?? '',
+                      discountValue: cubit.offerObject.totalAfterDiscount
+                          .toStringAsFixed(2),
+                      onDiscountChanged: (value) =>
+                          cubit.setPrices(cubit.offerObject.totalValue, value),
                     ),
                     AppSize.s20.height,
                   ],

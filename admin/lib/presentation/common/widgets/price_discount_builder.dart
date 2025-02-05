@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:easy_localization/easy_localization.dart';
 import 'package:easybook/app/extensions.dart';
 import 'package:easybook/presentation/resources/strings_manager.dart';
@@ -59,14 +61,40 @@ class PriceDiscountBuilderEditable extends StatefulWidget {
 
 class _PriceDiscountBuilderEditableState
     extends State<PriceDiscountBuilderEditable> {
-  TextEditingController priceController = TextEditingController();
+  late TextEditingController priceController;
+  late TextEditingController discountController;
+  Timer? _debounce;
 
-  TextEditingController discountController = TextEditingController();
   @override
+  void initState() {
+    super.initState();
+    priceController = TextEditingController(text: widget.priceValue);
+    discountController = TextEditingController(text: widget.discountValue);
+
+    discountController.addListener(_onDiscountChanged);
+  }
+
+  @override
+  void dispose() {
+    _debounce?.cancel();
+    priceController.dispose();
+    discountController.dispose();
+    super.dispose();
+  }
+
+  void _onDiscountChanged() {
+    _debounce?.cancel();
+    _debounce = Timer(const Duration(milliseconds: 500), () {
+      widget.onDiscountChanged(discountController.text);
+    });
+  }
+
   @override
   Widget build(BuildContext context) {
-    priceController.text = widget.priceValue;
-    discountController.text = widget.discountValue;
+    priceController = TextEditingController(text: widget.priceValue);
+    discountController = TextEditingController(text: widget.discountValue);
+
+    discountController.addListener(_onDiscountChanged);
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -85,7 +113,7 @@ class _PriceDiscountBuilderEditableState
         // Discount Percentage Input
         TextFormField(
           controller: discountController,
-          onChanged: widget.onDiscountChanged,
+          keyboardType: TextInputType.number,
           decoration: InputDecoration(
             labelText: AppStrings.discountedPrice.tr(),
           ),
@@ -96,12 +124,12 @@ class _PriceDiscountBuilderEditableState
         Builder(
           builder: (_) {
             final price = double.tryParse(priceController.text) ?? 0.0;
-            final discount = (double.tryParse(discountController.text) ?? 0.0);
+            final discount = double.tryParse(discountController.text) ?? 0.0;
+            final priceAfterDiscount = price - discount;
 
-            final priceAfterDiscount = (price - (discount));
             return Text(
               "${AppStrings.discountValue.tr()}: $priceAfterDiscount",
-              style: context.textTheme.headlineSmall,
+              style: Theme.of(context).textTheme.headlineSmall,
             );
           },
         ),

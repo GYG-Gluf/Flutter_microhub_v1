@@ -125,7 +125,7 @@ class _CreateSharableOfferViewBuilder extends StatelessWidget {
                   /* -------------------------------------------------------------------------- */
                   /*                              SharableOffer Percentage                              */
                   /* -------------------------------------------------------------------------- */
-     
+
                   GestureDetector(
                     onTap: () => DialogsHelper.showPercentagePicker(
                       context,
@@ -153,8 +153,9 @@ class _CreateSharableOfferViewBuilder extends StatelessWidget {
                       priceValue: cubit.offerObject.totalValue.toString() ?? '',
                       discountValue:
                           cubit.offerObject.totalAfterDiscount.toString(),
-                      onDiscountChanged: (value) =>
-                          cubit.setPrices(cubit.offerObject.totalValue, value),
+                      onDiscountChanged: (value) => cubit.calculatePercentage(
+                          cubit.offerObject.totalValue,
+                          double.tryParse(value) ?? 0),
                     ),
                     AppSize.s20.height,
                   ],

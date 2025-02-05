@@ -4,19 +4,13 @@ import 'package:easybook/app/extensions.dart';
 import 'package:easybook/domain/models/backend_models.dart';
 import 'package:easybook/presentation/common/widgets/items_selector_field.dart';
 import 'package:easybook/presentation/common/widgets/shimmers.dart';
-import 'package:easybook/presentation/resources/assets_manager.dart';
 import 'package:easybook/presentation/resources/constants_manager.dart';
-import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:flutter_svg/flutter_svg.dart';
 import 'package:go_router/go_router.dart';
 import 'package:ionicons/ionicons.dart';
 
-import '../../../common/widgets/app_button.dart';
 import '../../../resources/color_manager.dart';
-import '../../../resources/helpers.dart';
 import '../../../resources/routes_manager.dart';
 import '../../../resources/strings_manager.dart';
 import '../../../resources/values_manager.dart';
@@ -25,7 +19,6 @@ import '../cubit/create_reservation_states.dart';
 import '../widgets/reservation_button.dart';
 import '../widgets/reservation_header.dart';
 import '../widgets/selected_service_builder.dart';
-import '../widgets/selected_services_info.dart';
 
 class SelectServicesPage extends StatelessWidget {
   const SelectServicesPage({super.key});
@@ -144,7 +137,8 @@ class SelectServicesPage extends StatelessWidget {
                       (offer) => cubit.selectOffer(offer, false),
                     ],
                   ),
-                  child: Text("${AppStrings.seeAvailableOffers.tr()}${"?".tr()}"),
+                  child:
+                      Text("${AppStrings.seeAvailableOffers.tr()}${"?".tr()}"),
                 ),
               ),
 
@@ -174,7 +168,8 @@ class SelectServicesPage extends StatelessWidget {
                 isFree: cubit.giftCoupon != null,
                 servicesCount: cubit.reservationObject.services.length,
                 totalBeforeDiscount: cubit.totalBeforeDisount,
-                totalCost: cubit.reservationObject.totalCost,
+                totalCost: double.parse(
+                    cubit.reservationObject.totalCost.toStringAsFixed(2)),
                 totalPeriod: cubit.reservationObject.totalDuration,
                 onPressed: cubit.reservationObject.services.isEmpty &&
                             cubit.selectedRootosh.isEmpty ||

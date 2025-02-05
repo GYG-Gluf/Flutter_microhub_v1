@@ -33,7 +33,7 @@ class CreateOfferCubit extends Cubit<CreateOfferStates> {
     TextEditingController(),
     TextEditingController(),
     TextEditingController(),
-    Constants.zero,
+    Constants.zeroD,
     Constants.zeroD,
     Constants.zeroD,
     null,
@@ -210,7 +210,7 @@ class CreateOfferCubit extends Cubit<CreateOfferStates> {
   /* -------------------------------------------------------------------------- */
   setPercentage(int percent) {
     offerObject.percentageController.text = "$percent %";
-    offerObject = offerObject.copyWith(percentage: percent);
+    offerObject = offerObject.copyWith(percentage: percent.toDouble());
 
     calculatePrices();
     emit(SetPercentageState());
@@ -219,24 +219,39 @@ class CreateOfferCubit extends Cubit<CreateOfferStates> {
 /* -------------------------------------------------------------------------- */
 /*                              Calculate Percentage                          */
 /* -------------------------------------------------------------------------- */
-  double calculatePercentage(double totalValue, String totalAfterDiscount) {
+  double calculatePercentage(double totalValue, double totalAfterDiscount) {
     if (totalValue == 0) return 0.0;
-    final percentage = (double.parse(totalAfterDiscount) / totalValue) * 100;
+    print('totalValue: $totalValue');
+    print('totalAfterDiscount: $totalAfterDiscount');
+    final percentage = ((totalValue - totalAfterDiscount) / totalValue) * 100;
+    offerObject = offerObject.copyWith(
+      percentage: percentage,
+    );
+
+    offerObject = offerObject.copyWith(
+      totalValue: totalValue,
+      totalAfterDiscount: totalAfterDiscount,
+      percentageController: offerObject.percentageController
+        ..text = "${percentage.toStringAsFixed(1)}%",
+      percentage: percentage,
+    );
+    emit(SetPercentageState());
     return percentage;
   }
 
 /* -------------------------------------------------------------------------- */
 /*                              Set Price                                     */
 /* -------------------------------------------------------------------------- */
-  setPrices(double totalValue, String totalAfterDiscount) {
-    final percentage = calculatePercentage(totalValue, totalAfterDiscount);
+  void setPrices(double totalValue, String totalAfterDiscount) {
+    final parsedDiscount = double.tryParse(totalAfterDiscount) ?? 0.0;
+    final percentage = calculatePercentage(totalValue, parsedDiscount);
 
     // Update the offerObject and UI accordingly
     offerObject.percentageController.text = "${percentage.toStringAsFixed(1)}%";
     offerObject = offerObject.copyWith(
       totalValue: totalValue,
-      totalAfterDiscount: double.parse(totalAfterDiscount),
-      percentage: percentage.toInt(),
+      totalAfterDiscount: parsedDiscount,
+      percentage: percentage,
     );
 
     emit(SetPercentageState());
