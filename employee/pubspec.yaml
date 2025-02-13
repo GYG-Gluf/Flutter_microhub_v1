@@ -106,10 +106,13 @@ flutter_native_splash:
   image: assets/images/gehan_app_icon.png
   # image_dark: assets/images/splash_dark.png
   color: "#050505"
-  # color_dark: "#000000"
+  color_dark: "#050505"
   ios: true
   android: true
   fullscreen: true
+  android_12:
+    image: "assets/images/gehan_app_icon.png"
+    color: "#050505"
 # 716
 
 # ---------------------------------------------------------------------------- #

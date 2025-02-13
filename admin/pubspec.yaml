@@ -88,6 +88,8 @@ dev_dependencies:
   icons_launcher: ^3.0.0
   json_serializable: ^6.7.1
   retrofit_generator: ^9.1.4
+  flutter_launcher_icons: ^0.13.1
+
 
 # ---------------------------------------------------------------------------- #
 #                             Splash Screen Creator                            #
@@ -97,22 +99,39 @@ flutter_native_splash:
   image: assets/images/gehan_app_icon.png
   # image_dark: assets/images/splash_dark.png
   color: "#050505"
-  # color_dark: "#000000"
+  color_dark: "#050505"
   ios: true
   android: true
   fullscreen: true
+  android_12:
+    image: "assets/images/gehan_app_icon.png"
+    color: "#050505"
+
 # 716
 # ---------------------------------------------------------------------------- #
 #                           App Icon Launcher Creator                          #
 # ---------------------------------------------------------------------------- #
-#  dart run icons_launcher:create
-icons_launcher:
+ 
+# use this command to run the package >> flutter pub run flutter_launcher_icons
+flutter_launcher_icons:
+  android: "launcher_icon"
+  ios: true
   image_path: "assets/images/gehan_app_icon.png"
-  platforms:
-    android:
-      enable: false
-    ios:
-      enable: true
+  adaptive_icon_foreground: "assets/images/gehan_app_icon.png"
+  color: "#050505"
+  min_sdk_android: 21 # android min sdk min:16, default 21
+  web:
+    generate: true
+    image_path: "assets/images/gehan_app_icon.png"
+    background_color: "#050505"
+    theme_color: "#050505"
+  windows:
+    generate: true
+    image_path: "assets/images/gehan_app_icon.png"
+    icon_size: 48 # min:48, max:256, default: 48
+  macos:
+    generate: true
+    image_path: "assets/images/gehan_app_icon.png"
 
 flutter:
   uses-material-design: true
@@ -143,7 +162,6 @@ flutter:
     - assets/images/success.png
     - assets/images/alarm.png
     - assets/images/sparkle.png
-    - assets/images/logo.png
     - assets/images/absent.png
 
     # ----------------------------------- SVGs ----------------------------------- #
