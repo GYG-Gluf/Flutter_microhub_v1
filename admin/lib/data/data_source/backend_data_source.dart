@@ -143,7 +143,9 @@ abstract class RemoteDataSource {
   Future<PaginationResponse> getServicesReport(PaginationRequest request);
   Future<PaginationResponse> getOrdersByEmployee(
       DateRangeRequest request, String empId);
-  Future<PaginationResponse> getPaymentGetawayReport();
+  Future<PaginationResponse> getPaymentGetawayReport(
+       PaginationRequest request
+  );
   Future<PaginationResponse> getRefundedOrders(DateRangeRequest request);
   Future<OrderResponse> getOrder(String id);
   Future<PaginationResponse> getArtistOrders(PaginationRequest request);
@@ -616,8 +618,12 @@ class RemoteDataSourceImpl implements RemoteDataSource {
 
   /* ------------------------------------ - ----------------------------------- */
   @override
-  Future<PaginationResponse> getPaymentGetawayReport() async =>
-      _serviceClient.getPaymentGetawayReport();
+  Future<PaginationResponse> getPaymentGetawayReport(
+       PaginationRequest request
+  ) async =>
+      _serviceClient.getPaymentGetawayReport(
+        request
+      );
 
   /* ------------------------------------ - ----------------------------------- */
   @override

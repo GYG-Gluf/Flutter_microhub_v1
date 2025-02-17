@@ -16,6 +16,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:go_router/go_router.dart';
+import 'package:ionicons/ionicons.dart';
 
 import '../../cubit/app_cubit.dart';
 import '../../resources/color_manager.dart';
@@ -34,11 +35,10 @@ class ReportView extends StatelessWidget {
         instance(),
         instance(),
         instance(),
-      )
-        ..getBranches(
+      )..getBranches(
           context,
-        )
-        ..getPaymentTypes(context),
+          0,
+        ),
       child: const _ReportViewViewBuilder(),
     );
   }
@@ -77,7 +77,11 @@ class _ReportViewViewBuilder extends StatelessWidget {
                   ),
                 ],
               ),
-              onSelected: (value) => cubit.changeBranch(context, value),
+              onSelected: (value) => cubit.changeBranch(
+                context,
+                value,
+                0,
+              ),
               itemBuilder: (context) => cubit.availableBranches
                   .map(
                     (item) => PopupMenuItem(
@@ -213,7 +217,8 @@ class _ReportViewViewBuilder extends StatelessWidget {
                             child: DateButtonPicker(
                               title: AppStrings.from.tr(),
                               current: cubit.fromDate,
-                              onChange: cubit.updateStartDate,
+                              onChange: (value) =>
+                                  cubit.updateStartDate(value, 0),
                             ),
                           ),
                           AppSize.s20.width,
@@ -221,7 +226,8 @@ class _ReportViewViewBuilder extends StatelessWidget {
                             child: DateButtonPicker(
                               title: AppStrings.to.tr(),
                               current: cubit.toDate,
-                              onChange: cubit.updateEndDate,
+                              onChange: (value) =>
+                                  cubit.updateEndDate(value, 0),
                             ),
                           ),
                         ],
@@ -229,7 +235,25 @@ class _ReportViewViewBuilder extends StatelessWidget {
                     ),
                   ),
                 ),
+                /* -------------------------------------------------------------------------- */
+                /*                                 Search Filter                              */
+                /* -------------------------------------------------------------------------- */
+                SliverPadding(
+                  padding:
+                      const EdgeInsets.symmetric(horizontal: AppPadding.p15),
+                  sliver: SliverToBoxAdapter(
+                    child: TextField(
+                      onChanged: cubit.onAdminReportTextSearch,
+                      decoration: InputDecoration(
+                        prefixIcon: const Icon(Ionicons.search_outline),
+                        labelText: AppStrings.search.tr(),
+                        hintText: AppStrings.searchHere.tr(),
+                      ),
+                    ),
+                  ),
+                ),
                 SliverToBoxAdapter(child: AppSize.s20.height),
+
                 /* -------------------------------------------------------------------------- */
                 /*                             Reservation Orders                             */
                 /* -------------------------------------------------------------------------- */

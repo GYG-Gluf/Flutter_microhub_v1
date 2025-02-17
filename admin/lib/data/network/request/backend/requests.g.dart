@@ -157,6 +157,7 @@ Map<String, dynamic> _$PaginationRequestToJson(PaginationRequest instance) =>
       if (instance.file case final value?) 'file': value,
       if (instance.page case final value?) 'page': value,
       if (instance.limit case final value?) 'limit': value,
+      if (instance.keyword case final value?) 'keyword': value,
       if (instance.sortBy case final value?) 'sortBy': value,
       if (instance.branchId case final value?) 'branchId': value,
       if (instance.employeeId case final value?) 'employeeId': value,
@@ -174,7 +175,6 @@ Map<String, dynamic> _$PaginationRequestToJson(PaginationRequest instance) =>
       if (instance.serviceId case final value?) 'serviceId': value,
       if (_$SortTypeEnumMap[instance.order] case final value?) 'order': value,
       if (instance.sort case final value?) 'sort': value,
-      if (instance.keyword case final value?) 'keyword': value,
       if (instance.role case final value?) 'role': value,
     };
 

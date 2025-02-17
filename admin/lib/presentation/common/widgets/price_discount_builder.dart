@@ -1,5 +1,3 @@
-import 'dart:async';
-
 import 'package:easy_localization/easy_localization.dart';
 import 'package:easybook/app/extensions.dart';
 import 'package:easybook/presentation/resources/strings_manager.dart';
@@ -63,38 +61,23 @@ class _PriceDiscountBuilderEditableState
     extends State<PriceDiscountBuilderEditable> {
   late TextEditingController priceController;
   late TextEditingController discountController;
-  Timer? _debounce;
 
   @override
   void initState() {
     super.initState();
     priceController = TextEditingController(text: widget.priceValue);
     discountController = TextEditingController(text: widget.discountValue);
-
-    discountController.addListener(_onDiscountChanged);
   }
 
   @override
   void dispose() {
-    _debounce?.cancel();
     priceController.dispose();
     discountController.dispose();
     super.dispose();
   }
 
-  void _onDiscountChanged() {
-    _debounce?.cancel();
-    _debounce = Timer(const Duration(milliseconds: 500), () {
-      widget.onDiscountChanged(discountController.text);
-    });
-  }
-
   @override
   Widget build(BuildContext context) {
-    priceController = TextEditingController(text: widget.priceValue);
-    discountController = TextEditingController(text: widget.discountValue);
-
-    discountController.addListener(_onDiscountChanged);
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -114,9 +97,16 @@ class _PriceDiscountBuilderEditableState
         TextFormField(
           controller: discountController,
           keyboardType: TextInputType.number,
+          textInputAction: TextInputAction.done,
           decoration: InputDecoration(
             labelText: AppStrings.discountedPrice.tr(),
           ),
+          onFieldSubmitted: (value) {
+            widget.onDiscountChanged(value);
+          },
+          onEditingComplete: () {
+            FocusScope.of(context).unfocus();
+          },
         ),
         SizedBox(height: AppSize.s20.h),
 

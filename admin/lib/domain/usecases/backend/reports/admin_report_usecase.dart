@@ -30,6 +30,7 @@ class AdminReportUseCaseInputs {
   final SortType? order;
   final DateTime? fromDate;
   final DateTime? toDate;
+  final String? keyword;
 
   AdminReportUseCaseInputs({
     required this.page,
@@ -40,6 +41,7 @@ class AdminReportUseCaseInputs {
     this.order,
     this.fromDate,
     this.toDate,
+    this.keyword,
   });
 
   PaginationRequest get request => PaginationRequest(
@@ -51,5 +53,6 @@ class AdminReportUseCaseInputs {
         sort: order?.name,
         fromDate: fromDate?.toString().substring(0, 10),
         toDate: toDate?.toString().substring(0, 10),
+        keyword: keyword,
       );
 }

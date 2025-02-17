@@ -2310,9 +2310,11 @@ class _AppServiceClient implements AppServiceClient {
   }
 
   @override
-  Future<PaginationResponse> getPaymentGetawayReport() async {
+  Future<PaginationResponse> getPaymentGetawayReport(
+      PaginationRequest request) async {
     final _extra = <String, dynamic>{};
     final queryParameters = <String, dynamic>{};
+    queryParameters.addAll(request.toJson());
     final _headers = <String, dynamic>{};
     const Map<String, dynamic>? _data = null;
     final _options = _setStreamType<PaginationResponse>(Options(

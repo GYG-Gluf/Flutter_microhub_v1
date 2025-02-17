@@ -45,13 +45,34 @@ class ReportCubit extends Cubit<ReportStates> {
   bool loadingServices = false;
   final List<ServicesReport> availableServices = [];
 
+  onAdminReportTextSearch(String text) {
+    _adminReportPaginationObject = _adminReportPaginationObject.copyWith(
+      filterText: text,
+      reachedMaxPages: false,
+      currentPage: 0,
+    );
+    adminReports.clear();
+    getAdminReport();
+  }
+
+  onPaymentReportTextSearch(String text) {
+    getPaymentGetawayReport(
+      filterText: text,
+    );
+  }
+
+  onServicesReportTextSearch(String text) {
+    getServicesReport(
+      filterText: text,
+    );
+  }
 /* -------------------------------------------------------------------------- */
 /*                               Get Branches                                 */
 /* -------------------------------------------------------------------------- */
 
   final BranchesUseCase _branchesUseCase;
   Branch? branch;
-  changeBranch(BuildContext context, Branch b) async {
+  changeBranch(BuildContext context, Branch b, int screenIndex) async {
     branch = b;
     loadingAdminReports = false;
     adminReports.clear();
@@ -59,13 +80,17 @@ class ReportCubit extends Cubit<ReportStates> {
       reachedMaxPages: false,
       currentPage: 0,
     );
-    await getAdminReport();
+    screenIndex == 0
+        ? await getAdminReport()
+        : screenIndex == 1
+            ? await getPaymentGetawayReport()
+            : await getServicesReport();
     emit(ChangeBranchState());
   }
 
   bool loadingBranches = false;
   final List<Branch> availableBranches = [];
-  getBranches(BuildContext context) async {
+  getBranches(BuildContext context, int screenIndex) async {
     loadingBranches = true;
     emit(GetBranchesLoadingState());
     final input = BranchesUseCaseInputs(
@@ -83,7 +108,7 @@ class ReportCubit extends Cubit<ReportStates> {
         _appCubit.updateCachedBranchs(result.items);
         availableBranches.addAll(result.items);
         if (availableBranches.isNotEmpty) {
-          changeBranch(context, availableBranches.first);
+          changeBranch(context, availableBranches.first, screenIndex);
         }
         loadingBranches = false;
         emit(GetBranchesSuccessState());
@@ -132,6 +157,7 @@ class ReportCubit extends Cubit<ReportStates> {
     if (loadingAdminReports) return;
 
     // Increment the page in the pagination object
+    if (_adminReportPaginationObject.reachedMaxPages) return;
     _adminReportPaginationObject = _adminReportPaginationObject.copyWith(
       currentPage: _adminReportPaginationObject.currentPage + 1,
     );
@@ -145,6 +171,7 @@ class ReportCubit extends Cubit<ReportStates> {
       fromDate: fromDate,
       toDate: toDate,
       branch: branch!.id,
+      keyword: _adminReportPaginationObject.filterText,
     );
 
     (await instance<AdminReportUseCase>().execute(input)).fold(
@@ -173,20 +200,31 @@ class ReportCubit extends Cubit<ReportStates> {
       ? _appCubit.cachedEndDate!
       : DateTime.now().add(const Duration(days: 7));
 
-  updateStartDate(DateTime value) {
+  updateStartDate(DateTime value, int screenIndex) {
     fromDate = value;
-    onUpdateDate();
+
+    onUpdateDate(screenIndex);
   }
 
-  updateEndDate(DateTime value) {
+  updateEndDate(DateTime value, int screenIndex) {
     toDate = value;
-    onUpdateDate();
+    onUpdateDate(screenIndex);
   }
 
-  onUpdateDate() {
+  onUpdateDate(int screenIndex) async {
     _appCubit.cachedStartDate = fromDate;
     _appCubit.cachedEndDate = toDate;
-    getAdminReport();
+    adminReports.clear();
+    _adminReportPaginationObject = _adminReportPaginationObject.copyWith(
+      reachedMaxPages: false,
+      currentPage: 0,
+    );
+
+    screenIndex == 0
+        ? await getAdminReport()
+        : screenIndex == 1
+            ? await getPaymentGetawayReport()
+            : await getServicesReport();
     emit(AnalysisHomeInitState());
   }
 
@@ -214,12 +252,18 @@ class ReportCubit extends Cubit<ReportStates> {
     );
   }
 
-  getPaymentGetawayReport() async {
+  getPaymentGetawayReport({String? filterText}) async {
     emit(GetPaymentGetawayReportLoadingState());
     if (loadingPaymentGetaway) return;
     loadingPaymentGetaway = true;
 
-    (await _paymentGetawayReportUseCase.execute(null)).fold(
+    final input = PaymentGetawayUseCaseInputs(
+      fromDate: fromDate,
+      toDate: toDate,
+      branch: branch!.id,
+      keyword: filterText,
+    );
+    (await _paymentGetawayReportUseCase.execute(input)).fold(
       (failure) {
         emit(GetPaymentGetawayReportErrorState());
       },
@@ -233,13 +277,18 @@ class ReportCubit extends Cubit<ReportStates> {
     );
   }
 
-  getServicesReport() async {
+  getServicesReport({
+    String? filterText,
+  }) async {
     emit(GetServicesReportLoadingState());
     if (loadingServices) return;
     loadingOrders = true;
     final input = PaginationRequest(
       limit: 1000,
       page: 1,
+      keyword: filterText,
+      fromDate: fromDate.toString(),
+      toDate: toDate.toString(),
     );
 
     (await _servicesReportUseCase.execute(input)).fold(
@@ -334,10 +383,9 @@ class ReportCubit extends Cubit<ReportStates> {
     );
   }
 
-  getServicesReportExcel(    BuildContext context,
-
+  getServicesReportExcel(
+    BuildContext context,
     bool isPdf,
-
   ) async {
     final input = PaginationRequest(
         limit: 100,
@@ -348,19 +396,19 @@ class ReportCubit extends Cubit<ReportStates> {
 
     (await _backendRepository.getServicesReportExcel(input)).fold(
       (failure) {},
-      (result) async {  isPdf
+      (result) async {
+        isPdf
             ? Navigator.of(context).push(MaterialPageRoute(
                 builder: (context) => HtmlToPdfExample(
                       pdf: result.url,
                     )))
-            :
-        await launchUrl(Uri.parse(result.url));
+            : await launchUrl(Uri.parse(result.url));
       },
     );
   }
 
-  getPaymentGetawayReportExcel(    BuildContext context,
-
+  getPaymentGetawayReportExcel(
+    BuildContext context,
     bool isPdf,
   ) async {
     final input = PaginationRequest(
@@ -372,13 +420,13 @@ class ReportCubit extends Cubit<ReportStates> {
 
     (await _backendRepository.getPaymentGetawayReportExcel(input)).fold(
       (failure) {},
-      (result) async {  isPdf
+      (result) async {
+        isPdf
             ? Navigator.of(context).push(MaterialPageRoute(
                 builder: (context) => HtmlToPdfExample(
                       pdf: result.url,
                     )))
-            :
-        await launchUrl(Uri.parse(result.url));
+            : await launchUrl(Uri.parse(result.url));
       },
     );
   }

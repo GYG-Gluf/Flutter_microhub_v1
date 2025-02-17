@@ -30,8 +30,8 @@ class EmployeeOrdersView extends StatelessWidget {
         instance(),
         instance(),
         instance(),
-        instance(),        instance(),
-
+        instance(),
+        instance(),
       )..getOrdersByEmployee(
           empId,
         ),
@@ -87,6 +87,8 @@ class _ReportViewViewBuilder extends StatelessWidget {
                     ),
                   ),
                 ],
+                /* -------------------------------------------------------------------------- */
+
                 SliverPadding(
                   padding:
                       const EdgeInsets.symmetric(horizontal: AppPadding.p10),

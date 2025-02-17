@@ -3,6 +3,7 @@ import 'package:easybook/app/app_enums.dart';
 import 'package:easybook/app/constants.dart';
 import 'package:easybook/app/di.dart';
 import 'package:easybook/app/extensions.dart';
+import 'package:easybook/domain/models/backend_models.dart';
 import 'package:easybook/presentation/common/widgets/reservation_item_builder.dart';
 import 'package:easybook/presentation/common/widgets/shimmers.dart';
 import 'package:easybook/presentation/resources/assets_manager.dart';
@@ -13,6 +14,7 @@ import 'package:easybook/presentation/resources/values_manager.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:ionicons/ionicons.dart';
 
 import '../../cubit/app_cubit.dart';
 import '../../resources/color_manager.dart';
@@ -34,7 +36,7 @@ class PaymentMethodsReportView extends StatelessWidget {
         instance(),
         instance(),
         instance(),
-      )..getPaymentGetawayReport(),
+      )..getBranches(context, 1),
       child: _PaymentMethodsReportViewBuilder(),
     );
   }
@@ -53,8 +55,41 @@ class _PaymentMethodsReportViewBuilder extends StatelessWidget {
         return Scaffold(
           appBar: AppBar(
             backgroundColor: ColorManager.primary,
-            title: Text(
-              AppStrings.paymentsMethods.tr(),
+            title: Row(
+              children: [
+                PopupMenuButton<Branch>(
+                  color: ColorManager.white,
+                  child: Row(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      Text(
+                        (cubit.branch?.name).orEmpty(),
+                        style: context.textTheme.titleLarge?.copyWith(
+                          fontFamily: FontConstants.cairo,
+                          color: ColorManager.white,
+                        ),
+                      ),
+                      Padding(
+                        padding: const EdgeInsets.symmetric(
+                            horizontal: AppPadding.p10),
+                        child: Icon(
+                          Icons.keyboard_arrow_down_rounded,
+                          color: ColorManager.white,
+                        ),
+                      ),
+                    ],
+                  ),
+                  onSelected: (value) => cubit.changeBranch(context, value, 1),
+                  itemBuilder: (context) => cubit.availableBranches
+                      .map(
+                        (item) => PopupMenuItem(
+                          value: item,
+                          child: Text(item.name),
+                        ),
+                      )
+                      .toList(),
+                ),
+              ],
             ),
             titleTextStyle: context.theme.appBarTheme.titleTextStyle?.copyWith(
               color: ColorManager.white,
@@ -66,9 +101,9 @@ class _PaymentMethodsReportViewBuilder extends StatelessWidget {
                   surfaceTintColor: ColorManager.white,
                   onSelected: (value) {
                     if (value == 'excel') {
-                      cubit.getPaymentGetawayReportExcel(context,false);
+                      cubit.getPaymentGetawayReportExcel(context, false);
                     } else if (value == 'pdf') {
-                      cubit.getPaymentGetawayReportExcel(context,true);
+                      cubit.getPaymentGetawayReportExcel(context, true);
                     }
                   },
                   icon: Icon(Icons.description, color: Colors.white),
@@ -110,6 +145,59 @@ class _PaymentMethodsReportViewBuilder extends StatelessWidget {
               slivers: [
                 SliverToBoxAdapter(child: AppSize.s10.height),
                 /* -------------------------------------------------------------------------- */
+                /*                                 Date Filter                                */
+                /* -------------------------------------------------------------------------- */
+                SliverPadding(
+                  padding:
+                      const EdgeInsets.symmetric(horizontal: AppPadding.p15),
+                  sliver: SliverToBoxAdapter(
+                    child: ConstrainedBox(
+                      constraints: BoxConstraints(
+                          maxWidth: AppConstants.maxScreenWidth.w),
+                      child: Row(
+                        children: [
+                          Expanded(
+                            child: DateButtonPicker(
+                              title: AppStrings.from.tr(),
+                              current: cubit.fromDate,
+                              onChange: (value) =>
+                                  cubit.updateStartDate(value, 1),
+                            ),
+                          ),
+                          AppSize.s20.width,
+                          Expanded(
+                            child: DateButtonPicker(
+                              title: AppStrings.to.tr(),
+                              current: cubit.toDate,
+                              onChange: (value) =>
+                                  cubit.updateEndDate(value, 1),
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                  ),
+                ),
+                /* -------------------------------------------------------------------------- */
+                /*                                 Search Filter                              */
+                /* -------------------------------------------------------------------------- */
+                SliverPadding(
+                  padding:
+                      const EdgeInsets.symmetric(horizontal: AppPadding.p15),
+                  sliver: SliverToBoxAdapter(
+                    child: TextField(
+                      onChanged: cubit.onPaymentReportTextSearch,
+                      decoration: InputDecoration(
+                        prefixIcon: const Icon(Ionicons.search_outline),
+                        labelText: AppStrings.search.tr(),
+                        hintText: AppStrings.searchHere.tr(),
+                      ),
+                    ),
+                  ),
+                ),
+                SliverToBoxAdapter(child: AppSize.s20.height),
+
+                /* -------------------------------------------------------------------------- */
                 /*                             Reservation Orders                             */
                 /* -------------------------------------------------------------------------- */
 
@@ -132,7 +220,7 @@ class _PaymentMethodsReportViewBuilder extends StatelessWidget {
                     maxCrossAxisExtent: AppConstants.maxScreenWidth.w,
                     crossAxisSpacing: AppSize.s10,
                     mainAxisSpacing: AppSize.s10,
-                    childAspectRatio: 4.4.spMax,
+                    childAspectRatio: 4.2.spMax,
                     children: List.generate(
                         cubit.loadingPaymentGetaway
                             ? cubit.availablePaymentGetaway.length + 4

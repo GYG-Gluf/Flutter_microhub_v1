@@ -1167,10 +1167,12 @@ class BackendRepositoryImpl extends BackendRepository {
   /* ------------------------------------ - ----------------------------------- */
   @override
   Future<Either<Failure, UnPaginationResult<PaymentGetawayReport>>>
-      getPaymentGetawayReport() async {
+      getPaymentGetawayReport(PaginationRequest request) async {
     if (await _networkInfo.isConnected) {
       try {
-        final response = await _remoteDataSource.getPaymentGetawayReport();
+        final response = await _remoteDataSource.getPaymentGetawayReport(
+          request,
+        );
         /* ----------------------------- Response Mapper ---------------------------- */
         final result = NunNullUnPagination<PaymentGetawayReport>(response)
             .toDomain((item) =>

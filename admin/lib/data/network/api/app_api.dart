@@ -17,7 +17,7 @@ abstract class AppServiceClient {
 
     return _AppServiceClient(dio, baseUrl: baseUrl);
   }
-   /* -------------------------------------------------------------------------- */
+  /* -------------------------------------------------------------------------- */
   /*                                    Login                                   */
   /* -------------------------------------------------------------------------- */
   @POST(ApiEndPoints.login)
@@ -375,7 +375,9 @@ abstract class AppServiceClient {
   );
   /* ------------------------------------ - ----------------------------------- */
   @GET(ApiEndPoints.getPaymentGetawayReport)
-  Future<PaginationResponse> getPaymentGetawayReport();
+  Future<PaginationResponse> getPaymentGetawayReport(
+    @Queries() PaginationRequest request,
+  );
 
   /* ------------------------------------ - ----------------------------------- */
   @GET(ApiEndPoints.refundedOrders)
