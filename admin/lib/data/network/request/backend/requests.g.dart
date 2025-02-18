@@ -63,15 +63,13 @@ Map<String, dynamic> _$EmployeePositionRequestToJson(
     };
 
 const _$UserRoleEnumMap = {
-  UserRole.SUPERADMIN: 'SUPERADMIN',
   UserRole.ADMIN: 'ADMIN',
-  UserRole.BRANCHMANAGER: 'BRANCHMANAGER',
+  UserRole.SUPERADMIN: 'SUPERADMIN',
   UserRole.COORDINATOR: 'COORDINATOR',
   UserRole.RECEPTIONIST: 'RECEPTIONIST',
   UserRole.ACCOUNTANT: 'ACCOUNTANT',
   UserRole.ARTIST: 'ARTIST',
   UserRole.ARTISTMANAGER: 'ARTISTMANAGER',
-  UserRole.TABLEMANAGER: 'TABLEMANAGER',
 };
 
 EmployeeRequest _$EmployeeRequestFromJson(Map<String, dynamic> json) =>
@@ -131,6 +129,7 @@ Map<String, dynamic> _$LoginRequestToJson(LoginRequest instance) =>
 PaginationRequest _$PaginationRequestFromJson(Map<String, dynamic> json) =>
     PaginationRequest(
       page: (json['page'] as num?)?.toInt(),
+      file: json['file'] as String?,
       limit: (json['limit'] as num?)?.toInt(),
       sortBy: json['sortBy'] as String?,
       branchId: json['branchId'] as String?,
@@ -141,40 +140,60 @@ PaginationRequest _$PaginationRequestFromJson(Map<String, dynamic> json) =>
       toDate: json['toDate'] as String?,
       orderId: json['orderId'] as String?,
       customerId: json['customerId'] as String?,
-      filterText: json['employeeName'] as String?,
+      filterText: json['filterText'] as String?,
       orderStatus: json['orderStatus'] as String?,
+      payment: json['payment'] as String?,
       paymentStatus: json['paymentStatus'] as String?,
+      branch: json['branch'] as String?,
       serviceId: json['serviceId'] as String?,
       order: $enumDecodeNullable(_$SortTypeEnumMap, json['order']),
+      sort: json['sort'] as String?,
+      keyword: json['keyword'] as String?,
+      role: json['role'] as String?,
     );
 
 Map<String, dynamic> _$PaginationRequestToJson(PaginationRequest instance) =>
     <String, dynamic>{
-      'page': instance.page,
-      'limit': instance.limit,
-      'sortBy': instance.sortBy,
-      'branchId': instance.branchId,
-      'employeeId': instance.employeeId,
-      'dayOfWeek': instance.dayOfWeek,
-      'dayDate': instance.dayDate,
-      'fromDate': instance.fromDate,
-      'toDate': instance.toDate,
-      'orderId': instance.orderId,
-      'filterText': instance.filterText,
-      'orderStatus': instance.orderStatus,
-      'paymentStatus': instance.paymentStatus,
-      'customerId': instance.customerId,
-      'role': instance.role,
-      'serviceId': instance.serviceId,
-      'keyword': instance.keyword,
-      'order': _$SortTypeEnumMap[instance.order],
-      'sort': instance.sort,
+      if (instance.file case final value?) 'file': value,
+      if (instance.page case final value?) 'page': value,
+      if (instance.limit case final value?) 'limit': value,
+      if (instance.keyword case final value?) 'keyword': value,
+      if (instance.sortBy case final value?) 'sortBy': value,
+      if (instance.branchId case final value?) 'branchId': value,
+      if (instance.employeeId case final value?) 'employeeId': value,
+      if (instance.dayOfWeek case final value?) 'dayOfWeek': value,
+      if (instance.dayDate case final value?) 'dayDate': value,
+      if (instance.fromDate case final value?) 'fromDate': value,
+      if (instance.toDate case final value?) 'toDate': value,
+      if (instance.orderId case final value?) 'orderId': value,
+      if (instance.filterText case final value?) 'filterText': value,
+      if (instance.orderStatus case final value?) 'orderStatus': value,
+      if (instance.payment case final value?) 'payment': value,
+      if (instance.paymentStatus case final value?) 'paymentStatus': value,
+      if (instance.branch case final value?) 'branch': value,
+      if (instance.customerId case final value?) 'customerId': value,
+      if (instance.serviceId case final value?) 'serviceId': value,
+      if (_$SortTypeEnumMap[instance.order] case final value?) 'order': value,
+      if (instance.sort case final value?) 'sort': value,
+      if (instance.role case final value?) 'role': value,
     };
 
 const _$SortTypeEnumMap = {
   SortType.ASC: 'ASC',
   SortType.DESC: 'DESC',
 };
+
+DateRangeRequest _$DateRangeRequestFromJson(Map<String, dynamic> json) =>
+    DateRangeRequest(
+      fromDate: json['fromDate'] as String?,
+      toDate: json['toDate'] as String?,
+    );
+
+Map<String, dynamic> _$DateRangeRequestToJson(DateRangeRequest instance) =>
+    <String, dynamic>{
+      'fromDate': instance.fromDate,
+      'toDate': instance.toDate,
+    };
 
 RegisterRequest _$RegisterRequestFromJson(Map<String, dynamic> json) =>
     RegisterRequest(

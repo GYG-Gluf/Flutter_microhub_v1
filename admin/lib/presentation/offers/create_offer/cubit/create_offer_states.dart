@@ -21,4 +21,5 @@ class SelectServicesState extends CreateOfferStates {}
 class RemoveServiceState extends CreateOfferStates {}
 
 class SetPercentageState extends CreateOfferStates {}
+
 class UpdatePricesState extends CreateOfferStates {}

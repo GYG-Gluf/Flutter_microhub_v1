@@ -1,3 +1,5 @@
+import 'dart:io';
+
 import 'package:easy_localization/easy_localization.dart';
 import 'package:easybook/app/di.dart';
 import 'package:easybook/app/extensions.dart';
@@ -82,7 +84,7 @@ class _CreateBranchViewBuilder extends StatelessWidget {
                   ),
                   AppSize.s20.height,
                   /* -------------------------------------------------------------------------- */
-                  /*                                English Name                                */
+                  /*                               Location Field                               */
                   /* -------------------------------------------------------------------------- */
                   TextFormField(
                     textInputAction: TextInputAction.done,

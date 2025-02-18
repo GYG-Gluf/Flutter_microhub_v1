@@ -122,6 +122,37 @@ extension NunNullPagination<T> on PaginationResponse? {
         this?.items?.map((item) => itemMapper(item)).toList() ?? [],
       );
 }
+/* -------------------------------------------------------------------------- */
+
+/*                                 Pagination                                 */
+/* -------------------------------------------------------------------------- */
+extension NunNullExcel<T> on ExcelResponse? {
+  ExcelReport toDomain() => ExcelReport(
+        this?.url ?? Constants.empty,
+      );
+}
+
+extension NunNullExcelHistory<T> on ExcelHistoryResponse? {
+  ExcelHistory toDomain() => ExcelHistory(
+        this?.id ?? Constants.empty,
+        this?.type ?? Constants.empty,
+        this?.link ?? Constants.empty,
+        this?.createdAt ?? Constants.empty,
+      );
+}
+
+/* -------------------------------------------------------------------------- */
+/*                                 UnPagination                                 */
+/* -------------------------------------------------------------------------- */
+extension NunNullUnPagination<T> on PaginationResponse? {
+  UnPaginationResult<T> toDomain(T Function(Map<String, dynamic>) itemMapper) =>
+      UnPaginationResult<T>(
+        this?.total ?? Constants.zero,
+        this?.currentPage ?? Constants.zero,
+        this?.totalPages ?? Constants.zero,
+        this?.items?.map((item) => itemMapper(item)).toList() ?? [],
+      );
+}
 
 /* -------------------------------------------------------------------------- */
 /*                              Employee Position                             */
@@ -209,6 +240,13 @@ extension NunNullReservation on ReservationResponse? {
         this?.branch?.toDomain(),
         this?.services?.map((item) => item.toDomain()).toList() ?? [],
         this?.rootoshes?.map((item) => item.toDomain()).toList() ?? [],
+      );
+}
+
+extension NunNullSearchFilter on SearchFilterResponse? {
+  SearchFilter toDomain() => SearchFilter(
+        this?.customers?.map((item) => item.toDomain()).toList() ?? [],
+        this?.orders?.map((item) => item.toDomain()).toList() ?? [],
       );
 }
 
@@ -316,6 +354,37 @@ extension NunNullOrderComment on OrderCommentResponse? {
 }
 
 /* -------------------------------------------------------------------------- */
+/*                                Order Comment                               */
+/* -------------------------------------------------------------------------- */
+extension NunNullServicesReport on ServicesReportResponse? {
+  ServicesReport toDomain() => ServicesReport(
+        (this?.id).orEmpty(),
+        (this?.arabic_Name).orEmpty(),
+        (this?.duration_Mins).orZero(),
+        (this?.imageUrl).orEmpty(),
+        (this?.english_Name).orEmpty(),
+        (this?.months_To_Expire).orZero(),
+        (this?.price).orEmpty(),
+        (this?.reservationCount).orZero(),
+        (this?.rootosh_Number).orZero(),
+      );
+}
+
+/* -------------------------------------------------------------------------- */
+/*                                Order Comment                               */
+/* -------------------------------------------------------------------------- */
+extension NunNullOrderPaymentGetawayReport on PaymentGetawayReportResponse? {
+  PaymentGetawayReport toDomain() => PaymentGetawayReport(
+        (this?.paymentId).orEmpty(),
+        (this?.methodName).orEmpty(),
+        (this?.methodImage).orEmpty(),
+        (this?.numberOfTransactions).orEmpty(),
+        (this?.totalIncome).orZero(),
+        (this?.totalRefund).orZero(),
+      );
+}
+
+/* -------------------------------------------------------------------------- */
 /*                                Order Mapper                                */
 /* -------------------------------------------------------------------------- */
 extension NunNullOrder on OrderResponse? {
@@ -324,7 +393,7 @@ extension NunNullOrder on OrderResponse? {
         (this?.date).dateTimeValue(),
         (this?.serviceEnglish).orEmpty(),
         (this?.serviceArabic).orEmpty(),
-        (this?.invoiceNumber?.toString()).orEmpty(),
+        (this?.orderInvoice?.toString()).orEmpty(),
         this?.offerId,
         this?.sharableOfferId,
         this?.couponId,
@@ -395,6 +464,20 @@ extension NunNullHomeAnalysis on HomeAnalysisResponse? {
         (this?.serviceCount).orZero(),
         (this?.activeOffersCount).orZero(),
         (this?.activeSharableOffersCount).orZero(),
+      );
+}
+
+/* -------------------------------------------------------------------------- */
+/*                                Home Analysis                               */
+/* -------------------------------------------------------------------------- */
+extension NunNullAdminReport on AdminReportResponse? {
+  AdminReport toDomain() => AdminReport(
+        (this?.userId).orEmpty(),
+        (this?.userName).orEmpty(),
+        (this?.userEmail).orEmpty(),
+        (this?.orderCount).orZero(),
+        (this?.totalIncome).orZero(),
+        (this?.totalRefund).orZero(),
       );
 }
 
@@ -594,6 +677,7 @@ extension NunNullOrderAction on OrderActionResponse? {
         (this?.actionAr).orEmpty(),
         (this?.actionEn).orEmpty(),
         (this?.createdAt).dateTimeValue(),
+        this?.branch?.toDomain(),
         this?.createdBy?.toDomain(),
       );
 }

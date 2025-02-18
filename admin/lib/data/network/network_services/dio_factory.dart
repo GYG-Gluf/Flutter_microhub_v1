@@ -2,7 +2,7 @@
 
 // import 'package:dio/browser.dart';
 import 'package:dio/dio.dart';
-import 'package:flutter/foundation.dart';
+import 'package:flutter_dotenv/flutter_dotenv.dart';
 import 'package:pretty_dio_logger/pretty_dio_logger.dart';
 
 import '../../../app/app_preferences.dart';
@@ -30,8 +30,10 @@ class DioFactory {
       DEFAULT_LANGUAGE: language,
       AUTHORIZATION: "Bearer $token",
     };
+    String baseUrl = dotenv.get('BASE_URL'); // Provide a fallback value
+
     dio.options = BaseOptions(
-      baseUrl: Constants.baseUrl,
+      baseUrl: baseUrl,
       headers: headers,
       sendTimeout: const Duration(seconds: Constants.apiTimeOut),
       receiveTimeout: const Duration(seconds: Constants.apiTimeOut),

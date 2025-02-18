@@ -1,21 +1,22 @@
-import 'dart:convert';
 import 'dart:io';
 
 import 'package:dio/dio.dart';
-import 'package:easybook/domain/models/backend_models.dart';
-import 'package:retrofit/http.dart';
+import 'package:flutter_dotenv/flutter_dotenv.dart';
 import 'package:retrofit/retrofit.dart';
-
-import '../../../app/constants.dart';
 
 import '../../response/backend_responses/backend_responses.dart';
 import '../request/backend/requests.dart';
 
 part 'app_api.g.dart';
 
-@RestApi(baseUrl: Constants.baseUrl)
+@RestApi()
 abstract class AppServiceClient {
-  factory AppServiceClient(Dio dio, {String baseUrl}) = _AppServiceClient;
+  factory AppServiceClient(Dio dio, {String? baseUrl}) {
+    baseUrl = baseUrl ??
+        dotenv.get('BASE_URL'); // Use a fallback or ensure it's initialized
+
+    return _AppServiceClient(dio, baseUrl: baseUrl);
+  }
   /* -------------------------------------------------------------------------- */
   /*                                    Login                                   */
   /* -------------------------------------------------------------------------- */
@@ -54,7 +55,7 @@ abstract class AppServiceClient {
   Future<PaginationResponse> getBranches(@Queries() PaginationRequest reuest);
 
   /* ------------------------------------ - ----------------------------------- */
-  @POST(ApiEndPoints.branch)
+  @POST("branch")
   @MultiPart()
   Future<BranchResponse> createBranch(
     @Part() String name,
@@ -393,6 +394,7 @@ abstract class AppServiceClient {
     @Path("id") String orderId,
     @Part(name: "refundAmount") String amount,
     @Part(name: "refundReason") String reason,
+    @Part(name: "paymentId") String? paymentMethodId,
     @Part() File? image,
   );
   /* ------------------------------------ - ----------------------------------- */
@@ -404,6 +406,7 @@ abstract class AppServiceClient {
   Future<void> changeOrderPaymentStatus(
     @Path("id") String orderId,
     @Part(name: "paymentStatus") String status,
+    @Part(name: "paymentId") String paymentId,
     @Part() File? image,
   );
   /* ------------------------------------ - ----------------------------------- */
@@ -454,6 +457,10 @@ abstract class AppServiceClient {
   /* ------------------------------------ - ----------------------------------- */
   @GET(ApiEndPoints.getAllCustomers)
   Future<PaginationResponse> getAllCustomers(
+      @Queries() PaginationRequest request);
+  /* ------------------------------------ - ----------------------------------- */
+  @GET("customer/search")
+  Future<SearchFilterResponse> searchFilter(
       @Queries() PaginationRequest request);
   /* ------------------------------------ - ----------------------------------- */
   @GET("${ApiEndPoints.customerComments}/{id}")

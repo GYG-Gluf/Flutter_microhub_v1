@@ -18,6 +18,7 @@ class CreateBranchCubit extends Cubit<CreateBranchStates> {
   final CreateBranchUseCase _createBranchUseCase;
   final Function(Branch) onCreateBranch;
   final formKey = GlobalKey<FormState>();
+  
   File? icon;
   final nameController = TextEditingController();
   final locationController = TextEditingController();
@@ -34,14 +35,20 @@ class CreateBranchCubit extends Cubit<CreateBranchStates> {
   /*                               On Create Type                               */
   /* -------------------------------------------------------------------------- */
   createBranch(BuildContext context) async {
+
     FocusManager.instance.primaryFocus?.unfocus();
+
     if (!(formKey.currentState?.validate() ?? false)) return;
+
     PopupsManager.showLoadingDialog();
+
+
     final input = CreateBranchUseCaseInputs(
       name: nameController.text.trim(),
       location: locationController.text.trim(),
       image: icon!,
     );
+    
     (await _createBranchUseCase.execute(input)).fold(
       (failure) => PopupsManager.showExceptionDialog(failure.message),
       (result) {

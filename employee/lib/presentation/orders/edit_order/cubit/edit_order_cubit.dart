@@ -76,25 +76,25 @@ class EditOrderCubit extends Cubit<EditOrderStates> {
   /* -------------------------------------------------------------------------- */
   /*                            Change Payment Status                           */
   /* -------------------------------------------------------------------------- */
-  changPaymentStatus(OrderPaymentStatus value) {
-    PopupsManager.showLoadingDialog();
+  // changPaymentStatus(OrderPaymentStatus value) {
+  //   PopupsManager.showLoadingDialog();
 
-    final input = ChangeOrderPaymentStatusUseCaseInputs(
-      orderId: order.id,
-      status: value,
-    );
-    _orderPaymentStatusUseCase.execute(input).then(
-          (usecase) => usecase.fold(
-            (failure) => PopupsManager.showExceptionDialog(failure.message),
-            (result) {
-              order.paymentStatus = value;
-              PopupsManager.showSuccessDialog(
-                  AppStrings.updatedSuccessfully.tr());
-              emit(ChangePaymentStatusSuccessState());
-            },
-          ),
-        );
-  }
+  //   final input = ChangeOrderPaymentStatusUseCaseInputs(
+  //     orderId: order.id,
+  //     status: value,
+  //   );
+  //   _orderPaymentStatusUseCase.execute(input).then(
+  //         (usecase) => usecase.fold(
+  //           (failure) => PopupsManager.showExceptionDialog(failure.message),
+  //           (result) {
+  //             order.paymentStatus = value;
+  //             PopupsManager.showSuccessDialog(
+  //                 AppStrings.updatedSuccessfully.tr());
+  //             emit(ChangePaymentStatusSuccessState());
+  //           },
+  //         ),
+  //       );
+  // }
 
   /* -------------------------------------------------------------------------- */
   /*                                Assign Artist                               */

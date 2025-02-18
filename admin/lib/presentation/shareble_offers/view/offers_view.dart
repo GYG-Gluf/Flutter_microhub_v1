@@ -113,34 +113,34 @@ class _SharableOffersViewBuilder extends StatelessWidget {
                     ),
                   ),
                 ),
-                SliverToBoxAdapter(child: AppSize.s10.height),
+                // SliverToBoxAdapter(child: AppSize.s10.height),
 
-                /* -------------------------------------------------------------------------- */
-                /*                                 Search Bar                                 */
-                /* -------------------------------------------------------------------------- */
-                SliverPadding(
-                  padding:
-                      const EdgeInsets.symmetric(horizontal: AppPadding.p15),
-                  sliver: SliverToBoxAdapter(
-                    child: Center(
-                      child: TextFormField(
-                        controller: cubit.couponCodeController,
-                        textInputAction: TextInputAction.next,
-                        decoration: InputDecoration(
-                          labelText: AppStrings.coupon.tr(),
-                          hintText: AppStrings.coupon.tr(),
-                          suffixIcon: IconButton(
-                            onPressed: () => cubit.getGiftCoupon(context),
-                            icon: const Icon(
-                              Ionicons.search,
-                              color: ColorManager.primary,
-                            ),
-                          ),
-                        ),
-                      ),
-                    ),
-                  ),
-                ),
+                // /* -------------------------------------------------------------------------- */
+                // /*                                 Search Bar                                 */
+                // /* -------------------------------------------------------------------------- */
+                // SliverPadding(
+                //   padding:
+                //       const EdgeInsets.symmetric(horizontal: AppPadding.p15),
+                //   sliver: SliverToBoxAdapter(
+                //     child: Center(
+                //       child: TextFormField(
+                //         controller: cubit.couponCodeController,
+                //         textInputAction: TextInputAction.next,
+                //         decoration: InputDecoration(
+                //           labelText: AppStrings.coupon.tr(),
+                //           hintText: AppStrings.coupon.tr(),
+                //           suffixIcon: IconButton(
+                //             onPressed: () => cubit.getGiftCoupon(context),
+                //             icon: const Icon(
+                //               Ionicons.search,
+                //               color: ColorManager.primary,
+                //             ),
+                //           ),
+                //         ),
+                //       ),
+                //     ),
+                //   ),
+                // ),
                 // SliverPadding(
                 //   padding:
                 //       const EdgeInsets.symmetric(horizontal: AppPadding.p10),

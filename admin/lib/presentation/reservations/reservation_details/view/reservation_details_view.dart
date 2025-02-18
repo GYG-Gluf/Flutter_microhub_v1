@@ -609,7 +609,7 @@ class _OrderDetailRow extends StatelessWidget {
 //               fallback: (context) => _CommentItemBuilder(
 //                 comment: comment!,
 //                 onRating:
-//                     Constants.role == UserRole.ARTISTMANAGER ? onRating : null,
+//                     Constants.role == UserRole.BRANCHMANAGER ? onRating : null,
 //               ),
 //               builder: (context) => _EmptyCommentView(
 //                 onAdd: !isArtist

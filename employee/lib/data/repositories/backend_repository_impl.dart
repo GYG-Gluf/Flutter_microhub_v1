@@ -143,6 +143,7 @@ class BackendRepositoryImpl extends BackendRepository {
   @override
   Future<Either<Failure, Branch>> createBranch(
       BranchRequest request, File image) async {
+        
     if (await _networkInfo.isConnected) {
       try {
         final response = await _remoteDataSource.createBranch(request, image);
@@ -1076,18 +1077,18 @@ class BackendRepositoryImpl extends BackendRepository {
     }
   }
 
-   /* ------------------------------------ - ----------------------------------- */
+  /* ------------------------------------ - ----------------------------------- */
   @override
-  Future<Either<Failure, PaginationResult<OrderAction>>> getOrderActionHistory(String id) async {
+  Future<Either<Failure, PaginationResult<OrderAction>>> getOrderActionHistory(
+      String id) async {
     if (await _networkInfo.isConnected) {
       try {
-        final response =
-            await _remoteDataSource.orderActionHistory(id);
+        final response = await _remoteDataSource.orderActionHistory(id);
 
         /* ----------------------------- Response Mapper ---------------------------- */
         final result = NunNullPagination<OrderAction>(response)
             .toDomain((item) => OrderActionResponse.fromJson(item).toDomain());
-          /* ------------------------------ Return Result ----------------------------- */
+        /* ------------------------------ Return Result ----------------------------- */
 
         return Right(result);
       } catch (e) {
@@ -1204,16 +1205,18 @@ class BackendRepositoryImpl extends BackendRepository {
       return Left(DataSource.NO_INTERNET_CONNCETION.getFailure());
     }
   }
+
   /* ------------------------------------ - ----------------------------------- */
   @override
   Future<Either<Failure, void>> changeReservationBranch(
     String reservationId,
     String branch,
-        String startTime,
+    String startTime,
   ) async {
     if (await _networkInfo.isConnected) {
       try {
-        await _remoteDataSource.changeReservationBranch(reservationId, branch, startTime);
+        await _remoteDataSource.changeReservationBranch(
+            reservationId, branch, startTime);
         /* ------------------------------ Return Result ----------------------------- */
         return const Right(null);
       } catch (e) {
@@ -1286,6 +1289,7 @@ class BackendRepositoryImpl extends BackendRepository {
     String orderId,
     String amount,
     String reason,
+    String? paymentMethodId,
     File? image,
   ) async {
     if (await _networkInfo.isConnected) {
@@ -1294,6 +1298,7 @@ class BackendRepositoryImpl extends BackendRepository {
           orderId,
           amount,
           reason,
+          paymentMethodId,
           image,
         );
         /* ------------------------------ Return Result ----------------------------- */
@@ -1309,7 +1314,7 @@ class BackendRepositoryImpl extends BackendRepository {
 
   /* ------------------------------------ - ----------------------------------- */
   @override
-  Future<Either<Failure, void>>cancelCoupon(String couponCode) async {
+  Future<Either<Failure, void>> cancelCoupon(String couponCode) async {
     if (await _networkInfo.isConnected) {
       try {
         await _remoteDataSource.cancelCoupon(couponCode);
@@ -1346,12 +1351,13 @@ class BackendRepositoryImpl extends BackendRepository {
   Future<Either<Failure, void>> changeOrderPaymentStatus(
     String orderId,
     String status,
+    String paymentId,
     File? image,
   ) async {
     if (await _networkInfo.isConnected) {
       try {
         await _remoteDataSource.changeOrderPaymentStatus(
-            orderId, status, image);
+            orderId, status, paymentId, image);
         /* ------------------------------ Return Result ----------------------------- */
         return const Right(null);
       } catch (e) {
@@ -1392,6 +1398,28 @@ class BackendRepositoryImpl extends BackendRepository {
         /* ----------------------------- Response Mapper ---------------------------- */
         final result = NunNullPagination<Customer>(response)
             .toDomain((item) => CustomerResponse.fromJson(item).toDomain());
+        /* ------------------------------ Return Result ----------------------------- */
+        return Right(result);
+      } catch (e) {
+        debugPrint(e.toString());
+        return Left(ErrorHandler.handle(e).failure);
+      }
+    } else {
+      return Left(DataSource.NO_INTERNET_CONNCETION.getFailure());
+    }
+  }
+
+  /* -------------------------------------------------------------------------- */
+  /*                                Search Filter                               */
+  /* -------------------------------------------------------------------------- */
+  @override
+  Future<Either<Failure, SearchFilter>> searchFilter(
+      PaginationRequest request) async {
+    if (await _networkInfo.isConnected) {
+      try {
+        final response = await _remoteDataSource.searchFilter(request);
+        /* ----------------------------- Response Mapper ---------------------------- */
+        final result = response.toDomain();
         /* ------------------------------ Return Result ----------------------------- */
         return Right(result);
       } catch (e) {
@@ -1875,6 +1903,7 @@ class BackendRepositoryImpl extends BackendRepository {
       return Left(DataSource.NO_INTERNET_CONNCETION.getFailure());
     }
   }
+
   /* ------------------------------------ - ----------------------------------- */
   @override
   Future<Either<Failure, List<OrderReceipt>>> getReservationRefundReceipt(

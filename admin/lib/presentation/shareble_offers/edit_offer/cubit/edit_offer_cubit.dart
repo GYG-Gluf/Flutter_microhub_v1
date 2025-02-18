@@ -7,7 +7,6 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../../../../app/app_enums.dart';
 import '../../../../domain/usecases/backend/branches/branches_usecase.dart';
-import '../../../../domain/usecases/backend/offers/update_offer_usecase.dart';
 import '../../../../domain/usecases/backend/services/available_services_usecase.dart';
 import '../../../../domain/usecases/backend/sharable_offers/update_offer_usecase.dart';
 import '../../../common/freezed/freezed.dart';
@@ -39,7 +38,7 @@ class EditSharableOfferCubit extends Cubit<EditSharableOfferStates> {
     TextEditingController(),
     TextEditingController(),
     TextEditingController(),
-    Constants.zero,
+    Constants.zeroD,
     Constants.zeroD,
     Constants.zeroD,
     null,
@@ -243,10 +242,37 @@ class EditSharableOfferCubit extends Cubit<EditSharableOfferStates> {
   /* -------------------------------------------------------------------------- */
   /*                                 Percentage                                 */
   /* -------------------------------------------------------------------------- */
-  setPercentage(int percent) {
+  setPercentage(percent) {
     offerObject.percentageController.text = "$percent %";
-    offerObject = offerObject.copyWith(percentage: percent);
+    offerObject = offerObject.copyWith(percentage: percent.toDouble());
     calculatePrices();
+    emit(SetPercentageState());
+  }
+
+/* -------------------------------------------------------------------------- */
+/*                              Calculate Percentage                          */
+/* -------------------------------------------------------------------------- */
+  double calculatePercentage(double totalValue, String totalAfterDiscount) {
+    if (totalValue == 0) return 0.0;
+    final discountValue = totalValue - double.parse(totalAfterDiscount);
+    final percentage = (discountValue / totalValue) * 100;
+    return percentage;
+  }
+
+/* -------------------------------------------------------------------------- */
+/*                              Set Price                                     */
+/* -------------------------------------------------------------------------- */
+  setPrices(double totalValue, String totalAfterDiscount) {
+    final percentage = calculatePercentage(totalValue, totalAfterDiscount);
+
+    // Update the offerObject and UI accordingly
+    offerObject.percentageController.text = "${percentage.toStringAsFixed(1)}%";
+    offerObject = offerObject.copyWith(
+      totalValue: totalValue,
+      totalAfterDiscount: double.parse(totalAfterDiscount),
+      percentage: percentage,
+    );
+
     emit(SetPercentageState());
   }
 

@@ -68,7 +68,7 @@ class EmployeeRequest {
   final String arabicName;
   @JsonKey(name: "english_Name")
   final String englishName;
-  final String branchId;
+  final String ? branchId;
   final String position;
   final String employeeType;
   final String email;

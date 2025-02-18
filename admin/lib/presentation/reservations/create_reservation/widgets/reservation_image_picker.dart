@@ -20,6 +20,7 @@ class ReservationImagePicker extends StatelessWidget {
     this.selected,
     this.title,
     this.subTitle,
+    this.leading,
     this.enabled = true,
     required this.onPick,
   });
@@ -28,6 +29,7 @@ class ReservationImagePicker extends StatelessWidget {
   final bool enabled;
   final String? title;
   final String? subTitle;
+  final Widget? leading;
   @override
   Widget build(BuildContext context) {
     return Container(
@@ -49,14 +51,15 @@ class ReservationImagePicker extends StatelessWidget {
         /* -------------------------------------------------------------------------- */
         /*                                   Leading                                  */
         /* -------------------------------------------------------------------------- */
-        leading: Container(
-          padding: const EdgeInsets.all(AppPadding.p10),
-          decoration: BoxDecoration(
-            color: ColorManager.white,
-            borderRadius: BorderRadius.circular(AppSize.s10),
-          ),
-          child: SvgPicture.asset(SvgAssets.upload),
-        ),
+        leading: leading ??
+            Container(
+              padding: const EdgeInsets.all(AppPadding.p10),
+              decoration: BoxDecoration(
+                color: ColorManager.white,
+                borderRadius: BorderRadius.circular(AppSize.s10),
+              ),
+              child: SvgPicture.asset(SvgAssets.upload),
+            ),
         /* -------------------------------------------------------------------------- */
         /*                                    Title                                   */
         /* -------------------------------------------------------------------------- */

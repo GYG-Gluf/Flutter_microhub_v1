@@ -139,16 +139,28 @@ class EmployeeDetailsCubit extends Cubit<EmployeeDetailsStates> {
               //   emit(GetReportSuccessState());
               //   return;
               // }
-              final done = total == 0
-                  ? 0
-                  : (((result.completed + result.reviewed) / total) * 100)
-                      .round();
-              final canceled =
-                  total == 0 ? 0 : ((result.canceled / total) * 100).round();
-              final inProgress =
-                  total == 0 ? 0 : (((result.working) / total) * 100).round();
-              final pending =
-                  total == 0 ? 0 : 100 - done - canceled - inProgress;
+              int done = 0;
+              int canceled = 0;
+              int inProgress = 0;
+              int pending = 0;
+
+              if (employee.role == UserRole.ARTISTMANAGER.name) {
+                done = total == 0
+                    ? 0
+                    : (((result.reviewed) / total) * 100).round();
+
+                pending = total == 0 ? 0 : 100 - done;
+              } else {
+                done = total == 0
+                    ? 0
+                    : (((result.completed + result.reviewed) / total) * 100)
+                        .round();
+                canceled =
+                    total == 0 ? 0 : ((result.canceled / total) * 100).round();
+                inProgress =
+                    total == 0 ? 0 : (((result.working + result.inQueue) / total) * 100).round();
+                pending = total == 0 ? 0 : 100 - done - canceled - inProgress;
+              }
 
               /* -------------------------------- Completed ------------------------------- */
               reports.add(
@@ -167,7 +179,8 @@ class EmployeeDetailsCubit extends Cubit<EmployeeDetailsStates> {
                 ),
               );
               /* --------------------------------- Cancled -------------------------------- */
-              if (employee.role != UserRole.ARTIST.name) {
+              if (employee.role != UserRole.ARTIST.name ||
+                  employee.role != UserRole.ARTISTMANAGER.name) {
                 reports.add(
                   ReportChart(
                     canceled,
@@ -177,13 +190,15 @@ class EmployeeDetailsCubit extends Cubit<EmployeeDetailsStates> {
                 );
               }
               /* ------------------------------- in progress ------------------------------ */
-              reports.add(
-                ReportChart(
-                  inProgress,
-                  AppStrings.inProgress.tr(),
-                  ColorManager.blue,
-                ),
-              );
+              if (employee.role != UserRole.ARTISTMANAGER.name) {
+                reports.add(
+                  ReportChart(
+                    inProgress,
+                    AppStrings.inProgress.tr(),
+                    ColorManager.blue,
+                  ),
+                );
+              }
 
               emit(GetReportSuccessState());
             },

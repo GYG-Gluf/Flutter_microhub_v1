@@ -328,8 +328,8 @@ class ReservationOrder {
     this.refundReceipt,
     this.confirmPayemntReceipt,
     this.isReviewed,
-    this.startedWorkingAt ,
-    this.assignedAt ,
+    this.startedWorkingAt,
+    this.assignedAt,
     this.status,
     this.paymentStatus,
     this.reservation,
@@ -740,6 +740,7 @@ class OrderAction {
   final String enAction;
   final DateTime createdAt;
   final User? createdBy;
+  final Branch? branch;
   // final ReservationOrder? order;
 
   OrderAction(
@@ -747,9 +748,17 @@ class OrderAction {
     this.arAction,
     this.enAction,
     this.createdAt,
+    this.branch,
     this.createdBy,
-  ) {
-    print(arAction);
-    print(enAction);
-  }
+  );
+}
+
+
+
+class SearchFilter {
+  final List<Customer> customers;
+  final List<ReservationOrder> orders;
+
+  SearchFilter(this.customers, this.orders);
+
 }

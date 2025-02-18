@@ -6,10 +6,13 @@ import 'package:easybook/app/extensions.dart';
 import 'package:easybook/data/local/system_lookup.dart';
 import 'package:easybook/domain/usecases/backend/branches/branch_calendar_usecase.dart';
 import 'package:easybook/presentation/cubit/app_cubit.dart';
+import 'package:easybook/presentation/resources/font_manager.dart';
 import 'package:easybook/presentation/resources/popups_manager.dart';
 import 'package:easybook/presentation/resources/routes_manager.dart';
+import 'package:easybook/presentation/resources/styles_manager.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../../app/app_enums.dart';
@@ -33,13 +36,14 @@ class BranchCalendarCubit extends Cubit<BranchCalendarStates> {
   final BranchesCalendarUseCase _calendarUseCase;
   final OrderDetailsUseCase _orderDetailsUseCase;
   final BranchesUseCase _branchesUseCase;
-  final calendarEventsController = EventController();
+  EventController calendarEventsController = EventController();
 
   // List<Branch> get allBranches => _appCubit.cachedBranchs;
 
   /* -------------------------------------------------------------------------- */
   /*                           Change Selected Branch                           */
   /* -------------------------------------------------------------------------- */
+ 
   Branch? branch;
   changeBranch(BuildContext context, Branch b) {
     branch = b;
@@ -84,31 +88,40 @@ class BranchCalendarCubit extends Cubit<BranchCalendarStates> {
   //                          Change Calendar type
   //      └──────────────────────────────────────────────────────────┘
   FilterPeriod periodFilter = FilterPeriod.monthly;
-  changePeriodFilter(BuildContext context, FilterPeriod value) {
+  changePeriodFilter(BuildContext context, FilterPeriod value,
+      {bool updateCalendar = true}) {
     periodFilter = value;
     emit(ChangeCalendarTimeState());
-    initCalendar(context);
+    if (updateCalendar) {
+      initCalendar(context);
+    }
   }
 
   //      ┌──────────────────────────────────────────────────────────┐
   //                           Change Start Date
   //      └──────────────────────────────────────────────────────────┘
-  DateTime oldDate = DateTime.now().copyWith(day: 1);
+  DateTime previousDate =
+      DateTime.now().copyWith(day: 1); // Used To Clear Calendar
   DateTime currentDate = DateTime.now().copyWith(day: 1);
-  onChangeDate(BuildContext context, DateTime date) {
+  onChangeDate(BuildContext context, DateTime date,
+      {bool updateCalendar = true}) {
     currentDate = date;
-    initCalendar(context);
+    if (updateCalendar) {
+      initCalendar(context);
+    }
   }
 
   //      ┌──────────────────────────────────────────────────────────┐
   //                           Calculate To Date
   //      └──────────────────────────────────────────────────────────┘
-  DateTime get nextDate {
-    final toDate = currentDate.copyWith(hour: 23, minute: 59, second: 59);
+  (DateTime, DateTime) get dateFilter {
     return switch (periodFilter) {
-      FilterPeriod.daily => toDate,
-      FilterPeriod.weekly => toDate.add(const Duration(days: 6)),
-      FilterPeriod.monthly => toDate.add(const Duration(days: 29)),
+      FilterPeriod.daily => (
+          currentDate.copyWith(hour: 0, minute: 0),
+          currentDate.copyWith(hour: 23, minute: 59, second: 59)
+        ),
+      FilterPeriod.weekly => currentDate.firstAndLastDayOfWeek,
+      FilterPeriod.monthly => currentDate.firstAndLastMonthDay,
     };
   }
 
@@ -118,11 +131,19 @@ class BranchCalendarCubit extends Cubit<BranchCalendarStates> {
   initCalendar(BuildContext context) async {
     if (branch == null) return;
     PopupsManager.showLoadingDialog();
+
+    /* -------------------------------------------------------------------------- */
+    /*                              Iitialize Filters                             */
+    /* -------------------------------------------------------------------------- */
     final input = BranchesCalendarUseCaseInputs(
       branchId: branch!.id,
-      fromDate: currentDate.copyWith(hour: 0, minute: 0),
-      toDate: nextDate,
+      fromDate: dateFilter.$1,
+      toDate: dateFilter.$2,
     );
+
+    /* -------------------------------------------------------------------------- */
+    /*                                Call Use Case                               */
+    /* -------------------------------------------------------------------------- */
     (_calendarUseCase.execute(input)).then(
       (fold) => fold.fold(
         (failure) {
@@ -131,12 +152,10 @@ class BranchCalendarCubit extends Cubit<BranchCalendarStates> {
         },
         (events) {
           PopupsManager.dismiss();
-          calendarEventsController.removeWhere((_) => true);
-
+          /* --------------------------- Clear Current Data --------------------------- */
+          previousDate = currentDate;
           calendarEventsController
-              .removeAll(calendarEventsController.getEventsOnDay(oldDate));
-          oldDate = currentDate;
-
+              .removeAll(calendarEventsController.allEvents.toList());
           for (var item in events.items) {
             calendarEventsController.add(
               CalendarEventData(
@@ -144,8 +163,11 @@ class BranchCalendarCubit extends Cubit<BranchCalendarStates> {
                     "${(item.customer?.fullName).orEmpty()} ${(item.order?.status?.localName).orEmpty()} ${item.from.toLocal().localTimeFormat}",
                 event: item.order?.id,
                 date: item.from,
-                titleStyle: context.textTheme.headlineSmall
-                    ?.copyWith(color: ColorManager.white),
+                titleStyle: getSemiBoldStyle(
+                  color: ColorManager.white,
+                  fontSize: FontSize.s13.sp,
+                  // w: FontWeightManager.semiBold,
+                ),
                 color: item.order?.status == null
                     ? ColorManager.blue
                     : getStatusColor(item.order!.status!),

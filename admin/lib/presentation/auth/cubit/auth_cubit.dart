@@ -121,6 +121,7 @@ class AuthCubit extends Cubit<AuthStates> {
       (failure) => PopupsManager.showExceptionDialog(failure.message),
       (result) {
         final userRole = initUserRole(result.accessToken);
+
         if (userRole != null &&
             (userRole == UserRole.ADMIN ||
                 userRole == UserRole.SUPERADMIN ||
@@ -138,12 +139,10 @@ class AuthCubit extends Cubit<AuthStates> {
             (_) {
               initAppModule().then(
                 (_) {
-                  if(userRole == UserRole.COORDINATOR){
-
-                  RouteGenerator.initRoute = Routes.branchCalendar;
-                  }else{
-
-                  RouteGenerator.initRoute = Routes.adminMain;
+                  if (userRole == UserRole.COORDINATOR) {
+                    RouteGenerator.initRoute = Routes.adminMain;
+                  } else {
+                    RouteGenerator.initRoute = Routes.adminMain;
                   }
                   context.replace(RouteGenerator.initRoute!);
                 },

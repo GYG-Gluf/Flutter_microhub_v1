@@ -28,9 +28,11 @@ import '../../../../domain/usecases/backend/orders/change_order_status_usecase.d
 import '../../../../domain/usecases/backend/orders/change_payment_status_usecase.dart';
 import '../../../../domain/usecases/backend/orders/first_time_order_usecase.dart';
 import '../../../../domain/usecases/backend/orders/order_comments_usecase.dart';
+import '../../../../domain/usecases/backend/orders/order_details_usecase.dart';
 import '../../../../domain/usecases/backend/orders/order_review_usecase.dart';
 import '../../../../domain/usecases/backend/orders/refund_order_usecase.dart';
 import '../../../../domain/usecases/backend/orders/review_comment_usecase.dart';
+import '../../../../domain/usecases/backend/payment_methods/get_payment_method_usecase.dart';
 import '../../../../domain/usecases/backend/receipts/get_reservation_receipt_usecase.dart';
 import '../../../../domain/usecases/backend/receipts/get_reservation_refnud_usecase.dart';
 import '../../../common/freezed/freezed.dart';
@@ -120,7 +122,7 @@ class OrderDetailsCubit extends Cubit<OrderDetailsStates> {
       limit: _paginationObject.limit,
       sortBy: _paginationObject.sortBy,
       order: _paginationObject.order,
-      filterText: _paginationObject.employeeName,
+      filterText: _paginationObject.filterText,
       branch: null,
     );
 
@@ -243,13 +245,15 @@ class OrderDetailsCubit extends Cubit<OrderDetailsStates> {
   /* -------------------------------------------------------------------------- */
   /*                                Refuns Order                                */
   /* -------------------------------------------------------------------------- */
-  refundOrder(String amount, String reason, File? image) {
+  refundOrder(
+      String amount, String reason, String? paymentMethod, File? image) {
     PopupsManager.showLoadingDialog();
 
     final input = RefundOrderUseCaseInputs(
       orderId: order.id,
       amount: amount,
       reason: reason,
+      paymentMethodId: paymentMethod,
       image: image,
     );
     instance<RefundOrderUseCase>().execute(input).then(
@@ -257,6 +261,8 @@ class OrderDetailsCubit extends Cubit<OrderDetailsStates> {
             (failure) => PopupsManager.showExceptionDialog(failure.message),
             (result) {
               order.status = OrderStatus.Refuneded;
+              order.refundReason = result.refundReason;
+              order.refundReceipt = result.refundReceipt;
               PopupsManager.showSuccessDialog(
                   AppStrings.updatedSuccessfully.tr());
               emit(ChangeOrderStatusSuccessState());
@@ -266,17 +272,33 @@ class OrderDetailsCubit extends Cubit<OrderDetailsStates> {
   }
 
   /* -------------------------------------------------------------------------- */
-  /*                            Change Payment Status                           */
+  /*                            Get Payment Types                               */
   /* -------------------------------------------------------------------------- */
+  List<PaymentMethod> paymentTypes = [];
+  getPaymentTypes(BuildContext context) async {
+    PopupsManager.showLoadingDialog();
+    return (await instance<PaymentMethodsUseCase>().execute(null)).fold(
+      (failure) {
+        PopupsManager.showExceptionDialog(failure.message);
+        context.pop();
+      },
+      (result) {
+        PopupsManager.dismiss();
+        paymentTypes.clear();
+        paymentTypes.addAll(result);
+      },
+    );
+  }
 
   /* -------------------------------------------------------------------------- */
   /*                            Change Payment Status                           */
   /* -------------------------------------------------------------------------- */
-  changPaymentStatus(OrderPaymentStatus value, File? image) {
+  changPaymentStatus(OrderPaymentStatus value, String paymentId, File? image) {
     PopupsManager.showLoadingDialog();
 
     final input = ChangeOrderPaymentStatusUseCaseInputs(
       orderId: order.id,
+      paymentId: paymentId,
       status: value,
       image: image,
     );
@@ -291,27 +313,6 @@ class OrderDetailsCubit extends Cubit<OrderDetailsStates> {
                 PopupsManager.showSuccessDialog(
                     AppStrings.updatedSuccessfully.tr());
               }
-              // if (value == OrderPaymentStatus.Paid) {
-              //   order.confirmedBy = Employee(
-              //     id,
-              //     enName,
-              //     arName,
-              //     role,
-              //     image,
-              //     workingHours,
-              //     email,
-              //     countryCode,
-              //     phoneNumber,
-              //     status,
-              //     completedOrdersCount,
-              //     totalReviews,
-              //     newestAvgRating,
-              //     oldestAvgRating,
-              //     branch,
-              //     position,
-              //     type,
-              //   );
-              // }
 
               emit(ChangePaymentStatusSuccessState());
             },
@@ -645,5 +646,33 @@ class OrderDetailsCubit extends Cubit<OrderDetailsStates> {
         }
       },
     );
+  }
+
+  /* -------------------------------------------------------------------------- */
+  /*                             Open Order Details                             */
+  /* -------------------------------------------------------------------------- */
+  refreshOrderDetails(BuildContext context) {
+    PopupsManager.showLoadingDialog();
+    instance<OrderDetailsUseCase>().execute(order.id).then(
+          (usecase) => usecase.fold(
+            (failure) => PopupsManager.showExceptionDialog(failure.message),
+            (updated) {
+              PopupsManager.dismiss();
+              order.status = updated.status;
+              order.paymentMethod = updated.paymentMethod;
+              order.paymentStatus = updated.paymentStatus;
+              order.refundReason = updated.refundReason;
+              order.refundReceipt = updated.refundReceipt;
+              order.artist = updated.artist;
+              order.confirmedBy = updated.confirmedBy;
+              order.confirmPayemntReceipt = updated.confirmPayemntReceipt;
+              order.assignedAt = updated.assignedAt;
+              order.isReviewed = updated.isReviewed;
+              order.startedWorkingAt = updated.startedWorkingAt;
+              emit(state);
+              // context.push(Routes.orderDetails, extra: order);
+            },
+          ),
+        );
   }
 }

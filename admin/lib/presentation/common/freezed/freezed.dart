@@ -88,7 +88,7 @@ class OfferObject with _$OfferObject {
     TextEditingController startsTimeController,
     TextEditingController expiresTimeController,
     TextEditingController percentageController,
-    int percentage,
+    double percentage,
     double totalValue,
     double totalAfterDiscount,
     DateTime? startsDate,

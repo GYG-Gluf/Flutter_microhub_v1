@@ -23,10 +23,10 @@
     "customer_not_found": "لم يتم العثور على العميل",
     "alert": "إنذار",
     "reviewed": "تم التقييم",
-    "sharableOffers": "عروض قابلة للتجزئه",
-    "sharableOffer": "عرض قابل للتجزئه",
-    "addSharableOffer": "إضافة عرض قابل للتجزئه",
-    "editSharableOffer": "تعديل عرض قابل للتجزئه",
+    "sharableOffers": "عروض قابلة للمشاركه",
+    "sharableOffer": "عرض قابل للمشاركه",
+    "addSharableOffer": "إضافة عرض قابل للمشاركه",
+    "editSharableOffer": "تعديل عرض قابل للمشاركه",
     "add_reservation": "أضف حجز",
     "selectOffer": "اختر العرض",
     "role": "دور",
@@ -245,6 +245,21 @@
     "depositReceipt" :"ايصال العربون",
     "confirmedEmployee" :"موظف التأكيد",
     "confirmationReceipt" :"ايصال التاكيد",
-    "select_service": "اختر"
+
+    "select_service": "اختر",
+    "cancel": "إلغاء",
+    "editName": "تعديل الاسم",
+    "refunded_orders" :"الطلبات المسترجعة",
+
+    "?" : "؟",
+    "discount_value":  "قيمة الخصم",
+    "original_price" : "السعر الأصلي",
+    "discounted_price" : "السعر المخفض",
+    "absent_orders" : "الطلبات الغائبة",
+    "totalRefund" : "إجمالي الاسترجاع",
+    "reportsHistory" : "تاريخ التقارير",
+    "totalIncome" : "إجمالي الدخل"
+
+
 }
 

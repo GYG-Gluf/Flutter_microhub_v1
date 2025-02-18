@@ -8,7 +8,6 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../../../../app/app_enums.dart';
 import '../../../../domain/usecases/backend/branches/branches_usecase.dart';
-import '../../../../domain/usecases/backend/offers/create_offer_usecase.dart';
 import '../../../../domain/usecases/backend/services/available_services_usecase.dart';
 import '../../../../domain/usecases/backend/sharable_offers/create_offer_usecase.dart';
 import '../../../common/freezed/freezed.dart';
@@ -212,6 +211,32 @@ class CreateSharableOfferCubit extends Cubit<CreateSharableOfferStates> {
     offerObject.percentageController.text = "$percent %";
     offerObject = offerObject.copyWith(percentage: percent);
     calculatePrices();
+    emit(SetPercentageState());
+  }
+
+/* -------------------------------------------------------------------------- */
+/*                              Calculate Percentage                          */
+/* -------------------------------------------------------------------------- */
+  double calculatePercentage(double totalValue, String totalAfterDiscount) {
+    if (totalValue == 0) return 0.0;
+    final percentage = (double.parse(totalAfterDiscount) / totalValue) * 100;
+    return percentage;
+  }
+
+/* -------------------------------------------------------------------------- */
+/*                              Set Price                                     */
+/* -------------------------------------------------------------------------- */
+  setPrices(double totalValue, String totalAfterDiscount) {
+    final percentage = calculatePercentage(totalValue, totalAfterDiscount);
+
+    // Update the offerObject and UI accordingly
+    offerObject.percentageController.text = "${percentage.toStringAsFixed(1)}%";
+    offerObject = offerObject.copyWith(
+      totalValue: totalValue,
+      totalAfterDiscount: double.parse(totalAfterDiscount),
+      percentage: percentage.toInt(),
+    );
+
     emit(SetPercentageState());
   }
 

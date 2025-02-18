@@ -126,6 +126,7 @@ abstract class RemoteDataSource {
   /*                                  Customers                                 */
   /* -------------------------------------------------------------------------- */
   Future<PaginationResponse> getAllCustomers(PaginationRequest reuest);
+  Future<SearchFilterResponse> searchFilter(PaginationRequest reuest);
   Future<PaginationResponse> customerComments(
       String id, PaginationRequest reuest);
   Future<PaginationResponse> artistComments(
@@ -145,7 +146,7 @@ abstract class RemoteDataSource {
   Future<void> changeReservationBranch(
     String reservationId,
     String branch,
-        String startTime,
+    String startTime,
   );
   Future<void> changeRootoshReservationTime(
       String reservationId, String dateTime);
@@ -155,11 +156,16 @@ abstract class RemoteDataSource {
     String orderId,
     String amount,
     String reason,
+    String? paymentMethodId,
     File? image,
   );
   Future<void> cancelCoupon(String orderId);
   Future<void> changeOrderPaymentStatus(
-      String orderId, String status, File? image);
+    String orderId,
+    String status,
+    String paymentId,
+    File? image,
+  );
   Future<void> addReview(ReviewRequest request);
   Future<OrderCommentResponse?> getOrderComment(String id);
   Future<OrderCommentResponse> addComment(
@@ -465,7 +471,7 @@ class RemoteDataSourceImpl implements RemoteDataSource {
       _serviceClient.createEmployee(
         reuest.arabicName,
         reuest.englishName,
-        reuest.branchId,
+        reuest.branchId!,
         reuest.position,
         reuest.employeeType,
         reuest.email,
@@ -487,7 +493,7 @@ class RemoteDataSourceImpl implements RemoteDataSource {
         id,
         reuest.arabicName,
         reuest.englishName,
-        reuest.branchId,
+        reuest.branchId!,
         reuest.position,
         reuest.employeeType,
         reuest.email,
@@ -598,12 +604,14 @@ class RemoteDataSourceImpl implements RemoteDataSource {
     String orderId,
     String amount,
     String reason,
+    String? paymentMethodId,
     File? image,
   ) async =>
       _serviceClient.refundOrderStatus(
         orderId,
         amount,
         reason,
+        paymentMethodId,
         image,
       );
   /* ------------------------------------ - ----------------------------------- */
@@ -615,11 +623,13 @@ class RemoteDataSourceImpl implements RemoteDataSource {
   Future<void> changeOrderPaymentStatus(
     String orderId,
     String status,
+    String paymentId,
     File? image,
   ) async =>
       _serviceClient.changeOrderPaymentStatus(
         orderId,
         status,
+        paymentId,
         image,
       );
   /* ------------------------------------ - ----------------------------------- */
@@ -663,6 +673,9 @@ class RemoteDataSourceImpl implements RemoteDataSource {
   @override
   Future<PaginationResponse> getAllCustomers(PaginationRequest reuest) async =>
       _serviceClient.getAllCustomers(reuest);
+  @override
+  Future<SearchFilterResponse> searchFilter(PaginationRequest reuest) async =>
+      _serviceClient.searchFilter(reuest);
   @override
   Future<PaginationResponse> customerComments(
           String id, PaginationRequest reuest) async =>

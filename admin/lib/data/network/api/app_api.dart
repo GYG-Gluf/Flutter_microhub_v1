@@ -1,21 +1,22 @@
-import 'dart:convert';
 import 'dart:io';
 
 import 'package:dio/dio.dart';
-import 'package:easybook/domain/models/backend_models.dart';
-import 'package:retrofit/http.dart';
+import 'package:flutter_dotenv/flutter_dotenv.dart';
 import 'package:retrofit/retrofit.dart';
-
-import '../../../app/constants.dart';
 
 import '../../response/backend_responses/backend_responses.dart';
 import '../request/backend/requests.dart';
 
 part 'app_api.g.dart';
 
-@RestApi(baseUrl: Constants.baseUrl)
+@RestApi()
 abstract class AppServiceClient {
-  factory AppServiceClient(Dio dio, {String baseUrl}) = _AppServiceClient;
+  factory AppServiceClient(Dio dio, {String? baseUrl}) {
+    baseUrl = baseUrl ??
+        dotenv.get('BASE_URL'); // Use a fallback or ensure it's initialized
+
+    return _AppServiceClient(dio, baseUrl: baseUrl);
+  }
   /* -------------------------------------------------------------------------- */
   /*                                    Login                                   */
   /* -------------------------------------------------------------------------- */
@@ -24,6 +25,7 @@ abstract class AppServiceClient {
   /* ------------------------------------ - ----------------------------------- */
   @GET(ApiEndPoints.getProfile)
   Future<EmployeeResponse> getProfile();
+
   /* -------------------------------------------------------------------------- */
   /*                               Forget Passwrod                              */
   /* -------------------------------------------------------------------------- */
@@ -54,7 +56,7 @@ abstract class AppServiceClient {
   Future<PaginationResponse> getBranches(@Queries() PaginationRequest reuest);
 
   /* ------------------------------------ - ----------------------------------- */
-  @POST(ApiEndPoints.branch)
+  @POST("branch")
   @MultiPart()
   Future<BranchResponse> createBranch(
     @Part() String name,
@@ -359,6 +361,28 @@ abstract class AppServiceClient {
   /* ------------------------------------ - ----------------------------------- */
   @GET(ApiEndPoints.orders)
   Future<PaginationResponse> getOrders(@Queries() PaginationRequest reuest);
+
+  /* ------------------------------------ - ----------------------------------- */
+  @GET(ApiEndPoints.ordersByEmployee)
+  Future<PaginationResponse> getOrdersByEmployee(
+    @Path("id") String id,
+    @Queries() DateRangeRequest request,
+  );
+  /* ------------------------------------ - ----------------------------------- */
+  @GET(ApiEndPoints.getServicesReport)
+  Future<PaginationResponse> getServicesReport(
+    @Queries() PaginationRequest request,
+  );
+  /* ------------------------------------ - ----------------------------------- */
+  @GET(ApiEndPoints.getPaymentGetawayReport)
+  Future<PaginationResponse> getPaymentGetawayReport(
+    @Queries() PaginationRequest request,
+  );
+
+  /* ------------------------------------ - ----------------------------------- */
+  @GET(ApiEndPoints.refundedOrders)
+  Future<PaginationResponse> getRefundedOrders(
+      @Queries() DateRangeRequest reuest);
   /* ------------------------------------ - ----------------------------------- */
   @GET("order/{id}")
   Future<OrderResponse> getOrder(@Path("id") String id);
@@ -370,6 +394,10 @@ abstract class AppServiceClient {
 
   @GET("analysis/employee")
   Future<List<EmployeeOrdersResponse>> getEmployeeOrdersreport(
+    @Queries() PaginationRequest reuest,
+  );
+  @GET("employee/count-order-profile")
+  Future<List<EmployeeOrdersResponse>> getCurrentEmployeeOrdersreport(
     @Queries() PaginationRequest reuest,
   );
   /* ------------------------------------ - ----------------------------------- */
@@ -389,10 +417,11 @@ abstract class AppServiceClient {
   /* ------------------------------------ - ----------------------------------- */
   @PATCH("${ApiEndPoints.refundOrder}/{id}")
   @MultiPart()
-  Future<void> refundOrderStatus(
+  Future<OrderResponse> refundOrderStatus(
     @Path("id") String orderId,
     @Part(name: "refundAmount") String amount,
     @Part(name: "refundReason") String reason,
+    @Part(name: "paymentId") String? paymentMethodId,
     @Part() File? image,
   );
   /* ------------------------------------ - ----------------------------------- */
@@ -404,6 +433,7 @@ abstract class AppServiceClient {
   Future<void> changeOrderPaymentStatus(
     @Path("id") String orderId,
     @Part(name: "paymentStatus") String status,
+    @Part(name: "paymentId") String paymentId,
     @Part() File? image,
   );
   /* ------------------------------------ - ----------------------------------- */
@@ -454,6 +484,10 @@ abstract class AppServiceClient {
   /* ------------------------------------ - ----------------------------------- */
   @GET(ApiEndPoints.getAllCustomers)
   Future<PaginationResponse> getAllCustomers(
+      @Queries() PaginationRequest request);
+  /* ------------------------------------ - ----------------------------------- */
+  @GET("customer/search")
+  Future<SearchFilterResponse> searchFilter(
       @Queries() PaginationRequest request);
   /* ------------------------------------ - ----------------------------------- */
   @GET("${ApiEndPoints.customerComments}/{id}")
@@ -509,6 +543,11 @@ abstract class AppServiceClient {
   @GET(ApiEndPoints.homeAnalysis)
   Future<HomeAnalysisResponse> getHomeAnalysis();
   /* ------------------------------------ - ----------------------------------- */
+  @GET(ApiEndPoints.adminReport)
+  Future<PaginationResponse> getAdminReport(
+    @Queries() PaginationRequest request,
+  );
+  /* ------------------------------------ - ----------------------------------- */
   @GET(ApiEndPoints.analysisService)
   Future<SystemServicesReportResponse> getServicesAnalysis({
     @Query("limit") int limit = 200,
@@ -525,6 +564,22 @@ abstract class AppServiceClient {
   /* ------------------------------------ - ----------------------------------- */
   @GET(ApiEndPoints.receipts)
   Future<PaginationResponse> getReceipts(@Queries() PaginationRequest reuest);
+  /* ------------------------------------ - ----------------------------------- */
+  @GET(ApiEndPoints.getAdminReportExcel)
+  Future<ExcelResponse> getAdminReportExcel(
+      @Queries() PaginationRequest reuest);
+  /* ------------------------------------ - ----------------------------------- */
+  @GET(ApiEndPoints.getAdminReportExcelHistory)
+  Future<PaginationResponse> getAdminReportExcelHistory(
+      @Queries() PaginationRequest reuest);
+  /* ------------------------------------ - ----------------------------------- */
+  @GET(ApiEndPoints.getServicesReportExcel)
+  Future<ExcelResponse> getServicesReportExcel(
+      @Queries() PaginationRequest reuest);
+  /* ------------------------------------ - ----------------------------------- */
+  @GET(ApiEndPoints.getPaymentGetawayReportExcel)
+  Future<ExcelResponse> getPaymentGetawayReportExcel(
+      @Queries() PaginationRequest reuest);
 
   /* ------------------------------------ - ----------------------------------- */
   @GET("${ApiEndPoints.reservationReceipt}/{id}")
@@ -616,6 +671,17 @@ class ApiEndPoints {
   static const String changeRootoshReservationTime = "reservation/rootosh/time";
   static const String refundOrder = "order/refund";
   static const String orders = "order/sorted";
+  static const String ordersByEmployee = "order/created/{id}";
+  static const String getServicesReport = "service/with-reservation-count";
+  static const String getPaymentGetawayReport = "transaction/statistics";
+  static const String getAdminReportExcel = 'transaction/transaction-file';
+  static const String getAdminReportExcelHistory = 'report-history';
+  static const String getPaymentGetawayReportExcel =
+      'transaction/statistics-file';
+  static const String getServicesReportExcel =
+      'service/with-reservation-count-file';
+
+  static const String refundedOrders = "order/refunded";
   static const String artistOrders = "order/filterd";
   static const String assignOrder = "order/assign";
   static const String addComment = "artist/comment";
@@ -650,6 +716,7 @@ class ApiEndPoints {
   static const String customersCount = "customer/count";
   static const String servicesCount = "service/count";
   static const String homeAnalysis = "analysis/count";
+  static const String adminReport = "transaction/employee";
   static const String analysisService = "analysis/service";
   static const String branchsReport = "analysis/total/deposit";
   static const String ordersFinancials = "analysis/order";

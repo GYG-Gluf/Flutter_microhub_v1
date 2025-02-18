@@ -125,10 +125,14 @@ class LoginRequest {
 /* -------------------------------------------------------------------------- */
 /*                             Pagination Request                             */
 /* -------------------------------------------------------------------------- */
-@JsonSerializable()
+@JsonSerializable(
+  includeIfNull: false,
+)
 class PaginationRequest {
+  final String? file;
   final int? page;
   final int? limit;
+  final String? keyword;
   final String? sortBy;
   final String? branchId;
   final String? employeeId;
@@ -139,16 +143,18 @@ class PaginationRequest {
   final String? orderId;
   final String? filterText;
   final String? orderStatus;
+  final String? payment;
   final String? paymentStatus;
+  final String? branch;
   final String? customerId;
   final String? serviceId;
   final SortType? order;
   final String? sort;
-  final String? keyword;
   final String? role;
 
   PaginationRequest({
     this.page,
+    this.file,
     this.limit,
     this.sortBy,
     this.branchId,
@@ -161,7 +167,9 @@ class PaginationRequest {
     this.customerId,
     this.filterText,
     this.orderStatus,
+    this.payment,
     this.paymentStatus,
+    this.branch,
     this.serviceId,
     this.order,
     this.sort,
@@ -171,6 +179,27 @@ class PaginationRequest {
 
   Map<String, dynamic> toJson() {
     final result = _$PaginationRequestToJson(this);
+    result
+        .removeWhere((key, value) => value == null || value.toString().isEmpty);
+    return result;
+  }
+}
+
+/* -------------------------------------------------------------------------- */
+/*                             Date Range Request                             */
+/* -------------------------------------------------------------------------- */
+@JsonSerializable()
+class DateRangeRequest {
+  final String? fromDate;
+  final String? toDate;
+
+  DateRangeRequest({
+    this.fromDate,
+    this.toDate,
+  });
+
+  Map<String, dynamic> toJson() {
+    final result = _$DateRangeRequestToJson(this);
     result
         .removeWhere((key, value) => value == null || value.toString().isEmpty);
     return result;

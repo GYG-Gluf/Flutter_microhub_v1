@@ -11,12 +11,12 @@ class PaymentsTypesCubit extends Cubit<PaymentTypesStates> {
   PaymentsTypesCubit(this._paymentMethodsUseCase)
       : super(PaymentTypesInitState());
   static PaymentsTypesCubit get(context) => BlocProvider.of(context);
-  final PaymentMethodsUseCase _paymentMethodsUseCase;
 
   /* -------------------------------------------------------------------------- */
   /*                             Get Payment Types                             */
   /* -------------------------------------------------------------------------- */
   bool isLoading = false;
+  final PaymentMethodsUseCase _paymentMethodsUseCase;
   List<PaymentMethod> paymentTypes = [];
   getPaymentTypes(BuildContext context) async {
     isLoading = true;

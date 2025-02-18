@@ -2,7 +2,6 @@ import 'package:easy_localization/easy_localization.dart';
 import 'package:easybook/app/constants.dart';
 import 'package:easybook/app/extensions.dart';
 import 'package:easybook/domain/usecases/backend/offers/update_offer_active_usecase.dart';
-import 'package:easybook/presentation/analysis/view/analysis_view.dart';
 import 'package:easybook/presentation/common/freezed/freezed.dart';
 import 'package:easybook/presentation/resources/popups_manager.dart';
 import 'package:flutter/cupertino.dart';
@@ -57,27 +56,33 @@ class OffersCubit extends Cubit<OffersStates> {
 
   getOffers() async {
     if (_paginationObject.reachedMaxPages) return;
+
+    print('Pagination Object: $_paginationObject');
+
     _paginationObject = _paginationObject.copyWith(
         currentPage: _paginationObject.currentPage + 1);
     isLoading = true;
     emit(OffersLoadingState());
+
     final input = OffersUseCaseInputs(
       page: _paginationObject.currentPage,
       limit: _paginationObject.limit,
       sortBy: _paginationObject.sortBy,
       order: _paginationObject.order,
     );
+
     (await _offersUseCase.execute(input)).fold(
       (failure) {
         isLoading = false;
         emit(OffersErrorState());
       },
       (result) {
-        if (result.total < _paginationObject.limit) {
+        if (result.items.length < _paginationObject.limit) {
           _paginationObject = _paginationObject.copyWith(reachedMaxPages: true);
         }
-        availableOffers.addAll(result.items);
+
         isLoading = false;
+        availableOffers.addAll(result.items);
         emit(OffersSuccessState());
       },
     );

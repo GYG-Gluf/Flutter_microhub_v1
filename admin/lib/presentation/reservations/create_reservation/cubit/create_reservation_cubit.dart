@@ -1,4 +1,3 @@
-import 'dart:ffi';
 import 'dart:io';
 
 import 'package:easy_localization/easy_localization.dart';
@@ -6,7 +5,6 @@ import 'package:easybook/app/constants.dart';
 import 'package:easybook/app/extensions.dart';
 import 'package:easybook/domain/usecases/backend/branches/branch_available_time_usecase.dart';
 import 'package:easybook/domain/usecases/backend/branches/branch_nearest_slot_usecase.dart';
-import 'package:easybook/domain/usecases/backend/offers/offers_usecase.dart';
 import 'package:easybook/domain/usecases/backend/customers/create_cutomer_usecase.dart';
 import 'package:easybook/presentation/resources/date_fromatter.dart';
 import 'package:easybook/presentation/resources/popups_manager.dart';
@@ -22,11 +20,10 @@ import '../../../../app/di.dart';
 import '../../../../domain/models/backend_models.dart';
 import '../../../../domain/usecases/backend/branches/branches_usecase.dart';
 import '../../../../domain/usecases/backend/coupons/coupon_by_code_usecase.dart';
-import '../../../../domain/usecases/backend/coupons/coupon_by_id_usecase.dart';
+import '../../../../domain/usecases/backend/customers/get_cutomer_usecase.dart';
 import '../../../../domain/usecases/backend/payment_methods/get_payment_method_usecase.dart';
 import '../../../../domain/usecases/backend/receipts/create_reservation_receipt_usecase.dart';
 import '../../../../domain/usecases/backend/reservations/create_reservation_usecase.dart';
-import '../../../../domain/usecases/backend/customers/get_cutomer_usecase.dart';
 import '../../../../domain/usecases/backend/services/available_services_usecase.dart';
 import '../../../common/freezed/freezed.dart';
 import '../../../resources/strings_manager.dart';
@@ -133,22 +130,25 @@ class CreateReservationCubit extends Cubit<CreateReservationStates> {
   /* -------------------------------------------------------------------------- */
   Customer? cuestomer;
   bool searchedClient = false;
-  final List<String> _availableLocals = ["sa, eg"];
+  // final List<String> _availableLocals = ["sa, eg"];
   String countryCode = "sa";
   String phoneCode = "+966";
   init() {
-    /* --------------------------- Get Device Country --------------------------- */
-    String? countryCode =
-        WidgetsBinding.instance.platformDispatcher.locale.countryCode;
-    bool exist = _availableLocals.contains(countryCode);
-    if (!exist) {
-      countryCode = "sa";
-    }
-    /* ------------------------- Get Country Phone Code ------------------------- */
-    phoneCode =
-        PhoneCodes.getPhoneCountryDataByCountryCode(countryCode.orEmpty())
-                ?.phoneCode ??
-            "+966";
+    // /* --------------------------- Get Device Country --------------------------- */
+    // String? countryCode =
+    //     WidgetsBinding.instance.platformDispatcher.locale.countryCode;
+    // if (countryCode != "sa") {
+    //   countryCode = "sa";
+    // }
+    // // bool exist = _availableLocals.contains(countryCode);
+    // // if (!exist) {
+    // //   countryCode = "sa";
+    // // }
+    // /* ------------------------- Get Country Phone Code ------------------------- */
+    // phoneCode =
+    //     PhoneCodes.getPhoneCountryDataByCountryCode(countryCode.orEmpty())
+    //             ?.phoneCode ??
+    //         "+966";
   }
 
   changeCountry(String countryC, String phoneC) {
@@ -187,14 +187,12 @@ class CreateReservationCubit extends Cubit<CreateReservationStates> {
               reservationObject.clientNameController.clear();
               setBirthDate(null);
               PopupsManager.dismiss();
-              // PopupsManager.showExceptionDialog(
-              //     AppStrings.customerNotFound.tr());
             },
             (resut) {
               searchedClient = true;
               cuestomer = resut;
               reservationObject.clientNameController.text = resut.fullName;
-              reservationObject.notesController.text = getDefaultMessage();
+              // reservationObject.notesController.text = getDefaultMessage();
 
               setBirthDate(resut.dateOfBirth);
               PopupsManager.dismiss();
@@ -225,6 +223,7 @@ class CreateReservationCubit extends Cubit<CreateReservationStates> {
             (resut) {
               cuestomer = resut;
               reservationObject.clientNameController.text = resut.fullName;
+              // reservationObject.notesController.text = getDefaultMessage();
               setBirthDate(resut.dateOfBirth);
               PopupsManager.dismiss();
               if (selectedRootosh.isNotEmpty) {
@@ -477,11 +476,10 @@ class CreateReservationCubit extends Cubit<CreateReservationStates> {
         );
   }
 
-  getDefaultMessage() {
-    return """
+  initializeDefaultMessage() {
+    reservationObject.notesController.text = """
 مرحبًا ${(cuestomer?.fullName).orEmpty()}،
-🌸 تم تأكيد موعدك بنجاح
-💕 نتطلع لخدمتِك ومنحِك تجربة ممیزة!
+تم تأكيد موعدك بنجاح بتاريخ ${(reservationObject.date?.localFormat).orEmpty()} الساعه ${(reservationObject.time?.toLocal().localTimeFormat).orEmpty()} 🌸\nنتطلع لخدمتِك ومنحِك تجربة ممیزة! 💕
 """;
   }
 
@@ -512,6 +510,7 @@ class CreateReservationCubit extends Cubit<CreateReservationStates> {
           reservationObject.copyWith(date: suggestedTimeSlot!.from);
       getAvailableTimeSlot().then((_) {
         selecTime(suggestedTimeSlot!.from);
+        // reservationObject.notesController.text = getDefaultMessage();
         emit(SelectDateState());
       });
     } else {
@@ -741,7 +740,7 @@ class CreateReservationCubit extends Cubit<CreateReservationStates> {
               result.orderDate = orderDate;
               if (Constants.role == UserRole.COORDINATOR) {
                 Navigator.of(context).popUntil(
-                    (route) => route.settings.name == Routes.branchCalendar);
+                    (route) => route.settings.name == Routes.adminMain);
               } else {
                 context.replace(Routes.adminMain);
               }
@@ -786,9 +785,9 @@ class CreateReservationCubit extends Cubit<CreateReservationStates> {
 
   removeSelectedGiftCoupon() {
     if (giftCoupon?.leftServices != null) {
-      final couponServices = giftCoupon!.leftServices!.toList();
+      final couponServices = giftCoupon!.leftServices.toList();
       couponServices.removeWhere((item) =>
-          giftCoupon!.leftServices!.map((s) => s.id).contains(item.id));
+          giftCoupon!.leftServices.map((s) => s.id).contains(item.id));
       selectServices(couponServices);
     }
     giftCoupon = null;

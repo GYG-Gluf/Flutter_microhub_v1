@@ -1,7 +1,6 @@
 import 'dart:async';
 
 import 'package:dio/dio.dart';
-import 'package:easybook/app/app_preferences.dart';
 import 'package:easybook/app/extensions.dart';
 import 'package:firebase_app_check/firebase_app_check.dart';
 import 'package:firebase_core/firebase_core.dart';
@@ -32,24 +31,21 @@ class NotificationsCubit extends Cubit<NotificationsStates> {
       (_) async {
         await NotificationService.initializeService();
 
+        FirebaseMessaging.instance.getToken().then(
+          (token) {
+            if (token == null) return;
+            instance<DioFactory>()
+                .dio
+                .post("${Constants.baseUrl}notification/save",
+                    options: Options(
+                      headers: {
+                        AUTHORIZATION: "Bearer ${Constants.token}",
+                      },
+                    ),
+                    data: {"token": token});
+          },
+        );
 
-          FirebaseMessaging.instance.getToken().then(
-            (token) {
-              if (token == null) return;
-              instance<DioFactory>()
-                  .dio
-                  .post("${Constants.baseUrl}notification/save",
-                      options: Options(
-                        headers: {
-                          AUTHORIZATION: "Bearer ${Constants.token}",
-                        },
-                      ),
-                      data: {
-                    "token": token
-                  });
-            },
-          );
-        
         // await NotificationService.initializeService();
         /* --------------------------- Handle Backgrounds --------------------------- */
         FirebaseMessaging.onBackgroundMessage(

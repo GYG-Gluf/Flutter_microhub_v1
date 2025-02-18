@@ -4,16 +4,29 @@ import 'package:easy_localization/easy_localization.dart';
 import 'package:easybook/presentation/resources/strings_manager.dart';
 
 enum UserRole {
-  SUPERADMIN,
   ADMIN,
-  BRANCHMANAGER,
+  SUPERADMIN,
+  // BRANCHMANAGER,
   COORDINATOR,
   RECEPTIONIST,
   ACCOUNTANT,
   ARTIST,
   ARTISTMANAGER,
-  TABLEMANAGER,
+  // TABLEMANAGER,
 }
+
+// export enum Postion {
+//   ADMIN = "ADMIN",
+//   SUPERADMIN = "SUPERADMIN",
+//   BRANCHMANAGER = "BRANCHMANAGER",
+//   COORDINATOR = "COORDINATOR",
+//   RECEPTIONIST = "RECEPTIONIST",
+//   ACCOUNTANT = "ACCOUNTANT",
+//   ARTIST = "ARTIST",
+//   ARTISTMANAGER = "ARTISTMANAGER",
+//   TABLEMANAGER = "TABLEMANAGER",
+// }
+
 
 enum SortType {
   ASC,

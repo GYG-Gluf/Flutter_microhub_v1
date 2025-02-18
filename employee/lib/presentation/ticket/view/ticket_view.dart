@@ -1,3 +1,5 @@
+import 'dart:ui' as ui;
+
 import 'package:easy_localization/easy_localization.dart';
 import 'package:easybook/app/extensions.dart';
 import 'package:easybook/presentation/common/widgets/app_button.dart';
@@ -9,9 +11,8 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:lottie/lottie.dart';
 import 'package:ticket_widget/ticket_widget.dart';
-import 'dart:ui' as ui;
-import '../../../domain/models/backend_models.dart';
 
+import '../../../domain/models/backend_models.dart';
 import '../../reservations/reservation_details/widgets/reservation_service_builder.dart';
 import '../../resources/constants_manager.dart';
 import '../../resources/values_manager.dart';
@@ -122,6 +123,15 @@ class _TicketViewBuilder extends StatelessWidget {
                               ),
                               AppSize.s20.height,
                               /* ------------------------------- Total Pice ------------------------------- */
+                              Text(
+                                "${cubit.receipt.services.fold(0.0, (sum, service) => sum + service.price)} SAR",
+                                textAlign: TextAlign.center,
+                                style: context.textTheme.titleLarge!.copyWith(
+                                  decoration: TextDecoration.lineThrough,
+                                  decorationStyle: TextDecorationStyle.solid,
+                                  decorationColor: ColorManager.grey3,
+                                ),
+                              ),
                               Text(
                                 cubit.totalPaymentValue == 0 && !cubit.isRefund
                                     ? "Free"

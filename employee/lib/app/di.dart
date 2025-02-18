@@ -2,7 +2,9 @@ import 'dart:convert';
 import 'dart:isolate';
 
 import 'package:dio/dio.dart';
+import 'package:easybook/app/constants.dart';
 import 'package:file_picker/file_picker.dart';
+import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 import 'package:get_it/get_it.dart';
 import 'package:internet_connection_checker/internet_connection_checker.dart';
@@ -37,6 +39,7 @@ import '../domain/usecases/backend/coupons/create_gift_coupon_usecase.dart';
 import '../domain/usecases/backend/coupons/update_coupon_usecase.dart';
 import '../domain/usecases/backend/customers/customer_comments_usecase.dart';
 import '../domain/usecases/backend/customers/customers_usecase.dart';
+import '../domain/usecases/backend/customers/searh_filter_usecase.dart';
 import '../domain/usecases/backend/employee_position/create_employee_position_usecase.dart';
 import '../domain/usecases/backend/employee_position/delete_employee_position_usecase.dart';
 import '../domain/usecases/backend/employee_position/edit_employee_position_usecase.dart';
@@ -81,6 +84,7 @@ import '../domain/usecases/backend/receipts/create_reservation_receipt_usecase.d
 import '../domain/usecases/backend/receipts/get_receipts_usecase.dart';
 import '../domain/usecases/backend/receipts/get_reservation_receipt_usecase.dart';
 import '../domain/usecases/backend/receipts/get_reservation_refnud_usecase.dart';
+// import '../domain/usecases/backend/reports/artist_report_usecase.dart';
 import '../domain/usecases/backend/reports/branch_count_usecase.dart';
 import '../domain/usecases/backend/reports/branches_report_usecase.dart';
 import '../domain/usecases/backend/reports/customer_count_usecase.dart';
@@ -118,7 +122,6 @@ import 'app_preferences.dart';
 var instance = GetIt.instance;
 
 Future<void> initAppModule() async {
-  
   /* -------------------------- System Look Up Module ------------------------- */
   await initSystemLookUpModule();
   /* ------------------------------ Cache Module ------------------------------ */
@@ -150,12 +153,13 @@ Future<void> initRemoteSourceModule() async {
   Dio dio = instance<DioFactory>().dio;
 
   /* ------------------------------- API Client ------------------------------- */
-  instance.registerLazySingleton<AppServiceClient>(() => AppServiceClient(dio));
+
+  instance.registerLazySingleton<AppServiceClient>(() => AppServiceClient(dio,
+      baseUrl:   Constants.baseUrl));
 
   /* --------------------------- Remote Data Source --------------------------- */
   instance.registerLazySingleton<RemoteDataSource>(
       () => RemoteDataSourceImpl(instance()));
-  
 
   /* ------------------------------- Repository ------------------------------- */
   instance.registerLazySingleton<BackendRepository>(
@@ -205,7 +209,6 @@ Future<void> initForgetPasswordModule() async {
 /*                                 Main Module                                */
 /* -------------------------------------------------------------------------- */
 initMainModule() {
-  
   initBranchesModule();
   initRootoshModule();
   initOffersModule();
@@ -466,6 +469,10 @@ initReservationsModule() {
 /*                                  Branches                                  */
 /* -------------------------------------------------------------------------- */
 initBranchesModule() {
+  if (!instance.isRegistered<SearchFilterUseCase>()) {
+    instance.registerLazySingleton<SearchFilterUseCase>(
+        () => SearchFilterUseCase(instance()));
+  }
   if (!instance.isRegistered<BranchesUseCase>()) {
     instance.registerLazySingleton<BranchesUseCase>(
         () => BranchesUseCase(instance()));
@@ -638,6 +645,11 @@ initReportsModule() {
       () => OrdersReportUseCase(instance()),
     );
   }
+  // if (!instance.isRegistered<ArtistReportUseCase>()) {
+  //   instance.registerLazySingleton<ArtistReportUseCase>(
+  //     () => ArtistReportUseCase(instance()),
+  //   );
+  // }
   if (!instance.isRegistered<TopReservationsUseCase>()) {
     instance.registerLazySingleton<TopReservationsUseCase>(
       () => TopReservationsUseCase(instance()),

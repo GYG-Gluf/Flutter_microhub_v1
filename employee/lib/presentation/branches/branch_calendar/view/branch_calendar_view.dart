@@ -200,8 +200,13 @@ class _WeeklyBuilder extends StatelessWidget {
             cubit.openOrderDetails(context, event.first.event as String);
           }
         },
+          onDateTap: cubit.myBranch == null
+            ? null
+            : (date) => context.push(Routes.orders,
+                    extra: [cubit.myBranch?.id, date, date]).then(
+                  (_) => cubit.initCalendar(context),
+                ),
         controller: cubit.calendarEventsController,
-        onDateTap: (date) => cubit.onChangeDate(context, date),
         onPageChange: (date, index) => cubit.onChangeDate(context, date),
         // pageViewPhysics: NeverScrollableScrollPhysics(),
         headerStyle: const HeaderStyle(

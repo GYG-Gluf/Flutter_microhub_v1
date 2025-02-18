@@ -23,7 +23,7 @@ class UpdateEmployeeUseCaseInputs {
   final String id;
   final String arabicName;
   final String englishName;
-  final String branch;
+  final String ?branch;
   final String position;
   final String employeeType;
   final String email;
@@ -37,7 +37,7 @@ class UpdateEmployeeUseCaseInputs {
     required this.id,
     required this.arabicName,
     required this.englishName,
-    required this.branch,
+      this.branch,
     required this.position,
     required this.employeeType,
     required this.email,
@@ -51,7 +51,7 @@ class UpdateEmployeeUseCaseInputs {
   EmployeeRequest get request => EmployeeRequest(
         arabicName,
         englishName,
-        branch,
+        branch ,
         position,
         employeeType,
         email,

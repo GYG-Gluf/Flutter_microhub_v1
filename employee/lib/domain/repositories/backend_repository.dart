@@ -139,6 +139,8 @@ abstract class BackendRepository {
       String id, RootoshRequest request);
   Future<Either<Failure, void>> deleteRootosh(String id);
 
+  Future<Either<Failure, SearchFilter>> searchFilter(
+      PaginationRequest request);
   /* ------------------------------------ - ----------------------------------- */
   /* ------------------------------ Reservations ------------------------------ */
   /* ------------------------------------ - ----------------------------------- */
@@ -190,12 +192,15 @@ abstract class BackendRepository {
     String orderId,
     String amount,
     String reason,
+    String? paymentMethodId,
     File? image,
   );
   Future<Either<Failure, void>> cancelCoupon(String couponCode);
   Future<Either<Failure, void>> changeOrderPaymentStatus(
     String orderId,
+    
     String status,
+    String paymentId,
     File? image,
   );
   Future<Either<Failure, PaginationResult<OrderAction>>> getOrderActionHistory(String id);

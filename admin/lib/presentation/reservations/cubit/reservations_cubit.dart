@@ -54,7 +54,7 @@ class ReservationsCubit extends Cubit<ReservationsStates> {
   }
 
   onTextSearch(String text) {
-    paginationObject = paginationObject.copyWith(employeeName: text);
+    paginationObject = paginationObject.copyWith(filterText: text);
     onRefresh();
   }
 
@@ -77,7 +77,7 @@ class ReservationsCubit extends Cubit<ReservationsStates> {
     final input = OrdersUseCaseInputs(
       page: paginationObject.currentPage,
       limit: paginationObject.limit,
-      filterText: paginationObject.employeeName,
+      filterText: paginationObject.filterText,
       branchId: selectedBranch?.id,
       orderStatus: paginationObject.orderStatus?.map((item) => item.serverName).join(","),
       paymentStatus: paginationObject.paymentStatus?.map((item) => item.serverName).join(","),

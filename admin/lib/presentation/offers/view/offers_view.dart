@@ -11,7 +11,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
-import 'package:ionicons/ionicons.dart';
 
 import '../../../app/app_enums.dart';
 import '../../../app/constants.dart';
@@ -113,23 +112,23 @@ class _OffersViewBuilder extends StatelessWidget {
                     ),
                   ),
                 ),
-                SliverToBoxAdapter(child: AppSize.s10.height),
-                /* -------------------------------------------------------------------------- */
-                /*                                 Search Bar                                 */
-                /* -------------------------------------------------------------------------- */
-                SliverPadding(
-                  padding:
-                      const EdgeInsets.symmetric(horizontal: AppPadding.p10),
-                  sliver: SliverToBoxAdapter(
-                    child: TextField(
-                      decoration: InputDecoration(
-                        prefixIcon: const Icon(Ionicons.search_outline),
-                        labelText: AppStrings.search.tr(),
-                        hintText: AppStrings.searchHere.tr(),
-                      ),
-                    ),
-                  ),
-                ),
+                // SliverToBoxAdapter(child: AppSize.s10.height),
+                // /* -------------------------------------------------------------------------- */
+                // /*                                 Search Bar                                 */
+                // /* -------------------------------------------------------------------------- */
+                // SliverPadding(
+                //   padding:
+                //       const EdgeInsets.symmetric(horizontal: AppPadding.p10),
+                //   sliver: SliverToBoxAdapter(
+                //     child: TextField(
+                //       decoration: InputDecoration(
+                //         prefixIcon: const Icon(Ionicons.search_outline),
+                //         labelText: AppStrings.search.tr(),
+                //         hintText: AppStrings.searchHere.tr(),
+                //       ),
+                //     ),
+                //   ),
+                // ),
                 SliverToBoxAdapter(child: AppSize.s20.height),
                 /* -------------------------------------------------------------------------- */
                 /*                                Items Builder                               */
@@ -160,7 +159,7 @@ class _OffersViewBuilder extends StatelessWidget {
                       maxCrossAxisExtent: AppConstants.maxScreenWidth.w,
                       crossAxisSpacing: AppSize.s10,
                       mainAxisSpacing: AppSize.s10,
-                      childAspectRatio: cubit.isLoading ? 5.spMax : 2.5.spMax,
+                      childAspectRatio: 2.5.spMax,
                     ),
                     itemCount: cubit.isLoading
                         ? cubit.availableOffers.length + 4

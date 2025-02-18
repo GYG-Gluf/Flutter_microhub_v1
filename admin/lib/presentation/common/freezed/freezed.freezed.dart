@@ -23,7 +23,9 @@ mixin _$LoginObject {
   bool get showPassword => throw _privateConstructorUsedError;
   bool get rememberMe => throw _privateConstructorUsedError;
 
-  @JsonKey(ignore: true)
+  /// Create a copy of LoginObject
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
   $LoginObjectCopyWith<LoginObject> get copyWith =>
       throw _privateConstructorUsedError;
 }
@@ -51,6 +53,8 @@ class _$LoginObjectCopyWithImpl<$Res, $Val extends LoginObject>
   // ignore: unused_field
   final $Res Function($Val) _then;
 
+  /// Create a copy of LoginObject
+  /// with the given fields replaced by the non-null parameter values.
   @pragma('vm:prefer-inline')
   @override
   $Res call({
@@ -103,6 +107,8 @@ class __$$LoginObjectImplCopyWithImpl<$Res>
       _$LoginObjectImpl _value, $Res Function(_$LoginObjectImpl) _then)
       : super(_value, _then);
 
+  /// Create a copy of LoginObject
+  /// with the given fields replaced by the non-null parameter values.
   @pragma('vm:prefer-inline')
   @override
   $Res call({
@@ -171,7 +177,9 @@ class _$LoginObjectImpl implements _LoginObject {
   int get hashCode => Object.hash(runtimeType, emailController,
       passwordController, showPassword, rememberMe);
 
-  @JsonKey(ignore: true)
+  /// Create a copy of LoginObject
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
   @override
   @pragma('vm:prefer-inline')
   _$$LoginObjectImplCopyWith<_$LoginObjectImpl> get copyWith =>
@@ -193,8 +201,11 @@ abstract class _LoginObject implements LoginObject {
   bool get showPassword;
   @override
   bool get rememberMe;
+
+  /// Create a copy of LoginObject
+  /// with the given fields replaced by the non-null parameter values.
   @override
-  @JsonKey(ignore: true)
+  @JsonKey(includeFromJson: false, includeToJson: false)
   _$$LoginObjectImplCopyWith<_$LoginObjectImpl> get copyWith =>
       throw _privateConstructorUsedError;
 }
@@ -215,7 +226,9 @@ mixin _$RegisterObject {
   bool get showPassword => throw _privateConstructorUsedError;
   bool get showRePassword => throw _privateConstructorUsedError;
 
-  @JsonKey(ignore: true)
+  /// Create a copy of RegisterObject
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
   $RegisterObjectCopyWith<RegisterObject> get copyWith =>
       throw _privateConstructorUsedError;
 }
@@ -247,6 +260,8 @@ class _$RegisterObjectCopyWithImpl<$Res, $Val extends RegisterObject>
   // ignore: unused_field
   final $Res Function($Val) _then;
 
+  /// Create a copy of RegisterObject
+  /// with the given fields replaced by the non-null parameter values.
   @pragma('vm:prefer-inline')
   @override
   $Res call({
@@ -323,6 +338,8 @@ class __$$RegisterObjectImplCopyWithImpl<$Res>
       _$RegisterObjectImpl _value, $Res Function(_$RegisterObjectImpl) _then)
       : super(_value, _then);
 
+  /// Create a copy of RegisterObject
+  /// with the given fields replaced by the non-null parameter values.
   @pragma('vm:prefer-inline')
   @override
   $Res call({
@@ -443,7 +460,9 @@ class _$RegisterObjectImpl implements _RegisterObject {
       showPassword,
       showRePassword);
 
-  @JsonKey(ignore: true)
+  /// Create a copy of RegisterObject
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
   @override
   @pragma('vm:prefer-inline')
   _$$RegisterObjectImplCopyWith<_$RegisterObjectImpl> get copyWith =>
@@ -478,8 +497,11 @@ abstract class _RegisterObject implements RegisterObject {
   bool get showPassword;
   @override
   bool get showRePassword;
+
+  /// Create a copy of RegisterObject
+  /// with the given fields replaced by the non-null parameter values.
   @override
-  @JsonKey(ignore: true)
+  @JsonKey(includeFromJson: false, includeToJson: false)
   _$$RegisterObjectImplCopyWith<_$RegisterObjectImpl> get copyWith =>
       throw _privateConstructorUsedError;
 }
@@ -496,7 +518,9 @@ mixin _$ForgetPasswordObject {
   bool get showPassword => throw _privateConstructorUsedError;
   bool get showConfirmPassword => throw _privateConstructorUsedError;
 
-  @JsonKey(ignore: true)
+  /// Create a copy of ForgetPasswordObject
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
   $ForgetPasswordObjectCopyWith<ForgetPasswordObject> get copyWith =>
       throw _privateConstructorUsedError;
 }
@@ -527,6 +551,8 @@ class _$ForgetPasswordObjectCopyWithImpl<$Res,
   // ignore: unused_field
   final $Res Function($Val) _then;
 
+  /// Create a copy of ForgetPasswordObject
+  /// with the given fields replaced by the non-null parameter values.
   @pragma('vm:prefer-inline')
   @override
   $Res call({
@@ -591,6 +617,8 @@ class __$$ForgetPasswordObjectImplCopyWithImpl<$Res>
       $Res Function(_$ForgetPasswordObjectImpl) _then)
       : super(_value, _then);
 
+  /// Create a copy of ForgetPasswordObject
+  /// with the given fields replaced by the non-null parameter values.
   @pragma('vm:prefer-inline')
   @override
   $Res call({
@@ -688,7 +716,9 @@ class _$ForgetPasswordObjectImpl implements _ForgetPasswordObject {
       showPassword,
       showConfirmPassword);
 
-  @JsonKey(ignore: true)
+  /// Create a copy of ForgetPasswordObject
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
   @override
   @pragma('vm:prefer-inline')
   _$$ForgetPasswordObjectImplCopyWith<_$ForgetPasswordObjectImpl>
@@ -718,8 +748,11 @@ abstract class _ForgetPasswordObject implements ForgetPasswordObject {
   bool get showPassword;
   @override
   bool get showConfirmPassword;
+
+  /// Create a copy of ForgetPasswordObject
+  /// with the given fields replaced by the non-null parameter values.
   @override
-  @JsonKey(ignore: true)
+  @JsonKey(includeFromJson: false, includeToJson: false)
   _$$ForgetPasswordObjectImplCopyWith<_$ForgetPasswordObjectImpl>
       get copyWith => throw _privateConstructorUsedError;
 }
@@ -737,7 +770,9 @@ mixin _$ServiceObject {
   Duration? get servicePeriodDuration => throw _privateConstructorUsedError;
   File? get icon => throw _privateConstructorUsedError;
 
-  @JsonKey(ignore: true)
+  /// Create a copy of ServiceObject
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
   $ServiceObjectCopyWith<ServiceObject> get copyWith =>
       throw _privateConstructorUsedError;
 }
@@ -771,6 +806,8 @@ class _$ServiceObjectCopyWithImpl<$Res, $Val extends ServiceObject>
   // ignore: unused_field
   final $Res Function($Val) _then;
 
+  /// Create a copy of ServiceObject
+  /// with the given fields replaced by the non-null parameter values.
   @pragma('vm:prefer-inline')
   @override
   $Res call({
@@ -859,6 +896,8 @@ class __$$ServiceObjectImplCopyWithImpl<$Res>
       _$ServiceObjectImpl _value, $Res Function(_$ServiceObjectImpl) _then)
       : super(_value, _then);
 
+  /// Create a copy of ServiceObject
+  /// with the given fields replaced by the non-null parameter values.
   @pragma('vm:prefer-inline')
   @override
   $Res call({
@@ -996,7 +1035,9 @@ class _$ServiceObjectImpl implements _ServiceObject {
       servicePeriodDuration,
       icon);
 
-  @JsonKey(ignore: true)
+  /// Create a copy of ServiceObject
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
   @override
   @pragma('vm:prefer-inline')
   _$$ServiceObjectImplCopyWith<_$ServiceObjectImpl> get copyWith =>
@@ -1036,8 +1077,11 @@ abstract class _ServiceObject implements ServiceObject {
   Duration? get servicePeriodDuration;
   @override
   File? get icon;
+
+  /// Create a copy of ServiceObject
+  /// with the given fields replaced by the non-null parameter values.
   @override
-  @JsonKey(ignore: true)
+  @JsonKey(includeFromJson: false, includeToJson: false)
   _$$ServiceObjectImplCopyWith<_$ServiceObjectImpl> get copyWith =>
       throw _privateConstructorUsedError;
 }
@@ -1058,7 +1102,7 @@ mixin _$OfferObject {
       throw _privateConstructorUsedError;
   TextEditingController get percentageController =>
       throw _privateConstructorUsedError;
-  int get percentage => throw _privateConstructorUsedError;
+  double get percentage => throw _privateConstructorUsedError;
   double get totalValue => throw _privateConstructorUsedError;
   double get totalAfterDiscount => throw _privateConstructorUsedError;
   DateTime? get startsDate => throw _privateConstructorUsedError;
@@ -1068,7 +1112,9 @@ mixin _$OfferObject {
   List<SystemService> get services => throw _privateConstructorUsedError;
   List<Branch> get branches => throw _privateConstructorUsedError;
 
-  @JsonKey(ignore: true)
+  /// Create a copy of OfferObject
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
   $OfferObjectCopyWith<OfferObject> get copyWith =>
       throw _privateConstructorUsedError;
 }
@@ -1087,7 +1133,7 @@ abstract class $OfferObjectCopyWith<$Res> {
       TextEditingController startsTimeController,
       TextEditingController expiresTimeController,
       TextEditingController percentageController,
-      int percentage,
+      double percentage,
       double totalValue,
       double totalAfterDiscount,
       DateTime? startsDate,
@@ -1108,6 +1154,8 @@ class _$OfferObjectCopyWithImpl<$Res, $Val extends OfferObject>
   // ignore: unused_field
   final $Res Function($Val) _then;
 
+  /// Create a copy of OfferObject
+  /// with the given fields replaced by the non-null parameter values.
   @pragma('vm:prefer-inline')
   @override
   $Res call({
@@ -1160,7 +1208,7 @@ class _$OfferObjectCopyWithImpl<$Res, $Val extends OfferObject>
       percentage: null == percentage
           ? _value.percentage
           : percentage // ignore: cast_nullable_to_non_nullable
-              as int,
+              as double,
       totalValue: null == totalValue
           ? _value.totalValue
           : totalValue // ignore: cast_nullable_to_non_nullable
@@ -1213,7 +1261,7 @@ abstract class _$$OfferObjectImplCopyWith<$Res>
       TextEditingController startsTimeController,
       TextEditingController expiresTimeController,
       TextEditingController percentageController,
-      int percentage,
+      double percentage,
       double totalValue,
       double totalAfterDiscount,
       DateTime? startsDate,
@@ -1232,6 +1280,8 @@ class __$$OfferObjectImplCopyWithImpl<$Res>
       _$OfferObjectImpl _value, $Res Function(_$OfferObjectImpl) _then)
       : super(_value, _then);
 
+  /// Create a copy of OfferObject
+  /// with the given fields replaced by the non-null parameter values.
   @pragma('vm:prefer-inline')
   @override
   $Res call({
@@ -1284,7 +1334,7 @@ class __$$OfferObjectImplCopyWithImpl<$Res>
       null == percentage
           ? _value.percentage
           : percentage // ignore: cast_nullable_to_non_nullable
-              as int,
+              as double,
       null == totalValue
           ? _value.totalValue
           : totalValue // ignore: cast_nullable_to_non_nullable
@@ -1359,7 +1409,7 @@ class _$OfferObjectImpl implements _OfferObject {
   @override
   final TextEditingController percentageController;
   @override
-  final int percentage;
+  final double percentage;
   @override
   final double totalValue;
   @override
@@ -1450,7 +1500,9 @@ class _$OfferObjectImpl implements _OfferObject {
       const DeepCollectionEquality().hash(_services),
       const DeepCollectionEquality().hash(_branches));
 
-  @JsonKey(ignore: true)
+  /// Create a copy of OfferObject
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
   @override
   @pragma('vm:prefer-inline')
   _$$OfferObjectImplCopyWith<_$OfferObjectImpl> get copyWith =>
@@ -1466,7 +1518,7 @@ abstract class _OfferObject implements OfferObject {
       final TextEditingController startsTimeController,
       final TextEditingController expiresTimeController,
       final TextEditingController percentageController,
-      final int percentage,
+      final double percentage,
       final double totalValue,
       final double totalAfterDiscount,
       final DateTime? startsDate,
@@ -1491,7 +1543,7 @@ abstract class _OfferObject implements OfferObject {
   @override
   TextEditingController get percentageController;
   @override
-  int get percentage;
+  double get percentage;
   @override
   double get totalValue;
   @override
@@ -1508,8 +1560,11 @@ abstract class _OfferObject implements OfferObject {
   List<SystemService> get services;
   @override
   List<Branch> get branches;
+
+  /// Create a copy of OfferObject
+  /// with the given fields replaced by the non-null parameter values.
   @override
-  @JsonKey(ignore: true)
+  @JsonKey(includeFromJson: false, includeToJson: false)
   _$$OfferObjectImplCopyWith<_$OfferObjectImpl> get copyWith =>
       throw _privateConstructorUsedError;
 }
@@ -1522,11 +1577,14 @@ mixin _$PaginationObject {
   String get sortBy => throw _privateConstructorUsedError;
   SortType get order => throw _privateConstructorUsedError;
   List<OrderStatus>? get orderStatus => throw _privateConstructorUsedError;
-  List<OrderPaymentStatus>? get paymentStatus => throw _privateConstructorUsedError;
+  List<OrderPaymentStatus>? get paymentStatus =>
+      throw _privateConstructorUsedError;
   String? get serviceId => throw _privateConstructorUsedError;
-  String? get employeeName => throw _privateConstructorUsedError;
+  String? get filterText => throw _privateConstructorUsedError;
 
-  @JsonKey(ignore: true)
+  /// Create a copy of PaginationObject
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
   $PaginationObjectCopyWith<PaginationObject> get copyWith =>
       throw _privateConstructorUsedError;
 }
@@ -1546,7 +1604,7 @@ abstract class $PaginationObjectCopyWith<$Res> {
       List<OrderStatus>? orderStatus,
       List<OrderPaymentStatus>? paymentStatus,
       String? serviceId,
-      String? employeeName});
+      String? filterText});
 }
 
 /// @nodoc
@@ -1559,6 +1617,8 @@ class _$PaginationObjectCopyWithImpl<$Res, $Val extends PaginationObject>
   // ignore: unused_field
   final $Res Function($Val) _then;
 
+  /// Create a copy of PaginationObject
+  /// with the given fields replaced by the non-null parameter values.
   @pragma('vm:prefer-inline')
   @override
   $Res call({
@@ -1570,7 +1630,7 @@ class _$PaginationObjectCopyWithImpl<$Res, $Val extends PaginationObject>
     Object? orderStatus = freezed,
     Object? paymentStatus = freezed,
     Object? serviceId = freezed,
-    Object? employeeName = freezed,
+    Object? filterText = freezed,
   }) {
     return _then(_value.copyWith(
       limit: null == limit
@@ -1605,9 +1665,9 @@ class _$PaginationObjectCopyWithImpl<$Res, $Val extends PaginationObject>
           ? _value.serviceId
           : serviceId // ignore: cast_nullable_to_non_nullable
               as String?,
-      employeeName: freezed == employeeName
-          ? _value.employeeName
-          : employeeName // ignore: cast_nullable_to_non_nullable
+      filterText: freezed == filterText
+          ? _value.filterText
+          : filterText // ignore: cast_nullable_to_non_nullable
               as String?,
     ) as $Val);
   }
@@ -1630,7 +1690,7 @@ abstract class _$$PaginationObjectImplCopyWith<$Res>
       List<OrderStatus>? orderStatus,
       List<OrderPaymentStatus>? paymentStatus,
       String? serviceId,
-      String? employeeName});
+      String? filterText});
 }
 
 /// @nodoc
@@ -1641,6 +1701,8 @@ class __$$PaginationObjectImplCopyWithImpl<$Res>
       $Res Function(_$PaginationObjectImpl) _then)
       : super(_value, _then);
 
+  /// Create a copy of PaginationObject
+  /// with the given fields replaced by the non-null parameter values.
   @pragma('vm:prefer-inline')
   @override
   $Res call({
@@ -1652,7 +1714,7 @@ class __$$PaginationObjectImplCopyWithImpl<$Res>
     Object? orderStatus = freezed,
     Object? paymentStatus = freezed,
     Object? serviceId = freezed,
-    Object? employeeName = freezed,
+    Object? filterText = freezed,
   }) {
     return _then(_$PaginationObjectImpl(
       null == limit
@@ -1676,20 +1738,20 @@ class __$$PaginationObjectImplCopyWithImpl<$Res>
           : order // ignore: cast_nullable_to_non_nullable
               as SortType,
       freezed == orderStatus
-          ? _value.orderStatus
+          ? _value._orderStatus
           : orderStatus // ignore: cast_nullable_to_non_nullable
               as List<OrderStatus>?,
       freezed == paymentStatus
-          ? _value.paymentStatus
+          ? _value._paymentStatus
           : paymentStatus // ignore: cast_nullable_to_non_nullable
               as List<OrderPaymentStatus>?,
       freezed == serviceId
           ? _value.serviceId
           : serviceId // ignore: cast_nullable_to_non_nullable
               as String?,
-      freezed == employeeName
-          ? _value.employeeName
-          : employeeName // ignore: cast_nullable_to_non_nullable
+      freezed == filterText
+          ? _value.filterText
+          : filterText // ignore: cast_nullable_to_non_nullable
               as String?,
     ));
   }
@@ -1704,10 +1766,12 @@ class _$PaginationObjectImpl implements _PaginationObject {
       this.reachedMaxPages,
       this.sortBy,
       this.order,
-      this.orderStatus,
-      this.paymentStatus,
+      final List<OrderStatus>? orderStatus,
+      final List<OrderPaymentStatus>? paymentStatus,
       this.serviceId,
-      this.employeeName);
+      this.filterText)
+      : _orderStatus = orderStatus,
+        _paymentStatus = paymentStatus;
 
   @override
   final int limit;
@@ -1719,18 +1783,34 @@ class _$PaginationObjectImpl implements _PaginationObject {
   final String sortBy;
   @override
   final SortType order;
+  final List<OrderStatus>? _orderStatus;
   @override
-  final List<OrderStatus>? orderStatus;
+  List<OrderStatus>? get orderStatus {
+    final value = _orderStatus;
+    if (value == null) return null;
+    if (_orderStatus is EqualUnmodifiableListView) return _orderStatus;
+    // ignore: implicit_dynamic_type
+    return EqualUnmodifiableListView(value);
+  }
+
+  final List<OrderPaymentStatus>? _paymentStatus;
   @override
-  final List<OrderPaymentStatus>? paymentStatus;
+  List<OrderPaymentStatus>? get paymentStatus {
+    final value = _paymentStatus;
+    if (value == null) return null;
+    if (_paymentStatus is EqualUnmodifiableListView) return _paymentStatus;
+    // ignore: implicit_dynamic_type
+    return EqualUnmodifiableListView(value);
+  }
+
   @override
   final String? serviceId;
   @override
-  final String? employeeName;
+  final String? filterText;
 
   @override
   String toString() {
-    return 'PaginationObject(limit: $limit, currentPage: $currentPage, reachedMaxPages: $reachedMaxPages, sortBy: $sortBy, order: $order, orderStatus: $orderStatus, paymentStatus: $paymentStatus, serviceId: $serviceId, employeeName: $employeeName)';
+    return 'PaginationObject(limit: $limit, currentPage: $currentPage, reachedMaxPages: $reachedMaxPages, sortBy: $sortBy, order: $order, orderStatus: $orderStatus, paymentStatus: $paymentStatus, serviceId: $serviceId, filterText: $filterText)';
   }
 
   @override
@@ -1745,14 +1825,14 @@ class _$PaginationObjectImpl implements _PaginationObject {
                 other.reachedMaxPages == reachedMaxPages) &&
             (identical(other.sortBy, sortBy) || other.sortBy == sortBy) &&
             (identical(other.order, order) || other.order == order) &&
-            (identical(other.orderStatus, orderStatus) ||
-                other.orderStatus == orderStatus) &&
-            (identical(other.paymentStatus, paymentStatus) ||
-                other.paymentStatus == paymentStatus) &&
+            const DeepCollectionEquality()
+                .equals(other._orderStatus, _orderStatus) &&
+            const DeepCollectionEquality()
+                .equals(other._paymentStatus, _paymentStatus) &&
             (identical(other.serviceId, serviceId) ||
                 other.serviceId == serviceId) &&
-            (identical(other.employeeName, employeeName) ||
-                other.employeeName == employeeName));
+            (identical(other.filterText, filterText) ||
+                other.filterText == filterText));
   }
 
   @override
@@ -1763,12 +1843,14 @@ class _$PaginationObjectImpl implements _PaginationObject {
       reachedMaxPages,
       sortBy,
       order,
-      orderStatus,
-      paymentStatus,
+      const DeepCollectionEquality().hash(_orderStatus),
+      const DeepCollectionEquality().hash(_paymentStatus),
       serviceId,
-      employeeName);
+      filterText);
 
-  @JsonKey(ignore: true)
+  /// Create a copy of PaginationObject
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
   @override
   @pragma('vm:prefer-inline')
   _$$PaginationObjectImplCopyWith<_$PaginationObjectImpl> get copyWith =>
@@ -1786,7 +1868,7 @@ abstract class _PaginationObject implements PaginationObject {
       final List<OrderStatus>? orderStatus,
       final List<OrderPaymentStatus>? paymentStatus,
       final String? serviceId,
-      final String? employeeName) = _$PaginationObjectImpl;
+      final String? filterText) = _$PaginationObjectImpl;
 
   @override
   int get limit;
@@ -1805,9 +1887,12 @@ abstract class _PaginationObject implements PaginationObject {
   @override
   String? get serviceId;
   @override
-  String? get employeeName;
+  String? get filterText;
+
+  /// Create a copy of PaginationObject
+  /// with the given fields replaced by the non-null parameter values.
   @override
-  @JsonKey(ignore: true)
+  @JsonKey(includeFromJson: false, includeToJson: false)
   _$$PaginationObjectImplCopyWith<_$PaginationObjectImpl> get copyWith =>
       throw _privateConstructorUsedError;
 }
@@ -1839,7 +1924,9 @@ mixin _$EmployeeObject {
   EmployeePosition? get position => throw _privateConstructorUsedError;
   File? get image => throw _privateConstructorUsedError;
 
-  @JsonKey(ignore: true)
+  /// Create a copy of EmployeeObject
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
   $EmployeeObjectCopyWith<EmployeeObject> get copyWith =>
       throw _privateConstructorUsedError;
 }
@@ -1878,6 +1965,8 @@ class _$EmployeeObjectCopyWithImpl<$Res, $Val extends EmployeeObject>
   // ignore: unused_field
   final $Res Function($Val) _then;
 
+  /// Create a copy of EmployeeObject
+  /// with the given fields replaced by the non-null parameter values.
   @pragma('vm:prefer-inline')
   @override
   $Res call({
@@ -1996,6 +2085,8 @@ class __$$EmployeeObjectImplCopyWithImpl<$Res>
       _$EmployeeObjectImpl _value, $Res Function(_$EmployeeObjectImpl) _then)
       : super(_value, _then);
 
+  /// Create a copy of EmployeeObject
+  /// with the given fields replaced by the non-null parameter values.
   @pragma('vm:prefer-inline')
   @override
   $Res call({
@@ -2189,7 +2280,9 @@ class _$EmployeeObjectImpl implements _EmployeeObject {
       position,
       image);
 
-  @JsonKey(ignore: true)
+  /// Create a copy of EmployeeObject
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
   @override
   @pragma('vm:prefer-inline')
   _$$EmployeeObjectImplCopyWith<_$EmployeeObjectImpl> get copyWith =>
@@ -2245,8 +2338,11 @@ abstract class _EmployeeObject implements EmployeeObject {
   EmployeePosition? get position;
   @override
   File? get image;
+
+  /// Create a copy of EmployeeObject
+  /// with the given fields replaced by the non-null parameter values.
   @override
-  @JsonKey(ignore: true)
+  @JsonKey(includeFromJson: false, includeToJson: false)
   _$$EmployeeObjectImplCopyWith<_$EmployeeObjectImpl> get copyWith =>
       throw _privateConstructorUsedError;
 }
@@ -2271,7 +2367,9 @@ mixin _$ReservationObject {
   TextEditingController get notesController =>
       throw _privateConstructorUsedError;
 
-  @JsonKey(ignore: true)
+  /// Create a copy of ReservationObject
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
   $ReservationObjectCopyWith<ReservationObject> get copyWith =>
       throw _privateConstructorUsedError;
 }
@@ -2309,6 +2407,8 @@ class _$ReservationObjectCopyWithImpl<$Res, $Val extends ReservationObject>
   // ignore: unused_field
   final $Res Function($Val) _then;
 
+  /// Create a copy of ReservationObject
+  /// with the given fields replaced by the non-null parameter values.
   @pragma('vm:prefer-inline')
   @override
   $Res call({
@@ -2421,6 +2521,8 @@ class __$$ReservationObjectImplCopyWithImpl<$Res>
       $Res Function(_$ReservationObjectImpl) _then)
       : super(_value, _then);
 
+  /// Create a copy of ReservationObject
+  /// with the given fields replaced by the non-null parameter values.
   @pragma('vm:prefer-inline')
   @override
   $Res call({
@@ -2607,7 +2709,9 @@ class _$ReservationObjectImpl implements _ReservationObject {
       phoneController,
       notesController);
 
-  @JsonKey(ignore: true)
+  /// Create a copy of ReservationObject
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
   @override
   @pragma('vm:prefer-inline')
   _$$ReservationObjectImplCopyWith<_$ReservationObjectImpl> get copyWith =>
@@ -2660,8 +2764,11 @@ abstract class _ReservationObject implements ReservationObject {
   TextEditingController get phoneController;
   @override
   TextEditingController get notesController;
+
+  /// Create a copy of ReservationObject
+  /// with the given fields replaced by the non-null parameter values.
   @override
-  @JsonKey(ignore: true)
+  @JsonKey(includeFromJson: false, includeToJson: false)
   _$$ReservationObjectImplCopyWith<_$ReservationObjectImpl> get copyWith =>
       throw _privateConstructorUsedError;
 }
@@ -2671,7 +2778,9 @@ mixin _$WeekTimeFrameObject {
   WeekDay? get selectedDay => throw _privateConstructorUsedError;
   List<DayTimeFrameObject> get daysFrames => throw _privateConstructorUsedError;
 
-  @JsonKey(ignore: true)
+  /// Create a copy of WeekTimeFrameObject
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
   $WeekTimeFrameObjectCopyWith<WeekTimeFrameObject> get copyWith =>
       throw _privateConstructorUsedError;
 }
@@ -2695,6 +2804,8 @@ class _$WeekTimeFrameObjectCopyWithImpl<$Res, $Val extends WeekTimeFrameObject>
   // ignore: unused_field
   final $Res Function($Val) _then;
 
+  /// Create a copy of WeekTimeFrameObject
+  /// with the given fields replaced by the non-null parameter values.
   @pragma('vm:prefer-inline')
   @override
   $Res call({
@@ -2733,6 +2844,8 @@ class __$$WeekTimeFrameObjectImplCopyWithImpl<$Res>
       $Res Function(_$WeekTimeFrameObjectImpl) _then)
       : super(_value, _then);
 
+  /// Create a copy of WeekTimeFrameObject
+  /// with the given fields replaced by the non-null parameter values.
   @pragma('vm:prefer-inline')
   @override
   $Res call({
@@ -2789,7 +2902,9 @@ class _$WeekTimeFrameObjectImpl implements _WeekTimeFrameObject {
   int get hashCode => Object.hash(runtimeType, selectedDay,
       const DeepCollectionEquality().hash(_daysFrames));
 
-  @JsonKey(ignore: true)
+  /// Create a copy of WeekTimeFrameObject
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
   @override
   @pragma('vm:prefer-inline')
   _$$WeekTimeFrameObjectImplCopyWith<_$WeekTimeFrameObjectImpl> get copyWith =>
@@ -2805,8 +2920,11 @@ abstract class _WeekTimeFrameObject implements WeekTimeFrameObject {
   WeekDay? get selectedDay;
   @override
   List<DayTimeFrameObject> get daysFrames;
+
+  /// Create a copy of WeekTimeFrameObject
+  /// with the given fields replaced by the non-null parameter values.
   @override
-  @JsonKey(ignore: true)
+  @JsonKey(includeFromJson: false, includeToJson: false)
   _$$WeekTimeFrameObjectImplCopyWith<_$WeekTimeFrameObjectImpl> get copyWith =>
       throw _privateConstructorUsedError;
 }
@@ -2816,7 +2934,9 @@ mixin _$DayTimeFrameObject {
   WeekDay get day => throw _privateConstructorUsedError;
   List<TimeSlot> get activePeriods => throw _privateConstructorUsedError;
 
-  @JsonKey(ignore: true)
+  /// Create a copy of DayTimeFrameObject
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
   $DayTimeFrameObjectCopyWith<DayTimeFrameObject> get copyWith =>
       throw _privateConstructorUsedError;
 }
@@ -2840,6 +2960,8 @@ class _$DayTimeFrameObjectCopyWithImpl<$Res, $Val extends DayTimeFrameObject>
   // ignore: unused_field
   final $Res Function($Val) _then;
 
+  /// Create a copy of DayTimeFrameObject
+  /// with the given fields replaced by the non-null parameter values.
   @pragma('vm:prefer-inline')
   @override
   $Res call({
@@ -2878,6 +3000,8 @@ class __$$DayTimeFrameObjectImplCopyWithImpl<$Res>
       $Res Function(_$DayTimeFrameObjectImpl) _then)
       : super(_value, _then);
 
+  /// Create a copy of DayTimeFrameObject
+  /// with the given fields replaced by the non-null parameter values.
   @pragma('vm:prefer-inline')
   @override
   $Res call({
@@ -2932,7 +3056,9 @@ class _$DayTimeFrameObjectImpl implements _DayTimeFrameObject {
   int get hashCode => Object.hash(
       runtimeType, day, const DeepCollectionEquality().hash(_activePeriods));
 
-  @JsonKey(ignore: true)
+  /// Create a copy of DayTimeFrameObject
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
   @override
   @pragma('vm:prefer-inline')
   _$$DayTimeFrameObjectImplCopyWith<_$DayTimeFrameObjectImpl> get copyWith =>
@@ -2949,8 +3075,11 @@ abstract class _DayTimeFrameObject implements DayTimeFrameObject {
   WeekDay get day;
   @override
   List<TimeSlot> get activePeriods;
+
+  /// Create a copy of DayTimeFrameObject
+  /// with the given fields replaced by the non-null parameter values.
   @override
-  @JsonKey(ignore: true)
+  @JsonKey(includeFromJson: false, includeToJson: false)
   _$$DayTimeFrameObjectImplCopyWith<_$DayTimeFrameObjectImpl> get copyWith =>
       throw _privateConstructorUsedError;
 }

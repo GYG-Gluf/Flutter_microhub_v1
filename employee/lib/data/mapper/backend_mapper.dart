@@ -211,6 +211,12 @@ extension NunNullReservation on ReservationResponse? {
         this?.rootoshes?.map((item) => item.toDomain()).toList() ?? [],
       );
 }
+extension NunNullSearchFilter on SearchFilterResponse? {
+  SearchFilter toDomain() => SearchFilter(
+        this?.customers?.map((item) => item.toDomain()).toList() ?? [],
+        this?.orders?.map((item) => item.toDomain()).toList() ?? [],
+      );
+}
 
 /* -------------------------------------------------------------------------- */
 /*                                   Rootosh                                  */
@@ -594,6 +600,7 @@ extension NunNullOrderAction on OrderActionResponse? {
         (this?.actionAr).orEmpty(),
         (this?.actionEn).orEmpty(),
         (this?.createdAt).dateTimeValue(),
+        this?.branch?.toDomain(),
         this?.createdBy?.toDomain(),
       );
 }

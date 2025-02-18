@@ -3,6 +3,7 @@ import 'package:easybook/app/app_enums.dart';
 import 'package:easybook/app/di.dart';
 import 'package:easybook/app/extensions.dart';
 import 'package:easybook/domain/models/backend_models.dart';
+import 'package:easybook/presentation/common/widgets/search_field.dart';
 import 'package:easybook/presentation/resources/assets_manager.dart';
 import 'package:easybook/presentation/resources/constants_manager.dart';
 import 'package:easybook/presentation/resources/font_manager.dart';
@@ -14,6 +15,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:go_router/go_router.dart';
+
 import '../../../app/app_preferences.dart';
 import '../../../app/constants.dart';
 import '../../admin_panel/view/admin_panel_view.dart';
@@ -98,6 +100,19 @@ class _AnalysisHomeViewBuilder extends StatelessWidget {
                     ),
                   ),
                 ),
+                SliverToBoxAdapter(child: AppSize.s20.height),
+                SliverPadding(
+                    padding:
+                        const EdgeInsets.symmetric(horizontal: AppPadding.p15),
+                    sliver: SliverToBoxAdapter(
+                      child: GestureDetector(
+                        onTap: () => context.push(Routes.search),
+                        child: SearchTextField(
+                          enabled: false,
+                          onChanged: (_) {},
+                        ),
+                      ),
+                    )),
                 SliverToBoxAdapter(child: AppSize.s20.height),
                 /* -------------------------------------------------------------------------- */
                 /*                                 Date Filter                                */
@@ -326,7 +341,6 @@ class _AnalysisNumbersBuilder extends StatelessWidget {
     return BlocBuilder<AnalysisHomeCubit, AnalysisHomeStates>(
         builder: (context, state) {
       final cubit = AnalysisHomeCubit.get(context);
-      ;
       return Column(
         children: [
           Row(
@@ -512,10 +526,16 @@ class _HeaderBuilder extends StatelessWidget {
                 /* -------------------------------------------------------------------------- */
                 Align(
                   alignment: AlignmentDirectional.centerStart,
-                  child: Text(
-                    "${AppStrings.welcome.tr()} ${instance<AppPreferences>().name}",
-                    textAlign: TextAlign.start,
-                    style: context.textTheme.headlineMedium,
+                  child: InkWell(
+                    onTap: () => DialogsHelper.showEditFieldDialog(context,
+                        initialValue: instance<AppPreferences>().name,
+                        title: AppStrings.editName.tr(),
+                        onConfirm: (value) {}),
+                    child: Text(
+                      "${AppStrings.welcome.tr()} ${instance<AppPreferences>().name}",
+                      textAlign: TextAlign.start,
+                      style: context.textTheme.headlineMedium,
+                    ),
                   ),
                 ),
                 Align(
@@ -529,6 +549,21 @@ class _HeaderBuilder extends StatelessWidget {
               ],
             ),
           ),
+          /* -------------------------------------------------------------------------- */
+          /*                                Report Button                               */
+          /* -------------------------------------------------------------------------- */
+
+          if (Constants.role == UserRole.ADMIN ||
+              Constants.role == UserRole.SUPERADMIN ||
+              Constants.role == UserRole.ACCOUNTANT)
+            IconButton(
+              onPressed: () => context.push(Routes.reportView),
+              icon: Icon(
+                Icons.bar_chart_rounded,
+                size: AppSize.s35,
+                color: ColorManager.primary,
+              ),
+            ),
           /* -------------------------------------------------------------------------- */
           /*                                Logout Button                               */
           /* -------------------------------------------------------------------------- */

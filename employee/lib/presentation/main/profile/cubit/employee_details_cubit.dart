@@ -7,6 +7,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import '../../../../domain/usecases/backend/employees/artist_comments_usecase.dart';
 import '../../../../domain/usecases/backend/employees/get_profile_usecase.dart';
 import '../../../../domain/usecases/backend/employees/my_reviews_usecase.dart';
+// import '../../../../domain/usecases/backend/reports/artist_report_usecase.dart';
 import '../../../../domain/usecases/backend/reports/employee_orders_report_usecase.dart';
 import '../../../../domain/usecases/backend/reports/orders_report_usecase.dart';
 import '../../../common/freezed/freezed.dart';
@@ -16,10 +17,14 @@ import 'employee_details_states.dart';
 
 class MyProfileCubit extends Cubit<MyProfileStates> {
   MyProfileCubit(
-      this._myProfile, this._ordersReportUseCase, this._myReviewsUseCase)
-      : super(MyProfileInitState());
+    this._myProfile,
+    this._ordersReportUseCase,
+    this._myReviewsUseCase,
+    // this._artistReportUseCase,
+  ) : super(MyProfileInitState());
 
   final OrdersReportUseCase _ordersReportUseCase;
+  // final ArtistReportUseCase _artistReportUseCase;
   static MyProfileCubit get(context) => BlocProvider.of(context);
   final EmployeeProfileUseCase _myProfile;
   final ArtistCommentsUseCase _myReviewsUseCase;
@@ -59,7 +64,7 @@ class MyProfileCubit extends Cubit<MyProfileStates> {
   final List<OrderComment> reviews = [];
   getReviews() async {
     if (employee == null ||
-      Constants.role != UserRole.ARTIST ||
+        Constants.role != UserRole.ARTIST ||
         _paginationObject.reachedMaxPages) {
       return;
     }
@@ -114,7 +119,9 @@ class MyProfileCubit extends Cubit<MyProfileStates> {
       toDate: toDate,
     );
 
-    _ordersReportUseCase.execute(input).then(
+    (_ordersReportUseCase)
+        .execute(input)
+        .then(
           (usecase) => usecase.fold(
             (failure) {
               loadingReports = false;
@@ -138,7 +145,7 @@ class MyProfileCubit extends Cubit<MyProfileStates> {
                       .round();
               final canceled = ((result.canceled / total) * 100).round();
               final inProgress = (((result.working) / total) * 100).round();
-              final pending = 100 - done - canceled - inProgress;
+              final int pending = (100 - done - canceled - inProgress).toInt();
 
               /* -------------------------------- Completed ------------------------------- */
               reports.add(

@@ -82,7 +82,7 @@ class _EmployeeDetailsViewBuilder extends StatelessWidget {
                     actions: [
                       if (Constants.role == UserRole.ADMIN ||
                           Constants.role == UserRole.SUPERADMIN ||
-                          Constants.role == UserRole.BRANCHMANAGER)
+                          Constants.role == UserRole.ARTISTMANAGER)
                         IconButton(
                           onPressed: () => showModalBottomSheet(
                             context: context,
@@ -348,9 +348,12 @@ class _EmployeeDetailsBuilder extends StatelessWidget {
                   /* -------------------------------------------------------------------------- */
                   CircleAvatar(
                     radius: AppSize.s50,
-                    backgroundImage: CachedNetworkImageProvider(
-                      employee.image,
-                    ),
+                    backgroundColor: ColorManager.offWhite,
+                    backgroundImage: employee.image.isEmpty
+                        ? null
+                        : CachedNetworkImageProvider(
+                            employee.image,
+                          ),
                   ),
                   AppSize.s15.height,
                   /* -------------------------------------------------------------------------- */

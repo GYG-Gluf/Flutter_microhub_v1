@@ -15,15 +15,21 @@ class ChangeOrderPaymentStatusUseCase
   Future<Either<Failure, void>> execute(
           ChangeOrderPaymentStatusUseCaseInputs input) async =>
       _repository.changeOrderPaymentStatus(
-          input.orderId, input.status.serverName, input.image);
+        input.orderId,
+        input.status.serverName,
+        input.paymentId,
+        input.image,
+      );
 }
 
 class ChangeOrderPaymentStatusUseCaseInputs {
   final String orderId;
+  final String paymentId;
   final OrderPaymentStatus status;
   final File? image;
   ChangeOrderPaymentStatusUseCaseInputs({
     required this.orderId,
+    required this.paymentId,
     required this.status,
     this.image,
   });

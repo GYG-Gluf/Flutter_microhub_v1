@@ -25,6 +25,7 @@ import '../orders/edit_order/view/edit_order_view.dart';
 import '../orders/order_details/view/order_details_view.dart';
 import '../reservations/create_reservation/view/create_reservation_view.dart';
 import '../reservations/reservation_details/view/reservation_details_view.dart';
+import '../search/view/search_view.dart';
 import '../services/edit_service/view/edit_service_view.dart';
 import '../admin_panel/pages/employees_types/view/employees_types_view.dart';
 import '../employees/employee_details/view/employee_details_view.dart';
@@ -83,6 +84,7 @@ class Routes {
   static const String termsAndConditions = "/termsAndConditions";
   static const String ticket = "/ticket";
   static const String customersFilter = "/customersFilter";
+  static const String search = "/search";
   static const String customerComments = "/customerComments";
   static const String customerDetails = "/customerDetails";
   static const String analysisView = "/analysisView";
@@ -142,10 +144,16 @@ class RouteGenerator {
       /* -------------------------------------------------------------------------- */
       /*                                  Customers                                 */
       /* -------------------------------------------------------------------------- */
-        GoRoute(
+      GoRoute(
         path: Routes.customersFilter,
         builder: (context, state) {
           return const CustomersView();
+        },
+      ),
+      GoRoute(
+        path: Routes.search,
+        builder: (context, state) {
+          return const SearchView();
         },
       ),
       GoRoute(

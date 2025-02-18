@@ -1,5 +1,3 @@
-import 'dart:io';
-
 import 'package:conditional_builder_null_safety/conditional_builder_null_safety.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:easybook/app/extensions.dart';
@@ -7,23 +5,18 @@ import 'package:easybook/presentation/common/widgets/shimmers.dart';
 import 'package:easybook/presentation/resources/assets_manager.dart';
 import 'package:easybook/presentation/resources/constants_manager.dart';
 import 'package:easybook/presentation/resources/date_fromatter.dart';
-import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_svg/svg.dart';
-import 'package:ionicons/ionicons.dart';
 
 import '../../../../domain/models/backend_models.dart';
-import '../../../common/widgets/app_button.dart';
+import '../../../common/widgets/app_calendar.dart';
 import '../../../resources/color_manager.dart';
-import '../../../resources/helpers.dart';
 import '../../../resources/strings_manager.dart';
 import '../../../resources/values_manager.dart';
 import '../cubit/create_reservation_cubit.dart';
 import '../cubit/create_reservation_states.dart';
 import '../widgets/reservation_button.dart';
-import '../../../common/widgets/app_calendar.dart';
 import '../widgets/reservation_header.dart';
 import '../widgets/time_slots_builder.dart';
 
@@ -126,21 +119,21 @@ class ReservationCaledarPage extends StatelessWidget {
                 /*                                 Next Button                                */
                 /* -------------------------------------------------------------------------- */
                 ReservationButton(
-                  text: AppStrings.next.tr(),
-                  isFree: cubit.giftCoupon != null,
-                  servicesCount: cubit.reservationObject.services.length,
-                  totalBeforeDiscount: cubit.totalBeforeDisount,
-                  totalCost: cubit.reservationObject.totalCost,
-                  totalPeriod: cubit.reservationObject.totalDuration,
-                  onPressed: cubit.reservationObject.date == null ||
-                          cubit.reservationObject.time == null
-                      ? null
-                      : (cubit.selectedRootosh.isNotEmpty
-                           ||
-                          cubit.giftCoupon != null
-                          ? () => cubit.createReservation(context)
-                          : cubit.goNext),
-                ),
+                    text: AppStrings.next.tr(),
+                    isFree: cubit.giftCoupon != null,
+                    servicesCount: cubit.reservationObject.services.length,
+                    totalBeforeDiscount: cubit.totalBeforeDisount,
+                    totalCost: double.parse(
+                        cubit.reservationObject.totalCost.toStringAsFixed(2)),
+                    totalPeriod: cubit.reservationObject.totalDuration,
+                    onPressed: cubit.reservationObject.date == null ||
+                            cubit.reservationObject.time == null
+                        ? null
+                        : () {
+                            cubit.initializeDefaultMessage();
+                            cubit.goNext();
+                          }),
+
                 /* -------------------------------------------------------------------------- */
                 /*                                  Safe Area                                 */
                 /* -------------------------------------------------------------------------- */

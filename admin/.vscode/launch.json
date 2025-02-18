@@ -1,0 +1,26 @@
+{
+    "version": "0.2.0",
+    "configurations": [
+    {
+            "name": "admin staging",
+            "request": "launch",
+            "type": "dart",
+            "program": "lib/main_test.dart",
+            "args": ["--flavor", "staging", "--target", "lib/main_test.dart" ]
+       },
+      {
+        "name": "admin Development",
+        "request": "launch",
+        "type": "dart",
+        "program": "lib/main_development.dart",
+        "args": ["--flavor", "Development", "--target", "lib/main_development.dart" ]
+      },
+      {
+        "name": "admin Production",
+        "request": "launch",
+        "type": "dart",
+        "program": "lib/main_production.dart",
+        "args": ["--flavor", "Production", "--target", "lib/main_production.dart" ]
+      }
+    ],
+  }

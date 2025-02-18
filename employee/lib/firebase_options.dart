@@ -15,6 +15,36 @@ import 'package:flutter/foundation.dart'
 /// );
 /// ```
 class DefaultFirebaseOptions {
+  static FirebaseOptions get production {
+    return FirebaseOptions(
+      apiKey: 'AIzaSyCMtH3vLa11JbPxshDD9j8YopqXs5aY8pg',
+      appId: '1:424082800565:android:255d56e299541b3ab863fc',
+      messagingSenderId: '424082800565',
+      projectId: 'easy-book-850e6',
+      // Other configurations
+    );
+  }
+
+  static FirebaseOptions get development {
+    return FirebaseOptions(
+      apiKey: 'AIzaSyCMtH3vLa11JbPxshDD9j8YopqXs5aY8pg',
+      appId: '1:424082800565:android:255d56e299541b3ab863fc',
+      messagingSenderId: '424082800565',
+      projectId: 'easy-book-850e6',
+      // Other configurations
+    );
+  }
+
+  static FirebaseOptions get staging {
+    return FirebaseOptions(
+      apiKey: 'AIzaSyCMtH3vLa11JbPxshDD9j8YopqXs5aY8pg',
+      appId: '1:424082800565:android:255d56e299541b3ab863fc',
+      messagingSenderId: '424082800565',
+      projectId: 'easy-book-850e6',
+      // Other configurations
+    );
+  }
+
   static FirebaseOptions get currentPlatform {
     if (kIsWeb) {
       return web;

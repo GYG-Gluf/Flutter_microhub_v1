@@ -15,30 +15,31 @@ class AppCountryPicker extends StatelessWidget {
 
   final Function(String countryCode, String phoneCode) onChange;
 
-  Widget _buildDropdownItem(Country country) => Row(
-        children: [
-          ClipRRect(
-            borderRadius: BorderRadius.circular(AppSize.s3),
-            child: CountryPickerUtils.getDefaultFlagImage(country),
-          ),
-          const SizedBox(
-            width: 2,
-          ),
-          Text("+${country.phoneCode}(${country.isoCode})"),
-        ],
-      );
+  Widget _buildDropdownItem(Country country) => country.isoCode == "IL"
+      ? SizedBox()
+      : Row(
+          children: [
+            ClipRRect(
+              borderRadius: BorderRadius.circular(AppSize.s3),
+              child: CountryPickerUtils.getDefaultFlagImage(country),
+            ),
+            const SizedBox(
+              width: 2,
+            ),
+            Text("+${country.phoneCode}(${country.isoCode})"),
+          ],
+        );
 
   @override
   Widget build(BuildContext context) {
-    final List<String> availableCountries = ["EG", "SA"];
+    // final List<String> availableCountries = ["EG", "SA"];
 
     return Padding(
       padding: const EdgeInsets.only(left: AppPadding.p20),
       child: CountryPickerDropdown(
-        initialValue:
-            availableCountries.contains(countryCode) ? countryCode : "SA",
+        initialValue: countryCode,
         itemBuilder: _buildDropdownItem,
-        itemFilter: (country) => availableCountries.contains(country.isoCode),
+        itemFilter: (country) => !country.isoCode.contains("IL"),
         sortComparator: (Country a, Country b) =>
             a.isoCode.compareTo(b.isoCode),
         onValuePicked: (Country country) {

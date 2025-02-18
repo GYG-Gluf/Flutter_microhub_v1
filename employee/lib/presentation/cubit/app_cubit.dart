@@ -4,21 +4,13 @@ import 'package:easybook/app/app_preferences.dart';
 import 'package:easybook/app/constants.dart';
 import 'package:easybook/app/di.dart';
 import 'package:easybook/domain/models/backend_models.dart';
-import 'package:easybook/presentation/offers/view/offers_view.dart';
+import 'package:easybook/presentation/branches/view/branches_view.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 
-import '../../domain/usecases/backend/branches/branches_usecase.dart';
-import '../../domain/usecases/backend/employees/get_profile_usecase.dart';
-import '../analysis/view/analysis_view.dart';
-import '../employees/view/employees_view.dart';
-import '../branches/view/branches_view.dart';
-import '../financial/view/financial_view.dart';
 import '../main/home/view/home_view.dart';
 import '../main/profile/view/employee_details_view.dart';
-import '../reservations/view/reservations_view.dart';
-import '../admin_panel/view/admin_panel_view.dart';
 import '../resources/assets_manager.dart';
 import '../resources/color_manager.dart';
 import '../resources/constants_manager.dart';
@@ -26,9 +18,6 @@ import '../resources/language_manager.dart';
 import '../resources/routes_manager.dart';
 import '../resources/strings_manager.dart';
 import '../resources/values_manager.dart';
-import '../services/view/services_view.dart';
-import '../settings/view/settings_view.dart';
-import '../shareble_offers/view/offers_view.dart';
 import 'app_states.dart';
 
 class AppCubit extends Cubit<AppStates> {
@@ -53,6 +42,7 @@ class AppCubit extends Cubit<AppStates> {
 
   bool get isAdmin =>
       Constants.role == UserRole.ADMIN || Constants.role == UserRole.SUPERADMIN;
+  bool get isReceptionist => Constants.role == UserRole.RECEPTIONIST;
 
   List<BottomNavigationBarItem> get bnbItems => [
         /* ---------------------------------- Home ---------------------------------- */
@@ -64,7 +54,7 @@ class AppCubit extends Cubit<AppStates> {
         /* -------------------------------- Reservations -------------------------------- */
         _getBnbItem(
           label: "-",
-          icon: IconsAssets.users,
+          icon: IconsAssets.user,
           isSelected: _bnbIndex == 1,
         ),
       ];
@@ -87,7 +77,7 @@ class AppCubit extends Cubit<AppStates> {
       );
 
   get adminMainViews => [
-        const ArtistHomeView(),
+   const ArtistHomeView(),
         const MyProfileView(),
       ];
 

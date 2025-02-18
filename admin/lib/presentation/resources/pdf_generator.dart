@@ -1,16 +1,17 @@
 import 'dart:io';
+
 import 'package:easybook/app/extensions.dart';
-import 'package:flutter/services.dart';
 import 'package:easybook/domain/models/backend_models.dart';
 import 'package:easybook/presentation/resources/values_manager.dart';
+import 'package:flutter/services.dart';
 import 'package:open_file/open_file.dart';
 import 'package:path_provider/path_provider.dart';
 import 'package:pdf/pdf.dart';
 import 'package:pdf/widgets.dart';
 import 'package:share_plus/share_plus.dart';
+
 import 'assets_manager.dart';
-import 'color_manager.dart';
-import 'strings_manager.dart';
+import 'local_numbers_converter.dart';
 
 class AppPdfGenerator {
   // static late final Font _ttfBoldEN;
@@ -76,18 +77,44 @@ class AppPdfGenerator {
     OpenFile.open(file.path);
   }
 
+  static List<String> _getMessage(OrderReceipt receipt) {
+    print(receipt.message);
+    String text = (receipt.message).replaceAll("🌸", "").replaceAll("💕", "");
+
+    if (text.contains("\n")) {
+      final initial = text.split("\n");
+      if (initial.length == 3) {
+        final result = _getDateMessage(receipt.orderDate.toLocal()).split("\n");
+        /* --------------------------- Client Name Message -------------------------- */
+        result.insert(
+          0,
+          initial.first,
+        );
+        return result;
+      }
+    }
+    return [text];
+  }
+
+  static String _getDateMessage(DateTime day) {
+    return """تم تأكيد موعدك بنجاح بتاريخ ${NumbersLocalization.convertToAr("${day.year}/${day.month}/${day.day}")} الساعه ${(day.localTimeFormat).orEmpty()}\nنتطلع لخدمتِك ومنحِك تجربة ممیزة!""";
+  }
+
   /* -------------------------------------------------------------------------- */
   /*                                Receipt Page                                */
   /* -------------------------------------------------------------------------- */
   static _createReceiptPage(OrderReceipt receipt) {
+    print(receipt.services.first.enName.toString());
+    List<String> message = _getMessage(receipt);
     double discount = receipt.discount <= 0
         ? 0
-        : ((receipt.discount / 100) * receipt.totalPayment).roundToDouble();
+        : (receipt.services.fold(0.0, (sum, service) => sum + service.price) -
+                receipt.totalPayment)
+            .roundToDouble();
 
     bool isRefund = receipt.totalPayment < 0;
     double totalRefund = receipt.totalPayment * -1;
-    double totalPaymentValue =
-        isRefund ? totalRefund : receipt.totalPayment - discount;
+    double totalPaymentValue = isRefund ? totalRefund : receipt.totalPayment;
 
     return Page(
       pageFormat: _pageFormat,
@@ -157,12 +184,50 @@ class AppPdfGenerator {
                   ),
                   SizedBox(height: AppSize.s10),
                   /* --------------------------------- Message -------------------------------- */
-                  Text(
-                    receipt.message,
-                    textAlign: TextAlign.center,
-                    textDirection: TextDirection.rtl,
-                    style: _arTextStyle,
-                  ),
+                  if (message.length == 1)
+                    Text(
+                      message.first,
+                      textAlign: TextAlign.center,
+                      textDirection: TextDirection.rtl,
+                      style: _arTextStyle,
+                    ),
+
+                  if (message.length == 3) ...[
+                    /* ------------------------------------ - ----------------------------------- */
+                    Text(
+                      message[0],
+                      textAlign: TextAlign.center,
+                      textDirection: TextDirection.rtl,
+                      style: _arTextStyle.copyWith(
+                        color: PdfColor.fromInt(0xFF8f92a1),
+                      ),
+                    ),
+                    /* ------------------------------------ - ----------------------------------- */
+                    Padding(
+                      padding: EdgeInsets.symmetric(horizontal: AppPadding.p20),
+                      child: Text(
+                        message[1],
+                        textAlign: TextAlign.center,
+                        textDirection: TextDirection.rtl,
+                        style: _arTextStyle.copyWith(
+                          fontWeight: FontWeight.bold,
+                          fontSize: 13,
+                        ),
+                      ),
+                    ),
+
+                    /* ------------------------------------ - ----------------------------------- */
+                    Text(
+                      message[2],
+                      textAlign: TextAlign.center,
+                      textDirection: TextDirection.rtl,
+                      style: _arTextStyle.copyWith(
+                        color: PdfColor.fromInt(0xFF8f92a1),
+                      ),
+                    ),
+                    /* ------------------------------------ - ----------------------------------- */
+                  ],
+
                   SizedBox(height: AppSize.s30),
                   if (receipt.showPrices) ...[
                     /* ------------------------------ Total Payment ----------------------------- */
