@@ -25,14 +25,14 @@ class _MainView extends StatelessWidget {
     return BlocBuilder<AppCubit, AppStates>(
       builder: (context, state) {
         final cubit = AppCubit.get(context);
-        return Scaffold(
+      return Scaffold(
           extendBody: true,
           /* ------------------------------ Body Builder ------------------------------ */
-          body: cubit.isAdmin || cubit.isAccountant
+          body: cubit.isAdmin || cubit.isAccountant || cubit.isCoordinator
               ? cubit.adminMainViews[cubit.bnbIndex]
-              : cubit.adminMainViews[0],
+              : cubit.adminMainViews[0 ],
           /* ----------------------------------- BNB ---------------------------------- */
-          bottomNavigationBar: cubit.isAdmin || cubit.isAccountant
+          bottomNavigationBar: cubit.isAdmin || cubit.isAccountant || cubit.isCoordinator
               ? BottomNavigationBar(
                   items: cubit.bnbItems,
                   currentIndex: cubit.bnbIndex,

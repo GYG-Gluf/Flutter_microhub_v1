@@ -217,6 +217,11 @@ class AppStrings {
   static const String active = "active";
   static const String inactive = "inactive";
   static const String viewHistory = "View History";
+    static const String reportsHistory = "reportsHistory";
+
+  static const String discountValue = "discount_value";
+  static const String originalPrice = "original_price";
+  static const String discountedPrice = "discounted_price";
 
   /* -------------------------------------------------------------------------- */
   /*                                  Employees                                 */
@@ -261,6 +266,7 @@ class AppStrings {
   static const String customerNotFound = "customer_not_found";
   static const String orders = "orders";
   static const String refundedOrders = "refunded_orders";
+  static const String absentOrders = "absent_orders";
   static const String assignToArtist = "assign_to_artist";
   static const String depositReceipt = "depositReceipt";
   static const String confirmationReceipt = "confirmationReceipt";
@@ -334,6 +340,8 @@ class AppStrings {
   static const String totalRevenue = "totalRevenue";
   static const String totalDeposits = "totalDeposits";
   static const String totalRemaining = "totalRemaining";
+  static const String totalIncome = "totalIncome";
+  static const String totalRefund = "totalRefund";
   static const String topEmployees = "topEmployees";
   static const String latestTransactions = "latestTransactions";
   static const String allRating = "allRating";

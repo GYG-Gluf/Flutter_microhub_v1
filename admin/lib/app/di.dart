@@ -3,9 +3,14 @@ import 'dart:isolate';
 
 import 'package:dio/dio.dart';
 import 'package:easybook/app/constants.dart';
+import 'package:easybook/domain/usecases/backend/orders/orders_by_employee_usecase.dart';
+import 'package:easybook/domain/usecases/backend/orders/payment_getaway_report_usecase.dart';
 import 'package:easybook/domain/usecases/backend/orders/refunded_orders_usecase.dart';
+import 'package:easybook/domain/usecases/backend/orders/services_report_usecase.dart';
+import 'package:easybook/domain/usecases/backend/reports/admin_report_usecase.dart';
+import 'package:easybook/domain/usecases/backend/reports/current_employee_orders_report_usecase.dart';
+import 'package:easybook/domain/usecases/backend/reports/services_report_usecase.dart';
 import 'package:file_picker/file_picker.dart';
-import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 import 'package:get_it/get_it.dart';
 import 'package:internet_connection_checker_plus/internet_connection_checker_plus.dart';
@@ -98,7 +103,6 @@ import '../domain/usecases/backend/reports/offers_report_usecase.dart';
 import '../domain/usecases/backend/reports/orders_financials_usecase.dart';
 import '../domain/usecases/backend/reports/orders_report_usecase.dart';
 import '../domain/usecases/backend/reports/service_count_usecase.dart';
-import '../domain/usecases/backend/reports/services_report_usecase.dart';
 import '../domain/usecases/backend/reports/sharable_offers_report_usecase.dart';
 import '../domain/usecases/backend/reports/top_reservations_usecase.dart';
 import '../domain/usecases/backend/reservations/create_reservation_usecase.dart';
@@ -122,6 +126,8 @@ import 'app_preferences.dart';
 var instance = GetIt.instance;
 
 Future<void> initAppModule() async {
+  await GetIt.I.allReady(); // Wait for all services to be ready
+
   /* -------------------------- System Look Up Module ------------------------- */
   await initSystemLookUpModule();
   /* ------------------------------ Cache Module ------------------------------ */
@@ -154,8 +160,7 @@ Future<void> initRemoteSourceModule() async {
 
   /* ------------------------------- API Client ------------------------------- */
   instance.registerLazySingleton<AppServiceClient>(
-    () => AppServiceClient(dio,
-        baseUrl: kDebugMode ? Constants.testingBaseUrl : Constants.baseUrl),
+    () => AppServiceClient(dio, baseUrl: Constants.baseUrl),
   );
 
   /* --------------------------- Remote Data Source --------------------------- */
@@ -384,6 +389,22 @@ initReservationsModule() {
       () => RefundedOrdersUseCase(instance()),
     );
   }
+  if (!instance.isRegistered<OrdersByEmployeeUseCase>()) {
+    instance.registerLazySingleton<OrdersByEmployeeUseCase>(
+      () => OrdersByEmployeeUseCase(instance()),
+    );
+  }
+
+  if (!instance.isRegistered<ServicesReportUseCase>()) {
+    instance.registerLazySingleton<ServicesReportUseCase>(
+      () => ServicesReportUseCase(instance()),
+    );
+  }
+  if (!instance.isRegistered<PaymentGetawayReportUseCase>()) {
+    instance.registerLazySingleton<PaymentGetawayReportUseCase>(
+      () => PaymentGetawayReportUseCase(instance()),
+    );
+  }
   if (!instance.isRegistered<OrderDetailsUseCase>()) {
     instance.registerLazySingleton<OrderDetailsUseCase>(
       () => OrderDetailsUseCase(instance()),
@@ -392,6 +413,11 @@ initReservationsModule() {
   if (!instance.isRegistered<EmployeeOrderReportUseCase>()) {
     instance.registerLazySingleton<EmployeeOrderReportUseCase>(
       () => EmployeeOrderReportUseCase(instance()),
+    );
+  }
+  if (!instance.isRegistered<CurrentEmployeeOrdersReportUseCase>()) {
+    instance.registerLazySingleton<CurrentEmployeeOrdersReportUseCase>(
+      () => CurrentEmployeeOrdersReportUseCase(instance()),
     );
   }
   if (!instance.isRegistered<ChangeOrderDateTime>()) {
@@ -697,9 +723,14 @@ initReportsModule() {
       () => HomeAnalysisUseCase(instance()),
     );
   }
-  if (!instance.isRegistered<ServicesReportUseCase>()) {
-    instance.registerLazySingleton<ServicesReportUseCase>(
-      () => ServicesReportUseCase(instance()),
+  if (!instance.isRegistered<AdminReportUseCase>()) {
+    instance.registerLazySingleton<AdminReportUseCase>(
+      () => AdminReportUseCase(instance()),
+    );
+  }
+  if (!instance.isRegistered<ServicesReportsUseCase>()) {
+    instance.registerLazySingleton<ServicesReportsUseCase>(
+      () => ServicesReportsUseCase(instance()),
     );
   }
   if (!instance.isRegistered<BranchesReportUseCase>()) {

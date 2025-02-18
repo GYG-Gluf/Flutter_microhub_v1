@@ -15,6 +15,7 @@ dependencies:
   cupertino_icons: ^1.0.8
   # ----------------------------- Management ----------------------------- #
   flutter_bloc: ^8.1.6
+  flutter_dotenv: ^5.2.1
   bloc: ^8.1.4
   dartz: ^0.10.1
   freezed: ^2.5.7
@@ -73,7 +74,7 @@ dependencies:
   firebase_core: ^3.9.0
   firebase_messaging: ^15.1.6
   firebase_app_check: ^0.3.1+7
-  firebase_crashlytics: ^4.2.0
+  firebase_crashlytics: ^4.3.1
   firebase_analytics: ^11.3.6
   qr_code_scanner_plus: ^2.0.6
   qr_flutter: ^4.1.0
@@ -102,13 +103,16 @@ dev_dependencies:
 
 # dart run flutter_native_splash:create
 flutter_native_splash:
-  image: assets/images/logo.png
+  image: assets/images/gehan_app_icon.png
   # image_dark: assets/images/splash_dark.png
-  color: "#ffffff"
-  # color_dark: "#000000"
+  color: "#050505"
+  color_dark: "#050505"
   ios: true
   android: true
   fullscreen: true
+  android_12:
+    image: "assets/images/gehan_app_icon.png"
+    color: "#050505"
 # 716
 
 # ---------------------------------------------------------------------------- #
@@ -116,7 +120,7 @@ flutter_native_splash:
 # ---------------------------------------------------------------------------- #
 #  dart run icons_launcher:create
 icons_launcher:
-  image_path: "assets/images/logo.png"
+  image_path: "assets/images/gehan_app_icon.png"
   platforms:
     android:
       enable: true
@@ -129,6 +133,9 @@ flutter:
   #                                    Assets                                    #
   # ---------------------------------------------------------------------------- #
   assets:
+    - assets/.env.production
+    - assets/.env.development
+    - assets/.env.staging
     # ------------------------------- System Lookup ------------------------------ #ƒ
     - assets/lookup/lookup.json
     # ------------------------------- Translations ------------------------------- #
@@ -141,6 +148,7 @@ flutter:
     - assets/images/sparkle.png
     - assets/images/alarm.png
     - assets/images/users.png
+    - assets/images/user.png
     - assets/images/calendar.png
     - assets/images/services.png
     - assets/images/settings.png
@@ -148,6 +156,7 @@ flutter:
     - assets/images/success.png
     - assets/images/analysis.png
     - assets/images/gehan-logo.png
+  
     # - assets/images/1.5x/gihan_logo.png
     # ----------------------------------- SVGs ----------------------------------- #
     - assets/svg/power_off.svg

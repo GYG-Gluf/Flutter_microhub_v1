@@ -1,15 +1,9 @@
 import 'package:cached_network_image/cached_network_image.dart';
-import 'package:calendar_view/calendar_view.dart';
-import 'package:conditional_builder_null_safety/conditional_builder_null_safety.dart';
 import 'package:easy_localization/easy_localization.dart';
-import 'package:easybook/app/app_enums.dart';
 import 'package:easybook/app/di.dart';
 import 'package:easybook/app/extensions.dart';
-import 'package:easybook/data/local/system_lookup.dart';
-import 'package:easybook/presentation/common/widgets/app_button.dart';
 import 'package:easybook/presentation/resources/color_manager.dart';
 import 'package:easybook/presentation/resources/constants_manager.dart';
-import 'package:easybook/presentation/resources/date_fromatter.dart';
 import 'package:easybook/presentation/resources/font_manager.dart';
 import 'package:easybook/presentation/resources/strings_manager.dart';
 import 'package:easybook/presentation/resources/values_manager.dart';
@@ -24,9 +18,7 @@ import '../../../../domain/models/backend_models.dart';
 import '../../../analysis/view/analysis_view.dart';
 import '../../../common/widgets/app_list_tile.dart';
 import '../../../common/widgets/chart_builder.dart';
-import '../../../common/widgets/day_periods_selector.dart';
 import '../../../common/widgets/header_report_builder.dart';
-import '../../../common/widgets/horizontal_seperator.dart';
 import '../../../common/widgets/reservation_item_builder.dart';
 import '../../../common/widgets/shimmers.dart';
 import '../../../employees/create_employee/view/create_employee_view.dart';
@@ -42,12 +34,12 @@ class BranchDetailsView extends StatelessWidget {
   Widget build(BuildContext context) {
     return BlocProvider(
       create: (context) => BranchDetailsCubit(
-        branch,
-        instance(),
-        instance(),
-        instance(),
-        instance(),
-        instance(),
+        branch: branch,
+        ordersReportUseCase: instance(),
+        reservationsUseCase: instance(),
+        employeesUseCase: instance(),
+        branchesReportUseCase: instance(),
+        updateEmployeeUseCase: instance(),
       )
         // ..getReservations()
         ..getBranchReport()
@@ -77,7 +69,7 @@ class _BranchDetailsViewBuilder extends StatelessWidget {
               padding: context.leadingPadding,
               child: const BackButton(),
             ),
-            title: Text(cubit.branch.name),
+            title: Text(cubit.branch!.name),
             centerTitle: false,
             actions: [
               TextButton.icon(
@@ -115,13 +107,13 @@ class _BranchDetailsViewBuilder extends StatelessWidget {
                       /* -------------------------------------------------------------------------- */
                       leading: CircleAvatar(
                         backgroundImage:
-                            CachedNetworkImageProvider(cubit.branch.image),
+                            CachedNetworkImageProvider(cubit.branch!.image),
                       ),
                       /* -------------------------------------------------------------------------- */
                       /*                                    Title                                   */
                       /* -------------------------------------------------------------------------- */
-                      title: Text(cubit.branch.name),
-                      subtitle: Text(cubit.branch.location),
+                      title: Text(cubit.branch!.name),
+                      subtitle: Text(cubit.branch!.location),
                       /* -------------------------------------------------------------------------- */
                       /*                                  Trailing                                  */
                       /* -------------------------------------------------------------------------- */

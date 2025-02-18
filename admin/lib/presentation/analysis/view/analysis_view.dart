@@ -550,6 +550,21 @@ class _HeaderBuilder extends StatelessWidget {
             ),
           ),
           /* -------------------------------------------------------------------------- */
+          /*                                Report Button                               */
+          /* -------------------------------------------------------------------------- */
+
+          if (Constants.role == UserRole.ADMIN ||
+              Constants.role == UserRole.SUPERADMIN ||
+              Constants.role == UserRole.ACCOUNTANT)
+            IconButton(
+              onPressed: () => context.push(Routes.reportView),
+              icon: Icon(
+                Icons.bar_chart_rounded,
+                size: AppSize.s35,
+                color: ColorManager.primary,
+              ),
+            ),
+          /* -------------------------------------------------------------------------- */
           /*                                Logout Button                               */
           /* -------------------------------------------------------------------------- */
           IconButton(

@@ -1,17 +1,17 @@
 import 'dart:io';
+
 import 'package:easybook/app/extensions.dart';
-import 'package:flutter/services.dart';
 import 'package:easybook/domain/models/backend_models.dart';
 import 'package:easybook/presentation/resources/values_manager.dart';
+import 'package:flutter/services.dart';
 import 'package:open_file/open_file.dart';
 import 'package:path_provider/path_provider.dart';
 import 'package:pdf/pdf.dart';
 import 'package:pdf/widgets.dart';
 import 'package:share_plus/share_plus.dart';
+
 import 'assets_manager.dart';
-import 'color_manager.dart';
 import 'local_numbers_converter.dart';
-import 'strings_manager.dart';
 
 class AppPdfGenerator {
   // static late final Font _ttfBoldEN;
@@ -78,6 +78,7 @@ class AppPdfGenerator {
   }
 
   static List<String> _getMessage(OrderReceipt receipt) {
+    print(receipt.message);
     String text = (receipt.message).replaceAll("🌸", "").replaceAll("💕", "");
 
     if (text.contains("\n")) {
@@ -103,15 +104,17 @@ class AppPdfGenerator {
   /*                                Receipt Page                                */
   /* -------------------------------------------------------------------------- */
   static _createReceiptPage(OrderReceipt receipt) {
+    print(receipt.services.first.enName.toString());
     List<String> message = _getMessage(receipt);
     double discount = receipt.discount <= 0
         ? 0
-        : ((receipt.discount / 100) * receipt.totalPayment).roundToDouble();
+        : (receipt.services.fold(0.0, (sum, service) => sum + service.price) -
+                receipt.totalPayment)
+            .roundToDouble();
 
     bool isRefund = receipt.totalPayment < 0;
     double totalRefund = receipt.totalPayment * -1;
-    double totalPaymentValue =
-        isRefund ? totalRefund : receipt.totalPayment - discount;
+    double totalPaymentValue = isRefund ? totalRefund : receipt.totalPayment;
 
     return Page(
       pageFormat: _pageFormat,

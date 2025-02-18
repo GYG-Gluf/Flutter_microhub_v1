@@ -24,21 +24,21 @@ import '../../../resources/popups_manager.dart';
 import 'branch_details_states.dart';
 
 class BranchDetailsCubit extends Cubit<BranchDetailsStates> {
-  BranchDetailsCubit(
+  BranchDetailsCubit({
     this.branch,
-    this._ordersReportUseCase,
-    this._employeesUseCase,
-    this._reservationsUseCase,
-    this._branchesReportUseCase,
-    this._updateEmployeeUseCase,
-  ) : super(BranchDetailsInitState());
+    required this.ordersReportUseCase,
+    required this.employeesUseCase,
+    required this.reservationsUseCase,
+    required this.branchesReportUseCase,
+    required this.updateEmployeeUseCase,
+  }) : super(BranchDetailsInitState());
   static BranchDetailsCubit get(context) => BlocProvider.of(context);
-  final Branch branch;
-  final EmployeesUseCase _employeesUseCase;
-  final OrdersUseCase _reservationsUseCase;
-  final OrdersReportUseCase _ordersReportUseCase;
-  final BranchesReportUseCase _branchesReportUseCase;
-  final UpdateEmployeeUseCase _updateEmployeeUseCase;
+  final Branch? branch;
+  final EmployeesUseCase employeesUseCase;
+  final OrdersUseCase reservationsUseCase;
+  final OrdersReportUseCase ordersReportUseCase;
+  final BranchesReportUseCase branchesReportUseCase;
+  final UpdateEmployeeUseCase updateEmployeeUseCase;
   WeekTimeFrameObject timeFrames = WeekTimeFrameObject(
     instance<SystemLookUp>().days.firstWhere(
           (day) => day.id == DateTime.now().localWeekDay,
@@ -78,7 +78,7 @@ class BranchDetailsCubit extends Cubit<BranchDetailsStates> {
     final input = OrdersUseCaseInputs(
       page: 1,
       limit: _paginationObject.limit,
-      branchId: branch.id,
+      branchId: branch?.id,
       fromDate: fromDate,
       toDate: toDate,
       orderStatus: Constants.role == UserRole.ARTISTMANAGER
@@ -86,7 +86,7 @@ class BranchDetailsCubit extends Cubit<BranchDetailsStates> {
           : null,
       // date: currentDate,
     );
-    (await _reservationsUseCase.execute(input)).fold(
+    (await reservationsUseCase.execute(input)).fold(
       (failure) {
         loadingOrders = false;
         emit(GetOrdersErrorState());
@@ -112,12 +112,12 @@ class BranchDetailsCubit extends Cubit<BranchDetailsStates> {
     loadingReports = true;
     emit(GetReportLoadingState());
     final input = OrdersReportUseCaseInputs(
-      branchId: branch.id,
+      branchId: branch?.id,
       fromDate: fromDate,
       toDate: toDate,
     );
 
-    _ordersReportUseCase.execute(input).then(
+    ordersReportUseCase.execute(input).then(
           (usecase) => usecase.fold(
             (failure) {
               loadingReports = false;
@@ -210,11 +210,11 @@ class BranchDetailsCubit extends Cubit<BranchDetailsStates> {
         sortBy: _paginationObject.sortBy,
         filterText: _paginationObject.employeeName,
         order: _paginationObject.order,
-        branch: branch.id,
+        branch: branch?.id,
         role: Constants.role == UserRole.ARTISTMANAGER ? UserRole.ARTIST : null,
       );
 
-      (await _employeesUseCase.execute(input)).fold(
+      (await employeesUseCase.execute(input)).fold(
         (failure) {
           loadingEmployees = false;
           emit(GetEmployeesErrorState());
@@ -264,7 +264,7 @@ class BranchDetailsCubit extends Cubit<BranchDetailsStates> {
   }
 
   onCreateEmployee(Employee e) {
-    if (e.branch?.id == branch.id) {
+    if (e.branch?.id == branch?.id) {
       employees.insert(0, e);
     }
     emit(GetEmployeesSuccessState());
@@ -279,10 +279,10 @@ class BranchDetailsCubit extends Cubit<BranchDetailsStates> {
   getReport() {
     loadingRepoort = true;
     emit(GetReportLoadingState());
-    _branchesReportUseCase
+    branchesReportUseCase
         .execute(
           BranchesReportUseCaseInputs(
-            branchId: branch.id,
+            branchId: branch?.id,
             fromDate: fromDate,
             toDate: toDate.copyWith(hour: 24, minute: 59),
           ),
@@ -311,7 +311,7 @@ class BranchDetailsCubit extends Cubit<BranchDetailsStates> {
   /*                               On Create Type                               */
   /* -------------------------------------------------------------------------- */
   updateEmployee(Employee employee) async {
-    if (employee.branch?.id == branch.id) return;
+    if (employee.branch?.id == branch?.id) return;
     FocusManager.instance.primaryFocus?.unfocus();
     PopupsManager.showLoadingDialog();
     /* ---------------------------------- Input --------------------------------- */
@@ -319,7 +319,6 @@ class BranchDetailsCubit extends Cubit<BranchDetailsStates> {
       id: employee.id,
       arabicName: employee.arName,
       englishName: employee.enName,
-      branch: branch.id,
       position: employee.position!.id,
       employeeType: employee.type!.id,
       email: employee.email,
@@ -330,7 +329,7 @@ class BranchDetailsCubit extends Cubit<BranchDetailsStates> {
       image: null,
     );
     /* ------------------------------ Call Use Case ----------------------------- */
-    (await _updateEmployeeUseCase.execute(input)).fold(
+    (await updateEmployeeUseCase.execute(input)).fold(
       (failure) => PopupsManager.showExceptionDialog(failure.message),
       (result) {
         PopupsManager.showSuccessDialog(AppStrings.updatedSuccessfully.tr());

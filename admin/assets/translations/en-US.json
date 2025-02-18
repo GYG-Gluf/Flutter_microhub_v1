@@ -259,7 +259,14 @@
     "cancel": "Cancel",
     "editName": "Edit Name",
       "?" : "?",
-    "refunded_orders": "Refunded Orders"
+    "refunded_orders": "Refunded Orders",
+    "discount_value": "Discount Value",
+    "original_price" : "Original Price",
+    "discounted_price" : "Discounted Price",
+    "absent_orders": "Absent Orders",
+    "totalRefund" : "Total Refund",
+    "totalIncome" : "Total Income",
+    "reportsHistory" : "Reports History"
 
 
 

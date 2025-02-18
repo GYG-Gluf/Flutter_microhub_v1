@@ -1,16 +1,12 @@
-
 import 'package:easybook/domain/usecases/backend/orders/refunded_orders_usecase.dart';
-import 'package:easybook/app/di.dart';
-import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+
 import '../../../app/app_enums.dart';
 import '../../../app/constants.dart';
 import '../../../domain/models/backend_models.dart';
 import '../../../domain/usecases/backend/orders/artist_orders_usecase.dart';
-import '../../../domain/usecases/backend/orders/order_details_usecase.dart';
 import '../../../domain/usecases/backend/orders/orders_usecase.dart';
 import '../../common/freezed/freezed.dart';
-import '../../resources/popups_manager.dart';
 import 'orders_states.dart';
 
 class OrdersCubit extends Cubit<OrdersStates> {
@@ -137,6 +133,7 @@ class OrdersCubit extends Cubit<OrdersStates> {
       fromDate: fromDate,
       filterText: paginationObject.filterText,
       toDate: toDate.copyWith(day: toDate.day + 1),
+      orderStatus: Constants.role == UserRole.COORDINATOR ? 'Pending' : null,
     );
 
     (await _ordersUseCase.execute(input)).fold(
@@ -149,7 +146,20 @@ class OrdersCubit extends Cubit<OrdersStates> {
           paginationObject = paginationObject.copyWith(reachedMaxPages: true);
         }
 
-        availableOrders.addAll(result.items);
+        // Filter orders based on UserRole and reservation.startTime
+        if (Constants.role == UserRole.COORDINATOR) {
+          final now = DateTime.now();
+
+          // Include reservations with start time before the current time
+          final filteredItems = result.items.where((order) {
+            return order.reservation!.startTime.isBefore(now);
+          }).toList();
+
+          availableOrders.addAll(filteredItems);
+        } else {
+          // Add all items for non-coordinator roles
+          availableOrders.addAll(result.items);
+        }
 
         loadingOrders = false;
         emit(GetOrdersSuccessState());
@@ -233,5 +243,4 @@ class OrdersCubit extends Cubit<OrdersStates> {
   onPopOrderDetails() {
     emit(PopOrderState());
   }
-
 }

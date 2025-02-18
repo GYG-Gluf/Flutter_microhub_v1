@@ -33,7 +33,41 @@ class PaginationResponse {
       _$PaginationResponseFromJson(json);
 }
 
+/* -------------------------------------------------------------------------- */
+/*                             Pagination Response                            */
+/* -------------------------------------------------------------------------- */
+@JsonSerializable()
+class ExcelResponse {
+  final String? url;
 
+  ExcelResponse(
+    this.url,
+  );
+
+  factory ExcelResponse.fromJson(Map<String, dynamic> json) =>
+      _$ExcelResponseFromJson(json);
+}
+
+/* -------------------------------------------------------------------------- */
+/*                             Pagination Response                            */
+/* -------------------------------------------------------------------------- */
+@JsonSerializable()
+class ExcelHistoryResponse {
+  final String? id;
+  final String? type;
+  final String? link;
+  final String? createdAt;
+
+  ExcelHistoryResponse(
+    this.id,
+    this.type,
+    this.link,
+    this.createdAt,
+  );
+
+  factory ExcelHistoryResponse.fromJson(Map<String, dynamic> json) =>
+      _$ExcelHistoryResponseFromJson(json);
+}
 
 /* -------------------------------------------------------------------------- */
 /*                               Branch Response                              */
@@ -496,6 +530,57 @@ class OrderResponse {
       _$OrderResponseFromJson(json);
 }
 
+@JsonSerializable()
+class ServicesReportResponse {
+  final String? id;
+  final String? imageUrl;
+  final String? arabic_Name;
+  final String? english_Name;
+  final String? price;
+  final int? duration_Mins;
+  final int? rootosh_Number;
+  final int? months_To_Expire;
+  final int? reservationCount;
+
+  ServicesReportResponse(
+    this.arabic_Name,
+    this.duration_Mins,
+    this.imageUrl,
+    this.english_Name,
+    this.id,
+    this.months_To_Expire,
+    this.price,
+    this.reservationCount,
+    this.rootosh_Number,
+  );
+  factory ServicesReportResponse.fromJson(Map<String, dynamic> json) =>
+      _$ServicesReportResponseFromJson(json);
+}
+
+/* -------------------------------------------------------------------------- */
+/*                                Payment Getaway Report                               */
+/* -------------------------------------------------------------------------- */
+@JsonSerializable()
+class PaymentGetawayReportResponse {
+  final String? paymentId;
+  final String? methodName;
+  final String? methodImage;
+  final String? numberOfTransactions;
+  final double? totalIncome;
+  final double? totalRefund;
+
+  PaymentGetawayReportResponse(
+    this.paymentId,
+    this.methodName,
+    this.methodImage,
+    this.numberOfTransactions,
+    this.totalIncome,
+    this.totalRefund,
+  );
+  factory PaymentGetawayReportResponse.fromJson(Map<String, dynamic> json) =>
+      _$PaymentGetawayReportResponseFromJson(json);
+}
+
 /* -------------------------------------------------------------------------- */
 /*                                Order Receipt                               */
 /* -------------------------------------------------------------------------- */
@@ -646,6 +731,31 @@ class HomeAnalysisResponse {
 
   factory HomeAnalysisResponse.fromJson(Map<String, dynamic> json) =>
       _$HomeAnalysisResponseFromJson(json);
+}
+
+/* -------------------------------------------------------------------------- */
+/*                                Home Analysis                               */
+/* -------------------------------------------------------------------------- */
+@JsonSerializable()
+class AdminReportResponse {
+  final String? userId;
+  final String? userName;
+  final String? userEmail;
+  final int? orderCount;
+  final int? totalIncome;
+  final int? totalRefund;
+
+  AdminReportResponse(
+    this.userId,
+    this.userName,
+    this.userEmail,
+    this.orderCount,
+    this.totalIncome,
+    this.totalRefund,
+  );
+
+  factory AdminReportResponse.fromJson(Map<String, dynamic> json) =>
+      _$AdminReportResponseFromJson(json);
 }
 
 /* -------------------------------------------------------------------------- */

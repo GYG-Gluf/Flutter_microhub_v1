@@ -1,14 +1,10 @@
 import 'package:easy_localization/easy_localization.dart';
 import 'package:easybook/app/extensions.dart';
-import 'package:easybook/data/mapper/backend_mapper.dart';
-import 'package:easybook/main.dart';
 import 'package:easybook/presentation/resources/color_manager.dart';
-import 'package:easybook/presentation/resources/constants_manager.dart';
 import 'package:easybook/presentation/resources/font_manager.dart';
 import 'package:easybook/presentation/resources/strings_manager.dart';
 import 'package:easybook/presentation/resources/values_manager.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 class ItemsSlidingSelector<T> extends StatelessWidget {
   const ItemsSlidingSelector({

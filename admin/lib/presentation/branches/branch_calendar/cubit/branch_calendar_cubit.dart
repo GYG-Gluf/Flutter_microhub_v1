@@ -43,6 +43,7 @@ class BranchCalendarCubit extends Cubit<BranchCalendarStates> {
   /* -------------------------------------------------------------------------- */
   /*                           Change Selected Branch                           */
   /* -------------------------------------------------------------------------- */
+ 
   Branch? branch;
   changeBranch(BuildContext context, Branch b) {
     branch = b;

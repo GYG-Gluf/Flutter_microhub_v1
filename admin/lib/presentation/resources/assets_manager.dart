@@ -6,7 +6,6 @@ const String JSON_PATH = "assets/lottie";
 const String SVG_PATH = "assets/svg";
 
 class ImageAssets {
-  static const String logo = "$IMAGES_PATH/logo.png";
   static const String gehanLogo = "$IMAGES_PATH/gehan-logo.png";
   static const String success = "$IMAGES_PATH/success.png";
   static const String alarm = "$IMAGES_PATH/alarm.png";
@@ -17,11 +16,14 @@ class IconsAssets {
   static const String home = "$IMAGES_PATH/home.png";
   static const String users = "$IMAGES_PATH/users.png";
   static const String calendar = "$IMAGES_PATH/calendar.png";
+  static const String user = "$IMAGES_PATH/user.png";
+  static const String userPlus = "assets/images/user.png";
   static const String services = "$IMAGES_PATH/services.png";
   static const String settings = "$IMAGES_PATH/settings.png";
   static const String offer = "$IMAGES_PATH/offer.png";
+  static const String absent = "$IMAGES_PATH/absent.png";
+
   static const String analysis = "$IMAGES_PATH/analysis.png";
-  
 }
 
 class SvgAssets {

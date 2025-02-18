@@ -232,10 +232,11 @@
     "oldestRatting": "أقدم تصنيف",
     "takenServices": "الخدمات المستخدمه",
     "newestRatting": "أحدث تصنيف",
-    "sharableOffers" :"عروض قابلة للتجزئة",
-
+    "sharableOffers": "عروض قابلة للمشاركه",
+    "sharableOffer": "عرض قابل للمشاركه",
+    "addSharableOffer": "إضافة عرض قابل للمشاركه",
+    "editSharableOffer": "تعديل عرض قابل للمشاركه",
     "confirmedBy" :"تم التاكيد بواسطة",
-
     "receptionist" :"موظف الاتقبال",
     "depositReceipt" :"ايصال العربون",
     "confirmedEmployee" :"موظف التأكيد",

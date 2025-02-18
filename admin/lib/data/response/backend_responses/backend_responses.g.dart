@@ -38,6 +38,34 @@ Map<String, dynamic> _$PaginationResponseToJson(PaginationResponse instance) =>
       'items': instance.items,
     };
 
+ExcelResponse _$ExcelResponseFromJson(Map<String, dynamic> json) =>
+    ExcelResponse(
+      json['url'] as String?,
+    );
+
+Map<String, dynamic> _$ExcelResponseToJson(ExcelResponse instance) =>
+    <String, dynamic>{
+      'url': instance.url,
+    };
+
+ExcelHistoryResponse _$ExcelHistoryResponseFromJson(
+        Map<String, dynamic> json) =>
+    ExcelHistoryResponse(
+      json['id'] as String?,
+      json['type'] as String?,
+      json['link'] as String?,
+      json['createdAt'] as String?,
+    );
+
+Map<String, dynamic> _$ExcelHistoryResponseToJson(
+        ExcelHistoryResponse instance) =>
+    <String, dynamic>{
+      'id': instance.id,
+      'type': instance.type,
+      'link': instance.link,
+      'createdAt': instance.createdAt,
+    };
+
 BranchResponse _$BranchResponseFromJson(Map<String, dynamic> json) =>
     BranchResponse(
       json['id'] as String?,
@@ -478,7 +506,7 @@ Map<String, dynamic> _$OrderResponseToJson(OrderResponse instance) =>
       'date': instance.date,
       'serviceEnglish': instance.serviceEnglish,
       'serviceArabic': instance.serviceArabic,
-      'invoiceNumber': instance.orderInvoice,
+      'orderInvoice': instance.orderInvoice,
       'isReviewed': instance.isReviewed,
       'status': instance.status,
       'offerId': instance.offerId,
@@ -497,6 +525,56 @@ Map<String, dynamic> _$OrderResponseToJson(OrderResponse instance) =>
       'artist': instance.artist,
       'confirmedBy': instance.confirmedBy,
       'createdBy': instance.createdBy,
+    };
+
+ServicesReportResponse _$ServicesReportResponseFromJson(
+        Map<String, dynamic> json) =>
+    ServicesReportResponse(
+      json['arabic_Name'] as String?,
+      (json['duration_Mins'] as num?)?.toInt(),
+      json['imageUrl'] as String?,
+      json['english_Name'] as String?,
+      json['id'] as String?,
+      (json['months_To_Expire'] as num?)?.toInt(),
+      json['price'] as String?,
+      (json['reservationCount'] as num?)?.toInt(),
+      (json['rootosh_Number'] as num?)?.toInt(),
+    );
+
+Map<String, dynamic> _$ServicesReportResponseToJson(
+        ServicesReportResponse instance) =>
+    <String, dynamic>{
+      'id': instance.id,
+      'imageUrl': instance.imageUrl,
+      'arabic_Name': instance.arabic_Name,
+      'english_Name': instance.english_Name,
+      'price': instance.price,
+      'duration_Mins': instance.duration_Mins,
+      'rootosh_Number': instance.rootosh_Number,
+      'months_To_Expire': instance.months_To_Expire,
+      'reservationCount': instance.reservationCount,
+    };
+
+PaymentGetawayReportResponse _$PaymentGetawayReportResponseFromJson(
+        Map<String, dynamic> json) =>
+    PaymentGetawayReportResponse(
+      json['paymentId'] as String?,
+      json['methodName'] as String?,
+      json['methodImage'] as String?,
+      json['numberOfTransactions'] as String?,
+      (json['totalIncome'] as num?)?.toDouble(),
+      (json['totalRefund'] as num?)?.toDouble(),
+    );
+
+Map<String, dynamic> _$PaymentGetawayReportResponseToJson(
+        PaymentGetawayReportResponse instance) =>
+    <String, dynamic>{
+      'paymentId': instance.paymentId,
+      'methodName': instance.methodName,
+      'methodImage': instance.methodImage,
+      'numberOfTransactions': instance.numberOfTransactions,
+      'totalIncome': instance.totalIncome,
+      'totalRefund': instance.totalRefund,
     };
 
 OrderReceiptResponse _$OrderReceiptResponseFromJson(
@@ -644,6 +722,27 @@ Map<String, dynamic> _$HomeAnalysisResponseToJson(
       'serviceCount': instance.serviceCount,
       'activeOffersCount': instance.activeOffersCount,
       'activeSharableOffersCount': instance.activeSharableOffersCount,
+    };
+
+AdminReportResponse _$AdminReportResponseFromJson(Map<String, dynamic> json) =>
+    AdminReportResponse(
+      json['userId'] as String?,
+      json['userName'] as String?,
+      json['userEmail'] as String?,
+      (json['orderCount'] as num?)?.toInt(),
+      (json['totalIncome'] as num?)?.toInt(),
+      (json['totalRefund'] as num?)?.toInt(),
+    );
+
+Map<String, dynamic> _$AdminReportResponseToJson(
+        AdminReportResponse instance) =>
+    <String, dynamic>{
+      'userId': instance.userId,
+      'userName': instance.userName,
+      'userEmail': instance.userEmail,
+      'orderCount': instance.orderCount,
+      'totalIncome': instance.totalIncome,
+      'totalRefund': instance.totalRefund,
     };
 
 SystemServicesReportResponse _$SystemServicesReportResponseFromJson(
@@ -892,7 +991,6 @@ GiftCouponResponse _$GiftCouponResponseFromJson(Map<String, dynamic> json) =>
           ?.map((e) => ServiceResponse.fromJson(e as Map<String, dynamic>))
           .toList(),
     );
-
 
 Map<String, dynamic> _$GiftCouponResponseToJson(GiftCouponResponse instance) =>
     <String, dynamic>{

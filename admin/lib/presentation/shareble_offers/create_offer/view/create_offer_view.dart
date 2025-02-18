@@ -125,6 +125,7 @@ class _CreateSharableOfferViewBuilder extends StatelessWidget {
                   /* -------------------------------------------------------------------------- */
                   /*                              SharableOffer Percentage                              */
                   /* -------------------------------------------------------------------------- */
+
                   GestureDetector(
                     onTap: () => DialogsHelper.showPercentagePicker(
                       context,
@@ -148,10 +149,13 @@ class _CreateSharableOfferViewBuilder extends StatelessWidget {
                   ),
                   AppSize.s20.height,
                   if (cubit.offerObject.totalValue != 0) ...[
-                    PriceDiscountBuilder(
-                      discountPercent: cubit.offerObject.percentage / 100,
-                      price: cubit.offerObject.totalValue,
-                      hozontalAlignment: CrossAxisAlignment.start,
+                    PriceDiscountBuilderEditable(
+                      priceValue: cubit.offerObject.totalValue.toString() ?? '',
+                      discountValue:
+                          cubit.offerObject.totalAfterDiscount.toString(),
+                      onDiscountChanged: (value) => cubit.calculatePercentage(
+                          cubit.offerObject.totalValue,
+                          double.tryParse(value) ?? 0),
                     ),
                     AppSize.s20.height,
                   ],
@@ -285,7 +289,11 @@ class _CreateSharableOfferViewBuilder extends StatelessWidget {
                   Center(
                     child: AppButton(
                       text: AppStrings.addSharableOffer.tr(),
-                      onPressed: () => cubit.createSharableOffer(context),
+                      onPressed: () => DialogsHelper.showActionConfirm(
+                        context,
+                        message: AppStrings.addSharableOffer.tr(),
+                        onConfirm: () => cubit.createSharableOffer(context),
+                      ),
                     ),
                   ),
                 ],

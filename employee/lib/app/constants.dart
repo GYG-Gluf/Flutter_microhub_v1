@@ -1,11 +1,13 @@
 import 'app_enums.dart';
 
 class Constants {
-  static const String baseUrl = "https://easy-book-backend-seven.vercel.app/";
-  // static const String testingBaseUrl = "https://easy-book-backend-seven.vercel.app/";
-  static const String testingBaseUrl = baseUrl;
+  static late String baseUrl ;
 
-
+  static late String currentFlavor;  
+  // https://easy-book-backend-two.vercel.app/
+  // https://easy-book-backend-seven.vercel.app/
+  // static const String testingBaseUrl = "https://easy-book-backend-two.vercel.app/";
+ 
   static const String notificationsUrl = "https://fcm.googleapis.com/fcm/send";
 
   static String token = empty;

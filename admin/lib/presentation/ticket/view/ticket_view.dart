@@ -1,3 +1,5 @@
+import 'dart:ui' as ui;
+
 import 'package:easy_localization/easy_localization.dart';
 import 'package:easybook/app/extensions.dart';
 import 'package:easybook/presentation/common/widgets/app_button.dart';
@@ -11,9 +13,8 @@ import 'package:lottie/lottie.dart';
 // import 'package:qr_code_scanner_plus/qr_code_scanner_plus.dart';
 import 'package:qr_flutter/qr_flutter.dart';
 import 'package:ticket_widget/ticket_widget.dart';
-import 'dart:ui' as ui;
-import '../../../domain/models/backend_models.dart';
 
+import '../../../domain/models/backend_models.dart';
 import '../../reservations/reservation_details/widgets/reservation_service_builder.dart';
 import '../../resources/constants_manager.dart';
 import '../../resources/values_manager.dart';
@@ -151,12 +152,21 @@ class _TicketViewBuilder extends StatelessWidget {
                               AppSize.s20.height,
                               /* ------------------------------- Total Pice ------------------------------- */
                               Text(
-                                cubit.totalPaymentValue == 0 && !cubit.isRefund
-                                    ? "Free"
-                                    : "${cubit.totalPaymentValue} SAR",
+                                "${cubit.receipt.services.fold(0.0, (sum, service) => sum + service.price)} SAR",
                                 textAlign: TextAlign.center,
-                                style: context.textTheme.headlineMedium,
+                                style: context.textTheme.titleLarge!.copyWith(
+                                  decoration: TextDecoration.lineThrough,
+                                  decorationStyle: TextDecorationStyle.solid,
+                                  decorationColor: ColorManager.grey3,
+                                ),
                               ),
+                              Text(
+                                  cubit.totalPaymentValue == 0 &&
+                                          !cubit.isRefund
+                                      ? "Free"
+                                      : "${cubit.totalPaymentValue} SAR",
+                                  textAlign: TextAlign.center,
+                                  style: context.textTheme.headlineMedium),
                               AppSize.s40.height,
                             ],
                             /* ---------------------------- Services Builder ---------------------------- */

@@ -1,20 +1,22 @@
-import 'dart:convert';
 import 'dart:io';
 
 import 'package:dio/dio.dart';
-import 'package:flutter/foundation.dart';
+import 'package:flutter_dotenv/flutter_dotenv.dart';
 import 'package:retrofit/retrofit.dart';
-
-import '../../../app/constants.dart';
 
 import '../../response/backend_responses/backend_responses.dart';
 import '../request/backend/requests.dart';
 
 part 'app_api.g.dart';
 
-@RestApi(baseUrl: kDebugMode ? Constants.testingBaseUrl : Constants.baseUrl)
+@RestApi()
 abstract class AppServiceClient {
-  factory AppServiceClient(Dio dio, {String baseUrl}) = _AppServiceClient;
+  factory AppServiceClient(Dio dio, {String? baseUrl}) {
+    baseUrl = baseUrl ??
+        dotenv.get('BASE_URL'); // Use a fallback or ensure it's initialized
+
+    return _AppServiceClient(dio, baseUrl: baseUrl);
+  }
   /* -------------------------------------------------------------------------- */
   /*                                    Login                                   */
   /* -------------------------------------------------------------------------- */

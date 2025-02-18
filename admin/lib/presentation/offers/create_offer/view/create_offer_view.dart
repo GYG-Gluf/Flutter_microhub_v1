@@ -148,10 +148,13 @@ class _CreateOfferViewBuilder extends StatelessWidget {
                   ),
                   AppSize.s20.height,
                   if (cubit.offerObject.totalValue != 0) ...[
-                    PriceDiscountBuilder(
-                      discountPercent: cubit.offerObject.percentage / 100,
-                      price: cubit.offerObject.totalValue,
-                      hozontalAlignment: CrossAxisAlignment.start,
+                    PriceDiscountBuilderEditable(
+                      priceValue: cubit.offerObject.totalValue.toString() ?? '',
+                      discountValue:
+                          cubit.offerObject.totalAfterDiscount.toString(),
+                      onDiscountChanged: (value) => cubit.calculatePercentage(
+                          cubit.offerObject.totalValue,
+                          double.tryParse(value) ?? 0),
                     ),
                     AppSize.s20.height,
                   ],
@@ -285,7 +288,11 @@ class _CreateOfferViewBuilder extends StatelessWidget {
                   Center(
                     child: AppButton(
                       text: AppStrings.addOffer.tr(),
-                      onPressed: () => cubit.createOffer(context),
+                      onPressed: () => DialogsHelper.showActionConfirm(
+                        context,
+                        message: AppStrings.addOffer.tr(),
+                        onConfirm: () => cubit.createOffer(context),
+                      ),
                     ),
                   ),
                 ],

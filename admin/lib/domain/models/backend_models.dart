@@ -1,7 +1,6 @@
 import 'package:easybook/app/app_enums.dart';
 import 'package:easybook/app/constants.dart';
 import 'package:easybook/data/local/system_lookup.dart';
-import 'package:easybook/presentation/admin_panel/pages/employees_types/cubit/employees_types_states.dart';
 import 'package:flutter/material.dart';
 
 /* -------------------------------------------------------------------------- */
@@ -168,13 +167,12 @@ class PaginationResult<T> {
 /* -------------------------------------------------------------------------- */
 class UnPaginationResult<T> {
   final int total;
-  final int ?currentPage;
-  final int ?totalPages;
+  final int? currentPage;
+  final int? totalPages;
   final List<T> items;
 
   UnPaginationResult(this.total, this.currentPage, this.totalPages, this.items);
 }
-
 
 /* -------------------------------------------------------------------------- */
 /*                                Employee Type                               */
@@ -386,6 +384,54 @@ class OrderReceipt {
 }
 
 /* -------------------------------------------------------------------------- */
+/*                                Payment Getaway Report                               */
+/* -------------------------------------------------------------------------- */
+class PaymentGetawayReport {
+  final String paymentId;
+  final String methodName;
+  final String? methodImage;
+  final String numberOfTransactions;
+  final double totalIncome;
+  final double totalRefund;
+
+  PaymentGetawayReport(
+    this.paymentId,
+    this.methodName,
+    this.methodImage,
+    this.numberOfTransactions,
+    this.totalIncome,
+    this.totalRefund,
+  );
+}
+
+/* -------------------------------------------------------------------------- */
+/*                                Services Report                             */
+/* -------------------------------------------------------------------------- */
+class ServicesReport {
+  final String id;
+  final String imageUrl;
+  final String arabic_Name;
+  final String english_Name;
+  final String price;
+  final int duration_Mins;
+  final int rootosh_Number;
+  final int months_To_Expire;
+  final int reservationCount;
+
+  ServicesReport(
+    this.id,
+    this.arabic_Name,
+    this.duration_Mins,
+    this.imageUrl,
+    this.english_Name,
+    this.months_To_Expire,
+    this.price,
+    this.reservationCount,
+    this.rootosh_Number,
+  );
+}
+
+/* -------------------------------------------------------------------------- */
 /*                                  Time Slot                                 */
 /* -------------------------------------------------------------------------- */
 class TimeSlot {
@@ -510,6 +556,27 @@ class HomeAnalysis {
     this.serviceCount,
     this.activeOffersCount,
     this.activeSharableOffersCount,
+  );
+}
+
+/* -------------------------------------------------------------------------- */
+/*                                Admin Report                               */
+/* -------------------------------------------------------------------------- */
+class AdminReport {
+  final String userId;
+  final String userName;
+  final String userEmail;
+  final int orderCount;
+  final int totalIncome;
+  final int totalRefund;
+
+  AdminReport(
+    this.userId,
+    this.userName,
+    this.userEmail,
+    this.orderCount,
+    this.totalIncome,
+    this.totalRefund,
   );
 }
 
@@ -680,6 +747,31 @@ class EmployeeOrdersReport {
 }
 
 /* -------------------------------------------------------------------------- */
+/*                           Employee Orders Report                           */
+/* -------------------------------------------------------------------------- */
+class ExcelReport {
+  final String url;
+
+  ExcelReport(
+    this.url,
+  );
+}
+
+class ExcelHistory {
+  final String id;
+  final String type;
+  final String link;
+  final String createdAt;
+
+  ExcelHistory(
+    this.id,
+    this.type,
+    this.link,
+    this.createdAt,
+  );
+}
+
+/* -------------------------------------------------------------------------- */
 /*                                   Review                                   */
 /* -------------------------------------------------------------------------- */
 class Review {
@@ -766,12 +858,9 @@ class OrderAction {
   );
 }
 
-
-
 class SearchFilter {
   final List<Customer> customers;
   final List<ReservationOrder> orders;
 
   SearchFilter(this.customers, this.orders);
-
 }

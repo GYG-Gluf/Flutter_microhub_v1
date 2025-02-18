@@ -1,27 +1,34 @@
-import 'dart:math';
-
-import 'package:easybook/app/app_preferences.dart';
-import 'package:easybook/app/constants.dart';
 import 'package:easybook/presentation/main/view/main_view.dart';
 import 'package:easybook/presentation/orders/order_action_history/view/order_action_history_view.dart';
 import 'package:easybook/presentation/orders/view/orders_view.dart';
+import 'package:easybook/presentation/reports/view/employee_orders_view.dart';
+import 'package:easybook/presentation/reports/view/payment_methods_report_view.dart';
+import 'package:easybook/presentation/reports/view/report_view.dart';
+import 'package:easybook/presentation/reports/view/reports_history_view.dart';
+import 'package:easybook/presentation/reports/view/servises_report.dart';
 import 'package:flutter/widgets.dart';
-
 import 'package:go_router/go_router.dart';
+
 import '../../app/di.dart';
-import '../../data/local/system_lookup.dart';
 import '../../domain/models/backend_models.dart';
+import '../admin_panel/pages/employees_positions/view/employees_positions_view.dart';
+import '../admin_panel/pages/employees_types/view/employees_types_view.dart';
+import '../admin_panel/pages/payment_types/view/pay_types_view.dart';
 import '../auth/pages/forget_password/view/forget_password_view.dart';
 import '../auth/view/auth_view.dart';
 import '../branches/branch_calendar/view/branch_calendar_view.dart';
 import '../branches/branch_details/view/branch_details_view.dart';
+import '../branches/branch_time_frame/view/branch_time_frame_view.dart';
+import '../branches/view/branches_view.dart';
 import '../common/freezed/freezed.dart';
-
 import '../customers/cutomer_comments/view/cutomer_comments_view.dart';
 import '../customers/cutomer_details/view/customer_details_view.dart';
 import '../customers/view/customers_view.dart';
+import '../employees/employee_details/view/employee_details_view.dart';
 import '../employees/view/employees_view.dart';
+import '../offers/offer_details/view/offer_details_view.dart';
 import '../offers/select_offer/view/select_offer_view.dart';
+import '../offers/view/offers_view.dart';
 // import '../orders/edit_order/view/edit_order_view.dart';
 // import '../orders/order_details/view/order_details_view.dart';
 import '../orders/edit_order/view/edit_order_view.dart';
@@ -30,21 +37,12 @@ import '../receipts/view/receipts_view.dart';
 import '../reservations/create_reservation/view/create_reservation_view.dart';
 import '../reservations/reservation_details/view/reservation_details_view.dart';
 import '../search/view/search_view.dart';
-import '../services/edit_service/view/edit_service_view.dart';
-import '../admin_panel/pages/employees_types/view/employees_types_view.dart';
-import '../employees/employee_details/view/employee_details_view.dart';
-import '../branches/view/branches_view.dart';
-import '../offers/offer_details/view/offer_details_view.dart';
-import '../offers/view/offers_view.dart';
-import '../admin_panel/pages/payment_types/view/pay_types_view.dart';
 import '../services/create_service/view/create_service_view.dart';
+import '../services/edit_service/view/edit_service_view.dart';
 import '../services/rootosh/create_rootosh/view/create_rootosh_view.dart';
 import '../services/rootosh/edit_rootosh/view/edit_rootosh_view.dart';
 import '../services/rootosh/view/rootosh_view.dart';
 import '../services/view/services_view.dart';
-import '../admin_panel/pages/employees_positions/view/employees_positions_view.dart';
-import '../branches/branch_time_frame/view/branch_time_frame_view.dart';
-
 import '../shareble_offers/offer_details/view/offer_details_view.dart';
 import '../shareble_offers/select_offer/view/select_offer_view.dart';
 import '../shareble_offers/view/offers_view.dart';
@@ -92,6 +90,11 @@ class Routes {
   static const String customerComments = "/customerComments";
   static const String analysisView = "/analysisView";
   static const String search = "/search";
+  static const String reportView = "/reportView";
+  static const String reportsHistoryView = "/reportsHistoryView";
+  static const String employeeOrdersView = "/employeeOrdersView";
+  static const String paymentMethodsReport = "/paymentMethodsReport";
+  static const String servicesReport = "/servicesReport";
   static const String orderActionHistoryView = "/orderActionHistoryView";
 }
 
@@ -140,6 +143,38 @@ class RouteGenerator {
         path: Routes.search,
         builder: (context, state) {
           return const SearchView();
+        },
+      ),
+      GoRoute(
+        path: Routes.reportView,
+        builder: (context, state) {
+          return const ReportView();
+        },
+      ),
+       GoRoute(
+        path: Routes.reportsHistoryView,
+        builder: (context, state) {
+          return const ReportsHistoryView();
+        },
+      ),
+      GoRoute(
+        path: Routes.employeeOrdersView,
+        builder: (context, state) {
+          return EmployeeOrdersView(
+            empId: state.extra as String,
+          );
+        },
+      ),
+      GoRoute(
+        path: Routes.paymentMethodsReport,
+        builder: (context, state) {
+          return PaymentMethodsReportView();
+        },
+      ),
+         GoRoute(
+        path: Routes.servicesReport,
+        builder: (context, state) {
+          return ServicesReportView();
         },
       ),
 
