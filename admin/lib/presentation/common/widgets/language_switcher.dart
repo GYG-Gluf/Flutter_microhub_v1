@@ -24,8 +24,10 @@ class AppLanguageSwitch extends StatelessWidget {
   Widget build(BuildContext context) {
     return Row(
       children: [
+
         // const _LogoBuilder(),
         Image.asset(ImageAssets.gehanLogo, width: AppSize.s100),
+
         const Spacer(),
         SizedBox(
           width: AppSize.s50,

@@ -96,7 +96,9 @@ dev_dependencies:
 # ---------------------------------------------------------------------------- #
 # dart run flutter_native_splash:create
 flutter_native_splash:
+
   image: assets/images/gehan_app_icon.png
+
   # image_dark: assets/images/splash_dark.png
   color: "#050505"
   color_dark: "#050505"
@@ -163,6 +165,7 @@ flutter:
     - assets/images/alarm.png
     - assets/images/sparkle.png
     - assets/images/absent.png
+
 
     # ----------------------------------- SVGs ----------------------------------- #
     - assets/svg/coin.svg
