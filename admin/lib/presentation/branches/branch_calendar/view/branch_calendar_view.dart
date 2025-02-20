@@ -295,60 +295,69 @@ class _MonthlyBuilder extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return BlocBuilder<BranchCalendarCubit, BranchCalendarStates>(
-        builder: (context, state) {
-      final cubit = BranchCalendarCubit.get(context);
-      return RefreshIndicator(
-        onRefresh: () async => cubit.initCalendar(context),
-        child: SingleChildScrollView(
-          // Ensures scrollability for RefreshIndicator
-          child: SizedBox(
-            height: MediaQuery.of(context).size.height,
-            child: MonthView(
-              headerBuilder: (date) => GestureDetector(
-                onTap: () {
-                  showMonthPicker(
-                    context: context,
-                    initialDate: cubit.currentDate,
-                    firstDate: DateTime(1900),
-                    lastDate: DateTime(3000),
-                  ).then((date) {
-                    if (date != null) {
-                      cubit.onChangeDate(context, date);
-                    }
-                  });
-                },
-                child: Container(
-                  color: ColorManager.primary,
-                  padding: const EdgeInsets.symmetric(vertical: AppPadding.p20),
-                  child: Center(
-                    child: Text(
-                      "${cubit.dateFilter.$1.localFormat} -> ${cubit.dateFilter.$2.localFormat}",
-                      style: context.textTheme.titleLarge
-                          ?.copyWith(color: ColorManager.white),
+      builder: (context, state) {
+        final cubit = BranchCalendarCubit.get(context);
+        return RefreshIndicator(
+          onRefresh: () async => cubit.initCalendar(context),
+          child: SingleChildScrollView(
+            // Ensures scrollability for RefreshIndicator
+            child: SizedBox(
+              height: MediaQuery.of(context).size.height,
+              child: MonthView(
+                hideDaysNotInMonth:
+                    true, // Ensure this is true to hide the out-of-month days
+                headerBuilder: (date) => GestureDetector(
+                  onTap: () {
+                    showMonthPicker(
+                      context: context,
+                      initialDate: cubit.currentDate,
+                      firstDate: DateTime(1900),
+                      lastDate: DateTime(3000),
+                    ).then((date) {
+                      if (date != null) {
+                        cubit.onChangeDate(context, date);
+                      }
+                    });
+                  },
+                  child: Container(
+                    color: ColorManager.primary,
+                    padding:
+                        const EdgeInsets.symmetric(vertical: AppPadding.p20),
+                    child: Center(
+                      child: Text(
+                        "${cubit.dateFilter.$1.localFormat} -> ${cubit.dateFilter.$2.localFormat}",
+                        style: context.textTheme.titleLarge
+                            ?.copyWith(color: ColorManager.white),
+                      ),
                     ),
                   ),
                 ),
-              ),
-              onEventTap: (event, date) {
-                if (event.event != null) {
-                  cubit.openOrderDetails(context, event.event as String);
-                }
-              },
-              onCellTap: cubit.branch == null
-                  ? null
-                  : (events, date) => context.push(Routes.orders,
-                          extra: [cubit.branch?.id, date, date]).then(
-                        (_) => cubit.initCalendar(context),
-                      ),
-              controller: cubit.calendarEventsController,
-              onPageChange: (date, index) => cubit.onChangeDate(context, date),
-              headerStyle: const HeaderStyle(
-                decoration: BoxDecoration(color: ColorManager.backgroundColor),
+                onEventTap: (event, date) {
+                  if (event.event != null) {
+                    cubit.openOrderDetails(context, event.event as String);
+                  }
+                },
+                onCellTap: cubit.branch == null
+                    ? null
+                    : (events, date) async {
+                        await cubit.onChangeDate(context, date);
+                        await cubit.changePeriodFilter(
+                          context,
+                          FilterPeriod.daily,
+                        );
+                      },
+                controller: cubit.calendarEventsController,
+                onPageChange: (date, index) =>
+                    cubit.onChangeDate(context, date),
+                headerStyle: const HeaderStyle(
+                  decoration:
+                      BoxDecoration(color: ColorManager.backgroundColor),
+                ),
               ),
             ),
           ),
-        ),
-      );
-    });
+        );
+      },
+    );
   }
 }
