@@ -368,6 +368,7 @@ abstract class AppServiceClient {
     @Path("id") String id,
     @Queries() DateRangeRequest request,
   );
+
   /* ------------------------------------ - ----------------------------------- */
   @GET(ApiEndPoints.getServicesReport)
   Future<PaginationResponse> getServicesReport(

@@ -79,7 +79,7 @@ class _ServicesReportViewBuilder extends StatelessWidget {
                       ),
                     ],
                   ),
-                  onSelected: (value) => cubit.changeBranch(context, value, 1),
+                  onSelected: (value) => cubit.changeBranch(context,1,b: value),
                   itemBuilder: (context) => cubit.availableBranches
                       .map(
                         (item) => PopupMenuItem(

@@ -55,21 +55,21 @@ class _ReportViewViewBuilder extends StatelessWidget {
         return Scaffold(
           appBar: AppBar(
             backgroundColor: ColorManager.primary,
-            title: PopupMenuButton<Branch>(
+            title: PopupMenuButton<Branch?>(
+              key: ValueKey(cubit.branch),
               color: ColorManager.white,
               child: Row(
                 mainAxisSize: MainAxisSize.min,
                 children: [
                   Text(
-                    (cubit.branch?.name).orEmpty(),
+                    cubit.branch!.id==""? "All" : cubit.branch!.name,
                     style: context.textTheme.titleLarge?.copyWith(
                       fontFamily: FontConstants.cairo,
                       color: ColorManager.white,
                     ),
                   ),
                   Padding(
-                    padding:
-                        const EdgeInsets.symmetric(horizontal: AppPadding.p10),
+                    padding: const EdgeInsets.symmetric(horizontal: AppPadding.p10),
                     child: Icon(
                       Icons.keyboard_arrow_down_rounded,
                       color: ColorManager.white,
@@ -77,20 +77,25 @@ class _ReportViewViewBuilder extends StatelessWidget {
                   ),
                 ],
               ),
-              onSelected: (value) => cubit.changeBranch(
-                context,
-                value,
-                0,
-              ),
-              itemBuilder: (context) => cubit.availableBranches
-                  .map(
-                    (item) => PopupMenuItem(
-                      value: item,
-                      child: Text(item.name),
-                    ),
-                  )
-                  .toList(),
+              onSelected: (value) {
+                print("VALUE is $value");
+                cubit.changeBranch(context,0,b: value);
+              },
+              itemBuilder: (context) => [
+                PopupMenuItem(
+                  value: Branch("", "", "", ""),
+                  child: Text("All"),
+                ),
+                ...cubit.availableBranches.map(
+                      (item) => PopupMenuItem(
+                    value: item,
+                    child: Text(item.name),
+                  ),
+                ),
+              ],
             ),
+
+
             titleTextStyle: context.theme.appBarTheme.titleTextStyle?.copyWith(
               color: ColorManager.white,
             ),
@@ -259,17 +264,21 @@ class _ReportViewViewBuilder extends StatelessWidget {
                 /* -------------------------------------------------------------------------- */
 
                 SliverToBoxAdapter(child: AppSize.s10.height),
-                if (cubit.adminReports.isEmpty &&
-                    !cubit.loadingAdminReports) ...[
+
+
+                if (cubit.adminReports.isEmpty && !cubit.loadingAdminReports) ...[
                   SliverToBoxAdapter(
                     child: Center(
                       child: Text(
-                        AppStrings.noOrders.tr(),
+                        cubit.branch?.id == "-1"
+                            ? "No reports available for all branches"
+                            : AppStrings.noOrders.tr(),
                         style: context.textTheme.labelMedium,
                       ),
                     ),
                   ),
                 ],
+
                 SliverPadding(
                   padding:
                       const EdgeInsets.symmetric(horizontal: AppPadding.p10),
@@ -285,10 +294,14 @@ class _ReportViewViewBuilder extends StatelessWidget {
                       /* ------------------------------ View Builder ------------------------------ */
                       return AdminReportListItem(
                         adminReport: cubit.adminReports[index],
-                        onTap: () => context.push(
-                          Routes.employeeOrdersView,
-                          extra: cubit.adminReports[index].userId,
-                        ),
+                        onTap: () {
+                          print("Selected Employee ID: ${cubit.adminReports[index].userId}");
+                          context.push(
+                            Routes.employeeOrdersView,
+                            extra: cubit.adminReports[index].userId,
+                          );
+                        },
+
                       );
                     }),
                   ),
