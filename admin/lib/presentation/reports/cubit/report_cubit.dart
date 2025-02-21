@@ -71,50 +71,119 @@ class ReportCubit extends Cubit<ReportStates> {
 /* -------------------------------------------------------------------------- */
 
   final BranchesUseCase _branchesUseCase;
-  Branch? branch;
-  changeBranch(BuildContext context, Branch b, int screenIndex) async {
-    branch = b;
+  Branch branch= Branch("", "", "", "");
+  bool forceUpdate = false;
+
+  void changeBranch(BuildContext context,int screenIndex,{Branch? b} ) async {
+
+
+      branch = b!;
+
     loadingAdminReports = false;
     adminReports.clear();
+
     _adminReportPaginationObject = _adminReportPaginationObject.copyWith(
       reachedMaxPages: false,
       currentPage: 0,
     );
-    screenIndex == 0
-        ? await getAdminReport()
-        : screenIndex == 1
-            ? await getPaymentGetawayReport()
-            : await getServicesReport();
+    emit(ChangeBranchState());
+
+    print(branch);
+    print(availableBranches);
+
+    if (branch!.id=="") {
+      for (var br in availableBranches) {
+        await getAdminReportForAllBranches(br.id);
+      }
+    } else {
+      await getAdminReport();
+    }
     emit(ChangeBranchState());
   }
 
+
+
+
+
+
   bool loadingBranches = false;
   final List<Branch> availableBranches = [];
+
   getBranches(BuildContext context, int screenIndex) async {
     loadingBranches = true;
     emit(GetBranchesLoadingState());
+
     final input = BranchesUseCaseInputs(
       page: 1,
       limit: 1000,
       sortBy: Constants.empty,
       order: SortType.DESC,
     );
+
     (await _branchesUseCase.execute(input)).fold(
-      (failure) {
+          (failure) {
         loadingBranches = false;
         emit(GetBranchesErrorState());
       },
-      (result) {
+          (result) {
         _appCubit.updateCachedBranchs(result.items);
+        availableBranches.clear();
         availableBranches.addAll(result.items);
         if (availableBranches.isNotEmpty) {
-          changeBranch(context, availableBranches.first, screenIndex);
+          changeBranch(context,screenIndex,b:null);
         }
+
         loadingBranches = false;
         emit(GetBranchesSuccessState());
       },
     );
   }
+  ///////////////////////////// getAdminReportForAllBranches/////////////////
+
+  getAdminReportForAllBranches(String branchId) async {
+    print(loadingAdminReports);
+    if (loadingAdminReports) return;
+
+    _adminReportPaginationObject = _adminReportPaginationObject.copyWith(
+      currentPage: _adminReportPaginationObject.currentPage + 1,
+    );
+
+    loadingAdminReports = true;
+    emit(GetAdminReportLoadingState());
+
+    final input = AdminReportUseCaseInputs(
+      page: _adminReportPaginationObject.currentPage,
+      limit: _adminReportPaginationObject.limit,
+      fromDate: fromDate,
+      toDate: toDate,
+      branch: branchId,
+      keyword: _adminReportPaginationObject.filterText,
+    );
+
+    (await instance<AdminReportUseCase>().execute(input)).fold(
+          (failure) {
+        loadingAdminReports = false;
+        emit(GetAdminReportErrorState());
+      },
+          (result) {
+        if (result.items.isNotEmpty) {
+          final newItems = result.items.where((item) => !adminReports.contains(item)).toList();
+          adminReports.addAll(newItems);
+        }
+
+        if (result.items.length < _adminReportPaginationObject.limit) {
+          _adminReportPaginationObject = _adminReportPaginationObject.copyWith(
+            reachedMaxPages: true,
+          );
+        }
+        loadingAdminReports = false;
+        emit(GetAdminReportSuccessState());
+      },
+    );
+  }
+  /////////////////////////////////////////////////////////////////////////////////////
+
+  PaginationObject get adminReportPaginationObject => _adminReportPaginationObject;
 
   /* -------------------------------------------------------------------------- */
   /*                            Get Payment Types                               */
@@ -175,23 +244,31 @@ class ReportCubit extends Cubit<ReportStates> {
     );
 
     (await instance<AdminReportUseCase>().execute(input)).fold(
-      (failure) {
+          (failure) {
         loadingAdminReports = false;
         emit(GetAdminReportErrorState());
       },
-      (result) {
+          (result) {
+        if (result.items.isNotEmpty) {
+          // تأكد من عدم إعادة تعيين البيانات القديمة وإضافة الجديدة فقط
+          final newItems = result.items.where((item) =>
+          !adminReports.contains(item)).toList();
+
+          adminReports.addAll(newItems);
+        }
+
         if (result.items.length < _adminReportPaginationObject.limit) {
           _adminReportPaginationObject = _adminReportPaginationObject.copyWith(
             reachedMaxPages: true,
           );
         }
 
-        adminReports.addAll(result.items);
         loadingAdminReports = false;
         emit(GetAdminReportSuccessState());
       },
     );
   }
+
 
   late DateTime fromDate = _appCubit.cachedStartDate != null
       ? _appCubit.cachedStartDate!
@@ -239,14 +316,15 @@ class ReportCubit extends Cubit<ReportStates> {
     );
 
     (await _ordersByEmployeeUseCase.execute(input)).fold(
-      (failure) {
+          (failure) {
+        print("Error fetching orders: ${failure.message}");
+        loadingOrders = false;
         emit(GetOrdersErrorState());
       },
       (result) {
         loadingOrders = false;
         availableOrders.clear();
         availableOrders.addAll(result.items);
-
         emit(GetOrdersSuccessState());
       },
     );

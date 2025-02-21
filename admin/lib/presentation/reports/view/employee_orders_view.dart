@@ -21,7 +21,9 @@ import '../cubit/report_states.dart';
 
 class EmployeeOrdersView extends StatelessWidget {
   const EmployeeOrdersView({super.key, required this.empId});
+
   final String empId;
+
   @override
   Widget build(BuildContext context) {
     return BlocProvider(
