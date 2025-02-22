@@ -62,14 +62,15 @@ class _ReportViewViewBuilder extends StatelessWidget {
                 mainAxisSize: MainAxisSize.min,
                 children: [
                   Text(
-                    cubit.branch!.id==""? "All" : cubit.branch!.name,
+                    cubit.branch.id == "" ? "All" : cubit.branch.name,
                     style: context.textTheme.titleLarge?.copyWith(
                       fontFamily: FontConstants.cairo,
                       color: ColorManager.white,
                     ),
                   ),
                   Padding(
-                    padding: const EdgeInsets.symmetric(horizontal: AppPadding.p10),
+                    padding:
+                        const EdgeInsets.symmetric(horizontal: AppPadding.p10),
                     child: Icon(
                       Icons.keyboard_arrow_down_rounded,
                       color: ColorManager.white,
@@ -78,8 +79,7 @@ class _ReportViewViewBuilder extends StatelessWidget {
                 ],
               ),
               onSelected: (value) {
-                print("VALUE is $value");
-                cubit.changeBranch(context,0,b: value);
+                cubit.changeBranch(context, 0, b: value!);
               },
               itemBuilder: (context) => [
                 PopupMenuItem(
@@ -87,15 +87,13 @@ class _ReportViewViewBuilder extends StatelessWidget {
                   child: Text("All"),
                 ),
                 ...cubit.availableBranches.map(
-                      (item) => PopupMenuItem(
+                  (item) => PopupMenuItem(
                     value: item,
                     child: Text(item.name),
                   ),
                 ),
               ],
             ),
-
-
             titleTextStyle: context.theme.appBarTheme.titleTextStyle?.copyWith(
               color: ColorManager.white,
             ),
@@ -264,13 +262,12 @@ class _ReportViewViewBuilder extends StatelessWidget {
                 /* -------------------------------------------------------------------------- */
 
                 SliverToBoxAdapter(child: AppSize.s10.height),
-
-
-                if (cubit.adminReports.isEmpty && !cubit.loadingAdminReports) ...[
+                if (cubit.adminReports.isEmpty &&
+                    !cubit.loadingAdminReports) ...[
                   SliverToBoxAdapter(
                     child: Center(
                       child: Text(
-                        cubit.branch?.id == "-1"
+                        cubit.branch.id == "-1"
                             ? "No reports available for all branches"
                             : AppStrings.noOrders.tr(),
                         style: context.textTheme.labelMedium,
@@ -278,7 +275,6 @@ class _ReportViewViewBuilder extends StatelessWidget {
                     ),
                   ),
                 ],
-
                 SliverPadding(
                   padding:
                       const EdgeInsets.symmetric(horizontal: AppPadding.p10),
@@ -295,13 +291,13 @@ class _ReportViewViewBuilder extends StatelessWidget {
                       return AdminReportListItem(
                         adminReport: cubit.adminReports[index],
                         onTap: () {
-                          print("Selected Employee ID: ${cubit.adminReports[index].userId}");
+                          print(
+                              "Selected Employee ID: ${cubit.adminReports[index].userId}");
                           context.push(
                             Routes.employeeOrdersView,
                             extra: cubit.adminReports[index].userId,
                           );
                         },
-
                       );
                     }),
                   ),
