@@ -3720,7 +3720,7 @@ class _AppServiceClient implements AppServiceClient {
     )
         .compose(
           _dio.options,
-          'transaction/transaction-file',
+          'transaction/employee-file',
           queryParameters: queryParameters,
           data: _data,
         )
