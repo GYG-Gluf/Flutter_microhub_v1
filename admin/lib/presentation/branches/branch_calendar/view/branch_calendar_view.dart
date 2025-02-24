@@ -5,7 +5,6 @@ import 'package:easybook/app/di.dart';
 import 'package:easybook/app/extensions.dart';
 import 'package:easybook/domain/models/backend_models.dart';
 import 'package:easybook/presentation/cubit/app_cubit.dart';
-import 'package:easybook/presentation/resources/assets_manager.dart';
 import 'package:easybook/presentation/resources/color_manager.dart';
 import 'package:easybook/presentation/resources/font_manager.dart';
 import 'package:easybook/presentation/resources/values_manager.dart';
@@ -48,30 +47,22 @@ class _BranchCalendarViewBuilder extends StatelessWidget {
     return BlocBuilder<BranchCalendarCubit, BranchCalendarStates>(
       builder: (context, state) {
         final cubit = BranchCalendarCubit.get(context);
+
+        // Handle device back button
         return CalendarControllerProvider(
           controller: cubit.calendarEventsController,
           child: Scaffold(
               appBar: AppBar(
                 leadingWidth: AppSize.s75,
-                leading: context.canPop()
-                    ? Padding(
-                        padding: EdgeInsets.only(
-                          left: AppPadding.p10,
-                          right: AppPadding.p10,
-                          bottom: AppPadding.p15,
-                        ),
-                        child: Constants.role == UserRole.COORDINATOR
-                            ? IconButton(
-                                onPressed: () => context.push(Routes.adminMain),
-                                icon: Image.asset(
-                                  IconsAssets.home,
-                                  height: AppSize.s25,
-                                  color: ColorManager.white,
-                                ),
-                              )
-                            : BackButton(),
-                      )
-                    : null,
+                leading: cubit.periodFilter == FilterPeriod.monthly
+                    ? null
+                    : BackButton(
+                        onPressed: () =>
+                            cubit.periodFilter == FilterPeriod.daily ||
+                                    cubit.periodFilter == FilterPeriod.weekly
+                                ? cubit.changePeriodFilter(
+                                    context, FilterPeriod.monthly)
+                                : context.pop()),
                 actions: [
                   /* -------------------------------------------------------------------------- */
                   /*                           Period Button Buyilder                           */
@@ -112,10 +103,6 @@ class _BranchCalendarViewBuilder extends StatelessWidget {
                   ),
                   SizedBox(width: AppSize.s10),
                 ],
-                /* -------------------------------------------------------------------------- */
-                /*                                Title Builder                               */
-                /* -------------------------------------------------------------------------- */
-                /* -------------- Make It Selectable Based On the Client Needs -------------- */
                 title: PopupMenuButton<Branch>(
                   color: ColorManager.white,
                   child: Row(
@@ -154,9 +141,6 @@ class _BranchCalendarViewBuilder extends StatelessWidget {
                 ),
                 toolbarHeight: AppSize.s70,
                 backgroundColor: ColorManager.primary,
-                /* -------------------------------------------------------------------------- */
-                /*                               Add Reservation                              */
-                /* -------------------------------------------------------------------------- */
                 bottom: Constants.role == UserRole.ACCOUNTANT
                     ? null
                     : PreferredSize(
