@@ -1,13 +1,8 @@
-import 'dart:ui';
-
 import 'package:calendar_view/calendar_view.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:easybook/app/app_enums.dart';
 import 'package:easybook/app/di.dart';
 import 'package:easybook/app/extensions.dart';
-import 'package:easybook/app/my_app.dart';
-import 'package:easybook/domain/models/backend_models.dart';
-import 'package:easybook/presentation/resources/assets_manager.dart';
 import 'package:easybook/presentation/resources/color_manager.dart';
 import 'package:easybook/presentation/resources/values_manager.dart';
 import 'package:flutter/cupertino.dart';
@@ -53,14 +48,15 @@ class _BranchCalendarViewBuilder extends StatelessWidget {
             /* -------------------------------------------------------------------------- */
             appBar: AppBar(
               leadingWidth: AppSize.s75,
-              leading: Padding(
-                padding: EdgeInsets.only(
-                  left: AppPadding.p10,
-                  right: AppPadding.p10,
-                  bottom: AppPadding.p15,
-                ),
-                child: BackButton(),
-              ),
+              leading: cubit.periodFilter == FilterPeriod.monthly
+                  ? null
+                  : BackButton(
+                      onPressed: () =>
+                          cubit.periodFilter == FilterPeriod.daily ||
+                                  cubit.periodFilter == FilterPeriod.weekly
+                              ? cubit.changePeriodFilter(
+                                  context, FilterPeriod.monthly)
+                              : context.pop()),
               actions: [
                 PopupMenuButton<FilterPeriod>(
                   color: ColorManager.white,
@@ -200,7 +196,7 @@ class _WeeklyBuilder extends StatelessWidget {
             cubit.openOrderDetails(context, event.first.event as String);
           }
         },
-          onDateTap: cubit.myBranch == null
+        onDateTap: cubit.myBranch == null
             ? null
             : (date) => context.push(Routes.orders,
                     extra: [cubit.myBranch?.id, date, date]).then(
