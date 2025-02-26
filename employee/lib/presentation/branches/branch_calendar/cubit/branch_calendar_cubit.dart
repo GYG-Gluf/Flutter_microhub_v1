@@ -1,10 +1,7 @@
 import 'package:calendar_view/calendar_view.dart';
-import 'package:dartz/dartz.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:easybook/app/constants.dart';
-import 'package:easybook/app/di.dart';
 import 'package:easybook/app/extensions.dart';
-import 'package:easybook/data/local/system_lookup.dart';
 import 'package:easybook/domain/usecases/backend/branches/branch_calendar_usecase.dart';
 import 'package:easybook/presentation/resources/popups_manager.dart';
 import 'package:easybook/presentation/resources/routes_manager.dart';
@@ -36,10 +33,13 @@ class BranchCalendarCubit extends Cubit<BranchCalendarStates> {
   //                          Change Calendar type
   //      └──────────────────────────────────────────────────────────┘
   FilterPeriod periodFilter = FilterPeriod.monthly;
-  changePeriodFilter(BuildContext context, FilterPeriod value) {
+  changePeriodFilter(BuildContext context, FilterPeriod value,
+      {bool updateCalendar = true}) {
     periodFilter = value;
     emit(ChangeCalendarTimeState());
-    initCalendar(context);
+    if (updateCalendar) {
+      initCalendar(context);
+    }
   }
 
   //      ┌──────────────────────────────────────────────────────────┐
@@ -47,9 +47,12 @@ class BranchCalendarCubit extends Cubit<BranchCalendarStates> {
   //      └──────────────────────────────────────────────────────────┘
   DateTime oldDate = DateTime.now().copyWith(day: 1);
   DateTime currentDate = DateTime.now().copyWith(day: 1);
-  onChangeDate(BuildContext context, DateTime date) {
+  Future onChangeDate(BuildContext context, DateTime date,
+      {bool updateCalendar = true}) async {
     currentDate = date;
-    initCalendar(context);
+    if (updateCalendar) {
+      initCalendar(context);
+    }
   }
 
   //      ┌──────────────────────────────────────────────────────────┐
@@ -120,7 +123,7 @@ class BranchCalendarCubit extends Cubit<BranchCalendarStates> {
           oldDate = currentDate;
 
           for (var item in events.items) {
-            addCalendarEvent(context, item);         
+            addCalendarEvent(context, item);
           }
         },
       ),
