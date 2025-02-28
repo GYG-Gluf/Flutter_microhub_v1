@@ -4,7 +4,6 @@ import 'package:easybook/app/app_preferences.dart';
 import 'package:easybook/app/constants.dart';
 import 'package:easybook/app/di.dart';
 import 'package:easybook/domain/models/backend_models.dart';
-import 'package:easybook/presentation/branches/view/branches_view.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
@@ -77,7 +76,7 @@ class AppCubit extends Cubit<AppStates> {
       );
 
   get adminMainViews => [
-   const ArtistHomeView(),
+        const ArtistHomeView(),
         const MyProfileView(),
       ];
 

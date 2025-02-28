@@ -729,7 +729,7 @@ AdminReportResponse _$AdminReportResponseFromJson(Map<String, dynamic> json) =>
       json['userId'] as String?,
       json['userName'] as String?,
       json['userEmail'] as String?,
-      (json['orderPending']+ json['orderCancelled']+ json['orderCompleted']as num?)?.toInt(),
+      (json['orderCount'] as num?)?.toInt(),
       (json['totalIncome'] as num?)?.toInt(),
       (json['totalRefund'] as num?)?.toInt(),
     );

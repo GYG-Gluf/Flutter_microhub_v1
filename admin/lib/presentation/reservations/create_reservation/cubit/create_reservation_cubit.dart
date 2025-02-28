@@ -812,9 +812,6 @@ class CreateReservationCubit extends Cubit<CreateReservationStates> {
   /* -------------------------------------------------------------------------- */
   String? fieldsValidator(String? val) =>
       val == null || val.isEmpty ? AppStrings.requiredMsg.tr() : null;
-  String? depositValidator(String? val) => val == null || val.isEmpty
-      ? AppStrings.requiredMsg.tr()
-      : (depositValue > reservationObject.totalCost
-          ? AppStrings.invalid.tr()
-          : null);
+  String? depositValidator(String? val) =>
+      val == null || val.isEmpty ? AppStrings.requiredMsg.tr() : null;
 }

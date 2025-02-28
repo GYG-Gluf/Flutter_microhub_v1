@@ -56,12 +56,14 @@ class ReportCubit extends Cubit<ReportStates> {
   }
 
   onPaymentReportTextSearch(String text) {
+    filterTextPayment = text;
     getPaymentGetawayReport(
       filterText: text,
     );
   }
 
   onServicesReportTextSearch(String text) {
+    filterTextServices = text;
     getServicesReport(
       filterText: text,
     );
@@ -71,13 +73,12 @@ class ReportCubit extends Cubit<ReportStates> {
 /* -------------------------------------------------------------------------- */
 
   final BranchesUseCase _branchesUseCase;
-  Branch branch= Branch("", "", "", "");
+  Branch branch = Branch("", "", "", "");
   bool forceUpdate = false;
 
-  void changeBranch(BuildContext context,int screenIndex,{Branch? b} ) async {
-
-
-      branch = b!;
+  void changeBranch(BuildContext context, int screenIndex,
+      {required Branch b}) async {
+    branch = b;
 
     loadingAdminReports = false;
     adminReports.clear();
@@ -91,7 +92,7 @@ class ReportCubit extends Cubit<ReportStates> {
     print(branch);
     print(availableBranches);
 
-    if (branch!.id=="") {
+    if (branch.id == "") {
       for (var br in availableBranches) {
         await getAdminReportForAllBranches(br.id);
       }
@@ -100,11 +101,6 @@ class ReportCubit extends Cubit<ReportStates> {
     }
     emit(ChangeBranchState());
   }
-
-
-
-
-
 
   bool loadingBranches = false;
   final List<Branch> availableBranches = [];
@@ -121,16 +117,16 @@ class ReportCubit extends Cubit<ReportStates> {
     );
 
     (await _branchesUseCase.execute(input)).fold(
-          (failure) {
+      (failure) {
         loadingBranches = false;
         emit(GetBranchesErrorState());
       },
-          (result) {
+      (result) {
         _appCubit.updateCachedBranchs(result.items);
         availableBranches.clear();
         availableBranches.addAll(result.items);
         if (availableBranches.isNotEmpty) {
-          changeBranch(context,screenIndex,b:null);
+          changeBranch(context, screenIndex, b: Branch("", "", "", ""));
         }
 
         loadingBranches = false;
@@ -161,13 +157,15 @@ class ReportCubit extends Cubit<ReportStates> {
     );
 
     (await instance<AdminReportUseCase>().execute(input)).fold(
-          (failure) {
+      (failure) {
         loadingAdminReports = false;
         emit(GetAdminReportErrorState());
       },
-          (result) {
+      (result) {
         if (result.items.isNotEmpty) {
-          final newItems = result.items.where((item) => !adminReports.contains(item)).toList();
+          final newItems = result.items
+              .where((item) => !adminReports.contains(item))
+              .toList();
           adminReports.addAll(newItems);
         }
 
@@ -183,7 +181,8 @@ class ReportCubit extends Cubit<ReportStates> {
   }
   /////////////////////////////////////////////////////////////////////////////////////
 
-  PaginationObject get adminReportPaginationObject => _adminReportPaginationObject;
+  PaginationObject get adminReportPaginationObject =>
+      _adminReportPaginationObject;
 
   /* -------------------------------------------------------------------------- */
   /*                            Get Payment Types                               */
@@ -239,20 +238,21 @@ class ReportCubit extends Cubit<ReportStates> {
       limit: _adminReportPaginationObject.limit,
       fromDate: fromDate,
       toDate: toDate,
-      branch: branch!.id,
+      branch: branch.id,
       keyword: _adminReportPaginationObject.filterText,
     );
 
     (await instance<AdminReportUseCase>().execute(input)).fold(
-          (failure) {
+      (failure) {
         loadingAdminReports = false;
         emit(GetAdminReportErrorState());
       },
-          (result) {
+      (result) {
         if (result.items.isNotEmpty) {
           // تأكد من عدم إعادة تعيين البيانات القديمة وإضافة الجديدة فقط
-          final newItems = result.items.where((item) =>
-          !adminReports.contains(item)).toList();
+          final newItems = result.items
+              .where((item) => !adminReports.contains(item))
+              .toList();
 
           adminReports.addAll(newItems);
         }
@@ -268,7 +268,6 @@ class ReportCubit extends Cubit<ReportStates> {
       },
     );
   }
-
 
   late DateTime fromDate = _appCubit.cachedStartDate != null
       ? _appCubit.cachedStartDate!
@@ -316,7 +315,7 @@ class ReportCubit extends Cubit<ReportStates> {
     );
 
     (await _ordersByEmployeeUseCase.execute(input)).fold(
-          (failure) {
+      (failure) {
         print("Error fetching orders: ${failure.message}");
         loadingOrders = false;
         emit(GetOrdersErrorState());
@@ -338,7 +337,7 @@ class ReportCubit extends Cubit<ReportStates> {
     final input = PaymentGetawayUseCaseInputs(
       fromDate: fromDate,
       toDate: toDate,
-      branch: branch!.id,
+      branch: branch.id,
       keyword: filterText,
     );
     (await _paymentGetawayReportUseCase.execute(input)).fold(
@@ -388,11 +387,14 @@ class ReportCubit extends Cubit<ReportStates> {
     bool isPdf,
   ) async {
     final input = PaginationRequest(
-        limit: 100,
-        page: 1,
-        fromDate: fromDate.toString(),
-        toDate: toDate.toString(),
-        file: isPdf ? 'pdf' : 'excel');
+      limit: 100,
+      page: 1,
+      branch: branch.id,
+      keyword: _adminReportPaginationObject.filterText,
+      fromDate: fromDate.toString(),
+      toDate: toDate.toString(),
+      file: isPdf ? 'pdf' : 'excel',
+    );
 
     (await _backendRepository.getAdminReportExcel(input)).fold(
       (failure) {},
@@ -461,16 +463,21 @@ class ReportCubit extends Cubit<ReportStates> {
     );
   }
 
+  String? filterTextServices;
   getServicesReportExcel(
     BuildContext context,
-    bool isPdf,
-  ) async {
+    bool isPdf, {
+    String? filterText,
+  }) async {
     final input = PaginationRequest(
-        limit: 100,
-        page: 1,
-        fromDate: fromDate.toString(),
-        toDate: toDate.toString(),
-        file: isPdf ? 'pdf' : 'excel');
+      limit: 100,
+      page: 1,
+      fromDate: fromDate.toString(),
+      toDate: toDate.toString(),
+      branch: branch.id,
+      keyword: filterTextServices ?? filterText,
+      file: isPdf ? 'pdf' : 'excel',
+    );
 
     (await _backendRepository.getServicesReportExcel(input)).fold(
       (failure) {},
@@ -485,15 +492,20 @@ class ReportCubit extends Cubit<ReportStates> {
     );
   }
 
+  String? filterTextPayment;
+
   getPaymentGetawayReportExcel(
     BuildContext context,
-    bool isPdf,
-  ) async {
+    bool isPdf, {
+    String? filterText,
+  }) async {
     final input = PaginationRequest(
         limit: 100,
         page: 1,
         fromDate: fromDate.toString(),
         toDate: toDate.toString(),
+        branch: branch.id,
+        keyword: filterTextPayment ?? filterText,
         file: isPdf ? 'pdf' : 'excel');
 
     (await _backendRepository.getPaymentGetawayReportExcel(input)).fold(
