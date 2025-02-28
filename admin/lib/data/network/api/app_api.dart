@@ -368,6 +368,7 @@ abstract class AppServiceClient {
     @Path("id") String id,
     @Queries() DateRangeRequest request,
   );
+
   /* ------------------------------------ - ----------------------------------- */
   @GET(ApiEndPoints.getServicesReport)
   Future<PaginationResponse> getServicesReport(
@@ -674,7 +675,7 @@ class ApiEndPoints {
   static const String ordersByEmployee = "order/created/{id}";
   static const String getServicesReport = "service/with-reservation-count";
   static const String getPaymentGetawayReport = "transaction/statistics";
-  static const String getAdminReportExcel = 'transaction/transaction-file';
+  static const String getAdminReportExcel = 'transaction/employee-file';
   static const String getAdminReportExcelHistory = 'report-history';
   static const String getPaymentGetawayReportExcel =
       'transaction/statistics-file';

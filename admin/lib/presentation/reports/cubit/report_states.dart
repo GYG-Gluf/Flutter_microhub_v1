@@ -4,7 +4,10 @@ class AnalysisHomeInitState extends ReportStates {}
 
 class GetAdminReportLoadingState extends ReportStates {}
 
-class GetAdminReportErrorState extends ReportStates {}
+class GetAdminReportErrorState extends ReportStates {
+  final String message;
+  GetAdminReportErrorState({this.message = 'An error occurred'});
+}
 
 class GetAdminReportSuccessState extends ReportStates {}
 

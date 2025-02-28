@@ -56,12 +56,14 @@ class ReportCubit extends Cubit<ReportStates> {
   }
 
   onPaymentReportTextSearch(String text) {
+    filterTextPayment = text;
     getPaymentGetawayReport(
       filterText: text,
     );
   }
 
   onServicesReportTextSearch(String text) {
+    filterTextServices = text;
     getServicesReport(
       filterText: text,
     );
@@ -71,34 +73,49 @@ class ReportCubit extends Cubit<ReportStates> {
 /* -------------------------------------------------------------------------- */
 
   final BranchesUseCase _branchesUseCase;
-  Branch? branch;
-  changeBranch(BuildContext context, Branch b, int screenIndex) async {
+  Branch branch = Branch("", "", "", "");
+  bool forceUpdate = false;
+
+  void changeBranch(BuildContext context, int screenIndex,
+      {required Branch b}) async {
     branch = b;
+
     loadingAdminReports = false;
     adminReports.clear();
+
     _adminReportPaginationObject = _adminReportPaginationObject.copyWith(
       reachedMaxPages: false,
       currentPage: 0,
     );
-    screenIndex == 0
-        ? await getAdminReport()
-        : screenIndex == 1
-            ? await getPaymentGetawayReport()
-            : await getServicesReport();
+    emit(ChangeBranchState());
+
+    print(branch);
+    print(availableBranches);
+
+    if (branch.id == "") {
+      for (var br in availableBranches) {
+        await getAdminReportForAllBranches(br.id);
+      }
+    } else {
+      await getAdminReport();
+    }
     emit(ChangeBranchState());
   }
 
   bool loadingBranches = false;
   final List<Branch> availableBranches = [];
+
   getBranches(BuildContext context, int screenIndex) async {
     loadingBranches = true;
     emit(GetBranchesLoadingState());
+
     final input = BranchesUseCaseInputs(
       page: 1,
       limit: 1000,
       sortBy: Constants.empty,
       order: SortType.DESC,
     );
+
     (await _branchesUseCase.execute(input)).fold(
       (failure) {
         loadingBranches = false;
@@ -106,15 +123,66 @@ class ReportCubit extends Cubit<ReportStates> {
       },
       (result) {
         _appCubit.updateCachedBranchs(result.items);
+        availableBranches.clear();
         availableBranches.addAll(result.items);
         if (availableBranches.isNotEmpty) {
-          changeBranch(context, availableBranches.first, screenIndex);
+          changeBranch(context, screenIndex, b: Branch("", "", "", ""));
         }
+
         loadingBranches = false;
         emit(GetBranchesSuccessState());
       },
     );
   }
+  ///////////////////////////// getAdminReportForAllBranches/////////////////
+
+  getAdminReportForAllBranches(String branchId) async {
+    print(loadingAdminReports);
+    if (loadingAdminReports) return;
+
+    _adminReportPaginationObject = _adminReportPaginationObject.copyWith(
+      currentPage: _adminReportPaginationObject.currentPage + 1,
+    );
+
+    loadingAdminReports = true;
+    emit(GetAdminReportLoadingState());
+
+    final input = AdminReportUseCaseInputs(
+      page: _adminReportPaginationObject.currentPage,
+      limit: _adminReportPaginationObject.limit,
+      fromDate: fromDate,
+      toDate: toDate,
+      branch: branchId,
+      keyword: _adminReportPaginationObject.filterText,
+    );
+
+    (await instance<AdminReportUseCase>().execute(input)).fold(
+      (failure) {
+        loadingAdminReports = false;
+        emit(GetAdminReportErrorState());
+      },
+      (result) {
+        if (result.items.isNotEmpty) {
+          final newItems = result.items
+              .where((item) => !adminReports.contains(item))
+              .toList();
+          adminReports.addAll(newItems);
+        }
+
+        if (result.items.length < _adminReportPaginationObject.limit) {
+          _adminReportPaginationObject = _adminReportPaginationObject.copyWith(
+            reachedMaxPages: true,
+          );
+        }
+        loadingAdminReports = false;
+        emit(GetAdminReportSuccessState());
+      },
+    );
+  }
+  /////////////////////////////////////////////////////////////////////////////////////
+
+  PaginationObject get adminReportPaginationObject =>
+      _adminReportPaginationObject;
 
   /* -------------------------------------------------------------------------- */
   /*                            Get Payment Types                               */
@@ -170,7 +238,7 @@ class ReportCubit extends Cubit<ReportStates> {
       limit: _adminReportPaginationObject.limit,
       fromDate: fromDate,
       toDate: toDate,
-      branch: branch!.id,
+      branch: branch.id,
       keyword: _adminReportPaginationObject.filterText,
     );
 
@@ -180,13 +248,21 @@ class ReportCubit extends Cubit<ReportStates> {
         emit(GetAdminReportErrorState());
       },
       (result) {
+        if (result.items.isNotEmpty) {
+          // تأكد من عدم إعادة تعيين البيانات القديمة وإضافة الجديدة فقط
+          final newItems = result.items
+              .where((item) => !adminReports.contains(item))
+              .toList();
+
+          adminReports.addAll(newItems);
+        }
+
         if (result.items.length < _adminReportPaginationObject.limit) {
           _adminReportPaginationObject = _adminReportPaginationObject.copyWith(
             reachedMaxPages: true,
           );
         }
 
-        adminReports.addAll(result.items);
         loadingAdminReports = false;
         emit(GetAdminReportSuccessState());
       },
@@ -240,13 +316,14 @@ class ReportCubit extends Cubit<ReportStates> {
 
     (await _ordersByEmployeeUseCase.execute(input)).fold(
       (failure) {
+        print("Error fetching orders: ${failure.message}");
+        loadingOrders = false;
         emit(GetOrdersErrorState());
       },
       (result) {
         loadingOrders = false;
         availableOrders.clear();
         availableOrders.addAll(result.items);
-
         emit(GetOrdersSuccessState());
       },
     );
@@ -260,7 +337,7 @@ class ReportCubit extends Cubit<ReportStates> {
     final input = PaymentGetawayUseCaseInputs(
       fromDate: fromDate,
       toDate: toDate,
-      branch: branch!.id,
+      branch: branch.id,
       keyword: filterText,
     );
     (await _paymentGetawayReportUseCase.execute(input)).fold(
@@ -310,11 +387,14 @@ class ReportCubit extends Cubit<ReportStates> {
     bool isPdf,
   ) async {
     final input = PaginationRequest(
-        limit: 100,
-        page: 1,
-        fromDate: fromDate.toString(),
-        toDate: toDate.toString(),
-        file: isPdf ? 'pdf' : 'excel');
+      limit: 100,
+      page: 1,
+      branch: branch.id,
+      keyword: _adminReportPaginationObject.filterText,
+      fromDate: fromDate.toString(),
+      toDate: toDate.toString(),
+      file: isPdf ? 'pdf' : 'excel',
+    );
 
     (await _backendRepository.getAdminReportExcel(input)).fold(
       (failure) {},
@@ -383,16 +463,21 @@ class ReportCubit extends Cubit<ReportStates> {
     );
   }
 
+  String? filterTextServices;
   getServicesReportExcel(
     BuildContext context,
-    bool isPdf,
-  ) async {
+    bool isPdf, {
+    String? filterText,
+  }) async {
     final input = PaginationRequest(
-        limit: 100,
-        page: 1,
-        fromDate: fromDate.toString(),
-        toDate: toDate.toString(),
-        file: isPdf ? 'pdf' : 'excel');
+      limit: 100,
+      page: 1,
+      fromDate: fromDate.toString(),
+      toDate: toDate.toString(),
+      branch: branch.id,
+      keyword: filterTextServices ?? filterText,
+      file: isPdf ? 'pdf' : 'excel',
+    );
 
     (await _backendRepository.getServicesReportExcel(input)).fold(
       (failure) {},
@@ -407,15 +492,20 @@ class ReportCubit extends Cubit<ReportStates> {
     );
   }
 
+  String? filterTextPayment;
+
   getPaymentGetawayReportExcel(
     BuildContext context,
-    bool isPdf,
-  ) async {
+    bool isPdf, {
+    String? filterText,
+  }) async {
     final input = PaginationRequest(
         limit: 100,
         page: 1,
         fromDate: fromDate.toString(),
         toDate: toDate.toString(),
+        branch: branch.id,
+        keyword: filterTextPayment ?? filterText,
         file: isPdf ? 'pdf' : 'excel');
 
     (await _backendRepository.getPaymentGetawayReportExcel(input)).fold(

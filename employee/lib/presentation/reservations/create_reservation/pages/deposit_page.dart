@@ -88,7 +88,7 @@ class ReservationDepositPage extends StatelessWidget {
                   TextFormField(
                     controller: cubit.depositController,
                     keyboardType: TextInputType.number,
-                    inputFormatters: [FilteringTextInputFormatter.digitsOnly],
+                    //inputFormatters: [FilteringTextInputFormatter.digitsOnly],
                     validator: cubit.depositValidator,
                     decoration: InputDecoration(
                       hintText: "0.0",
