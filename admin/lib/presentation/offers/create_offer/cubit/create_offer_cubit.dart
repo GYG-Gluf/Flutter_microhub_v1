@@ -221,8 +221,7 @@ class CreateOfferCubit extends Cubit<CreateOfferStates> {
 /* -------------------------------------------------------------------------- */
   double calculatePercentage(double totalValue, double totalAfterDiscount) {
     if (totalValue == 0) return 0.0;
-    print('totalValue: $totalValue');
-    print('totalAfterDiscount: $totalAfterDiscount');
+   
     final percentage = ((totalValue - totalAfterDiscount) / totalValue) * 100;
     offerObject = offerObject.copyWith(
       percentage: percentage,
