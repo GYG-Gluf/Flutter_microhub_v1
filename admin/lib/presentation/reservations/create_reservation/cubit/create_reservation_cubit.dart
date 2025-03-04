@@ -56,6 +56,7 @@ class CreateReservationCubit extends Cubit<CreateReservationStates> {
   final PaymentMethodsUseCase _paymentMethodsUseCase;
   final CreateReservationReceiptUseCase _receiptUseCase;
   final depositController = TextEditingController();
+
   Branch? initialBranch;
   DateTime? initialDate;
 
