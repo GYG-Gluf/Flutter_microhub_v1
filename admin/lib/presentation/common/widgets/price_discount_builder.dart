@@ -44,12 +44,15 @@ class PriceDiscountBuilderEditable extends StatefulWidget {
   const PriceDiscountBuilderEditable({
     super.key,
     required this.priceValue,
-    required this.discountValue,
+    required this.discountedValue,
     required this.onDiscountChanged,
+    required this.discountValue,
   });
 
   final String priceValue;
+  final String discountedValue;
   final String discountValue;
+
   final ValueChanged<String> onDiscountChanged;
 
   @override
@@ -66,7 +69,7 @@ class _PriceDiscountBuilderEditableState
   void initState() {
     super.initState();
     priceController = TextEditingController(text: widget.priceValue);
-    discountController = TextEditingController(text: widget.discountValue);
+    discountController = TextEditingController(text: widget.discountedValue);
   }
 
   @override
@@ -101,24 +104,15 @@ class _PriceDiscountBuilderEditableState
           decoration: InputDecoration(
             labelText: AppStrings.discountedPrice.tr(),
           ),
-          onFieldSubmitted: (value) {
-            widget.onDiscountChanged(value);
-          },
-          onEditingComplete: () {
-            FocusScope.of(context).unfocus();
-          },
+          onChanged: (value) => widget.onDiscountChanged(value),
         ),
         SizedBox(height: AppSize.s20.h),
 
         // Calculated Price
         Builder(
           builder: (_) {
-            final price = double.tryParse(priceController.text) ?? 0.0;
-            final discount = double.tryParse(discountController.text) ?? 0.0;
-            final priceAfterDiscount = price - discount;
-
             return Text(
-              "${AppStrings.discountValue.tr()}: $priceAfterDiscount",
+              "${AppStrings.discountValue.tr()}: ${widget.discountValue}",
               style: Theme.of(context).textTheme.headlineSmall,
             );
           },

@@ -611,13 +611,8 @@ class CreateReservationCubit extends Cubit<CreateReservationStates> {
   bool checkDateAvailable(DateTime date) =>
       true; //findMatchedDates(date).isNotEmpty;
 
-  get selectedDateTimeSlots => reservationObject.date == null
-      ? <TimeSlot>[]
-      : availbelSlots
-          .where((item) =>
-              reservationObject.date!.toString().substring(0, 10) ==
-              item.from.toString().substring(0, 10))
-          .toList();
+  get selectedDateTimeSlots =>
+      reservationObject.date == null ? <TimeSlot>[] : availbelSlots.toList();
 
   Iterable<DateTime> findMatchedDates(DateTime date) =>
       availableDates.where((item) =>
