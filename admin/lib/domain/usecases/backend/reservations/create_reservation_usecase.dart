@@ -22,7 +22,9 @@ class CreateReservationUseCase
 }
 
 class CreateReservationUseCaseInputs {
+
   final String branchId;
+  final String day;
   final String? offerId;
   final String paymentId;
   final String countryCode;
@@ -49,6 +51,7 @@ class CreateReservationUseCaseInputs {
     required this.fullName,
     required this.dateOfBirth,
     required this.customStartTime,
+    required this.day,
     // required this.customEndTime,
     required this.deposit,
     required this.notes,
@@ -63,6 +66,7 @@ class CreateReservationUseCaseInputs {
   ReservationRequest get request => ReservationRequest(
         branchId,
         paymentId,
+        day,
         offerId,
         countryCode,
         phoneNumber,

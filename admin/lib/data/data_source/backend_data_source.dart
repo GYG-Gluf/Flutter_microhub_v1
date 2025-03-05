@@ -768,6 +768,7 @@ class RemoteDataSourceImpl implements RemoteDataSource {
     File? image,
   ) async =>
       _serviceClient.createReservation(
+        request.day,
         request.branchId,
         request.offerId,
         request.sharableOfferId,

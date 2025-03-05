@@ -274,7 +274,10 @@ Map<String, dynamic> _$OfferRequestToJson(OfferRequest instance) =>
 
 ReservationRequest _$ReservationRequestFromJson(Map<String, dynamic> json) =>
     ReservationRequest(
+
+
       json['branchId'] as String,
+      json['day'] as String,
       json['paymentId'] as String,
       json['offerId'] as String?,
       json['country_Code'] as String,

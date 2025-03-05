@@ -309,6 +309,7 @@ class OfferRequest {
 @JsonSerializable()
 class ReservationRequest {
   final String branchId;
+  final String day;
   final String paymentId;
   final String? offerId;
   @JsonKey(name: "country_Code")
@@ -327,6 +328,7 @@ class ReservationRequest {
   final List<String> rootoshIds;
 
   ReservationRequest(
+      this.day,
     this.branchId,
     this.paymentId,
     this.offerId,
