@@ -173,11 +173,12 @@ abstract class BackendRepository {
   Future<Either<Failure, Customer>> createCustomer(CutomerRequest request);
   Future<Either<Failure, Customer>> getCustomer(String phone);
   Future<Either<Failure, void>> changeReservationTime(
-      String reservationId, String dateTime);
+      String reservationId, String dateTime,String day);
   Future<Either<Failure, void>> changeReservationBranch(
     String reservationId,
     String branch,
     String startTime,
+    String day,
   );
   Future<Either<Failure, void>> changeRootoshReservationTime(
       String reservationId, String dateTime);

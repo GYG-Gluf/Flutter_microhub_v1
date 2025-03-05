@@ -65,18 +65,20 @@ Map<String, dynamic> _$EmployeePositionRequestToJson(
 const _$UserRoleEnumMap = {
   UserRole.SUPERADMIN: 'SUPERADMIN',
   UserRole.ADMIN: 'ADMIN',
-  UserRole.ARTISTMANAGER: 'BRANCHMANAGER',
+  UserRole.BRANCHMANAGER: 'BRANCHMANAGER',
   UserRole.COORDINATOR: 'COORDINATOR',
   UserRole.RECEPTIONIST: 'RECEPTIONIST',
   UserRole.ACCOUNTANT: 'ACCOUNTANT',
   UserRole.ARTIST: 'ARTIST',
+  UserRole.ARTISTMANAGER: 'ARTISTMANAGER',
+  UserRole.TABLEMANAGER: 'TABLEMANAGER',
 };
 
 EmployeeRequest _$EmployeeRequestFromJson(Map<String, dynamic> json) =>
     EmployeeRequest(
       json['arabic_Name'] as String,
       json['english_Name'] as String,
-      json['branchId'] as String,
+      json['branchId'] as String?,
       json['position'] as String,
       json['employeeType'] as String,
       json['email'] as String,
@@ -139,11 +141,14 @@ PaginationRequest _$PaginationRequestFromJson(Map<String, dynamic> json) =>
       toDate: json['toDate'] as String?,
       orderId: json['orderId'] as String?,
       customerId: json['customerId'] as String?,
-      filterText: json['employeeName'] as String?,
+      filterText: json['filterText'] as String?,
       orderStatus: json['orderStatus'] as String?,
       paymentStatus: json['paymentStatus'] as String?,
       serviceId: json['serviceId'] as String?,
       order: $enumDecodeNullable(_$SortTypeEnumMap, json['order']),
+      sort: json['sort'] as String?,
+      keyword: json['keyword'] as String?,
+      role: json['role'] as String?,
     );
 
 Map<String, dynamic> _$PaginationRequestToJson(PaginationRequest instance) =>
@@ -162,11 +167,11 @@ Map<String, dynamic> _$PaginationRequestToJson(PaginationRequest instance) =>
       'orderStatus': instance.orderStatus,
       'paymentStatus': instance.paymentStatus,
       'customerId': instance.customerId,
-      'role': instance.role,
       'serviceId': instance.serviceId,
-      'keyword': instance.keyword,
       'order': _$SortTypeEnumMap[instance.order],
       'sort': instance.sort,
+      'keyword': instance.keyword,
+      'role': instance.role,
     };
 
 const _$SortTypeEnumMap = {
@@ -262,6 +267,7 @@ ReservationRequest _$ReservationRequestFromJson(Map<String, dynamic> json) =>
       json['dateOfBirth'] as String,
       json['customStartTime'] as String?,
       json['customEndTime'] as String?,
+      json['day'] as String,
       json['notes'] as String,
       json['sharableOfferId'] as String?,
       json['couponCode'] as String?,
@@ -282,6 +288,7 @@ Map<String, dynamic> _$ReservationRequestToJson(ReservationRequest instance) =>
       'dateOfBirth': instance.dateOfBirth,
       'customStartTime': instance.customStartTime,
       'customEndTime': instance.customEndTime,
+      'day': instance.day,
       'notes': instance.notes,
       'sharableOfferId': instance.sharableOfferId,
       'couponCode': instance.couponCode,
