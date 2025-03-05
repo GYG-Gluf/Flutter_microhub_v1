@@ -1,6 +1,7 @@
 import 'dart:io';
 
 import 'package:dio/dio.dart';
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter_dotenv/flutter_dotenv.dart';
 import 'package:retrofit/retrofit.dart';
 
@@ -449,6 +450,7 @@ abstract class AppServiceClient {
     @Path("id") String reservationId,
     @Field("branch") String branch,
     @Field("startTime") String startTime,
+      @Field("day") String day,
   );
   /* ------------------------------------ - ----------------------------------- */
   @PUT("${ApiEndPoints.changeRootoshReservationTime}/{id}")

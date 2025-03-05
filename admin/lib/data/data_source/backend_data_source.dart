@@ -154,6 +154,7 @@ abstract class RemoteDataSource {
     String reservationId,
     String branch,
     String startTime,
+    String day,
   );
   Future<void> changeRootoshReservationTime(
       String reservationId, String dateTime);
@@ -704,8 +705,9 @@ class RemoteDataSourceImpl implements RemoteDataSource {
     String reservationId,
     String branch,
     String startTime,
+      String day,
   ) async =>
-      _serviceClient.changeReservationBranch(reservationId, branch, startTime);
+      _serviceClient.changeReservationBranch(reservationId, branch, startTime,day);
   /* ------------------------------------ - ----------------------------------- */
   @override
   Future<void> changeRootoshReservationTime(

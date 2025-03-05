@@ -56,6 +56,7 @@ class CreateReservationCubit extends Cubit<CreateReservationStates> {
   final PaymentMethodsUseCase _paymentMethodsUseCase;
   final CreateReservationReceiptUseCase _receiptUseCase;
   final depositController = TextEditingController();
+
   Branch? initialBranch;
   DateTime? initialDate;
 
@@ -679,7 +680,7 @@ class CreateReservationCubit extends Cubit<CreateReservationStates> {
       phoneNumber: reservationObject.phoneController.text.trim(),
       fullName: reservationObject.clientNameController.text.trim(),
       dateOfBirth: reservationObject.clientBirthdate!,
-      customStartTime: orderDate,
+      customStartTime: orderDate.toUtc(),
       notes: reservationObject.notesController.text.trim(),
       couponCode: giftCoupon?.couponCode,
       image: reservationObject.deposit,
