@@ -1,8 +1,6 @@
 import 'dart:io';
 
 import 'package:dartz/dartz.dart';
-import 'package:easybook/app/extensions.dart';
-import 'package:flutter/material.dart';
 
 import '../../../../data/network/handlers/failure.dart';
 import '../../../../data/network/request/backend/requests.dart';
@@ -22,9 +20,7 @@ class CreateReservationUseCase
 }
 
 class CreateReservationUseCaseInputs {
-
   final String branchId;
-  final String day;
   final String? offerId;
   final String paymentId;
   final String countryCode;
@@ -32,6 +28,8 @@ class CreateReservationUseCaseInputs {
   final String fullName;
   final DateTime dateOfBirth;
   final DateTime? customStartTime;
+  final String day;
+
   // final TimeOfDay? customEndTime;
   final double deposit;
   final String notes;
@@ -66,7 +64,6 @@ class CreateReservationUseCaseInputs {
   ReservationRequest get request => ReservationRequest(
         branchId,
         paymentId,
-        day,
         offerId,
         countryCode,
         phoneNumber,
@@ -74,6 +71,7 @@ class CreateReservationUseCaseInputs {
         dateOfBirth.toString(),
         customStartTime!.toString(),
         null,
+        day,
         notes,
         sharableOfferId,
         couponCode,
