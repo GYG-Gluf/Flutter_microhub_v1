@@ -1191,10 +1191,10 @@ class BackendRepositoryImpl extends BackendRepository {
   /* ------------------------------------ - ----------------------------------- */
   @override
   Future<Either<Failure, void>> changeReservationTime(
-      String reservationId, String dateTime) async {
+      String reservationId, String dateTime,String day) async {
     if (await _networkInfo.isConnected) {
       try {
-        await _remoteDataSource.changeReservationTime(reservationId, dateTime);
+        await _remoteDataSource.changeReservationTime(reservationId, dateTime,day);
         /* ------------------------------ Return Result ----------------------------- */
         return const Right(null);
       } catch (e) {
@@ -1212,11 +1212,12 @@ class BackendRepositoryImpl extends BackendRepository {
     String reservationId,
     String branch,
     String startTime,
+    String day,
   ) async {
     if (await _networkInfo.isConnected) {
       try {
         await _remoteDataSource.changeReservationBranch(
-            reservationId, branch, startTime);
+            reservationId, branch, startTime,day);
         /* ------------------------------ Return Result ----------------------------- */
         return const Right(null);
       } catch (e) {

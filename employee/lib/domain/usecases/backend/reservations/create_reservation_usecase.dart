@@ -30,6 +30,7 @@ class CreateReservationUseCaseInputs {
   final String fullName;
   final DateTime dateOfBirth;
   final DateTime? customStartTime;
+  final String day;
   // final TimeOfDay? customEndTime;
   final double deposit;
   final String notes;
@@ -49,6 +50,7 @@ class CreateReservationUseCaseInputs {
     required this.fullName,
     required this.dateOfBirth,
     required this.customStartTime,
+    required this.day,
     // required this.customEndTime,
     required this.deposit,
     required this.notes,
@@ -70,6 +72,7 @@ class CreateReservationUseCaseInputs {
         dateOfBirth.toString(),
         customStartTime!.toString(),
         null,
+        day,
         notes,
         sharableOfferId,
         couponCode,
