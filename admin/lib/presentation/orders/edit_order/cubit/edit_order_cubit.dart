@@ -111,7 +111,7 @@ class EditOrderCubit extends Cubit<EditOrderStates> {
     final input = ChangeOrderBranchUseCaseInputs(
       reservationId: (order.reservation?.id).orEmpty(),
       branch: currentBranch!.id,
-      startTime: orderDate.toString(),
+      startTime: orderDate.toString(), day: caledarDay.toString(),
     );
     _orderBranchUseCase.execute(input).then(
           (usecase) => usecase.fold(
