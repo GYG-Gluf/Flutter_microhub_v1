@@ -671,6 +671,7 @@ class CreateReservationCubit extends Cubit<CreateReservationStates> {
     );
 
     final input = CreateReservationUseCaseInputs(
+
       branchId: reservationObject.branch!.id,
       offerId: isSharableOffer ? null : reservationObject.offer?.id,
       sharableOfferId: isSharableOffer ? reservationObject.offer?.id : null,
@@ -680,10 +681,12 @@ class CreateReservationCubit extends Cubit<CreateReservationStates> {
       phoneNumber: reservationObject.phoneController.text.trim(),
       fullName: reservationObject.clientNameController.text.trim(),
       dateOfBirth: reservationObject.clientBirthdate!,
+      day: reservationDate.localFormat,
       customStartTime: orderDate.toUtc(),
       notes: reservationObject.notesController.text.trim(),
       couponCode: giftCoupon?.couponCode,
       image: reservationObject.deposit,
+
       servicesIds: (isSharableOffer
               ? sharableOfferServices
               : (giftCoupon != null

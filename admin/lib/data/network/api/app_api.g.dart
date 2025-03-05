@@ -2064,6 +2064,7 @@ class _AppServiceClient implements AppServiceClient {
   @override
   Future<CreatedReservationResponse> createReservation(
     String branch,
+    String day,
     String? offerId,
     String? sharableOfferId,
     String? couponCode,
