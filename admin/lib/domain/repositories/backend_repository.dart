@@ -196,6 +196,7 @@ abstract class BackendRepository {
     String reservationId,
     String branch,
     String startTime,
+      String day,
   );
   Future<Either<Failure, void>> changeRootoshReservationTime(
       String reservationId, String dateTime);

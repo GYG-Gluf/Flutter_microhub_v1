@@ -1300,11 +1300,12 @@ class BackendRepositoryImpl extends BackendRepository {
     String reservationId,
     String branch,
     String startTime,
+    String day,
   ) async {
     if (await _networkInfo.isConnected) {
       try {
         await _remoteDataSource.changeReservationBranch(
-            reservationId, branch, startTime);
+            reservationId, branch, startTime,day);
         /* ------------------------------ Return Result ----------------------------- */
         return const Right(null);
       } catch (e) {
