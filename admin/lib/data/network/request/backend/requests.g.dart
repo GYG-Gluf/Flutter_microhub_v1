@@ -274,10 +274,7 @@ Map<String, dynamic> _$OfferRequestToJson(OfferRequest instance) =>
 
 ReservationRequest _$ReservationRequestFromJson(Map<String, dynamic> json) =>
     ReservationRequest(
-
-
       json['branchId'] as String,
-      json['day'] as String,
       json['paymentId'] as String,
       json['offerId'] as String?,
       json['country_Code'] as String,
@@ -286,6 +283,7 @@ ReservationRequest _$ReservationRequestFromJson(Map<String, dynamic> json) =>
       json['dateOfBirth'] as String,
       json['customStartTime'] as String?,
       json['customEndTime'] as String?,
+      json['day'] as String,
       json['notes'] as String,
       json['sharableOfferId'] as String?,
       json['couponCode'] as String?,
@@ -306,6 +304,7 @@ Map<String, dynamic> _$ReservationRequestToJson(ReservationRequest instance) =>
       'dateOfBirth': instance.dateOfBirth,
       'customStartTime': instance.customStartTime,
       'customEndTime': instance.customEndTime,
+      'day': instance.day,
       'notes': instance.notes,
       'sharableOfferId': instance.sharableOfferId,
       'couponCode': instance.couponCode,
