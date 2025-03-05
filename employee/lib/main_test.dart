@@ -50,7 +50,6 @@ void main() async {
       initAppModule(),
     ],
   );
-
   // Activate Firebase App Check
   await FirebaseAppCheck.instance.activate(
     webProvider:
