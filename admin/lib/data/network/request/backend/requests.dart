@@ -318,6 +318,8 @@ class ReservationRequest {
   final String dateOfBirth;
   final String? customStartTime;
   final String? customEndTime;
+  final String day;
+
   final String notes;
   final String? sharableOfferId;
   final String? couponCode;
@@ -336,6 +338,7 @@ class ReservationRequest {
     this.dateOfBirth,
     this.customStartTime,
     this.customEndTime,
+    this.day,
     this.notes,
     this.sharableOfferId,
     this.couponCode,

@@ -614,11 +614,8 @@ class CreateReservationCubit extends Cubit<CreateReservationStates> {
   bool checkDateAvailable(DateTime date) =>
       true; //findMatchedDates(date).isNotEmpty;
 
-  get selectedDateTimeSlots => reservationObject.date == null
-      ? <TimeSlot>[]
-      : availbelSlots
-         
-          .toList();
+  get selectedDateTimeSlots =>
+      reservationObject.date == null ? <TimeSlot>[] : availbelSlots.toList();
 
   Iterable<DateTime> findMatchedDates(DateTime date) =>
       availableDates.where((item) =>
@@ -669,6 +666,9 @@ class CreateReservationCubit extends Cubit<CreateReservationStates> {
       reservationTime.hour,
       reservationTime.minute,
     );
+    print(reservationDate);
+    print(DateFormat('yyyy-MM-dd').format(reservationDate));
+    print(reservationObject.branch!.id);
 
     final input = CreateReservationUseCaseInputs(
       branchId: reservationObject.branch!.id,
@@ -680,7 +680,8 @@ class CreateReservationCubit extends Cubit<CreateReservationStates> {
       phoneNumber: reservationObject.phoneController.text.trim(),
       fullName: reservationObject.clientNameController.text.trim(),
       dateOfBirth: reservationObject.clientBirthdate!,
-      customStartTime: orderDate.toUtc(),
+      day: DateFormat('yyyy-MM-dd').format(reservationDate),
+      customStartTime: reservationObject.time,
       notes: reservationObject.notesController.text.trim(),
       couponCode: giftCoupon?.couponCode,
       image: reservationObject.deposit,

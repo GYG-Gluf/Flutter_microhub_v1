@@ -143,9 +143,7 @@ abstract class RemoteDataSource {
   Future<PaginationResponse> getServicesReport(PaginationRequest request);
   Future<PaginationResponse> getOrdersByEmployee(
       DateRangeRequest request, String empId);
-  Future<PaginationResponse> getPaymentGetawayReport(
-       PaginationRequest request
-  );
+  Future<PaginationResponse> getPaymentGetawayReport(PaginationRequest request);
   Future<PaginationResponse> getRefundedOrders(DateRangeRequest request);
   Future<OrderResponse> getOrder(String id);
   Future<PaginationResponse> getArtistOrders(PaginationRequest request);
@@ -207,8 +205,9 @@ abstract class RemoteDataSource {
       PaginationRequest reuest);
   /* ------------------------------------ - ----------------------------------- */
   Future<ExcelResponse> getAdminReportExcel(PaginationRequest reuest);
-    /* ------------------------------------ - ----------------------------------- */
-  Future<PaginationResponse> getAdminReportExcelHistory(PaginationRequest reuest);
+  /* ------------------------------------ - ----------------------------------- */
+  Future<PaginationResponse> getAdminReportExcelHistory(
+      PaginationRequest reuest);
   /* ------------------------------------ - ----------------------------------- */
 
   Future<ExcelResponse> getServicesReportExcel(PaginationRequest reuest);
@@ -620,11 +619,8 @@ class RemoteDataSourceImpl implements RemoteDataSource {
   /* ------------------------------------ - ----------------------------------- */
   @override
   Future<PaginationResponse> getPaymentGetawayReport(
-       PaginationRequest request
-  ) async =>
-      _serviceClient.getPaymentGetawayReport(
-        request
-      );
+          PaginationRequest request) async =>
+      _serviceClient.getPaymentGetawayReport(request);
 
   /* ------------------------------------ - ----------------------------------- */
   @override
@@ -705,9 +701,10 @@ class RemoteDataSourceImpl implements RemoteDataSource {
     String reservationId,
     String branch,
     String startTime,
-      String day,
+    String day,
   ) async =>
-      _serviceClient.changeReservationBranch(reservationId, branch, startTime,day);
+      _serviceClient.changeReservationBranch(
+          reservationId, branch, startTime, day);
   /* ------------------------------------ - ----------------------------------- */
   @override
   Future<void> changeRootoshReservationTime(
@@ -769,6 +766,7 @@ class RemoteDataSourceImpl implements RemoteDataSource {
   ) async =>
       _serviceClient.createReservation(
         request.branchId,
+        request.day,
         request.offerId,
         request.sharableOfferId,
         request.couponCode,
@@ -869,9 +867,10 @@ class RemoteDataSourceImpl implements RemoteDataSource {
   @override
   Future<ExcelResponse> getAdminReportExcel(PaginationRequest reuest) =>
       _serviceClient.getAdminReportExcel(reuest);
-        /* ------------------------------------ - ----------------------------------- */
+  /* ------------------------------------ - ----------------------------------- */
   @override
-  Future<PaginationResponse> getAdminReportExcelHistory(PaginationRequest reuest) =>
+  Future<PaginationResponse> getAdminReportExcelHistory(
+          PaginationRequest reuest) =>
       _serviceClient.getAdminReportExcelHistory(reuest);
   /* ------------------------------------ - ----------------------------------- */
   @override
