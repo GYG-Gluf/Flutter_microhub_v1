@@ -686,7 +686,6 @@ class CreateReservationCubit extends Cubit<CreateReservationStates> {
       notes: reservationObject.notesController.text.trim(),
       couponCode: giftCoupon?.couponCode,
       image: reservationObject.deposit,
-
       servicesIds: (isSharableOffer
               ? sharableOfferServices
               : (giftCoupon != null
