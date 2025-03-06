@@ -23,6 +23,7 @@ BranchTimeFrameRequest _$BranchTimeFrameRequestFromJson(
     BranchTimeFrameRequest(
       json['dayOfWeek'] as String,
       (json['workingHours'] as List<dynamic>).map((e) => e as String).toList(),
+      json['timeZoneName'] as String,
     );
 
 Map<String, dynamic> _$BranchTimeFrameRequestToJson(
@@ -30,6 +31,7 @@ Map<String, dynamic> _$BranchTimeFrameRequestToJson(
     <String, dynamic>{
       'dayOfWeek': instance.dayOfWeek,
       'workingHours': instance.workingHours,
+      'timeZoneName': instance.timeZoneName,
     };
 
 PaymentMethodRequest _$PaymentMethodRequestFromJson(
@@ -150,6 +152,7 @@ PaginationRequest _$PaginationRequestFromJson(Map<String, dynamic> json) =>
       sort: json['sort'] as String?,
       keyword: json['keyword'] as String?,
       role: json['role'] as String?,
+
     );
 
 Map<String, dynamic> _$PaginationRequestToJson(PaginationRequest instance) =>
