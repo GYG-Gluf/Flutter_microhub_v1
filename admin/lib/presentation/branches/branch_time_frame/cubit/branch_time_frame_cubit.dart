@@ -47,12 +47,12 @@ class BranchTimeFrameCubit extends Cubit<BranchTimeFrameStates> {
   bool loadingTimeFrames = false;
 
   DateTime _toTimeSlot(TimeOfDay day) => DateTime.utc(
-        DateTime.now().year,
-        DateTime.now().month,
-        DateTime.now().day,
-        day.hour,
-        day.minute,
-      );
+    DateTime.now().year,
+    DateTime.now().month,
+    DateTime.now().day,
+    day.hour,
+    day.minute,
+  );
 
   initTimeFrames(BuildContext context) {
     loadingTimeFrames = true;
@@ -128,13 +128,13 @@ class BranchTimeFrameCubit extends Cubit<BranchTimeFrameStates> {
   List<DateTime> initExistSlots(List<TimeOfDay> list) {
     final List<DateTime> result = [];
     final today = DateTime.now();
-    final utc = DateTime.utc(today.year, today.month, today.day);
     for (var item in list) {
-      var handled = utc.copyWith(hour: item.hour, minute: item.minute);
+      var handled = DateTime(today.year, today.month, today.day, item.hour, item.minute);
       result.add(handled);
     }
     return result;
   }
+
 
   /* -------------------------------------------------------------------------- */
   /*                              Save Time Frames                              */
@@ -151,6 +151,7 @@ class BranchTimeFrameCubit extends Cubit<BranchTimeFrameStates> {
             (day) => day.day.id == timeFrames.selectedDay!.id,
           ),
         ),
+        timeZoneName: DateTime.now().timeZoneName,
       ),
     ))
         .fold(
@@ -179,14 +180,10 @@ class BranchTimeFrameCubit extends Cubit<BranchTimeFrameStates> {
 
     for (int i = 0; i < activePeriods.length; i++) {
       final item = activePeriods[i];
+      result.add(_toTime(item.from));
+      result.add(_toTime(item.to));
 
-      item.from = item.from
-          .copyWith(year: today.year, month: today.month, day: today.day)
-          .toUtc();
 
-      item.to = item.to
-          .copyWith(year: today.year, month: today.month, day: today.day)
-          .toUtc();
 
       activePeriods[i] = item;
     }
@@ -211,12 +208,19 @@ class BranchTimeFrameCubit extends Cubit<BranchTimeFrameStates> {
     }
 
     for (var item in data) {
-      result.add(_toTime(item.from.toUtc()));
-      result.add(_toTime(item.to.toUtc()));
+      if (item.from.isUtc) {
+
+        result.add(_toTime(item.from.toLocal()));
+      }
+      if (item.to.isUtc) {
+
+        result.add(_toTime(item.to.toLocal()));
+      }
     }
 
     return result;
   }
+
 
   TimeOfDay _toTime(DateTime date) =>
       TimeOfDay(hour: date.hour, minute: date.minute);

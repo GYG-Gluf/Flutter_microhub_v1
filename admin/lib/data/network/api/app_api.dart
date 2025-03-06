@@ -101,6 +101,7 @@ abstract class AppServiceClient {
     @Query("services") String? services,
     @Query("rootosh") String? rootosh,
     @Query("branch") String branch,
+
   );
   /* ------------------------------------ - ----------------------------------- */
   @GET("${ApiEndPoints.branchAvailableTime}/{id}")
@@ -110,6 +111,7 @@ abstract class AppServiceClient {
     @Query("month") int month,
     @Query("day") int day,
     @Query("duration") int duration,
+
   );
 
   /* -------------------------------------------------------------------------- */

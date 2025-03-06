@@ -97,7 +97,7 @@ class _BranchTimeFrameViewBuilder extends StatelessWidget {
                       builder: (context) => ShimmerHelpers.getFieldShimmer(),
                       fallback: (context) => AppButton(
                         text: AppStrings.save.tr(),
-                        onPressed: () => cubit.saveTimeFrames(context),
+                        onPressed: () { cubit.saveTimeFrames(context);}
                       ),
                     ),
                   ),
