@@ -256,7 +256,15 @@ class BranchTimeFrameCubit extends Cubit<BranchTimeFrameStates> {
               hour.from.hour == period.from.hour &&
               hour.from.minute == period.from.minute);
         } else {
-          currentPeriods.add(period);
+          // Adjust the period if it is from 11 PM to 12 PM
+          DateTime adjustedFrom = period.from;
+          DateTime adjustedTo = period.to;
+          if (period.from.hour == 23 && period.to.hour == 0) {
+            adjustedFrom = period.from.copyWith(hour: 23, minute: 0);
+            adjustedTo = period.to.copyWith(hour: 23, minute: 59);
+          }
+          currentPeriods
+              .add(TimeSlot(adjustedFrom, adjustedTo, period.duration));
         }
 
         /* ------------------------------ Save Changes ------------------------------ */
