@@ -392,9 +392,15 @@ class _AppServiceClient implements AppServiceClient {
   }
 
   @override
-  Future<List<BranchWorkingDayResponse>> getBranchTimeFrame(String id) async {
+  Future<List<BranchWorkingDayResponse>> getBranchTimeFrame(
+    String id,
+    String timeZoneName,
+  ) async {
     final _extra = <String, dynamic>{};
-    final queryParameters = <String, dynamic>{r'branchId': id};
+    final queryParameters = <String, dynamic>{
+      r'branchId': id,
+      r'timezone': timeZoneName,
+    };
     final _headers = <String, dynamic>{};
     const Map<String, dynamic>? _data = null;
     final _options = _setStreamType<List<BranchWorkingDayResponse>>(Options(
@@ -546,6 +552,7 @@ class _AppServiceClient implements AppServiceClient {
     int month,
     int day,
     int duration,
+    String timeZoneName,
   ) async {
     final _extra = <String, dynamic>{};
     final queryParameters = <String, dynamic>{
@@ -553,6 +560,7 @@ class _AppServiceClient implements AppServiceClient {
       r'month': month,
       r'day': day,
       r'duration': duration,
+      r'timezone': timeZoneName,
     };
     final _headers = <String, dynamic>{};
     const Map<String, dynamic>? _data = null;

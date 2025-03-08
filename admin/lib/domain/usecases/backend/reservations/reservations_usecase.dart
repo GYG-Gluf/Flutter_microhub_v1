@@ -1,7 +1,6 @@
 import 'package:dartz/dartz.dart';
 import 'package:easybook/data/network/handlers/failure.dart';
 
-import '../../../../app/app_enums.dart';
 import '../../../../data/network/request/backend/requests.dart';
 import '../../../models/backend_models.dart';
 import '../../../repositories/backend_repository.dart';
@@ -22,16 +21,19 @@ class ReservationsUseCaseInputs {
   final int page;
   final int limit;
   final String? branchId;
+  final String timeZoneName;
 
   ReservationsUseCaseInputs({
     required this.page,
     required this.limit,
     required this.branchId,
+    required this.timeZoneName,
   });
 
   PaginationRequest get request => PaginationRequest(
         page: page,
         limit: limit,
         branchId: branchId,
+        timeZoneName: timeZoneName,
       );
 }
