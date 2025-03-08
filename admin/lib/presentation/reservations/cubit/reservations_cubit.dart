@@ -82,6 +82,7 @@ class ReservationsCubit extends Cubit<ReservationsStates> {
       orderStatus: paginationObject.orderStatus?.map((item) => item.serverName).join(","),
       paymentStatus: paginationObject.paymentStatus?.map((item) => item.serverName).join(","),
       serviceId: paginationObject.serviceId,
+      
     );
 
     (await _reservationsUseCase.execute(input)).fold(

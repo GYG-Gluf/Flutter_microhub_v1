@@ -1,6 +1,7 @@
 import 'dart:io';
 
 import 'package:easybook/app/extensions.dart';
+import 'package:flutter_native_timezone_updated_gradle/flutter_native_timezone.dart';
 
 import '../network/api/app_api.dart';
 import '../network/request/backend/requests.dart';
@@ -36,7 +37,7 @@ abstract class RemoteDataSource {
   /* ------------------------------------ - ----------------------------------- */
   Future<PaginationResponse> getBranchCalender(PaginationRequest request);
   /* ------------------------------------ - ----------------------------------- */
-  Future<List<BranchWorkingDayResponse>> getBranchTimeFrame(String id);
+  Future<List<BranchWorkingDayResponse>> getBranchTimeFrame(String id , String timezone);
   /* ------------------------------------ - ----------------------------------- */
   Future<TimeSlotResponse> branchNearestTimeSlot(
     String branchId,
@@ -45,7 +46,7 @@ abstract class RemoteDataSource {
   );
   /* ------------------------------------ - ----------------------------------- */
   Future<List<TimeSlotResponse>> branchAvailableTime(
-      String branchId, int duration, DateTime date);
+      String branchId, int duration, DateTime date , String timeZone);
   /* -------------------------------- Services -------------------------------- */
   Future<PaginationResponse> getServices(PaginationRequest reuest);
   Future<ServiceResponse> createService(ServiceRequest reuest, File image);
@@ -326,8 +327,8 @@ class RemoteDataSourceImpl implements RemoteDataSource {
       _serviceClient.getBranchCalender(reuest);
   /* ------------------------------------ - ----------------------------------- */
   @override
-  Future<List<BranchWorkingDayResponse>> getBranchTimeFrame(String branchId) =>
-      _serviceClient.getBranchTimeFrame(branchId);
+  Future<List<BranchWorkingDayResponse>> getBranchTimeFrame(String branchId, String timezone) =>
+      _serviceClient.getBranchTimeFrame(branchId , timezone);
   /* ------------------------------------ - ----------------------------------- */
   @override
   Future<List<BranchWorkingDayResponse>> createBranchTimeFrame(
@@ -351,15 +352,17 @@ class RemoteDataSourceImpl implements RemoteDataSource {
         branchId,
       );
   /* ------------------------------------ - ----------------------------------- */
+
   @override
   Future<List<TimeSlotResponse>> branchAvailableTime(
-          String branchId, int duration, DateTime date) =>
+          String branchId, int duration, DateTime date , String timeZone) =>
       _serviceClient.branchAvailableTime(
         branchId,
         date.year,
         date.month,
         date.day,
         duration,
+        timeZone,
       );
   /* ------------------------------------ - ----------------------------------- */
 

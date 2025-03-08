@@ -25,7 +25,7 @@ class BranchDayFrameUseCaseInputs {
   final String branchId;
   final WeekDay dayOfWeek;
   final List<TimeOfDay> workingHours;
-  String timeZoneName = DateTime.now().timeZoneName;
+  String timeZoneName  ;
 
   BranchDayFrameUseCaseInputs({
     required this.branchId,
