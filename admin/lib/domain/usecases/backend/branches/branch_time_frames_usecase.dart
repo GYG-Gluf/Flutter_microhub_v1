@@ -25,16 +25,19 @@ class BranchDayFrameUseCaseInputs {
   final String branchId;
   final WeekDay dayOfWeek;
   final List<TimeOfDay> workingHours;
+  String timeZoneName  ;
 
   BranchDayFrameUseCaseInputs({
     required this.branchId,
     required this.dayOfWeek,
     required this.workingHours,
+    required this.timeZoneName,
   });
 
   BranchTimeFrameRequest get request => BranchTimeFrameRequest(
         dayOfWeek.enFullName,
         workingHours.map((item) => item.toStringPeriod).toList(),
+        timeZoneName,
       );
 }
 

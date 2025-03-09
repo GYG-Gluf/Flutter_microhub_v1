@@ -14,15 +14,19 @@ class ChangeOrderDateTime extends BaseUseCase<ChangeOrderDateTimeInputs, void> {
   @override
   Future<Either<Failure, void>> execute(
           ChangeOrderDateTimeInputs input) async =>
-      _repository.changeReservationTime(input.reservationId, input.dateTime);
+      _repository.changeReservationTime(input.reservationId, input.dateTime,input.day);
 }
 
 class ChangeOrderDateTimeInputs {
   final String reservationId;
   final String dateTime;
+  final String day;
+
 
   ChangeOrderDateTimeInputs({
     required this.reservationId,
     required this.dateTime,
+    required this.day,
   });
+
 }

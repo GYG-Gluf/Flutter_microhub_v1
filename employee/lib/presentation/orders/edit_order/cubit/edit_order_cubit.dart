@@ -46,6 +46,8 @@ class EditOrderCubit extends Cubit<EditOrderStates> {
   List<String> get servicies =>
       (AppConstants.isArabic ? order.serviceArabic : order.serviceEnglish)
           .split(", ");
+
+
   /* -------------------------------------------------------------------------- */
   /*                             Change Order Status                            */
   /* -------------------------------------------------------------------------- */
@@ -231,6 +233,8 @@ class EditOrderCubit extends Cubit<EditOrderStates> {
     final input = ChangeOrderDateTimeInputs(
       reservationId: (order.reservation?.id).orEmpty(),
       dateTime: orderDate.toString(),
+      day: DateFormat('yyyy-MM-dd').format(orderDate),
+
     );
     _changeOrderDateTime.execute(input).then(
           (usecase) => usecase.fold(

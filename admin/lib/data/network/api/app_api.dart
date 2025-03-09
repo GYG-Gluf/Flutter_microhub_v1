@@ -82,7 +82,9 @@ abstract class AppServiceClient {
   /* ------------------------------------ - ----------------------------------- */
   @GET(ApiEndPoints.branchTimeFrame)
   Future<List<BranchWorkingDayResponse>> getBranchTimeFrame(
-      @Query("branchId") String id);
+      @Query("branchId") String id, 
+      @Query("timezone") String timeZoneName,
+      );
   /* ------------------------------------ - ----------------------------------- */
   @POST("${ApiEndPoints.branchTimeFrame}/{id}")
   Future<List<BranchWorkingDayResponse>> createBranchTimeFrame(
@@ -101,6 +103,7 @@ abstract class AppServiceClient {
     @Query("services") String? services,
     @Query("rootosh") String? rootosh,
     @Query("branch") String branch,
+
   );
   /* ------------------------------------ - ----------------------------------- */
   @GET("${ApiEndPoints.branchAvailableTime}/{id}")
@@ -110,6 +113,8 @@ abstract class AppServiceClient {
     @Query("month") int month,
     @Query("day") int day,
     @Query("duration") int duration,
+    @Query("timezone") String timeZoneName,
+
   );
 
   /* -------------------------------------------------------------------------- */
@@ -354,6 +359,7 @@ abstract class AppServiceClient {
     @Part(name: "deposit") double deposit,
     @Part(name: "customStartTime") String? customStartTime,
     @Part(name: "deposit_Content") File? image,
+    
   );
   /* ------------------------------------ - ----------------------------------- */
   @GET(ApiEndPoints.reservations)

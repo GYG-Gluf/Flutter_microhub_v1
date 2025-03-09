@@ -65,7 +65,7 @@ class EditOfferCubit extends Cubit<EditOfferStates> {
     setStartTime(startDate);
     setEndDate(endDate);
     setEndTime(endDate);
-    setPercentage((offer.percentage * 100));
+    setPercentage((offer.percentage.toInt() * 100));
 
     getBranches();
     getServices();
@@ -243,9 +243,10 @@ class EditOfferCubit extends Cubit<EditOfferStates> {
   /* -------------------------------------------------------------------------- */
   /*                                 Percentage                                 */
   /* -------------------------------------------------------------------------- */
-  setPercentage(percent) {
+  setPercentage(int percent) {
     offerObject.percentageController.text = "$percent %";
     offerObject = offerObject.copyWith(percentage: percent.toDouble());
+
     calculatePrices();
     emit(SetPercentageState());
   }
@@ -253,24 +254,37 @@ class EditOfferCubit extends Cubit<EditOfferStates> {
 /* -------------------------------------------------------------------------- */
 /*                              Calculate Percentage                          */
 /* -------------------------------------------------------------------------- */
-  double calculatePercentage(double totalValue, String totalAfterDiscount) {
+  double calculatePercentage(double totalValue, double totalAfterDiscount) {
     if (totalValue == 0) return 0.0;
-    final discountValue = totalValue - double.parse(totalAfterDiscount);
-    final percentage = (discountValue / totalValue) * 100;
+
+    final percentage = ((totalValue - totalAfterDiscount) / totalValue) * 100;
+    offerObject = offerObject.copyWith(
+      percentage: percentage,
+    );
+
+    offerObject = offerObject.copyWith(
+      totalValue: totalValue,
+      totalAfterDiscount: totalAfterDiscount,
+      percentageController: offerObject.percentageController
+        ..text = "${percentage.toStringAsFixed(1)}%",
+      percentage: percentage,
+    );
+    emit(SetPercentageState());
     return percentage;
   }
 
 /* -------------------------------------------------------------------------- */
 /*                              Set Price                                     */
 /* -------------------------------------------------------------------------- */
-  setPrices(double totalValue, String totalAfterDiscount) {
-    final percentage = calculatePercentage(totalValue, totalAfterDiscount);
+  void setPrices(double totalValue, String totalAfterDiscount) {
+    final parsedDiscount = double.tryParse(totalAfterDiscount) ?? 0.0;
+    final percentage = calculatePercentage(totalValue, parsedDiscount);
 
     // Update the offerObject and UI accordingly
     offerObject.percentageController.text = "${percentage.toStringAsFixed(1)}%";
     offerObject = offerObject.copyWith(
       totalValue: totalValue,
-      totalAfterDiscount: double.parse(totalAfterDiscount),
+      totalAfterDiscount: parsedDiscount,
       percentage: percentage,
     );
 
@@ -291,6 +305,8 @@ class EditOfferCubit extends Cubit<EditOfferStates> {
         services.map((item) => item.price).reduce((a, b) => a + b);
     final percent = offerObject.percentage / 100;
     final totalAfterDiscount = totalValue - totalValue * percent;
+    print('totalValue: $totalValue');
+    print('totalAfterDiscount: $totalAfterDiscount');
     offerObject = offerObject.copyWith(
       totalValue: totalValue,
       totalAfterDiscount: totalAfterDiscount < 0 ? 0 : totalAfterDiscount,
