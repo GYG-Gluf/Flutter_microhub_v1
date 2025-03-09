@@ -126,35 +126,15 @@ class _EditOfferViewBuilder extends StatelessWidget {
                   /* -------------------------------------------------------------------------- */
                   /*                              Offer Percentage                              */
                   /* -------------------------------------------------------------------------- */
-                  GestureDetector(
-                    onTap: () => DialogsHelper.showPercentagePicker(
-                      context,
-                      onConfirm: cubit.setPercentage,
-                    ),
-                    child: TextFormField(
-                      validator: cubit.fieldsValidator,
-                      controller: cubit.offerObject.percentageController,
-                      textInputAction: TextInputAction.done,
-                      enabled: false,
-                      style: context.textTheme.titleMedium,
-                      decoration: InputDecoration(
-                        labelText: AppStrings.selectOfferPercent.tr(),
-                        hintText: AppStrings.select.tr(),
-                        suffixIcon: const Icon(
-                          Icons.keyboard_arrow_down_rounded,
-                          color: ColorManager.grey4,
-                        ),
-                      ),
-                    ),
-                  ),
                   AppSize.s20.height,
                   if (cubit.offerObject.totalValue != 0) ...[
                     PriceDiscountBuilderEditable(
                       priceValue: cubit.offerObject.totalValue.toString() ?? '',
                       discountedValue: cubit.offerObject.totalAfterDiscount
                           .toStringAsFixed(2),
-                      onDiscountChanged: (value) =>
-                          cubit.setPrices(cubit.offerObject.totalValue, value),
+                      onDiscountChanged: (value) => cubit.calculatePercentage(
+                          cubit.offerObject.totalValue,
+                          double.tryParse(value) ?? 0),
                       discountValue: (cubit.offerObject.totalValue -
                               cubit.offerObject.totalAfterDiscount)
                           .toString(),
