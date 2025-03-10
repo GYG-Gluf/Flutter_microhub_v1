@@ -22,20 +22,22 @@ import '../cubit/ticket_cubit.dart';
 import '../cubit/ticket_states.dart';
 
 class TicketView extends StatelessWidget {
-  const TicketView({super.key, required this.receipt});
+  const TicketView(
+      {super.key, required this.receipt, required this.reservation});
   final OrderReceipt receipt;
+  final Reservation reservation;
   @override
   Widget build(BuildContext context) {
     return BlocProvider(
       create: (context) => TicketCubit(receipt),
-      child: const _TicketViewBuilder(),
+      child: _TicketViewBuilder(reservation: reservation),
     );
   }
 }
 
 class _TicketViewBuilder extends StatelessWidget {
-  const _TicketViewBuilder();
-
+  const _TicketViewBuilder({required this.reservation});
+  final Reservation reservation;
   @override
   Widget build(BuildContext context) {
     return BlocBuilder<TicketCubit, TicketStates>(builder: (context, state) {
@@ -240,6 +242,7 @@ class _TicketViewBuilder extends StatelessWidget {
                                         ),
                                       ),
                                     ),
+                                  Text("paid${reservation.deposit}"),
                                   Expanded(
                                     child: Text.rich(
                                       textAlign: TextAlign.end,

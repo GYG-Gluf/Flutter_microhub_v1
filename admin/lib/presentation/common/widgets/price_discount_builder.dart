@@ -2,6 +2,7 @@ import 'package:easy_localization/easy_localization.dart';
 import 'package:easybook/app/extensions.dart';
 import 'package:easybook/presentation/resources/strings_manager.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 import '../../resources/font_manager.dart';
@@ -104,6 +105,7 @@ class _PriceDiscountBuilderEditableState
           decoration: InputDecoration(
             labelText: AppStrings.discountedPrice.tr(),
           ),
+          inputFormatters: [FilteringTextInputFormatter.digitsOnly],
           onChanged: (value) => widget.onDiscountChanged(value),
         ),
         SizedBox(height: AppSize.s20.h),

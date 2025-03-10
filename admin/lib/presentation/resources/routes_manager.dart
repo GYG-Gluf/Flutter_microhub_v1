@@ -263,6 +263,7 @@ class RouteGenerator {
         builder: (context, state) {
           return TicketView(
             receipt: state.extra as OrderReceipt,
+            reservation: state.extra as Reservation,
           );
         },
       ),
