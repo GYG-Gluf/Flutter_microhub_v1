@@ -160,11 +160,7 @@ class _TicketViewBuilder extends StatelessWidget {
                                   decorationColor: ColorManager.grey3,
                                 ),
                               ),
-                              Text(
-                                  cubit.totalPaymentValue == 0 &&
-                                          !cubit.isRefund
-                                      ? "Free"
-                                      : "${cubit.totalPaymentValue} SAR",
+                              Text("${cubit.totalPaymentValue} SAR",
                                   textAlign: TextAlign.center,
                                   style: context.textTheme.headlineMedium),
                               AppSize.s40.height,

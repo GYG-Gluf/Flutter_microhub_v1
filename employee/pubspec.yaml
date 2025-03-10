@@ -49,6 +49,7 @@ dependencies:
   blur: ^4.0.0
   cached_network_image: ^3.4.1
   lottie: ^3.2.0
+  flutter_native_timezone_updated_gradle: ^2.0.3
   flutter_svg: ^2.0.16
   flutter_screenutil: ^5.9.3
   flutter_easyloading: ^3.0.5
@@ -91,6 +92,7 @@ dependencies:
 dev_dependencies:
   flutter_test:
     sdk: flutter
+  build_runner: ^2.1.4
   flutter_lints: ^5.0.0
   retrofit_generator: ^9.1.5
 #  build_runner: ^2.4.14

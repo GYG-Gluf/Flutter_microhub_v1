@@ -546,6 +546,7 @@ class _AppServiceClient implements AppServiceClient {
     int month,
     int day,
     int duration,
+    String timeZoneName,
   ) async {
     final _extra = <String, dynamic>{};
     final queryParameters = <String, dynamic>{
@@ -553,6 +554,7 @@ class _AppServiceClient implements AppServiceClient {
       r'month': month,
       r'day': day,
       r'duration': duration,
+      r'timezone': timeZoneName,
     };
     final _headers = <String, dynamic>{};
     const Map<String, dynamic>? _data = null;

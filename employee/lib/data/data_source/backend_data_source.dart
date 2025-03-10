@@ -45,7 +45,8 @@ abstract class RemoteDataSource {
   );
   /* ------------------------------------ - ----------------------------------- */
   Future<List<TimeSlotResponse>> branchAvailableTime(
-      String branchId, int duration, DateTime date);
+      String branchId, int duration, DateTime date, String timeZone);
+
   /* -------------------------------- Services -------------------------------- */
   Future<PaginationResponse> getServices(PaginationRequest reuest);
   Future<ServiceResponse> createService(ServiceRequest reuest, File image);
@@ -142,7 +143,8 @@ abstract class RemoteDataSource {
   Future<PaginationResponse> getOrders(PaginationRequest request);
   Future<OrderResponse> getOrder(String id);
   Future<PaginationResponse> getArtistOrders(PaginationRequest request);
-  Future<void> changeReservationTime(String reservationId, String dateTime,String day);
+  Future<void> changeReservationTime(
+      String reservationId, String dateTime, String day);
   Future<void> changeReservationBranch(
     String reservationId,
     String branch,
@@ -331,15 +333,16 @@ class RemoteDataSourceImpl implements RemoteDataSource {
         branchId,
       );
   /* ------------------------------------ - ----------------------------------- */
-  @override
+        @override
   Future<List<TimeSlotResponse>> branchAvailableTime(
-          String branchId, int duration, DateTime date) =>
+          String branchId, int duration, DateTime date , String timeZone) =>
       _serviceClient.branchAvailableTime(
         branchId,
         date.year,
         date.month,
         date.day,
         duration,
+        timeZone,
       );
   /* ------------------------------------ - ----------------------------------- */
 
@@ -645,8 +648,8 @@ class RemoteDataSourceImpl implements RemoteDataSource {
   /* ------------------------------------ - ----------------------------------- */
   @override
   Future<void> changeReservationTime(
-          String reservationId, String dateTime,String day) async =>
-      _serviceClient.changeReservationTime(reservationId, dateTime,day);
+          String reservationId, String dateTime, String day) async =>
+      _serviceClient.changeReservationTime(reservationId, dateTime, day);
   /* ------------------------------------ - ----------------------------------- */
   @override
   Future<void> changeReservationBranch(
@@ -655,7 +658,8 @@ class RemoteDataSourceImpl implements RemoteDataSource {
     String startTime,
     String day,
   ) async =>
-      _serviceClient.changeReservationBranch(reservationId, branch, startTime,day);
+      _serviceClient.changeReservationBranch(
+          reservationId, branch, startTime, day);
   /* ------------------------------------ - ----------------------------------- */
   @override
   Future<void> changeRootoshReservationTime(

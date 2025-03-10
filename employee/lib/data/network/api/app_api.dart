@@ -108,6 +108,7 @@ abstract class AppServiceClient {
     @Query("month") int month,
     @Query("day") int day,
     @Query("duration") int duration,
+    @Query("timezone") String timeZoneName,
   );
 
   /* -------------------------------------------------------------------------- */
@@ -416,7 +417,6 @@ abstract class AppServiceClient {
     @Path("id") String reservationId,
     @Field("startTime") String dateTime,
     @Field("day") String day,
-
   );
   /* ------------------------------------ - ----------------------------------- */
   @PATCH("${ApiEndPoints.changeReservationBranch}/{id}")

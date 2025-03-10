@@ -136,7 +136,7 @@ class BranchCalendarCubit extends Cubit<BranchCalendarStates> {
         title:
             "${(event.customer?.fullName).orEmpty()} ${(event.order?.status?.localName).orEmpty()} ${event.from.toLocal().localTimeFormat}",
         event: event.order?.id,
-        date: event.from,
+        date: event.from.toLocal(),
         titleStyle: context.textTheme.headlineSmall
             ?.copyWith(color: ColorManager.white),
         color: event.order?.status == null
