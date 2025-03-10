@@ -417,6 +417,7 @@ abstract class AppServiceClient {
     @Path("id") String reservationId,
     @Field("startTime") String dateTime,
     @Field("day") String day,
+ 
   );
   /* ------------------------------------ - ----------------------------------- */
   @PATCH("${ApiEndPoints.changeReservationBranch}/{id}")
