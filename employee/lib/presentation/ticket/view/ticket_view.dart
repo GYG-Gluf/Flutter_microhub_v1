@@ -204,6 +204,24 @@ class _TicketViewBuilder extends StatelessWidget {
                                     ),
                                   Expanded(
                                     child: Text.rich(
+                                      TextSpan(
+                                        text: "Paid  ",
+                                        style: context.textTheme.titleLarge,
+                                        children: [
+                                          TextSpan(
+                                            text:
+                                                "${cubit.receipt.totalPayment - cubit.receipt.remaining} SAR",
+                                            style: context.textTheme.titleLarge
+                                                ?.copyWith(
+                                                    color:
+                                                        ColorManager.primary),
+                                          ),
+                                        ],
+                                      ),
+                                    ),
+                                  ),
+                                  Expanded(
+                                    child: Text.rich(
                                       textAlign: TextAlign.end,
                                       TextSpan(
                                         text: "Remaining  ",

@@ -284,6 +284,11 @@ class _CreateEmployeeViewBuilder extends StatelessWidget {
                         ? () => cubit.createEmployee(context)
                         : null,
                   ),
+                  AppSize.s20.height,
+                  Text(
+                    'pleaseWait3MinutesAfterUpdateToSeeChanges.'.tr(),
+                    textAlign: TextAlign.center,
+                  ),
                 ],
               ),
             ),

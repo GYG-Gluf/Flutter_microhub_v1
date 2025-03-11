@@ -5,10 +5,12 @@ import 'package:easybook/app/extensions.dart';
 import 'package:easybook/presentation/common/widgets/app_button.dart';
 import 'package:easybook/presentation/resources/assets_manager.dart';
 import 'package:easybook/presentation/resources/color_manager.dart';
+import 'package:easybook/presentation/resources/routes_manager.dart';
 import 'package:easybook/presentation/resources/strings_manager.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_svg/svg.dart';
+import 'package:go_router/go_router.dart';
 import 'package:lottie/lottie.dart';
 // import 'package:qr_code_scanner_plus/qr_code_scanner_plus.dart';
 import 'package:qr_flutter/qr_flutter.dart';
@@ -22,22 +24,24 @@ import '../cubit/ticket_cubit.dart';
 import '../cubit/ticket_states.dart';
 
 class TicketView extends StatelessWidget {
-  const TicketView(
-      {super.key, required this.receipt, required this.reservation});
+  const TicketView({
+    super.key,
+    required this.receipt,
+  });
   final OrderReceipt receipt;
-  final Reservation reservation;
+
   @override
   Widget build(BuildContext context) {
     return BlocProvider(
       create: (context) => TicketCubit(receipt),
-      child: _TicketViewBuilder(reservation: reservation),
+      child: _TicketViewBuilder(),
     );
   }
 }
 
 class _TicketViewBuilder extends StatelessWidget {
-  const _TicketViewBuilder({required this.reservation});
-  final Reservation reservation;
+  const _TicketViewBuilder();
+
   @override
   Widget build(BuildContext context) {
     return BlocBuilder<TicketCubit, TicketStates>(builder: (context, state) {
@@ -45,6 +49,12 @@ class _TicketViewBuilder extends StatelessWidget {
       return Scaffold(
         appBar: AppBar(
           backgroundColor: ColorManager.primary,
+          leading: BackButton(
+              color: ColorManager.backgroundColor,
+              onPressed: () => context.pushReplacement(
+                    Routes.adminMain,
+                    extra: 1,
+                  )),
         ),
         body: Directionality(
           textDirection: ui.TextDirection.ltr,
@@ -242,7 +252,24 @@ class _TicketViewBuilder extends StatelessWidget {
                                         ),
                                       ),
                                     ),
-                                  Text("paid${reservation.deposit}"),
+                                  Expanded(
+                                    child: Text.rich(
+                                      TextSpan(
+                                        text: "Paid  ",
+                                        style: context.textTheme.titleLarge,
+                                        children: [
+                                          TextSpan(
+                                            text:
+                                                "${cubit.receipt.totalPayment - cubit.receipt.remaining} SAR",
+                                            style: context.textTheme.titleLarge
+                                                ?.copyWith(
+                                                    color:
+                                                        ColorManager.primary),
+                                          ),
+                                        ],
+                                      ),
+                                    ),
+                                  ),
                                   Expanded(
                                     child: Text.rich(
                                       textAlign: TextAlign.end,
