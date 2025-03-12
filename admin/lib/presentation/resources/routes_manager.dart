@@ -130,7 +130,10 @@ class RouteGenerator {
         path: Routes.adminMain,
         builder: (context, state) {
           initMainModule();
-          return const AdminMainView();
+          return   AdminMainView(
+            initialIndex:      state.extra 
+            as int?,
+          );
         },
       ),
       GoRoute(
@@ -151,7 +154,7 @@ class RouteGenerator {
           return const ReportView();
         },
       ),
-       GoRoute(
+      GoRoute(
         path: Routes.reportsHistoryView,
         builder: (context, state) {
           return const ReportsHistoryView();
@@ -171,7 +174,7 @@ class RouteGenerator {
           return PaymentMethodsReportView();
         },
       ),
-         GoRoute(
+      GoRoute(
         path: Routes.servicesReport,
         builder: (context, state) {
           return ServicesReportView();

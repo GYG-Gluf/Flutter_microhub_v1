@@ -10,7 +10,6 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 
 import '../../../../app/di.dart';
-import '../../../../data/local/system_lookup.dart';
 import '../../../../domain/models/backend_models.dart';
 import '../../../common/freezed/freezed.dart';
 import '../../../common/widgets/day_periods_selector.dart';
@@ -95,9 +94,20 @@ class _BranchTimeFrameViewBuilder extends StatelessWidget {
                     child: ConditionalBuilder(
                       condition: cubit.loadingTimeFrames,
                       builder: (context) => ShimmerHelpers.getFieldShimmer(),
-                      fallback: (context) => AppButton(
-                        text: AppStrings.save.tr(),
-                        onPressed: () => cubit.saveTimeFrames(context),
+                      fallback: (context) => Column(
+                        crossAxisAlignment: CrossAxisAlignment.center,
+                        children: [
+                          AppButton(
+                              text: AppStrings.save.tr(),
+                              onPressed: () {
+                                cubit.saveTimeFrames(context);
+                              }),
+                          AppSize.s20.height,
+                          Text(
+                            'pleaseWait3MinutesAfterUpdateToSeeChanges.'.tr(),
+                            textAlign: TextAlign.center,
+                          ),
+                        ],
                       ),
                     ),
                   ),

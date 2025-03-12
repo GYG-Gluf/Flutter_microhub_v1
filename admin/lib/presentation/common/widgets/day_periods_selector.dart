@@ -109,17 +109,21 @@ class TimeSlotsSelector extends StatelessWidget {
   final void Function(TimeSlot)? onSelection;
 
   int getStart(hour) => hour.start == 0 ? 12 : hour.start;
+
   List<TimeSlot> get _dayPeriods => instance<SystemLookUp>()
       .dayHours
       .map(
-        (item) => TimeSlot(
-            DateTime(0, 0, 0, item.hour),
-            DateTime(0, 0, 0, item.hour).add(
-              const Duration(hours: 1),
-            ),
-            60),
-      )
+        (item) {
+      DateTime nowUtc = DateTime.now().toUtc();
+      return TimeSlot(
+        DateTime.utc(nowUtc.year, nowUtc.month, nowUtc.day, item.hour),
+        DateTime.utc(nowUtc.year, nowUtc.month, nowUtc.day, item.hour + 1),
+        60,
+      );
+    },
+  )
       .toList();
+
 
   bool _isSelected(TimeSlot d) {
     for (TimeSlot day in selectedPeriods ?? []) {

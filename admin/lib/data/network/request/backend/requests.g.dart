@@ -23,6 +23,7 @@ BranchTimeFrameRequest _$BranchTimeFrameRequestFromJson(
     BranchTimeFrameRequest(
       json['dayOfWeek'] as String,
       (json['workingHours'] as List<dynamic>).map((e) => e as String).toList(),
+      json['timezone'] as String,
     );
 
 Map<String, dynamic> _$BranchTimeFrameRequestToJson(
@@ -30,6 +31,7 @@ Map<String, dynamic> _$BranchTimeFrameRequestToJson(
     <String, dynamic>{
       'dayOfWeek': instance.dayOfWeek,
       'workingHours': instance.workingHours,
+      'timezone': instance.timezone,
     };
 
 PaymentMethodRequest _$PaymentMethodRequestFromJson(
@@ -150,6 +152,7 @@ PaginationRequest _$PaginationRequestFromJson(Map<String, dynamic> json) =>
       sort: json['sort'] as String?,
       keyword: json['keyword'] as String?,
       role: json['role'] as String?,
+      timeZoneName: json['timeZoneName'] as String?,
     );
 
 Map<String, dynamic> _$PaginationRequestToJson(PaginationRequest instance) =>
@@ -176,6 +179,7 @@ Map<String, dynamic> _$PaginationRequestToJson(PaginationRequest instance) =>
       if (_$SortTypeEnumMap[instance.order] case final value?) 'order': value,
       if (instance.sort case final value?) 'sort': value,
       if (instance.role case final value?) 'role': value,
+      if (instance.timeZoneName case final value?) 'timeZoneName': value,
     };
 
 const _$SortTypeEnumMap = {
@@ -283,6 +287,7 @@ ReservationRequest _$ReservationRequestFromJson(Map<String, dynamic> json) =>
       json['dateOfBirth'] as String,
       json['customStartTime'] as String?,
       json['customEndTime'] as String?,
+      json['day'] as String,
       json['notes'] as String,
       json['sharableOfferId'] as String?,
       json['couponCode'] as String?,
@@ -303,6 +308,7 @@ Map<String, dynamic> _$ReservationRequestToJson(ReservationRequest instance) =>
       'dateOfBirth': instance.dateOfBirth,
       'customStartTime': instance.customStartTime,
       'customEndTime': instance.customEndTime,
+      'day': instance.day,
       'notes': instance.notes,
       'sharableOfferId': instance.sharableOfferId,
       'couponCode': instance.couponCode,

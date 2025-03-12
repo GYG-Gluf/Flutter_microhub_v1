@@ -1,4 +1,3 @@
-import 'package:calendar_view/calendar_view.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:easybook/app/app_enums.dart';
 import 'package:easybook/app/constants.dart';
@@ -6,12 +5,11 @@ import 'package:easybook/app/di.dart';
 import 'package:easybook/app/extensions.dart';
 import 'package:easybook/data/local/system_lookup.dart';
 import 'package:easybook/domain/models/backend_models.dart';
-import 'package:easybook/domain/usecases/backend/branches/add_time_frame_usecase.dart';
 import 'package:easybook/presentation/resources/popups_manager.dart';
 import 'package:easybook/presentation/resources/strings_manager.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:go_router/go_router.dart';
+import 'package:flutter_native_timezone_updated_gradle/flutter_native_timezone.dart';
 
 import '../../../../domain/usecases/backend/branches/branch_time_frames_usecase.dart';
 import '../../../../domain/usecases/backend/branches/edit_time_frame_usecase.dart';
@@ -45,26 +43,50 @@ class BranchTimeFrameCubit extends Cubit<BranchTimeFrameStates> {
   /*                           initialize Time Frames                           */
   /* -------------------------------------------------------------------------- */
   bool loadingTimeFrames = false;
+// Assuming you have a TimeSlot class like this:
 
-  DateTime _toTimeSlot(TimeOfDay day) => DateTime.utc(
+// Example conversion function:
+  List<TimeSlot> convertTimeOfDayToTimeSlot(List<TimeOfDay> timeOfDayList) {
+    List<TimeSlot> timeSlots = [];
+    for (int i = 0; i < timeOfDayList.length; i += 2) {
+      final from = timeOfDayList[i];
+      final to = timeOfDayList[i + 1];
+
+      final fromDateTime = DateTime(
         DateTime.now().year,
         DateTime.now().month,
         DateTime.now().day,
-        day.hour,
-        day.minute,
+        from.hour,
+        from.minute,
       );
+
+      final toDateTime = DateTime(
+        DateTime.now().year,
+        DateTime.now().month,
+        DateTime.now().day,
+        to.hour,
+        to.minute,
+      );
+
+      timeSlots.add(TimeSlot(
+          fromDateTime, toDateTime, 0)); // Adjust the third parameter as needed
+    }
+    return timeSlots;
+  }
 
   initTimeFrames(BuildContext context) {
     loadingTimeFrames = true;
     emit(InitFramesLoadingState());
+
     (_timeFramesUseCase.execute(branch.id)).then(
       (result) => result.fold(
-        (failre) {
+        (failure) {
           final branchFrames = <DayTimeFrameObject>[];
 
           for (var item in instance<SystemLookUp>().days) {
             branchFrames.add(DayTimeFrameObject(item, []));
           }
+
           branchFrames.sort((a, b) => a.day.id.compareTo(b.day.id));
           timeFrames = timeFrames.copyWith(daysFrames: branchFrames);
           loadingTimeFrames = false;
@@ -74,50 +96,30 @@ class BranchTimeFrameCubit extends Cubit<BranchTimeFrameStates> {
           final branchFrames = <DayTimeFrameObject>[];
 
           for (var item in currentFrames) {
-            List<TimeSlot> slots = [];
-            List<DateTime> selectedSlots = initExistSlots(item.workingHours);
-            for (int i = 0; i < selectedSlots.length; i += 2) {
-              final from = selectedSlots[i].toLocal();
+            // Assuming you now have a List<TimeOfDay> in item.workingHours
+            List<TimeSlot> slots =
+                convertTimeOfDayToTimeSlot(item.workingHours);
 
-              DateTime current = from.add(const Duration(hours: 1));
-
-              DateTime to = selectedSlots[i + 1].toLocal();
-              // if (to.hour == 0) {
-              //   to = to.copyWith(hour: 24);
-              // }
-              final slot = TimeSlot(
-                from,
-                current,
-                0,
-              );
-              slots.add(slot);
-
-              while (current.hour < (to.hour == 0 ? 23 : to.hour)) {
-                final next = current.copyWith(hour: current.hour + 1);
-                final slot = TimeSlot(current, next, 0);
-
-                current = next;
-                slots.add(slot);
-              }
-
-              if (to.hour == 0) {
-                final slot = TimeSlot(current, to, 0);
-                slots.add(slot);
-              }
+            // If slots are empty or invalid, skip processing this day
+            if (slots.isEmpty) {
+              print('Error processing working hours for ${item.weekDay}');
+              continue;
             }
 
-            branchFrames.add(
-              DayTimeFrameObject(item.weekDay, slots),
-            );
+            branchFrames.add(DayTimeFrameObject(item.weekDay, slots));
           }
 
+          // Ensure all days from SystemLookUp are included
           for (var item in instance<SystemLookUp>().days) {
             if (branchFrames.where((day) => day.day.id == item.id).isEmpty) {
               branchFrames.add(DayTimeFrameObject(item, []));
             }
           }
+
           branchFrames.sort((a, b) => a.day.id.compareTo(b.day.id));
+
           timeFrames = timeFrames.copyWith(daysFrames: branchFrames);
+
           loadingTimeFrames = false;
           emit(InitFramesSuccessState());
         },
@@ -125,15 +127,46 @@ class BranchTimeFrameCubit extends Cubit<BranchTimeFrameStates> {
     );
   }
 
-  List<DateTime> initExistSlots(List<TimeOfDay> list) {
-    final List<DateTime> result = [];
-    final today = DateTime.now();
-    final utc = DateTime.utc(today.year, today.month, today.day);
-    for (var item in list) {
-      var handled = utc.copyWith(hour: item.hour, minute: item.minute);
-      result.add(handled);
+// Convert DateTime slots (from workingHours) into TimeSlot objects
+
+// Function to process time slots
+  List<TimeSlot> processTimeSlots(List<TimeSlot> workingHours) {
+    List<DateTime> selectedSlots = initExistSlots(workingHours);
+
+    // Ensure workingHours list has an even length
+    if (selectedSlots.length % 2 != 0) {
+      // Handle the error: log or ignore the last unpaired item
+      print('Error: Working hours list is not an even number of elements!');
+      return []; // Return an empty list to indicate error
     }
-    return result;
+
+    // Safely pair them into slots
+    List<TimeSlot> slots = [];
+    for (int i = 0; i < selectedSlots.length; i += 2) {
+      final from = selectedSlots[i].toLocal();
+      final to = selectedSlots[i + 1].toLocal();
+
+      final slot = TimeSlot(from, to, 0);
+      slots.add(slot);
+    }
+
+    return slots;
+  }
+
+// Function to extract DateTime objects from working hours
+  List<DateTime> initExistSlots(List<TimeSlot> workingHours) {
+    List<DateTime> slots = [];
+    for (var timeSlot in workingHours) {
+      slots.add(timeSlot.from);
+      slots.add(timeSlot.to);
+    }
+    return slots;
+  }
+
+  Future getTimeZone() async {
+    String timezone = await FlutterNativeTimezone.getLocalTimezone();
+    print("Current Timezone: $timezone");
+    return timezone;
   }
 
   /* -------------------------------------------------------------------------- */
@@ -141,7 +174,15 @@ class BranchTimeFrameCubit extends Cubit<BranchTimeFrameStates> {
   /* -------------------------------------------------------------------------- */
   saveTimeFrames(BuildContext context) async {
     PopupsManager.showLoadingDialog();
-
+    print('Active periods:');
+    timeFrames.daysFrames
+        .firstWhere(
+          (day) => day.day.id == timeFrames.selectedDay!.id,
+        )
+        .activePeriods
+        .forEach((period) {
+      print('From: ${period.from}, To: ${period.to}');
+    });
     (await _editBranchTimeFrameUseCase.execute(
       BranchDayFrameUseCaseInputs(
         branchId: branch.id,
@@ -151,6 +192,7 @@ class BranchTimeFrameCubit extends Cubit<BranchTimeFrameStates> {
             (day) => day.day.id == timeFrames.selectedDay!.id,
           ),
         ),
+        timeZoneName: await getTimeZone(),
       ),
     ))
         .fold(
@@ -163,58 +205,24 @@ class BranchTimeFrameCubit extends Cubit<BranchTimeFrameStates> {
   }
 
   List<TimeOfDay> _initActiePeriodsByDay(DayTimeFrameObject day) {
-    final data = <TimeSlot>[];
-    final result = <TimeOfDay>[];
-    List<TimeSlot> activePeriods = [];
+    print('Active periods for day ${day.day.id}:');
+    for (var period in day.activePeriods) {
+      print('From: ${period.from}, To: ${period.to}');
+    }
 
-    for (var item in day.activePeriods.toList()) {
+    final result = <TimeOfDay>[];
+
+    for (var item in day.activePeriods) {
       DateTime to = item.to;
       if (to.hour == 0) {
         to = to.copyWith(hour: 24);
       }
-      activePeriods.add(TimeSlot(item.from, item.to, 0));
+      result.add(_toTime(item.from));
+      result.add(_toTime(to));
     }
 
-    final today = DateTime.now();
-
-    for (int i = 0; i < activePeriods.length; i++) {
-      final item = activePeriods[i];
-
-      item.from = item.from
-          .copyWith(year: today.year, month: today.month, day: today.day)
-          .toUtc();
-
-      item.to = item.to
-          .copyWith(year: today.year, month: today.month, day: today.day)
-          .toUtc();
-
-      activePeriods[i] = item;
-    }
-
-    activePeriods.sort((a, b) => a.from.compareTo(b.from));
-
-    for (var period in activePeriods) {
-      /* ---------------------------- Initialize Result --------------------------- */
-      if (data.isEmpty) {
-        data.add(period);
-        continue;
-      }
-
-      if (data.last.to.hour == period.from.hour) {
-        final lastItem = data.last;
-        data.remove(lastItem);
-        var item = TimeSlot(lastItem.from, period.to, 0);
-        data.add(item);
-      } else {
-        data.add(period);
-      }
-    }
-
-    for (var item in data) {
-      result.add(_toTime(item.from.toUtc()));
-      result.add(_toTime(item.to.toUtc()));
-    }
-
+    // Debug prints
+    print('Resulting TimeOfDay list: $result');
     return result;
   }
 
@@ -231,6 +239,8 @@ class BranchTimeFrameCubit extends Cubit<BranchTimeFrameStates> {
 
   onSelectDayPeriod(TimeSlot period) {
     if (!canUpdate) return;
+    print(period.from);
+    print(period.to);
     final currentFrames = timeFrames.daysFrames.toList();
 
     for (int i = 0; i < currentFrames.length; i++) {
@@ -238,19 +248,30 @@ class BranchTimeFrameCubit extends Cubit<BranchTimeFrameStates> {
         final currentPeriods = currentFrames[i].activePeriods.toList();
         /* ---------------------------- Switch Selection ---------------------------- */
         if (currentPeriods
-            .where((hour) => hour.from.hour == period.from.hour)
+            .where((hour) =>
+                hour.from.hour == period.from.hour &&
+                hour.from.minute == period.from.minute)
             .isNotEmpty) {
-          currentPeriods
-              .removeWhere((hour) => hour.from.hour == period.from.hour);
+          currentPeriods.removeWhere((hour) =>
+              hour.from.hour == period.from.hour &&
+              hour.from.minute == period.from.minute);
         } else {
-          currentPeriods.add(period);
+          // Adjust the period if it is from 11 PM to 12 PM
+          DateTime adjustedFrom = period.from;
+          DateTime adjustedTo = period.to;
+          if (period.from.hour == 23 && period.to.hour == 0) {
+            adjustedFrom = period.from.copyWith(hour: 23, minute: 0);
+            adjustedTo = period.to.copyWith(hour: 23, minute: 59);
+          }
+          currentPeriods
+              .add(TimeSlot(adjustedFrom, adjustedTo, period.duration));
         }
 
         /* ------------------------------ Save Changes ------------------------------ */
         currentFrames[i] =
             currentFrames[i].copyWith(activePeriods: currentPeriods);
         timeFrames = timeFrames.copyWith(daysFrames: currentFrames);
-
+        print(currentFrames[i].activePeriods.toList());
         emit(SelectPeriodState());
         break;
       }

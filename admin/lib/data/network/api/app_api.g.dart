@@ -392,9 +392,15 @@ class _AppServiceClient implements AppServiceClient {
   }
 
   @override
-  Future<List<BranchWorkingDayResponse>> getBranchTimeFrame(String id) async {
+  Future<List<BranchWorkingDayResponse>> getBranchTimeFrame(
+    String id,
+    String timeZoneName,
+  ) async {
     final _extra = <String, dynamic>{};
-    final queryParameters = <String, dynamic>{r'branchId': id};
+    final queryParameters = <String, dynamic>{
+      r'branchId': id,
+      r'timezone': timeZoneName,
+    };
     final _headers = <String, dynamic>{};
     const Map<String, dynamic>? _data = null;
     final _options = _setStreamType<List<BranchWorkingDayResponse>>(Options(
@@ -546,6 +552,7 @@ class _AppServiceClient implements AppServiceClient {
     int month,
     int day,
     int duration,
+    String timeZoneName,
   ) async {
     final _extra = <String, dynamic>{};
     final queryParameters = <String, dynamic>{
@@ -553,6 +560,7 @@ class _AppServiceClient implements AppServiceClient {
       r'month': month,
       r'day': day,
       r'duration': duration,
+      r'timezone': timeZoneName,
     };
     final _headers = <String, dynamic>{};
     const Map<String, dynamic>? _data = null;
@@ -2064,6 +2072,7 @@ class _AppServiceClient implements AppServiceClient {
   @override
   Future<CreatedReservationResponse> createReservation(
     String branch,
+    String day,
     String? offerId,
     String? sharableOfferId,
     String? couponCode,
@@ -2083,6 +2092,10 @@ class _AppServiceClient implements AppServiceClient {
     _data.fields.add(MapEntry(
       'branch',
       branch,
+    ));
+    _data.fields.add(MapEntry(
+      'day',
+      day,
     ));
     if (offerId != null) {
       _data.fields.add(MapEntry(
@@ -2767,6 +2780,7 @@ class _AppServiceClient implements AppServiceClient {
     String reservationId,
     String branch,
     String startTime,
+    String day,
   ) async {
     final _extra = <String, dynamic>{};
     final queryParameters = <String, dynamic>{};
@@ -2774,6 +2788,7 @@ class _AppServiceClient implements AppServiceClient {
     final _data = {
       'branch': branch,
       'startTime': startTime,
+      'day': day,
     };
     final _options = _setStreamType<void>(Options(
       method: 'PATCH',

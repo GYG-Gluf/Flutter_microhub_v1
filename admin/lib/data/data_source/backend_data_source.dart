@@ -1,6 +1,7 @@
 import 'dart:io';
 
 import 'package:easybook/app/extensions.dart';
+import 'package:flutter_native_timezone_updated_gradle/flutter_native_timezone.dart';
 
 import '../network/api/app_api.dart';
 import '../network/request/backend/requests.dart';
@@ -36,7 +37,7 @@ abstract class RemoteDataSource {
   /* ------------------------------------ - ----------------------------------- */
   Future<PaginationResponse> getBranchCalender(PaginationRequest request);
   /* ------------------------------------ - ----------------------------------- */
-  Future<List<BranchWorkingDayResponse>> getBranchTimeFrame(String id);
+  Future<List<BranchWorkingDayResponse>> getBranchTimeFrame(String id , String timezone);
   /* ------------------------------------ - ----------------------------------- */
   Future<TimeSlotResponse> branchNearestTimeSlot(
     String branchId,
@@ -45,7 +46,7 @@ abstract class RemoteDataSource {
   );
   /* ------------------------------------ - ----------------------------------- */
   Future<List<TimeSlotResponse>> branchAvailableTime(
-      String branchId, int duration, DateTime date);
+      String branchId, int duration, DateTime date , String timeZone);
   /* -------------------------------- Services -------------------------------- */
   Future<PaginationResponse> getServices(PaginationRequest reuest);
   Future<ServiceResponse> createService(ServiceRequest reuest, File image);
@@ -143,9 +144,7 @@ abstract class RemoteDataSource {
   Future<PaginationResponse> getServicesReport(PaginationRequest request);
   Future<PaginationResponse> getOrdersByEmployee(
       DateRangeRequest request, String empId);
-  Future<PaginationResponse> getPaymentGetawayReport(
-       PaginationRequest request
-  );
+  Future<PaginationResponse> getPaymentGetawayReport(PaginationRequest request);
   Future<PaginationResponse> getRefundedOrders(DateRangeRequest request);
   Future<OrderResponse> getOrder(String id);
   Future<PaginationResponse> getArtistOrders(PaginationRequest request);
@@ -154,6 +153,7 @@ abstract class RemoteDataSource {
     String reservationId,
     String branch,
     String startTime,
+    String day,
   );
   Future<void> changeRootoshReservationTime(
       String reservationId, String dateTime);
@@ -206,8 +206,9 @@ abstract class RemoteDataSource {
       PaginationRequest reuest);
   /* ------------------------------------ - ----------------------------------- */
   Future<ExcelResponse> getAdminReportExcel(PaginationRequest reuest);
-    /* ------------------------------------ - ----------------------------------- */
-  Future<PaginationResponse> getAdminReportExcelHistory(PaginationRequest reuest);
+  /* ------------------------------------ - ----------------------------------- */
+  Future<PaginationResponse> getAdminReportExcelHistory(
+      PaginationRequest reuest);
   /* ------------------------------------ - ----------------------------------- */
 
   Future<ExcelResponse> getServicesReportExcel(PaginationRequest reuest);
@@ -326,8 +327,8 @@ class RemoteDataSourceImpl implements RemoteDataSource {
       _serviceClient.getBranchCalender(reuest);
   /* ------------------------------------ - ----------------------------------- */
   @override
-  Future<List<BranchWorkingDayResponse>> getBranchTimeFrame(String branchId) =>
-      _serviceClient.getBranchTimeFrame(branchId);
+  Future<List<BranchWorkingDayResponse>> getBranchTimeFrame(String branchId, String timezone) =>
+      _serviceClient.getBranchTimeFrame(branchId , timezone);
   /* ------------------------------------ - ----------------------------------- */
   @override
   Future<List<BranchWorkingDayResponse>> createBranchTimeFrame(
@@ -351,15 +352,17 @@ class RemoteDataSourceImpl implements RemoteDataSource {
         branchId,
       );
   /* ------------------------------------ - ----------------------------------- */
+
   @override
   Future<List<TimeSlotResponse>> branchAvailableTime(
-          String branchId, int duration, DateTime date) =>
+          String branchId, int duration, DateTime date , String timeZone) =>
       _serviceClient.branchAvailableTime(
         branchId,
         date.year,
         date.month,
         date.day,
         duration,
+        timeZone,
       );
   /* ------------------------------------ - ----------------------------------- */
 
@@ -619,11 +622,8 @@ class RemoteDataSourceImpl implements RemoteDataSource {
   /* ------------------------------------ - ----------------------------------- */
   @override
   Future<PaginationResponse> getPaymentGetawayReport(
-       PaginationRequest request
-  ) async =>
-      _serviceClient.getPaymentGetawayReport(
-        request
-      );
+          PaginationRequest request) async =>
+      _serviceClient.getPaymentGetawayReport(request);
 
   /* ------------------------------------ - ----------------------------------- */
   @override
@@ -704,8 +704,10 @@ class RemoteDataSourceImpl implements RemoteDataSource {
     String reservationId,
     String branch,
     String startTime,
+    String day,
   ) async =>
-      _serviceClient.changeReservationBranch(reservationId, branch, startTime);
+      _serviceClient.changeReservationBranch(
+          reservationId, branch, startTime, day);
   /* ------------------------------------ - ----------------------------------- */
   @override
   Future<void> changeRootoshReservationTime(
@@ -767,6 +769,7 @@ class RemoteDataSourceImpl implements RemoteDataSource {
   ) async =>
       _serviceClient.createReservation(
         request.branchId,
+        request.day,
         request.offerId,
         request.sharableOfferId,
         request.couponCode,
@@ -867,9 +870,10 @@ class RemoteDataSourceImpl implements RemoteDataSource {
   @override
   Future<ExcelResponse> getAdminReportExcel(PaginationRequest reuest) =>
       _serviceClient.getAdminReportExcel(reuest);
-        /* ------------------------------------ - ----------------------------------- */
+  /* ------------------------------------ - ----------------------------------- */
   @override
-  Future<PaginationResponse> getAdminReportExcelHistory(PaginationRequest reuest) =>
+  Future<PaginationResponse> getAdminReportExcelHistory(
+          PaginationRequest reuest) =>
       _serviceClient.getAdminReportExcelHistory(reuest);
   /* ------------------------------------ - ----------------------------------- */
   @override

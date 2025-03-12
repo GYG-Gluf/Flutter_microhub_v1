@@ -1,9 +1,6 @@
 import 'package:calendar_view/calendar_view.dart';
-import 'package:dartz/dartz.dart';
 import 'package:easybook/app/constants.dart';
-import 'package:easybook/app/di.dart';
 import 'package:easybook/app/extensions.dart';
-import 'package:easybook/data/local/system_lookup.dart';
 import 'package:easybook/domain/usecases/backend/branches/branch_calendar_usecase.dart';
 import 'package:easybook/presentation/cubit/app_cubit.dart';
 import 'package:easybook/presentation/resources/font_manager.dart';
@@ -43,7 +40,7 @@ class BranchCalendarCubit extends Cubit<BranchCalendarStates> {
   /* -------------------------------------------------------------------------- */
   /*                           Change Selected Branch                           */
   /* -------------------------------------------------------------------------- */
- 
+
   Branch? branch;
   changeBranch(BuildContext context, Branch b) {
     branch = b;
@@ -162,7 +159,7 @@ class BranchCalendarCubit extends Cubit<BranchCalendarStates> {
                 title:
                     "${(item.customer?.fullName).orEmpty()} ${(item.order?.status?.localName).orEmpty()} ${item.from.toLocal().localTimeFormat}",
                 event: item.order?.id,
-                date: item.from,
+                date: item.from.toLocal(),
                 titleStyle: getSemiBoldStyle(
                   color: ColorManager.white,
                   fontSize: FontSize.s13.sp,

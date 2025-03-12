@@ -108,6 +108,7 @@ abstract class AppServiceClient {
     @Query("month") int month,
     @Query("day") int day,
     @Query("duration") int duration,
+    @Query("timezone") String timeZoneName,
   );
 
   /* -------------------------------------------------------------------------- */
@@ -341,6 +342,7 @@ abstract class AppServiceClient {
   @MultiPart()
   Future<CreatedReservationResponse> createReservation(
     @Part(name: "branch") String branch,
+    @Part(name: "day") String day,
     @Part(name: "offerId") String? offerId,
     @Part(name: "sharableOfferId") String? sharableOfferId,
     @Part(name: "couponCode") String? couponCode,
@@ -414,6 +416,8 @@ abstract class AppServiceClient {
   Future<void> changeReservationTime(
     @Path("id") String reservationId,
     @Field("startTime") String dateTime,
+    @Field("day") String day,
+ 
   );
   /* ------------------------------------ - ----------------------------------- */
   @PATCH("${ApiEndPoints.changeReservationBranch}/{id}")
@@ -421,6 +425,7 @@ abstract class AppServiceClient {
     @Path("id") String reservationId,
     @Field("branch") String branch,
     @Field("startTime") String startTime,
+    @Field("day") String day,
   );
   /* ------------------------------------ - ----------------------------------- */
   @PUT("${ApiEndPoints.changeRootoshReservationTime}/{id}")

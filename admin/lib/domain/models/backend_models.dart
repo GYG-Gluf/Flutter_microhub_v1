@@ -435,15 +435,19 @@ class ServicesReport {
 /*                                  Time Slot                                 */
 /* -------------------------------------------------------------------------- */
 class TimeSlot {
-  DateTime from;
-  DateTime to;
+  final DateTime from;
+  final DateTime to;
   int duration;
 
-  TimeSlot(
-    this.from,
-    this.to,
-    this.duration,
-  );
+  TimeSlot(this.from, this.to, this.duration);
+
+  TimeSlot copyWith({DateTime? from, DateTime? to, int? duration}) {
+    return TimeSlot(
+      from ?? this.from,
+      to ?? this.to,
+      duration ?? this.duration,
+    );
+  }
 }
 
 /* -------------------------------------------------------------------------- */
@@ -566,7 +570,7 @@ class AdminReport {
   final String userId;
   final String userName;
   final String userEmail;
-  final int orderCount;//
+  final int orderCount; //
   final int totalIncome;
   final int totalRefund;
 

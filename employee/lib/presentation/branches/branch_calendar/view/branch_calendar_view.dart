@@ -112,6 +112,7 @@ class _BranchCalendarViewBuilder extends StatelessWidget {
                             extra: [
                               cubit.myBranch,
                               (resrvation) => {},
+                              cubit.currentDate,
                             ],
                           ).then((_) => cubit.initCalendar(context)),
                           label: Text(AppStrings.addReservation.tr()),

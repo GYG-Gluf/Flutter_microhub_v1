@@ -39,6 +39,7 @@ void main() async {
   Constants.currentFlavor = flavor;
  
 
+
   // Initialize Firebase based on the flavor (production, staging, or development)
   await initializeFirebase(flavor);
 
@@ -49,7 +50,6 @@ void main() async {
       initAppModule(),
     ],
   );
-
   // Activate Firebase App Check
   await FirebaseAppCheck.instance.activate(
     webProvider:

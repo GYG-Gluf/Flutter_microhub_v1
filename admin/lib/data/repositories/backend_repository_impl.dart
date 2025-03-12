@@ -5,6 +5,7 @@ import 'package:easybook/app/extensions.dart';
 import 'package:easybook/data/mapper/backend_mapper.dart';
 import 'package:easybook/data/response/backend_responses/backend_responses.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_native_timezone_updated_gradle/flutter_native_timezone.dart';
 
 import '../../app/constants.dart';
 import '../../domain/models/backend_models.dart';
@@ -205,7 +206,8 @@ class BackendRepositoryImpl extends BackendRepository {
       String branchId) async {
     if (await _networkInfo.isConnected) {
       try {
-        final response = await _remoteDataSource.getBranchTimeFrame(branchId);
+        final response = await _remoteDataSource.getBranchTimeFrame(
+            branchId, await getTimeZone());
         /* ----------------------------- Response Mapper ---------------------------- */
         final result = response.map((type) => type.toDomain()).toList();
         /* ------------------------------ Return Result ----------------------------- */
@@ -239,13 +241,19 @@ class BackendRepositoryImpl extends BackendRepository {
   }
 
   /* ------------------------------------ - ----------------------------------- */
+  Future getTimeZone() async {
+    String timezone = await FlutterNativeTimezone.getLocalTimezone();
+    print("Current Timezone: $timezone");
+    return timezone;
+  }
+
   @override
   Future<Either<Failure, List<TimeSlot>>> branchAvailableTime(
       String branchId, int duration, DateTime date) async {
     if (await _networkInfo.isConnected) {
       try {
         final response = await _remoteDataSource.branchAvailableTime(
-            branchId, duration, date);
+            branchId, duration, date, await getTimeZone());
         /* ----------------------------- Response Mapper ---------------------------- */
         final result = response.map((type) => type.toDomain()).toList();
         /* ------------------------------ Return Result ----------------------------- */
@@ -1300,11 +1308,12 @@ class BackendRepositoryImpl extends BackendRepository {
     String reservationId,
     String branch,
     String startTime,
+    String day,
   ) async {
     if (await _networkInfo.isConnected) {
       try {
         await _remoteDataSource.changeReservationBranch(
-            reservationId, branch, startTime);
+            reservationId, branch, startTime, day);
         /* ------------------------------ Return Result ----------------------------- */
         return const Right(null);
       } catch (e) {

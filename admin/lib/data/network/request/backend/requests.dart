@@ -21,8 +21,9 @@ class BranchRequest {
 class BranchTimeFrameRequest {
   final String dayOfWeek;
   final List<String> workingHours;
+ final  String timezone  ;
 
-  BranchTimeFrameRequest(this.dayOfWeek, this.workingHours);
+  BranchTimeFrameRequest(this.dayOfWeek, this.workingHours,this.timezone);
 
   Map<String, dynamic> toJson() => _$BranchTimeFrameRequestToJson(this);
 }
@@ -151,6 +152,8 @@ class PaginationRequest {
   final SortType? order;
   final String? sort;
   final String? role;
+  final String? timeZoneName;
+
 
   PaginationRequest({
     this.page,
@@ -175,6 +178,7 @@ class PaginationRequest {
     this.sort,
     this.keyword,
     this.role,
+    this.timeZoneName,
   });
 
   Map<String, dynamic> toJson() {
@@ -318,6 +322,8 @@ class ReservationRequest {
   final String dateOfBirth;
   final String? customStartTime;
   final String? customEndTime;
+  final String day;
+
   final String notes;
   final String? sharableOfferId;
   final String? couponCode;
@@ -336,6 +342,7 @@ class ReservationRequest {
     this.dateOfBirth,
     this.customStartTime,
     this.customEndTime,
+    this.day,
     this.notes,
     this.sharableOfferId,
     this.couponCode,

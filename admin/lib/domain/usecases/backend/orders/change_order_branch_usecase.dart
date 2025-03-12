@@ -19,6 +19,7 @@ class ChangeOrderBranchUseCase
         input.reservationId,
         input.branch,
         input.startTime,
+        input.day,
       );
 }
 
@@ -26,9 +27,11 @@ class ChangeOrderBranchUseCaseInputs {
   final String reservationId;
   final String branch;
   final String startTime;
+  final String day;
   ChangeOrderBranchUseCaseInputs({
     required this.reservationId,
     required this.branch,
     required this.startTime,
+    required this.day,
   });
 }

@@ -123,16 +123,21 @@ class AppCubit extends Cubit<AppStates> {
           ),
         ),
       );
-
   get adminMainViews => [
         /* ---------------------------------- home ---------------------------------- */
-        if (!isAdmin && !isAccountant && !isCoordinator) const BranchesView(),
-        if (isAdmin || isAccountant) const AnalysisHomeView(),
+        if (!isAdmin && !isAccountant && !isCoordinator)
+          const BranchesView(), // index 0 for non-admin, non-accountant, non-coordinator
+        if (isAdmin || isAccountant)
+          const AnalysisHomeView(), // index 0 for admin or accountant
         if (isAdmin && !isAccountant || isCoordinator)
-          const BranchCalendarView(branch: null),
-        if (isAdmin || isAccountant) const FinancialView(),
-        if (isAccountant || isCoordinator) const OrdersView(),
-        if (isCoordinator) const MyProfileView(),
+          const BranchCalendarView(
+              branch:
+                  null), // index 1 for admin (if not accountant) or coordinator
+        if (isAdmin || isAccountant)
+          const FinancialView(), // index 2 for admin or accountant
+        if (isAccountant || isCoordinator)
+          const OrdersView(), // index 3 for accountant or coordinator
+        if (isCoordinator) const MyProfileView(), // index 4 for coordinator
       ];
 
   /* -------------------------------------------------------------------------- */
