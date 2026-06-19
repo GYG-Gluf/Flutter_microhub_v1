@@ -1,11 +1,7 @@
-import 'package:easybook/app/constants.dart';
-import 'package:easybook/presentation/common/freezed/freezed.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
-import '../../../../app/app_enums.dart';
 import '../../../../domain/models/backend_models.dart';
 import '../../../../domain/usecases/backend/offers/active_offers_usecase.dart';
-import '../../../../domain/usecases/backend/offers/offers_usecase.dart';
 import 'select_offer_states.dart';
 
 class SelectOfferCubit extends Cubit<SelectOfferStates> {

@@ -11,7 +11,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/svg.dart';
-import 'package:ionicons/ionicons.dart';
 
 import '../../../app/app_enums.dart';
 import '../../../app/constants.dart';
@@ -42,7 +41,7 @@ class SharableOffersView extends StatelessWidget {
 }
 
 class _SharableOffersViewBuilder extends StatelessWidget {
-  const _SharableOffersViewBuilder({super.key});
+  const _SharableOffersViewBuilder();
 
   @override
   Widget build(BuildContext context) {
@@ -132,7 +131,7 @@ class _SharableOffersViewBuilder extends StatelessWidget {
                 //           suffixIcon: IconButton(
                 //             onPressed: () => cubit.getGiftCoupon(context),
                 //             icon: const Icon(
-                //               Ionicons.search,
+                //               Icons.search,
                 //               color: ColorManager.primary,
                 //             ),
                 //           ),
@@ -147,7 +146,7 @@ class _SharableOffersViewBuilder extends StatelessWidget {
                 //   sliver: SliverToBoxAdapter(
                 //     child: TextField(
                 //       decoration: InputDecoration(
-                //         prefixIcon: const Icon(Ionicons.search_outline),
+                //         prefixIcon: const Icon(Icons.search),
                 //         labelText: AppStrings.search.tr(),
                 //         hintText: AppStrings.searchHere.tr(),
                 //       ),
@@ -222,7 +221,7 @@ class _SharableOffersViewBuilder extends StatelessWidget {
 
 class _OfferReportBuilder extends StatelessWidget {
   const _OfferReportBuilder(
-      {super.key, required this.report, required this.value});
+      {required this.report, required this.value});
   final SharableOfferReport report;
   final String value;
   @override

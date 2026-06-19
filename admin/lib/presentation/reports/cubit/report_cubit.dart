@@ -425,8 +425,9 @@ class ReportCubit extends Cubit<ReportStates> {
   List<ExcelHistory> excelHistory = [];
 
   getAdminReportExcelHistory() async {
-    if (loadingExcelHistory || _excelHistoryPaginationObject.reachedMaxPages)
+    if (loadingExcelHistory || _excelHistoryPaginationObject.reachedMaxPages) {
       return;
+    }
 
     // Increment the page in the pagination object
     _excelHistoryPaginationObject = _excelHistoryPaginationObject.copyWith(

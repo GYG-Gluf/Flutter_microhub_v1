@@ -1,7 +1,6 @@
 import 'dart:async';
 
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
 import 'package:pin_code_fields/pin_code_fields.dart';
 
 import '../../resources/color_manager.dart';
@@ -47,8 +46,8 @@ class OtpCodeField extends StatelessWidget {
             errorBorderColor: ColorManager.red,
             disabledColor: _fieldColor,
             inactiveColor: _fieldColor,
-            activeColor: ColorManager.primary.withOpacity(AppSize.s0_5),
-            selectedColor: ColorManager.primary.withOpacity(AppSize.s0_5),
+            activeColor: ColorManager.primary.withValues(alpha: AppSize.s0_5),
+            selectedColor: ColorManager.primary.withValues(alpha: AppSize.s0_5),
             selectedFillColor: _fieldColor,
             activeFillColor: _fieldColor,
             inactiveFillColor: _fieldColor,

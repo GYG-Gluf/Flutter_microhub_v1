@@ -16,7 +16,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_rating_bar/flutter_rating_bar.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
-import 'package:ionicons/ionicons.dart';
+
 
 import '../../../../domain/models/backend_models.dart';
 import '../../../analysis/view/analysis_view.dart';
@@ -54,7 +54,7 @@ class EmployeeDetailsView extends StatelessWidget {
 }
 
 class _EmployeeDetailsViewBuilder extends StatelessWidget {
-  const _EmployeeDetailsViewBuilder({super.key});
+  const _EmployeeDetailsViewBuilder();
 
   @override
   Widget build(BuildContext context) {
@@ -215,7 +215,7 @@ class _EmployeeDetailsViewBuilder extends StatelessWidget {
                             hintText: AppStrings.name.tr(),
                             labelText: AppStrings.name.tr(),
                             prefixIcon:
-                                const Icon(Ionicons.person_circle_outline),
+                                const Icon(Icons.account_circle_outlined),
                           ),
                         ),
                         /* ------------------------------ Email Address ----------------------------- */
@@ -226,7 +226,7 @@ class _EmployeeDetailsViewBuilder extends StatelessWidget {
                           decoration: InputDecoration(
                             hintText: AppStrings.email.tr(),
                             labelText: AppStrings.email.tr(),
-                            prefixIcon: const Icon(Ionicons.mail_outline),
+                            prefixIcon: const Icon(Icons.mail_outline),
                           ),
                         ),
                         /* ------------------------------ Email Address ----------------------------- */
@@ -238,7 +238,7 @@ class _EmployeeDetailsViewBuilder extends StatelessWidget {
                             hintText: AppStrings.phoneNumber.tr(),
                             labelText: AppStrings.phoneNumber.tr(),
                             prefixIcon:
-                                const Icon(Ionicons.phone_portrait_outline),
+                                const Icon(Icons.phone_android),
                           ),
                         ),
                       ],
@@ -310,7 +310,7 @@ class _EmployeeDetailsViewBuilder extends StatelessWidget {
 }
 
 class _EmployeeDetailsBuilder extends StatelessWidget {
-  const _EmployeeDetailsBuilder({super.key, required this.employee});
+  const _EmployeeDetailsBuilder({required this.employee});
   final Employee employee;
 
   @override
@@ -512,8 +512,7 @@ class _EmployeeDetailsBuilder extends StatelessWidget {
 
 class _RatingBarBuilder extends StatelessWidget {
   const _RatingBarBuilder(
-      {super.key,
-      required this.rating,
+      {required this.rating,
       this.ignoreGestures = false,
       required this.onChange});
   final double rating;

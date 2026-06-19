@@ -18,18 +18,16 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:go_router/go_router.dart';
-import 'package:ionicons/ionicons.dart';
+
 import 'package:url_launcher/url_launcher.dart';
 
 import '../../../app/app_enums.dart';
 import '../../../domain/models/backend_models.dart';
-import '../../admin_panel/view/admin_panel_view.dart';
 import '../../analysis/view/analysis_view.dart';
 import '../../common/widgets/header_report_builder.dart';
 import '../../resources/helpers.dart';
 import '../create_branch/view/create_branch_view.dart';
 import '../edit_branch/view/edit_branch_view.dart';
-import '../../common/widgets/chart_builder.dart';
 import '../../common/widgets/horizontal_seperator.dart';
 import '../../common/widgets/language_switcher.dart';
 import '../cubit/branches_cubit.dart';
@@ -54,7 +52,7 @@ class BranchesView extends StatelessWidget {
 }
 
 class _HomeViewBuilder extends StatelessWidget {
-  const _HomeViewBuilder({super.key});
+  const _HomeViewBuilder();
 
   @override
   Widget build(BuildContext context) {
@@ -188,7 +186,7 @@ class _HomeViewBuilder extends StatelessWidget {
                         suffixIcon: IconButton(
                           onPressed: () => cubit.getCustomer(context),
                           icon: const Icon(
-                            Ionicons.search,
+                            Icons.search,
                             color: ColorManager.primary,
                           ),
                         ),
@@ -438,7 +436,7 @@ class _HeaderBuilder extends StatelessWidget {
 
 class _BranchReportBuilder extends StatelessWidget {
   const _BranchReportBuilder(
-      {super.key, required this.report, required this.value});
+      {required this.report, required this.value});
   final BranchReport report;
   final String value;
   @override

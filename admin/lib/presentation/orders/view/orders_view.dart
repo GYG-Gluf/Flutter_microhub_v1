@@ -11,7 +11,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:go_router/go_router.dart';
-import 'package:ionicons/ionicons.dart';
+
 
 import '../../analysis/view/analysis_view.dart';
 import '../../common/widgets/reservation_item_builder.dart';
@@ -47,7 +47,7 @@ class OrdersView extends StatelessWidget {
 }
 
 class _OrdersViewBuilder extends StatelessWidget {
-  const _OrdersViewBuilder({super.key});
+  const _OrdersViewBuilder();
 
   @override
   Widget build(BuildContext context) {
@@ -152,7 +152,7 @@ class _OrdersViewBuilder extends StatelessWidget {
                     child: TextField(
                       onChanged: cubit.onTextSearch,
                       decoration: InputDecoration(
-                        prefixIcon: const Icon(Ionicons.search_outline),
+                        prefixIcon: const Icon(Icons.search),
                         labelText: AppStrings.search.tr(),
                         hintText: AppStrings.searchHere.tr(),
                         suffixIcon: Constants.role == UserRole.COORDINATOR

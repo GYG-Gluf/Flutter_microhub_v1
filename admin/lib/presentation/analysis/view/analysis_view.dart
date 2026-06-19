@@ -51,7 +51,7 @@ class AnalysisHomeView extends StatelessWidget {
 }
 
 class _AnalysisHomeViewBuilder extends StatelessWidget {
-  const _AnalysisHomeViewBuilder({super.key});
+  const _AnalysisHomeViewBuilder();
 
   @override
   Widget build(BuildContext context) {
@@ -334,7 +334,7 @@ class _AnalysisHomeViewBuilder extends StatelessWidget {
 }
 
 class _AnalysisNumbersBuilder extends StatelessWidget {
-  const _AnalysisNumbersBuilder({super.key});
+  const _AnalysisNumbersBuilder();
 
   @override
   Widget build(BuildContext context) {
@@ -485,7 +485,7 @@ class DateButtonPicker extends StatelessWidget {
 /* -------------------------------------------------------------------------- */
 class _TopReservationBuilder extends StatelessWidget {
   const _TopReservationBuilder(
-      {super.key, required this.reservation, this.onTap});
+      {required this.reservation, this.onTap});
   final TopReservation reservation;
   final VoidCallback? onTap;
   @override
@@ -585,7 +585,6 @@ class _HeaderBuilder extends StatelessWidget {
 /* -------------------------------------------------------------------------- */
 class _ItemCountBuilder extends StatelessWidget {
   const _ItemCountBuilder({
-    super.key,
     required this.title,
     required this.count,
     required this.icon,

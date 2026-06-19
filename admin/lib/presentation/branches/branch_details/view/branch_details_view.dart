@@ -64,7 +64,7 @@ class BranchDetailsView extends StatelessWidget {
 }
 
 class _BranchDetailsViewBuilder extends StatelessWidget {
-  const _BranchDetailsViewBuilder({super.key});
+  const _BranchDetailsViewBuilder();
 
   @override
   Widget build(BuildContext context) {
@@ -73,7 +73,7 @@ class _BranchDetailsViewBuilder extends StatelessWidget {
         final cubit = BranchDetailsCubit.get(context);
         return Scaffold(
           /* -------------------------------------------------------------------------- */
-          /*                                   App Bar                                  */
+          /* App Bar                                   */
           /* -------------------------------------------------------------------------- */
           appBar: AppBar(
             leadingWidth: AppSize.s70,
@@ -100,7 +100,7 @@ class _BranchDetailsViewBuilder extends StatelessWidget {
             ],
           ),
           /* -------------------------------------------------------------------------- */
-          /*                                    Body                                    */
+          /* Body                                    */
           /* -------------------------------------------------------------------------- */
           body: RefreshIndicator(
             onRefresh: () async {
@@ -120,14 +120,14 @@ class _BranchDetailsViewBuilder extends StatelessWidget {
                   sliver: SliverToBoxAdapter(
                     child: ListTile(
                       /* -------------------------------------------------------------------------- */
-                      /*                                    Image                                   */
+                      /* Image                                   */
                       /* -------------------------------------------------------------------------- */
                       leading: CircleAvatar(
                         backgroundImage:
                             CachedNetworkImageProvider(cubit.branch.image),
                       ),
                       /* -------------------------------------------------------------------------- */
-                      /*                                    Title                                   */
+                      /* Title                                   */
                       /* -------------------------------------------------------------------------- */
                       title: Text(cubit.branch.name),
                       subtitle: GestureDetector(
@@ -142,7 +142,7 @@ class _BranchDetailsViewBuilder extends StatelessWidget {
                         ),
                       ),
                       /* -------------------------------------------------------------------------- */
-                      /*                                  Trailing                                  */
+                      /* Trailing                                  */
                       /* -------------------------------------------------------------------------- */
                       trailing: Row(
                         mainAxisSize: MainAxisSize.min,
@@ -177,7 +177,7 @@ class _BranchDetailsViewBuilder extends StatelessWidget {
                 ),
                 SliverToBoxAdapter(child: AppSize.s20.height),
                 /* -------------------------------------------------------------------------- */
-                /*                                 Date Filter                                */
+                /* Date Filter                                */
                 /* -------------------------------------------------------------------------- */
                 SliverPadding(
                   padding:
@@ -206,11 +206,11 @@ class _BranchDetailsViewBuilder extends StatelessWidget {
                 ),
 
                 /* -------------------------------------------------------------------------- */
-                /*                                   Revenue                                  */
+                /* Revenue                                  */
                 /* -------------------------------------------------------------------------- */
 
                 /* -------------------------------------------------------------------------- */
-                /*                                   Report                                   */
+                /* Report                                   */
                 /* -------------------------------------------------------------------------- */
                 if (Constants.role != UserRole.COORDINATOR &&
                     Constants.role != UserRole.ARTISTMANAGER) ...[
@@ -243,7 +243,7 @@ class _BranchDetailsViewBuilder extends StatelessWidget {
 
                 SliverToBoxAdapter(child: AppSize.s20.height),
                 /* -------------------------------------------------------------------------- */
-                /*                                   Reports                                  */
+                /* Reports                                  */
                 /* -------------------------------------------------------------------------- */
                 SliverPadding(
                   padding:
@@ -299,7 +299,7 @@ class _BranchDetailsViewBuilder extends StatelessWidget {
                 if (cubit.reports.isNotEmpty)
                   SliverToBoxAdapter(child: AppSize.s20.height),
                 // /* -------------------------------------------------------------------------- */
-                // /*                            Reservations Builder                            */
+                // /* Reservations Builder                            */
                 // /* -------------------------------------------------------------------------- */
                 // SliverPadding(
                 //   padding: const EdgeInsets.all(AppPadding.p20),
@@ -338,7 +338,7 @@ class _BranchDetailsViewBuilder extends StatelessWidget {
                 // ),
 
                 /* -------------------------------------------------------------------------- */
-                /*                              Employees Builder                             */
+                /* Employees Builder                             */
                 /* -------------------------------------------------------------------------- */
                 SliverToBoxAdapter(child: AppSize.s20.height),
                 SliverPadding(
@@ -391,7 +391,7 @@ class _BranchDetailsViewBuilder extends StatelessWidget {
                 ),
                 SliverToBoxAdapter(child: AppSize.s40.height),
                 /* -------------------------------------------------------------------------- */
-                /*                              Employees Builder                             */
+                /* Employees Builder                             */
                 /* -------------------------------------------------------------------------- */
                 if (cubit.canSeeEmployees) ...[
                   SliverPadding(
@@ -407,7 +407,7 @@ class _BranchDetailsViewBuilder extends StatelessWidget {
                             ),
                           ),
                           /* -------------------------------------------------------------------------- */
-                          /*                                   See All                                  */
+                          /* See All                                  */
                           /* -------------------------------------------------------------------------- */
                           IconButton(
                             onPressed: () => context.push(
@@ -423,7 +423,7 @@ class _BranchDetailsViewBuilder extends StatelessWidget {
                               Constants.role != UserRole.ACCOUNTANT &&
                               !cubit.loadingEmployees)) ...[
                             /* -------------------------------------------------------------------------- */
-                            /*                               Create Employee                              */
+                            /* Create Employee                              */
                             /* -------------------------------------------------------------------------- */
                             IconButton(
                               onPressed: () => showModalBottomSheet(
@@ -441,7 +441,7 @@ class _BranchDetailsViewBuilder extends StatelessWidget {
                             ),
 
                             /* -------------------------------------------------------------------------- */
-                            /*                               Assign Employee                              */
+                            /* Assign Employee                              */
                             /* -------------------------------------------------------------------------- */
                             IconButton(
                               onPressed: () => showModalBottomSheet(
@@ -509,7 +509,7 @@ class _BranchDetailsViewBuilder extends StatelessWidget {
                 ],
                 SliverToBoxAdapter(child: AppSize.s20.height),
                 /* -------------------------------------------------------------------------- */
-                /*                             Reservation Orders                             */
+                /* Reservation Orders                             */
                 /* -------------------------------------------------------------------------- */
                 // if (Constants.role != UserRole.ACCOUNTANT)
                 ...[
@@ -581,7 +581,7 @@ class _BranchDetailsViewBuilder extends StatelessWidget {
                 ],
 
                 // /* -------------------------------------------------------------------------- */
-                // /*                                Orders table                                */
+                // /* Orders table                                */
                 // /* -------------------------------------------------------------------------- */
                 // SliverPadding(
                 //   padding: const EdgeInsets.symmetric(horizontal: AppPadding.p20),
@@ -603,27 +603,27 @@ class _BranchDetailsViewBuilder extends StatelessWidget {
                 //             _CellItemBuilder(
                 //               text: "Customer",
                 //               color: ColorManager.white,
-                //               fontWeight: FontWeightManager.semiBold,
+                //               myFontWeight: FontWeightManager.semiBold,
                 //             ),
                 //             _CellItemBuilder(
                 //               text: "Date",
                 //               color: ColorManager.white,
-                //               fontWeight: FontWeightManager.semiBold,
+                //               myFontWeight: FontWeightManager.semiBold,
                 //             ),
                 //             _CellItemBuilder(
                 //               text: "Servies",
                 //               color: ColorManager.white,
-                //               fontWeight: FontWeightManager.semiBold,
+                //               myFontWeight: FontWeightManager.semiBold,
                 //             ),
                 //             _CellItemBuilder(
                 //               text: "Status",
                 //               color: ColorManager.white,
-                //               fontWeight: FontWeightManager.semiBold,
+                //               myFontWeight: FontWeightManager.semiBold,
                 //             ),
                 //             _CellItemBuilder(
                 //               text: "Pay Method",
                 //               color: ColorManager.white,
-                //               fontWeight: FontWeightManager.semiBold,
+                //               myFontWeight: FontWeightManager.semiBold,
                 //             ),
                 //           ],
                 //         ),
@@ -677,11 +677,17 @@ class _BranchDetailsViewBuilder extends StatelessWidget {
 }
 
 class _CellItemBuilder extends StatelessWidget {
-  const _CellItemBuilder(
-      {super.key, required this.text, this.color, this.fontWeight});
+  const _CellItemBuilder({
+    super.key,
+    required this.text,
+    this.color,
+    this.myFontWeight,
+  });
+
   final String text;
   final Color? color;
-  final FontWeight? fontWeight;
+  final FontWeight? myFontWeight;
+
   @override
   Widget build(BuildContext context) {
     return SizedBox(
@@ -693,7 +699,7 @@ class _CellItemBuilder extends StatelessWidget {
           textAlign: TextAlign.center,
           style: context.textTheme.titleLarge?.copyWith(
             color: color,
-            fontWeight: fontWeight ?? FontWeightManager.medium,
+            fontWeight: myFontWeight ?? FontWeightManager.medium,
           ),
         ),
       ),

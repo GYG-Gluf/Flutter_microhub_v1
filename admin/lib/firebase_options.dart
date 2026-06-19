@@ -71,48 +71,46 @@ class DefaultFirebaseOptions {
   }
 
   static const FirebaseOptions web = FirebaseOptions(
-    apiKey: 'AIzaSyAGniMtVesRSpACHsZyXJUTewT-SawuQjk',
-    appId: '1:424082800565:web:fd0bdc994f8533b5b863fc',
-    messagingSenderId: '424082800565',
-    projectId: 'easy-book-850e6',
-    authDomain: 'easy-book-850e6.firebaseapp.com',
-    storageBucket: 'easy-book-850e6.appspot.com',
-    measurementId: 'G-1X505P2RWY',
+    apiKey: 'AIzaSyCHjznqhlyVsh8V6D2J43CMMrWU7QeUaBM',
+    appId: '1:591946211018:web:457e26c1137938bfa51e33',
+    messagingSenderId: '591946211018',
+    projectId: 'easy-book-710ee',
+    authDomain: 'easy-book-710ee.firebaseapp.com',
+    storageBucket: 'easy-book-710ee.firebasestorage.app',
+    measurementId: 'G-HKPCS6QW8Y',
   );
 
   static const FirebaseOptions android = FirebaseOptions(
-    apiKey: 'AIzaSyCMtH3vLa11JbPxshDD9j8YopqXs5aY8pg',
-    appId: '1:424082800565:android:fda49d8fc1752947b863fc',
-    messagingSenderId: '424082800565',
-    projectId: 'easy-book-850e6',
-    storageBucket: 'easy-book-850e6.appspot.com',
+    apiKey: 'AIzaSyBnNdRDCbzWmZWSiFqHqRPzG3hbN3nti1g',
+    appId: '1:591946211018:android:a3991fa51706fbd2a51e33',
+    messagingSenderId: '591946211018',
+    projectId: 'easy-book-710ee',
+    storageBucket: 'easy-book-710ee.firebasestorage.app',
   );
-
   static const FirebaseOptions ios = FirebaseOptions(
-    apiKey: 'AIzaSyAQWIKGMm6KC4WP4NWFbr-w0ROsNlqL6r0',
-    appId: '1:424082800565:ios:9ea51ee7afa00678b863fc',
-    messagingSenderId: '424082800565',
-    projectId: 'easy-book-850e6',
-    storageBucket: 'easy-book-850e6.firebasestorage.app',
+    apiKey: 'AIzaSyBYxT99SEQSH2cXxcd-KbSq_eY1KbqIjSU',
+    appId: '1:591946211018:ios:77780b99995d7f50a51e33',
+    messagingSenderId: '591946211018',
+    projectId: 'easy-book-710ee',
+    storageBucket: 'easy-book-710ee.firebasestorage.app',
     iosBundleId: 'com.ams.admin',
   );
-
   static const FirebaseOptions macos = FirebaseOptions(
-    apiKey: 'AIzaSyAQWIKGMm6KC4WP4NWFbr-w0ROsNlqL6r0',
-    appId: '1:424082800565:ios:2d99d42a92463f9bb863fc',
-    messagingSenderId: '424082800565',
-    projectId: 'easy-book-850e6',
-    storageBucket: 'easy-book-850e6.appspot.com',
+    apiKey: 'AIzaSyBYxT99SEQSH2cXxcd-KbSq_eY1KbqIjSU',
+    appId: '1:591946211018:ios:2cd8c04c4d061521a51e33',
+    messagingSenderId: '591946211018',
+    projectId: 'easy-book-710ee',
+    storageBucket: 'easy-book-710ee.firebasestorage.app',
     iosBundleId: 'com.ams.easybook',
   );
 
   static const FirebaseOptions windows = FirebaseOptions(
-    apiKey: 'AIzaSyAGniMtVesRSpACHsZyXJUTewT-SawuQjk',
-    appId: '1:424082800565:web:6722146ff95200a8b863fc',
-    messagingSenderId: '424082800565',
-    projectId: 'easy-book-850e6',
-    authDomain: 'easy-book-850e6.firebaseapp.com',
-    storageBucket: 'easy-book-850e6.appspot.com',
-    measurementId: 'G-JKD5X357E1',
+    apiKey: 'AIzaSyCHjznqhlyVsh8V6D2J43CMMrWU7QeUaBM',
+    appId: '1:591946211018:web:f809da58794deb3da51e33',
+    messagingSenderId: '591946211018',
+    projectId: 'easy-book-710ee',
+    authDomain: 'easy-book-710ee.firebaseapp.com',
+    storageBucket: 'easy-book-710ee.firebasestorage.app',
+    measurementId: 'G-PNJN1QNY11',
   );
 }

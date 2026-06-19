@@ -8,7 +8,7 @@ import 'package:easybook/presentation/resources/constants_manager.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
-import 'package:ionicons/ionicons.dart';
+
 
 import '../../../resources/color_manager.dart';
 import '../../../resources/routes_manager.dart';
@@ -61,7 +61,7 @@ class SelectServicesPage extends StatelessWidget {
                     suffixIcon: IconButton(
                       onPressed: () => cubit.getGiftCoupon(),
                       icon: const Icon(
-                        Ionicons.search,
+                        Icons.search,
                         color: ColorManager.primary,
                       ),
                     ),

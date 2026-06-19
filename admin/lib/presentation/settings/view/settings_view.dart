@@ -6,12 +6,10 @@ import 'package:easybook/presentation/cubit/app_cubit.dart';
 import 'package:easybook/presentation/resources/assets_manager.dart';
 import 'package:easybook/presentation/resources/constants_manager.dart';
 import 'package:easybook/presentation/resources/language_manager.dart';
-import 'package:easybook/presentation/resources/routes_manager.dart';
 import 'package:easybook/presentation/resources/strings_manager.dart';
 import 'package:easybook/presentation/resources/values_manager.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
-import 'package:go_router/go_router.dart';
 
 class SettingsView extends StatelessWidget {
   const SettingsView({super.key});

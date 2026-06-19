@@ -1,6 +1,10 @@
-# Project-level configuration.
-cmake_minimum_required(VERSION 3.14)
+# Project level configuration.
+cmake_minimum_required(VERSION 3.14...3.25)
+set(CMAKE_POLICY_VERSION_MINIMUM "3.5" CACHE STRING "" FORCE)
+cmake_policy(SET CMP0091 NEW)
 project(easybook LANGUAGES CXX)
+
+add_compile_definitions(_SILENCE_EXPERIMENTAL_COROUTINE_DEPRECATION_WARNINGS)
 
 # The name of the executable created for the application. Change this to change
 # the on-disk name of your application.

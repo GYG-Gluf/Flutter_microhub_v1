@@ -152,7 +152,7 @@ class ReservationCaledarPage extends StatelessWidget {
 
 class _SuggestedSlotBuilder extends StatelessWidget {
   const _SuggestedSlotBuilder(
-      {super.key, required this.slot, required this.onSelect});
+      {required this.slot, required this.onSelect});
   final TimeSlot slot;
   final VoidCallback onSelect;
   @override

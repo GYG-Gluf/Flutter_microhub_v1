@@ -2,7 +2,7 @@ import 'package:easy_localization/easy_localization.dart';
 import 'package:easybook/app/extensions.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:ionicons/ionicons.dart';
+
 
 import '../../../../../common/widgets/app_button.dart';
 import '../../../../../resources/strings_manager.dart';
@@ -42,13 +42,13 @@ class ForgetPasswordNewPassPage extends StatelessWidget {
                   decoration: InputDecoration(
                     hintText: AppStrings.newPassword.tr(),
                     labelText: AppStrings.newPassword.tr(),
-                    prefixIcon: const Icon(Ionicons.lock_closed_outline),
+                    prefixIcon: const Icon(Icons.lock_outline),
                     suffixIcon: IconButton(
                       onPressed: cubit.switchShowPassword,
                       icon: Icon(
                         cubit.forgetPasswordObject.showPassword
-                            ? Ionicons.eye_off_outline
-                            : Ionicons.eye_outline,
+                            ? Icons.visibility_off_outlined
+                            : Icons.visibility_outlined,
                       ),
                     ),
                   ),
@@ -66,13 +66,13 @@ class ForgetPasswordNewPassPage extends StatelessWidget {
                   decoration: InputDecoration(
                     hintText: AppStrings.reNewPassword.tr(),
                     labelText: AppStrings.reNewPassword.tr(),
-                    prefixIcon: const Icon(Ionicons.lock_closed_outline),
+                    prefixIcon: const Icon(Icons.lock_outline),
                     suffixIcon: IconButton(
                       onPressed: cubit.switchShowConfirmPassword,
                       icon: Icon(
                         cubit.forgetPasswordObject.showPassword
-                            ? Ionicons.eye_off_outline
-                            : Ionicons.eye_outline,
+                            ? Icons.visibility_off_outlined
+                            : Icons.visibility_outlined,
                       ),
                     ),
                   ),

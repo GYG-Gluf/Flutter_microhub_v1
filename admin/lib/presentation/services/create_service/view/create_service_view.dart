@@ -28,7 +28,7 @@ class CreateServiceView extends StatelessWidget {
 }
 
 class _CreateServiceViewBuilder extends StatelessWidget {
-  const _CreateServiceViewBuilder({super.key});
+  const _CreateServiceViewBuilder();
 
   @override
   Widget build(BuildContext context) {

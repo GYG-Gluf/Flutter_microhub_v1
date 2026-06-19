@@ -1,7 +1,6 @@
 import 'dart:io';
 
 import 'package:easybook/app/extensions.dart';
-import 'package:flutter_native_timezone_updated_gradle/flutter_native_timezone.dart';
 
 import '../network/api/app_api.dart';
 import '../network/request/backend/requests.dart';

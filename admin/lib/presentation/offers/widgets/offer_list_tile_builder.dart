@@ -3,7 +3,7 @@ import 'package:easybook/app/extensions.dart';
 import 'package:easybook/presentation/resources/strings_manager.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:ionicons/ionicons.dart';
+
 
 import '../../../domain/models/backend_models.dart';
 import '../../common/widgets/price_discount_builder.dart';
@@ -105,14 +105,14 @@ class _OfferInfoBuilder extends StatelessWidget {
       children: [
         _getComponent(
           context,
-          icon: Ionicons.checkmark_done_sharp,
+          icon: Icons.done_all,
           title: "${offer.services.length}",
           value: AppStrings.services.tr(),
         ),
         AppSize.s5.height,
         _getComponent(
           context,
-          icon: Ionicons.calendar_outline,
+          icon: Icons.calendar_today,
           title: AppStrings.remainingTime.tr(),
           value: offer.endDateTime.remainingTime,
         ),

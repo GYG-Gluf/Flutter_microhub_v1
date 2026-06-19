@@ -39,9 +39,7 @@ class ReportsHistoryView extends StatelessWidget {
 }
 
 class _PaymentMethodsReportViewBuilder extends StatelessWidget {
-  const _PaymentMethodsReportViewBuilder({
-    super.key,
-  });
+  const _PaymentMethodsReportViewBuilder();
 
   @override
   Widget build(BuildContext context) {

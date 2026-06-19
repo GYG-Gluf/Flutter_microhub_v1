@@ -1,12 +1,10 @@
 import 'package:easy_localization/easy_localization.dart';
-import 'package:easybook/app/app_preferences.dart';
 import 'package:easybook/app/extensions.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../../../domain/models/backend_models.dart';
 import '../../../domain/usecases/backend/employees/top_artists_usecase.dart';
 import '../../../domain/usecases/backend/reports/orders_financials_usecase.dart';
-import '../../../domain/usecases/backend/reports/orders_report_usecase.dart';
 import '../../cubit/app_cubit.dart';
 import '../../resources/color_manager.dart';
 import '../../resources/strings_manager.dart';

@@ -40,7 +40,7 @@ class EditEmployeePositionView extends StatelessWidget {
 }
 
 class _EditEmployeePositionViewBuilder extends StatelessWidget {
-  const _EditEmployeePositionViewBuilder({super.key});
+  const _EditEmployeePositionViewBuilder();
 
   @override
   Widget build(BuildContext context) {
@@ -71,7 +71,7 @@ class _EditEmployeePositionViewBuilder extends StatelessWidget {
                   ItemsFieldSelector<UserRole>(
                     fieldLabel: AppStrings.role.tr(),
                     values: UserRole.values,
-                    selected: [cubit.userRole!],
+                    selected: [cubit.userRole],
                     textBuilder: (role) => role.name,
                     validator: cubit.fieldsValidator,
                     singleSelection: true,

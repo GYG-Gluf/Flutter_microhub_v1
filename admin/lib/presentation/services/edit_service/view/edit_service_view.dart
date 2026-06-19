@@ -9,12 +9,10 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:flutter_svg/svg.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../../domain/models/backend_models.dart';
 import '../../../common/widgets/circular_image_picker.dart';
-import '../../../resources/assets_manager.dart';
 import '../../../resources/routes_manager.dart';
 import '../cubit/edit_service_cubit.dart';
 import '../cubit/edit_service_states.dart';
@@ -41,7 +39,7 @@ class EditServiceView extends StatelessWidget {
 }
 
 class _EditServiceViewBuilder extends StatelessWidget {
-  const _EditServiceViewBuilder({super.key});
+  const _EditServiceViewBuilder();
 
   @override
   Widget build(BuildContext context) {

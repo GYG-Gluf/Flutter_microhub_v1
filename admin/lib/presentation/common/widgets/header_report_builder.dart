@@ -137,7 +137,6 @@ class DoubleExpantionReportBuilder extends StatelessWidget {
 
 class _HeaderDesignBuilder extends StatelessWidget {
   const _HeaderDesignBuilder({
-    super.key,
     required this.isLoading,
     required this.title,
     required this.value,

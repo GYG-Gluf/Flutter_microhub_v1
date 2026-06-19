@@ -50,13 +50,7 @@ void main() async {
   );
 
   // Activate Firebase App Check
-  await FirebaseAppCheck.instance.activate(
-    webProvider:
-        ReCaptchaV3Provider('recaptcha-v3-site-key'), // Optional for web
-    androidProvider:
-        AndroidProvider.debug, // Use debug provider for development
-    appleProvider: AppleProvider.appAttest, // Use App Attest for production
-  );
+  await activateFirebaseAppCheck();
 
   // Set up Crashlytics error handling
   setupCrashlytics();
@@ -77,7 +71,6 @@ Future<void> initializeFirebase(String flavor) async {
     // Initialize Firebase with the default app name
     await Firebase.initializeApp(
       options: DefaultFirebaseOptions.currentPlatform,
-      name: flavor,
     );
 
     log("Firebase initialized successfully for $flavor flavor.");
@@ -87,8 +80,26 @@ Future<void> initializeFirebase(String flavor) async {
   }
 }
 
+Future<void> activateFirebaseAppCheck() async {
+  if (kIsWeb ||
+      defaultTargetPlatform == TargetPlatform.android ||
+      defaultTargetPlatform == TargetPlatform.iOS ||
+      defaultTargetPlatform == TargetPlatform.macOS) {
+    await FirebaseAppCheck.instance.activate(
+      webProvider: ReCaptchaV3Provider('recaptcha-v3-site-key'),
+      androidProvider: AndroidProvider.debug,
+      appleProvider: AppleProvider.appAttest,
+    );
+  }
+}
+
 // Firebase Crashlytics setup for error reporting
 void setupCrashlytics() {
+  if (defaultTargetPlatform == TargetPlatform.windows ||
+      defaultTargetPlatform == TargetPlatform.linux) {
+    return;
+  }
+
   // Handle Flutter framework errors
   FlutterError.onError = (errorDetails) {
     FirebaseCrashlytics.instance.recordFlutterFatalError(errorDetails);

@@ -1,5 +1,4 @@
 import 'package:conditional_builder_null_safety/conditional_builder_null_safety.dart';
-import 'package:country_pickers/utils/typedefs.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:easybook/app/di.dart';
 import 'package:easybook/app/extensions.dart';
@@ -11,12 +10,10 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:go_router/go_router.dart';
 
 import '../../../domain/models/backend_models.dart';
 import '../../common/widgets/reservation_item_builder.dart';
 import '../../resources/constants_manager.dart';
-import '../../resources/routes_manager.dart';
 import '../../resources/strings_manager.dart';
 import '../../resources/values_manager.dart';
 import '../cubit/search_cubit.dart';
@@ -35,7 +32,7 @@ class SearchView extends StatelessWidget {
 }
 
 class _SearchView extends StatelessWidget {
-  const _SearchView({super.key});
+  const _SearchView();
 
   @override
   Widget build(BuildContext context) {
@@ -175,7 +172,7 @@ class _SearchView extends StatelessWidget {
 }
 
 class _CustomerItemBuilder extends StatelessWidget {
-  const _CustomerItemBuilder({super.key, required this.customer});
+  const _CustomerItemBuilder({required this.customer});
   final Customer customer;
 
   @override

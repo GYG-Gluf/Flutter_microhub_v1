@@ -37,7 +37,7 @@ class BranchTimeFrameView extends StatelessWidget {
 }
 
 class _BranchTimeFrameViewBuilder extends StatelessWidget {
-  const _BranchTimeFrameViewBuilder({super.key});
+  const _BranchTimeFrameViewBuilder();
 
   @override
   Widget build(BuildContext context) {

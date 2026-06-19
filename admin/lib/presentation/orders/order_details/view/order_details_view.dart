@@ -71,7 +71,7 @@ class OrderDetailsView extends StatelessWidget {
 }
 
 class _OrderDetailsViewBuilder extends StatelessWidget {
-  const _OrderDetailsViewBuilder({super.key});
+  const _OrderDetailsViewBuilder();
 
   @override
   Widget build(BuildContext context) {
@@ -911,7 +911,7 @@ class _OrderDetailsViewBuilder extends StatelessWidget {
 
 class _OrderActionButton extends StatelessWidget {
   const _OrderActionButton(
-      {super.key, required this.title, required this.onPressed, this.content});
+      {required this.title, required this.onPressed}) : content = null;
   final String title;
   final List<Widget>? content;
   final VoidCallback? onPressed;
@@ -948,7 +948,7 @@ class _OrderActionButton extends StatelessWidget {
 }
 
 class _ErrorCommentView extends StatelessWidget {
-  const _ErrorCommentView({super.key, required this.onRefresh});
+  const _ErrorCommentView({required this.onRefresh});
   final VoidCallback onRefresh;
 
   @override
@@ -985,7 +985,7 @@ class _ErrorCommentView extends StatelessWidget {
 /* -------------------------------------------------------------------------- */
 class _ServicesBuilder extends StatelessWidget {
   const _ServicesBuilder(
-      {super.key, required this.services, required this.rootosh});
+      {required this.services, required this.rootosh});
   final List<SystemService> services;
   final List<Rootosh> rootosh;
 
@@ -1046,7 +1046,6 @@ class _ServicesBuilder extends StatelessWidget {
 /* -------------------------------------------------------------------------- */
 class _CommentViewBuilder extends StatelessWidget {
   const _CommentViewBuilder({
-    super.key,
     required this.orderId,
     required this.loading,
     required this.error,
@@ -1123,7 +1122,7 @@ class _CommentViewBuilder extends StatelessWidget {
 /*                               Artist Builder                               */
 /* -------------------------------------------------------------------------- */
 class _ArtistBuilder extends StatelessWidget {
-  const _ArtistBuilder({super.key, this.artist});
+  const _ArtistBuilder({this.artist});
   final Employee? artist;
   @override
   Widget build(BuildContext context) {
@@ -1171,7 +1170,7 @@ class _ArtistBuilder extends StatelessWidget {
 }
 
 class _EmptyCommentView extends StatelessWidget {
-  const _EmptyCommentView({super.key, required this.onAdd});
+  const _EmptyCommentView({required this.onAdd});
   final VoidCallback? onAdd;
 
   @override
@@ -1203,7 +1202,7 @@ class _EmptyCommentView extends StatelessWidget {
 }
 
 class _EmptyItemMessageBuilder extends StatelessWidget {
-  const _EmptyItemMessageBuilder({super.key, required this.message});
+  const _EmptyItemMessageBuilder({required this.message});
   final String message;
   @override
   Widget build(BuildContext context) {
@@ -1224,7 +1223,7 @@ class _EmptyItemMessageBuilder extends StatelessWidget {
 
 class _OrderDetailRow extends StatelessWidget {
   const _OrderDetailRow(
-      {super.key, required this.svg, required this.titel, required this.value});
+      {required this.svg, required this.titel, required this.value});
   final String svg;
   final String titel;
   final String value;
@@ -1265,7 +1264,7 @@ class _OrderDetailRow extends StatelessWidget {
 /* -------------------------------------------------------------------------- */
 class _ConfrimByImageBuilder extends StatefulWidget {
   const _ConfrimByImageBuilder(
-      {super.key, required this.onConfirm, required this.imageRequired});
+      {required this.onConfirm, required this.imageRequired});
   final bool imageRequired;
   final Function(File?) onConfirm;
 

@@ -21,7 +21,7 @@ class AdminMainView extends StatelessWidget {
 }
 
 class _MainView extends StatelessWidget {
-  const _MainView({super.key});
+  const _MainView();
 
   @override
   Widget build(BuildContext context) {

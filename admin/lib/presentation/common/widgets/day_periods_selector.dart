@@ -1,8 +1,6 @@
 import 'package:easybook/app/extensions.dart';
 import 'package:easybook/presentation/common/widgets/horizontal_seperator.dart';
-import 'package:easybook/presentation/resources/date_fromatter.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 import '../../../app/di.dart';
 import '../../../data/local/system_lookup.dart';
 import '../../../domain/models/backend_models.dart';

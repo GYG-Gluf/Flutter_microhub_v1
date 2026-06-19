@@ -40,7 +40,7 @@ class BranchCalendarView extends StatelessWidget {
 }
 
 class _BranchCalendarViewBuilder extends StatelessWidget {
-  const _BranchCalendarViewBuilder({super.key});
+  const _BranchCalendarViewBuilder();
 
   @override
   Widget build(BuildContext context) {
@@ -178,7 +178,7 @@ class _BranchCalendarViewBuilder extends StatelessWidget {
 //      ┃                      Daily Builder                      ┃
 //      ┗━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┛
 class _DailyBuilder extends StatelessWidget {
-  const _DailyBuilder({super.key});
+  const _DailyBuilder();
 
   @override
   Widget build(BuildContext context) {
@@ -220,7 +220,7 @@ class _DailyBuilder extends StatelessWidget {
 //      ┃                      Weekly Builder                      ┃
 //      ┗━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┛
 class _WeeklyBuilder extends StatelessWidget {
-  const _WeeklyBuilder({super.key});
+  const _WeeklyBuilder();
 
   @override
   Widget build(BuildContext context) {
@@ -275,7 +275,7 @@ class _WeeklyBuilder extends StatelessWidget {
 //      ┃                      Monthly Builder                     ┃
 //      ┗━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┛
 class _MonthlyBuilder extends StatelessWidget {
-  const _MonthlyBuilder({super.key});
+  const _MonthlyBuilder();
 
   @override
   Widget build(BuildContext context) {

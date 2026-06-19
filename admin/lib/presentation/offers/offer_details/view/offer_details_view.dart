@@ -50,7 +50,7 @@ class OfferDetailsView extends StatelessWidget {
 }
 
 class _OfferDetailsViewBuilder extends StatelessWidget {
-  const _OfferDetailsViewBuilder({super.key});
+  const _OfferDetailsViewBuilder();
 
   @override
   Widget build(BuildContext context) {
@@ -254,7 +254,7 @@ class _OfferDetailsRow extends StatelessWidget {
 /* -------------------------------------------------------------------------- */
 class _ActiveStatusBuilder extends StatelessWidget {
   const _ActiveStatusBuilder(
-      {super.key, required this.active, required this.onSwitch});
+      {required this.active, required this.onSwitch});
   final bool active;
   final VoidCallback? onSwitch;
 

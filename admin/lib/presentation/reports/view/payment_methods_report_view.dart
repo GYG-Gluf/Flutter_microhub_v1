@@ -14,7 +14,7 @@ import 'package:easybook/presentation/resources/values_manager.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:ionicons/ionicons.dart';
+
 
 import '../../cubit/app_cubit.dart';
 import '../../resources/color_manager.dart';
@@ -43,9 +43,7 @@ class PaymentMethodsReportView extends StatelessWidget {
 }
 
 class _PaymentMethodsReportViewBuilder extends StatelessWidget {
-  const _PaymentMethodsReportViewBuilder({
-    super.key,
-  });
+  const _PaymentMethodsReportViewBuilder();
 
   @override
   Widget build(BuildContext context) {
@@ -63,7 +61,7 @@ class _PaymentMethodsReportViewBuilder extends StatelessWidget {
                     mainAxisSize: MainAxisSize.min,
                     children: [
                       Text(
-                        (cubit.branch?.name).orEmpty(),
+                        (cubit.branch.name).orEmpty(),
                         style: context.textTheme.titleLarge?.copyWith(
                           fontFamily: FontConstants.cairo,
                           color: ColorManager.white,
@@ -188,7 +186,7 @@ class _PaymentMethodsReportViewBuilder extends StatelessWidget {
                     child: TextField(
                       onChanged: cubit.onPaymentReportTextSearch,
                       decoration: InputDecoration(
-                        prefixIcon: const Icon(Ionicons.search_outline),
+                        prefixIcon: const Icon(Icons.search),
                         labelText: AppStrings.search.tr(),
                         hintText: AppStrings.searchHere.tr(),
                       ),

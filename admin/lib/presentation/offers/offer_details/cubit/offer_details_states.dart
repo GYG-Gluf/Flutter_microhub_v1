@@ -1,4 +1,3 @@
-import '../../../../domain/models/backend_models.dart';
 
 abstract class OfferDetailsStates{}
 

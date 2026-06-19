@@ -5,7 +5,6 @@ import '../../../app/app_enums.dart';
 import '../../../app/constants.dart';
 import '../../../domain/models/backend_models.dart';
 import '../../../domain/usecases/backend/branches/branches_usecase.dart';
-import '../../../domain/usecases/backend/reservations/reservations_usecase.dart';
 import '../../common/freezed/freezed.dart';
 import 'reservations_states.dart';
 

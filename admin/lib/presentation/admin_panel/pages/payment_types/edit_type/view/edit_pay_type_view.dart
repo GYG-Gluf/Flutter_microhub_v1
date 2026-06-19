@@ -39,7 +39,7 @@ class EditPaymentTypeView extends StatelessWidget {
 }
 
 class _EditPaymentTypeViewBuilder extends StatelessWidget {
-  const _EditPaymentTypeViewBuilder({super.key});
+  const _EditPaymentTypeViewBuilder();
 
   @override
   Widget build(BuildContext context) {

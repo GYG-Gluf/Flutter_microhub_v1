@@ -1,4 +1,3 @@
-import 'package:conditional_builder_null_safety/conditional_builder_null_safety.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:easybook/app/di.dart';
 import 'package:easybook/app/extensions.dart';
@@ -8,14 +7,9 @@ import 'package:easybook/presentation/resources/strings_manager.dart';
 import 'package:easybook/presentation/resources/values_manager.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../../../../../domain/models/backend_models.dart';
-import '../../../../common/widgets/circular_image_picker.dart';
-import '../../../../common/widgets/items_selector_field.dart';
-import '../../../../common/widgets/shimmers.dart';
-import '../../../../resources/constants_manager.dart';
 import '../cubit/create_rootosh_cubit.dart';
 import '../cubit/create_rootosh_states.dart';
 
@@ -38,7 +32,7 @@ class CreateServiceRootoshView extends StatelessWidget {
 }
 
 class _CreateRootoshViewBuilder extends StatelessWidget {
-  const _CreateRootoshViewBuilder({super.key});
+  const _CreateRootoshViewBuilder();
 
   @override
   Widget build(BuildContext context) {

@@ -39,7 +39,7 @@ class EditSharableOfferView extends StatelessWidget {
 }
 
 class _EditSharableOfferViewBuilder extends StatelessWidget {
-  const _EditSharableOfferViewBuilder({super.key});
+  const _EditSharableOfferViewBuilder();
 
   @override
   Widget build(BuildContext context) {

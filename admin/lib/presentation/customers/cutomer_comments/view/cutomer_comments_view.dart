@@ -1,5 +1,3 @@
-import 'package:cached_network_image/cached_network_image.dart';
-import 'package:easy_image_viewer/easy_image_viewer.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:easybook/app/di.dart';
 import 'package:easybook/app/extensions.dart';
@@ -11,19 +9,11 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
-import 'package:go_router/go_router.dart';
-import 'package:ionicons/ionicons.dart';
 
 import '../../../../domain/models/backend_models.dart';
-import '../../../common/widgets/comment_row_builder.dart';
-import '../../../common/widgets/reservation_item_builder.dart';
 import '../../../common/widgets/shimmers.dart';
-import '../../../filters/filters_view.dart';
 import '../../../orders/order_details/widgets/past_comments_builder.dart';
-import '../../../reservations/reservation_details/widgets/reservation_service_builder.dart';
-import '../../../resources/color_manager.dart';
 import '../../../resources/constants_manager.dart';
-import '../../../resources/routes_manager.dart';
 import '../cubit/cutomer_comments_cubit.dart';
 import '../cubit/cutomer_comments_states.dart';
 
@@ -45,7 +35,7 @@ class CustomerCommentsView extends StatelessWidget {
 }
 
 class _CustomerCommentsViewBuilder extends StatelessWidget {
-  const _CustomerCommentsViewBuilder({super.key});
+  const _CustomerCommentsViewBuilder();
 
   @override
   Widget build(BuildContext context) {
@@ -115,7 +105,7 @@ class _CustomerCommentsViewBuilder extends StatelessWidget {
 }
 
 class _CustomerCommentsBuilder extends StatelessWidget {
-  const _CustomerCommentsBuilder({super.key, required this.customer});
+  const _CustomerCommentsBuilder({required this.customer});
   final Customer customer;
 
   @override

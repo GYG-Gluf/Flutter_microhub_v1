@@ -27,7 +27,7 @@ class CreateEmployeePositionView extends StatelessWidget {
 }
 
 class _CreateEmployeePositionViewBuilder extends StatelessWidget {
-  const _CreateEmployeePositionViewBuilder({super.key});
+  const _CreateEmployeePositionViewBuilder();
 
   @override
   Widget build(BuildContext context) {

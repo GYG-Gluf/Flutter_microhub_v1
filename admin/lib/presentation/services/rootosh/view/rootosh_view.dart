@@ -1,4 +1,3 @@
-import 'package:cached_network_image/cached_network_image.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:easybook/app/di.dart';
 import 'package:easybook/app/extensions.dart';
@@ -6,7 +5,6 @@ import 'package:easybook/domain/models/backend_models.dart';
 import 'package:easybook/presentation/common/widgets/shimmers.dart';
 import 'package:easybook/presentation/resources/assets_manager.dart';
 import 'package:easybook/presentation/resources/color_manager.dart';
-import 'package:easybook/presentation/resources/constants_manager.dart';
 import 'package:easybook/presentation/resources/font_manager.dart';
 import 'package:easybook/presentation/resources/routes_manager.dart';
 import 'package:easybook/presentation/resources/strings_manager.dart';
@@ -75,7 +73,7 @@ class _ServiceRootoshViewBuilder extends StatelessWidget {
             //     decoration: InputDecoration(
             //       hintText: AppStrings.searchHere.tr(),
             //       labelText: AppStrings.search.tr(),
-            //       prefixIcon: const Icon(Ionicons.search_outline),
+            //       prefixIcon: const Icon(Icons.search),
             //       suffixIcon: IconButton(
             //         onPressed: () {},
             //         icon: SvgPicture.asset(
@@ -148,7 +146,7 @@ class _ServiceRootoshViewBuilder extends StatelessWidget {
 
 class _ServiceItemBuilder extends StatelessWidget {
   const _ServiceItemBuilder(
-      {super.key, required this.rootosh, required this.onTap});
+      {required this.rootosh, required this.onTap});
   final Rootosh rootosh;
   final VoidCallback onTap;
   @override

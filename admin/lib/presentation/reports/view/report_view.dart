@@ -16,7 +16,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:go_router/go_router.dart';
-import 'package:ionicons/ionicons.dart';
+
 
 import '../../cubit/app_cubit.dart';
 import '../../resources/color_manager.dart';
@@ -45,7 +45,7 @@ class ReportView extends StatelessWidget {
 }
 
 class _ReportViewViewBuilder extends StatelessWidget {
-  const _ReportViewViewBuilder({super.key});
+  const _ReportViewViewBuilder();
 
   @override
   Widget build(BuildContext context) {
@@ -248,7 +248,7 @@ class _ReportViewViewBuilder extends StatelessWidget {
                     child: TextField(
                       onChanged: cubit.onAdminReportTextSearch,
                       decoration: InputDecoration(
-                        prefixIcon: const Icon(Ionicons.search_outline),
+                        prefixIcon: const Icon(Icons.search),
                         labelText: AppStrings.search.tr(),
                         hintText: AppStrings.searchHere.tr(),
                       ),

@@ -3,7 +3,6 @@ import 'package:easybook/app/constants.dart';
 import 'package:easybook/app/di.dart';
 import 'package:easybook/presentation/common/freezed/freezed.dart';
 import 'package:easybook/presentation/cubit/app_cubit.dart';
-import 'package:easybook/presentation/resources/color_manager.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';

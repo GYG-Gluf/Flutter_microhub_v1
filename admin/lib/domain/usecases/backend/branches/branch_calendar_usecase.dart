@@ -1,7 +1,5 @@
 import 'package:dartz/dartz.dart';
-import 'package:easybook/data/local/system_lookup.dart';
 
-import '../../../../app/app_enums.dart';
 import '../../../../data/network/handlers/failure.dart';
 import '../../../../data/network/request/backend/requests.dart';
 import '../../../models/backend_models.dart';

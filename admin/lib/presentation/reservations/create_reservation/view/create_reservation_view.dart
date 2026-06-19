@@ -51,7 +51,7 @@ class CreateReservationView extends StatelessWidget {
 }
 
 class _CreateReservationViewBuilder extends StatelessWidget {
-  const _CreateReservationViewBuilder({super.key});
+  const _CreateReservationViewBuilder();
 
   @override
   Widget build(BuildContext context) {

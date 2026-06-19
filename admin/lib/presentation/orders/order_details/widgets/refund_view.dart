@@ -1,8 +1,6 @@
 import 'dart:io';
 
 import 'package:easy_localization/easy_localization.dart';
-import 'package:easybook/app/app_enums.dart';
-import 'package:easybook/app/app_preferences.dart';
 import 'package:easybook/app/extensions.dart';
 import 'package:easybook/presentation/resources/strings_manager.dart';
 import 'package:easybook/presentation/resources/values_manager.dart';

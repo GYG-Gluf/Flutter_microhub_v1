@@ -7,7 +7,6 @@ import 'package:easybook/presentation/resources/popups_manager.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
-import '../../../../domain/usecases/backend/branches/create_branch_usecase.dart';
 import '../../../../domain/usecases/backend/branches/edit_branch_usecase.dart';
 import '../../../resources/strings_manager.dart';
 import 'edit_branch_states.dart';

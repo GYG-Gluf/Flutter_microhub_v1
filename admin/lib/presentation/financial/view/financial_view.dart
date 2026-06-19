@@ -1,13 +1,11 @@
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:easy_localization/easy_localization.dart';
-import 'package:easybook/app/app_enums.dart';
 import 'package:easybook/app/di.dart';
 import 'package:easybook/app/extensions.dart';
 import 'package:easybook/domain/models/backend_models.dart';
 import 'package:easybook/presentation/resources/assets_manager.dart';
 import 'package:easybook/presentation/resources/constants_manager.dart';
 import 'package:easybook/presentation/resources/font_manager.dart';
-import 'package:easybook/presentation/resources/helpers.dart';
 import 'package:easybook/presentation/resources/strings_manager.dart';
 import 'package:easybook/presentation/resources/values_manager.dart';
 import 'package:flutter/material.dart';
@@ -15,12 +13,8 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:go_router/go_router.dart';
-import '../../../app/constants.dart';
-import '../../admin_panel/view/admin_panel_view.dart';
-import '../../common/widgets/app_list_tile.dart';
 import '../../common/widgets/chart_builder.dart';
 import '../../common/widgets/header_report_builder.dart';
-import '../../common/widgets/language_switcher.dart';
 import '../../common/widgets/reservation_item_builder.dart';
 import '../../common/widgets/shimmers.dart';
 import '../../cubit/app_cubit.dart';
@@ -47,7 +41,7 @@ class FinancialView extends StatelessWidget {
 }
 
 class _FinancialViewBuilder extends StatelessWidget {
-  const _FinancialViewBuilder({super.key});
+  const _FinancialViewBuilder();
 
   @override
   Widget build(BuildContext context) {
@@ -433,7 +427,7 @@ class DateButtonPicker extends StatelessWidget {
 
 class _EmployeeListTile extends StatelessWidget {
   const _EmployeeListTile(
-      {super.key, required this.employee, required this.onTap});
+      {required this.employee, required this.onTap});
   final Employee employee;
   final VoidCallback onTap;
 

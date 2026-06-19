@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "591946211018",
+    "project_id": "easy-book-710ee",
+    "storage_bucket": "easy-book-710ee.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:591946211018:android:a3991fa51706fbd2a51e33",
+        "android_client_info": {
+          "package_name": "com.ams.easybook"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBnNdRDCbzWmZWSiFqHqRPzG3hbN3nti1g"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

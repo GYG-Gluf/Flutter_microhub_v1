@@ -42,7 +42,7 @@ class ReceiptsView extends StatelessWidget {
 }
 
 class _ReceiptsViewBuilder extends StatelessWidget {
-  const _ReceiptsViewBuilder({super.key});
+  const _ReceiptsViewBuilder();
 
   @override
   Widget build(BuildContext context) {
@@ -168,7 +168,7 @@ class _ReceiptsViewBuilder extends StatelessWidget {
                 //     child: TextField(
                 //       onChanged: cubit.onTextSearch,
                 //       decoration: InputDecoration(
-                //         prefixIcon: const Icon(Ionicons.search_outline),
+                //         prefixIcon: const Icon(Icons.search),
                 //         labelText: AppStrings.search.tr(),
                 //         hintText: AppStrings.searchHere.tr(),
                 //         // suffixIcon: IconButton(
@@ -235,7 +235,7 @@ class _ReceiptsViewBuilder extends StatelessWidget {
 }
 
 class _ReceiptItemBuilder extends StatelessWidget {
-  const _ReceiptItemBuilder({super.key, required this.receipt});
+  const _ReceiptItemBuilder({required this.receipt});
   final OrderReceipt receipt;
 
   @override
@@ -362,7 +362,7 @@ class _ReceiptItemBuilder extends StatelessWidget {
 }
 
 class _TagItemBuilder extends StatelessWidget {
-  const _TagItemBuilder({super.key, required this.value});
+  const _TagItemBuilder({required this.value});
   final String value;
 
   @override

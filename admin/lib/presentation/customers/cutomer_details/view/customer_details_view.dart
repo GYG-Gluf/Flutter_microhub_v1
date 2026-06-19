@@ -1,5 +1,3 @@
-import 'package:cached_network_image/cached_network_image.dart';
-import 'package:easy_image_viewer/easy_image_viewer.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:easybook/app/di.dart';
 import 'package:easybook/app/extensions.dart';
@@ -12,10 +10,9 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:go_router/go_router.dart';
-import 'package:ionicons/ionicons.dart';
+
 
 import '../../../../domain/models/backend_models.dart';
-import '../../../common/widgets/comment_row_builder.dart';
 import '../../../common/widgets/reservation_item_builder.dart';
 import '../../../common/widgets/shimmers.dart';
 import '../../../filters/filters_view.dart';
@@ -47,7 +44,7 @@ class CustomerDetailsView extends StatelessWidget {
 }
 
 class _CustomerDetailsViewBuilder extends StatelessWidget {
-  const _CustomerDetailsViewBuilder({super.key});
+  const _CustomerDetailsViewBuilder();
 
   @override
   Widget build(BuildContext context) {
@@ -153,7 +150,7 @@ class _CustomerDetailsViewBuilder extends StatelessWidget {
                   sliver: SliverToBoxAdapter(
                     child: TextField(
                       decoration: InputDecoration(
-                        prefixIcon: const Icon(Ionicons.search_outline),
+                        prefixIcon: const Icon(Icons.search),
                         labelText: AppStrings.search.tr(),
                         hintText: AppStrings.searchHere.tr(),
                         suffixIcon: IconButton(
@@ -243,7 +240,7 @@ class _CustomerDetailsViewBuilder extends StatelessWidget {
 }
 
 class _CustomerDetailsBuilder extends StatelessWidget {
-  const _CustomerDetailsBuilder({super.key, required this.customer});
+  const _CustomerDetailsBuilder({required this.customer});
   final Customer customer;
 
   @override

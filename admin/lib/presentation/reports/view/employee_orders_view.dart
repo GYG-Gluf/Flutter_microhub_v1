@@ -45,7 +45,7 @@ class EmployeeOrdersView extends StatelessWidget {
 }
 
 class _ReportViewViewBuilder extends StatelessWidget {
-  const _ReportViewViewBuilder({super.key, required this.empId});
+  const _ReportViewViewBuilder({required this.empId});
   final String empId;
 
   @override

@@ -41,7 +41,7 @@ class OffersView extends StatelessWidget {
 }
 
 class _OffersViewBuilder extends StatelessWidget {
-  const _OffersViewBuilder({super.key});
+  const _OffersViewBuilder();
 
   @override
   Widget build(BuildContext context) {
@@ -122,7 +122,7 @@ class _OffersViewBuilder extends StatelessWidget {
                 //   sliver: SliverToBoxAdapter(
                 //     child: TextField(
                 //       decoration: InputDecoration(
-                //         prefixIcon: const Icon(Ionicons.search_outline),
+                //         prefixIcon: const Icon(Icons.search),
                 //         labelText: AppStrings.search.tr(),
                 //         hintText: AppStrings.searchHere.tr(),
                 //       ),
@@ -201,7 +201,7 @@ class _OffersViewBuilder extends StatelessWidget {
 
 class _OfferReportBuilder extends StatelessWidget {
   const _OfferReportBuilder(
-      {super.key, required this.report, required this.value});
+      {required this.report, required this.value});
   final OfferReport report;
   final String value;
   @override

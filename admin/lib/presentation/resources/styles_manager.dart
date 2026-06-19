@@ -2,7 +2,6 @@ import 'package:easybook/app/app_preferences.dart';
 import 'package:easybook/app/di.dart';
 import 'package:flutter/material.dart';
 
-import 'constants_manager.dart';
 import 'font_manager.dart';
 
 const double kDefaultTextHeight = 1.2;
