@@ -52,7 +52,7 @@ class BranchDetailsView extends StatelessWidget {
 }
 
 class _BranchDetailsViewBuilder extends StatelessWidget {
-  const _BranchDetailsViewBuilder({super.key});
+  const _BranchDetailsViewBuilder();
 
   @override
   Widget build(BuildContext context) {
@@ -531,11 +531,17 @@ class _BranchDetailsViewBuilder extends StatelessWidget {
 }
 
 class _CellItemBuilder extends StatelessWidget {
-  const _CellItemBuilder(
-      {super.key, required this.text, this.color, this.fontWeight});
   final String text;
   final Color? color;
   final FontWeight? fontWeight;
+
+  const _CellItemBuilder({
+    super.key, 
+    required this.text, 
+    this.color, 
+    this.fontWeight,
+  });
+
   @override
   Widget build(BuildContext context) {
     return SizedBox(

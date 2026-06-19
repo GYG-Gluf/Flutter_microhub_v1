@@ -1,12 +1,9 @@
-import 'package:easybook/app/app_preferences.dart';
-import 'package:easybook/app/constants.dart';
 import 'package:easybook/presentation/orders/view/orders_view.dart';
 import 'package:easybook/presentation/reservations/view/reservations_view.dart';
 import 'package:flutter/widgets.dart';
 
 import 'package:go_router/go_router.dart';
 import '../../app/di.dart';
-import '../../data/local/system_lookup.dart';
 import '../../domain/models/backend_models.dart';
 import '../auth/pages/forget_password/view/forget_password_view.dart';
 import '../auth/view/auth_view.dart';
@@ -18,7 +15,6 @@ import '../customers/cutomer_comments/view/cutomer_comments_view.dart';
 import '../customers/cutomer_details/view/customer_details_view.dart';
 import '../customers/view/customers_view.dart';
 import '../employees/view/employees_view.dart';
-import '../main/home/view/home_view.dart';
 import '../main/view/main_view.dart';
 import '../offers/select_offer/view/select_offer_view.dart';
 import '../orders/edit_order/view/edit_order_view.dart';

@@ -1,10 +1,7 @@
-import 'package:calendar_view/calendar_view.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:easybook/app/extensions.dart';
 import 'package:easybook/presentation/cubit/app_cubit.dart';
 import 'package:easybook/presentation/resources/strings_manager.dart';
-import 'package:flutter/material.dart';
-import 'package:flutter/widgets.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../../../../app/app_enums.dart';
@@ -12,21 +9,13 @@ import '../../../../app/constants.dart';
 import '../../../../app/di.dart';
 import '../../../../data/local/system_lookup.dart';
 import '../../../../domain/models/backend_models.dart';
-import '../../../../domain/usecases/backend/branches/branch_time_frames_usecase.dart';
-import '../../../../domain/usecases/backend/employees/get_employee_usecase.dart';
 import '../../../../domain/usecases/backend/orders/orders_usecase.dart';
 import '../../../../domain/usecases/backend/reports/orders_report_usecase.dart';
-import '../../../../domain/usecases/backend/reservations/reservations_usecase.dart';
 import '../../../domain/usecases/backend/orders/order_details_usecase.dart';
-import '../../../domain/usecases/backend/reports/branch_count_usecase.dart';
-import '../../../domain/usecases/backend/reports/customer_count_usecase.dart';
-import '../../../domain/usecases/backend/reports/employee_count_usecase.dart';
 import '../../../domain/usecases/backend/reports/home_analysis_usecase.dart';
-import '../../../domain/usecases/backend/reports/service_count_usecase.dart';
 import '../../../domain/usecases/backend/reports/top_reservations_usecase.dart';
 import '../../common/freezed/freezed.dart';
 import '../../resources/color_manager.dart';
-import '../../resources/popups_manager.dart';
 import 'analysis_states.dart';
 
 class AnalysisHomeCubit extends Cubit<AnalysisHomeStates> {

@@ -3,7 +3,7 @@ import 'package:easybook/app/extensions.dart';
 import 'package:easybook/presentation/resources/constants_manager.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:ionicons/ionicons.dart';
+
 
 import '../../../../common/widgets/app_button.dart';
 import '../../../../resources/strings_manager.dart';
@@ -37,7 +37,7 @@ class AuthLoginPage extends StatelessWidget {
                   decoration: InputDecoration(
                     hintText: AppStrings.email.tr(),
                     labelText: AppStrings.email.tr(),
-                    prefixIcon: const Icon(Ionicons.mail_outline),
+                    prefixIcon: const Icon(Icons.mail_outline),
                   ),
                 ),
                 AppSize.s20.height,
@@ -52,13 +52,13 @@ class AuthLoginPage extends StatelessWidget {
                   decoration: InputDecoration(
                     hintText: AppStrings.password.tr(),
                     labelText: AppStrings.password.tr(),
-                    prefixIcon: const Icon(Ionicons.lock_closed_outline),
+                    prefixIcon: const Icon(Icons.lock_outline),
                     suffixIcon: IconButton(
                       onPressed: cubit.switchShowLoginPassword,
                       icon: Icon(
                         cubit.loginObject.showPassword
-                            ? Ionicons.eye_off_outline
-                            : Ionicons.eye_outline,
+                            ? Icons.visibility_off_outlined
+                            : Icons.visibility_outlined,
                       ),
                     ),
                   ),

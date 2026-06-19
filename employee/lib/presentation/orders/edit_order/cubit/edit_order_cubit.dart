@@ -188,7 +188,9 @@ class EditOrderCubit extends Cubit<EditOrderStates> {
     if (availbelSlots.isEmpty || loadingAvaiableSlots) return null;
     for (var item in availbelSlots) {
       if (item.from.minute == orderDate.minute &&
-          item.from.hour == orderDate.hour) return item;
+          item.from.hour == orderDate.hour) {
+        return item;
+      }
     }
     return null;
   }

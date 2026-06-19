@@ -63,7 +63,7 @@ class CommentRowBuilder extends StatelessWidget {
 }
 
 class _ImageBoxBuilder extends StatelessWidget {
-  const _ImageBoxBuilder({super.key, required this.url, required this.title});
+  const _ImageBoxBuilder({required this.url, required this.title});
   final String title;
   final String url;
   @override

@@ -1,20 +1,16 @@
 import 'package:easy_localization/easy_localization.dart';
 import 'package:easybook/app/di.dart';
 import 'package:easybook/app/extensions.dart';
-import 'package:easybook/presentation/common/widgets/app_button.dart';
-import 'package:easybook/presentation/resources/helpers.dart';
 import 'package:easybook/presentation/resources/strings_manager.dart';
 import 'package:easybook/presentation/resources/values_manager.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:flutter_svg/svg.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../../domain/models/backend_models.dart';
 import '../../../common/widgets/circular_image_picker.dart';
-import '../../../resources/assets_manager.dart';
 import '../../../resources/routes_manager.dart';
 import '../cubit/edit_service_cubit.dart';
 import '../cubit/edit_service_states.dart';
@@ -41,7 +37,7 @@ class EditServiceView extends StatelessWidget {
 }
 
 class _EditServiceViewBuilder extends StatelessWidget {
-  const _EditServiceViewBuilder({super.key});
+  const _EditServiceViewBuilder();
 
   @override
   Widget build(BuildContext context) {

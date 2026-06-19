@@ -2,7 +2,6 @@ import 'package:easy_localization/easy_localization.dart';
 import 'package:easybook/app/extensions.dart';
 import 'package:easybook/domain/models/backend_models.dart';
 import 'package:easybook/presentation/reservations/reservation_details/widgets/reservation_service_builder.dart';
-import 'package:easybook/presentation/resources/color_manager.dart';
 import 'package:easybook/presentation/resources/strings_manager.dart';
 import 'package:flutter/material.dart';
 

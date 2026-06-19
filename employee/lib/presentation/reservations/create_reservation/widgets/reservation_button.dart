@@ -1,9 +1,7 @@
-import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/cupertino.dart';
 
 import '../../../common/widgets/app_button.dart';
 import '../../../resources/color_manager.dart';
-import '../../../resources/strings_manager.dart';
 import '../../../resources/values_manager.dart';
 import 'selected_services_info.dart';
 

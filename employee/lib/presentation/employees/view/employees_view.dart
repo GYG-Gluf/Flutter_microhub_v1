@@ -1,26 +1,18 @@
-import 'package:conditional_builder_null_safety/conditional_builder_null_safety.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:easybook/app/di.dart';
 import 'package:easybook/app/extensions.dart';
-import 'package:easybook/presentation/common/widgets/horizontal_seperator.dart';
 import 'package:easybook/presentation/common/widgets/shimmers.dart';
-import 'package:easybook/presentation/resources/assets_manager.dart';
 import 'package:easybook/presentation/resources/routes_manager.dart';
 import 'package:easybook/presentation/resources/strings_manager.dart';
 import 'package:easybook/presentation/resources/values_manager.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:flutter_svg/flutter_svg.dart';
 import 'package:go_router/go_router.dart';
-import 'package:ionicons/ionicons.dart';
 
-import '../../../domain/models/backend_models.dart';
+
 import '../../common/widgets/app_list_tile.dart';
-import '../../common/widgets/items_sliding_selector.dart';
-import '../../resources/color_manager.dart';
 import '../../resources/constants_manager.dart';
-import '../create_employee/view/create_employee_view.dart';
 import '../cubit/employees_cubit.dart';
 import '../cubit/employees_states.dart';
 
@@ -40,7 +32,7 @@ class EmployeesView extends StatelessWidget {
 }
 
 class _EmployeesViewBuilder extends StatelessWidget {
-  const _EmployeesViewBuilder({super.key});
+  const _EmployeesViewBuilder();
 
   @override
   Widget build(BuildContext context) {
@@ -112,7 +104,7 @@ class _EmployeesViewBuilder extends StatelessWidget {
                     child: TextField(
                       onChanged: cubit.onTextSearch,
                       decoration: InputDecoration(
-                        prefixIcon: const Icon(Ionicons.search_outline),
+                        prefixIcon: const Icon(Icons.search),
                         labelText: AppStrings.search.tr(),
                         hintText: AppStrings.searchHere.tr(),
                         // suffixIcon: IconButton(

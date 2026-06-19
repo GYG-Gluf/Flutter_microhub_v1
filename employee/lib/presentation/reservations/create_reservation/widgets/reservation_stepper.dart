@@ -1,7 +1,6 @@
 import 'package:easy_stepper/easy_stepper.dart';
 import 'package:easybook/presentation/resources/color_manager.dart';
 import 'package:easybook/presentation/resources/values_manager.dart';
-import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 
 class ReservationStepper extends StatelessWidget {

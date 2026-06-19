@@ -1,5 +1,4 @@
 import 'package:easybook/domain/usecases/backend/customers/get_cutomer_usecase.dart';
-import 'package:easybook/presentation/cubit/app_cubit.dart';
 import 'package:easybook/presentation/resources/popups_manager.dart';
 import 'package:easybook/presentation/resources/routes_manager.dart';
 import 'package:flutter/material.dart';
@@ -11,7 +10,6 @@ import '../../../app/constants.dart';
 import '../../../domain/models/backend_models.dart';
 import '../../../domain/usecases/backend/branches/branches_usecase.dart';
 import '../../../domain/usecases/backend/customers/customers_usecase.dart';
-import '../../../domain/usecases/backend/employees/get_employee_usecase.dart';
 import '../../common/freezed/freezed.dart';
 import 'customers_states.dart';
 

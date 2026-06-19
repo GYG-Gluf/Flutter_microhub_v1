@@ -248,7 +248,7 @@ ThemeData get lightTheme => ThemeData(
         ),
         collapsedShape: RoundedRectangleBorder(
           side: BorderSide(
-            color: ColorManager.lightPrimary.withOpacity(0.1),
+            color: ColorManager.lightPrimary.withValues(alpha: 0.1),
           ),
           borderRadius: BorderRadius.circular(AppSize.s20),
         ),

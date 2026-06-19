@@ -1,4 +1,3 @@
-import 'dart:math';
 
 import 'package:conditional_builder_null_safety/conditional_builder_null_safety.dart';
 import 'package:easy_date_timeline/easy_date_timeline.dart';
@@ -8,7 +7,6 @@ import 'package:easybook/app/constants.dart';
 import 'package:easybook/app/di.dart';
 import 'package:easybook/app/extensions.dart';
 import 'package:easybook/presentation/resources/assets_manager.dart';
-import 'package:easybook/presentation/resources/date_fromatter.dart';
 import 'package:easybook/presentation/resources/routes_manager.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
@@ -16,12 +14,9 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:go_router/go_router.dart';
-import 'package:ionicons/ionicons.dart';
 
-import '../../../domain/models/backend_models.dart';
+
 import '../../analysis/view/analysis_view.dart';
-import '../../common/widgets/horizontal_seperator.dart';
-import '../../common/widgets/items_sliding_selector.dart';
 import '../../common/widgets/reservation_item_builder.dart';
 import '../../common/widgets/shimmers.dart';
 import '../../filters/filters_view.dart';
@@ -54,7 +49,7 @@ class ReservationsView extends StatelessWidget {
 }
 
 class _ReservationsViewBuilder extends StatelessWidget {
-  const _ReservationsViewBuilder({super.key});
+  const _ReservationsViewBuilder();
 
   @override
   Widget build(BuildContext context) {
@@ -196,7 +191,7 @@ class _ReservationsViewBuilder extends StatelessWidget {
                     child: TextField(
                       onChanged: cubit.onTextSearch,
                       decoration: InputDecoration(
-                        prefixIcon: const Icon(Ionicons.search_outline),
+                        prefixIcon: const Icon(Icons.search),
                         labelText: AppStrings.search.tr(),
                         hintText: AppStrings.searchHere.tr(),
                         suffixIcon: IconButton(

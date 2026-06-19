@@ -2,7 +2,6 @@ import 'package:easy_localization/easy_localization.dart';
 import 'package:easybook/app/extensions.dart';
 import 'package:flutter/cupertino.dart';
 
-import '../../../../domain/models/backend_models.dart';
 import '../../../resources/strings_manager.dart';
 import '../../../resources/values_manager.dart';
 

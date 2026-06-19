@@ -651,7 +651,9 @@ class CreateReservationCubit extends Cubit<CreateReservationStates> {
 
     if (!(depositKey.currentState?.validate() ?? false) &&
         giftCoupon == null &&
-        selectedRootosh.isEmpty) return;
+        selectedRootosh.isEmpty) {
+      return;
+    }
 
     PopupsManager.showLoadingDialog();
     final reservationDate = reservationObject.date!;

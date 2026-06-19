@@ -15,15 +15,13 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:go_router/go_router.dart';
-import 'package:ionicons/ionicons.dart';
+
 
 import '../../../domain/models/backend_models.dart';
-import '../../admin_panel/view/admin_panel_view.dart';
 import '../../common/widgets/header_report_builder.dart';
 import '../../resources/helpers.dart';
 import '../create_branch/view/create_branch_view.dart';
 import '../edit_branch/view/edit_branch_view.dart';
-import '../../common/widgets/chart_builder.dart';
 import '../../common/widgets/horizontal_seperator.dart';
 import '../../common/widgets/language_switcher.dart';
 import '../cubit/branches_cubit.dart';
@@ -44,7 +42,7 @@ class BranchesView extends StatelessWidget {
 }
 
 class _HomeViewBuilder extends StatelessWidget {
-  const _HomeViewBuilder({super.key});
+  const _HomeViewBuilder();
 
   @override
   Widget build(BuildContext context) {
@@ -161,7 +159,7 @@ class _HomeViewBuilder extends StatelessWidget {
                   sliver: SliverToBoxAdapter(
                     child: TextField(
                       decoration: InputDecoration(
-                        prefixIcon: const Icon(Ionicons.search_outline),
+                        prefixIcon: const Icon(Icons.search),
                         labelText: AppStrings.search.tr(),
                         hintText: AppStrings.searchHere.tr(),
                       ),
@@ -343,7 +341,7 @@ class _HeaderBuilder extends StatelessWidget {
 
 class _BranchReportBuilder extends StatelessWidget {
   const _BranchReportBuilder(
-      {super.key, required this.report, required this.value});
+      {required this.report, required this.value});
   final BranchReport report;
   final String value;
   @override

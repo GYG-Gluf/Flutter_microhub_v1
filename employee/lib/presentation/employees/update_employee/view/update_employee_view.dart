@@ -43,7 +43,7 @@ class UpdateEmployeeView extends StatelessWidget {
 }
 
 class _UpdateEmployeeViewBuilder extends StatelessWidget {
-  const _UpdateEmployeeViewBuilder({super.key});
+  const _UpdateEmployeeViewBuilder();
 
   @override
   Widget build(BuildContext context) {
@@ -292,7 +292,7 @@ class _UpdateEmployeeViewBuilder extends StatelessWidget {
 }
 
 class _TitleBuilder extends StatelessWidget {
-  const _TitleBuilder({super.key, required this.title});
+  const _TitleBuilder({required this.title});
   final String title;
   @override
   Widget build(BuildContext context) {

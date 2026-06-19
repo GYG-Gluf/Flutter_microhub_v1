@@ -1,7 +1,6 @@
 import 'package:easy_localization/easy_localization.dart';
 import 'package:easybook/app/constants.dart';
 import 'package:easybook/app/di.dart';
-import 'package:easybook/domain/usecases/backend/customers/customers_usecase.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';

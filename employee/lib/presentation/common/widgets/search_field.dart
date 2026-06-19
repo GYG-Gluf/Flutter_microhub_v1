@@ -2,9 +2,8 @@ import 'dart:async';
 
 import 'package:easy_localization/easy_localization.dart';
 import 'package:easybook/app/extensions.dart';
-import 'package:easybook/presentation/resources/color_manager.dart';
 import 'package:flutter/material.dart';
-import 'package:ionicons/ionicons.dart';
+
 
 import '../../resources/strings_manager.dart';
 
@@ -72,7 +71,7 @@ class _SearchTextFieldState extends State<SearchTextField> {
         cursorColor: widget.cursorColor,
         decoration: InputDecoration(
           prefixIcon: Icon(
-            Ionicons.search_outline,
+            Icons.search,
             color: widget.iconColor,
           ),
           hintStyle: context.theme.inputDecorationTheme.hintStyle

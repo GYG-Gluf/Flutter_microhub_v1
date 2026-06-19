@@ -14,7 +14,6 @@ import 'package:flutter_svg/svg.dart';
 
 import '../../../../data/local/file_picker.dart';
 import '../../../../domain/models/backend_models.dart';
-import '../../../common/widgets/circular_image_picker.dart';
 import '../../../resources/assets_manager.dart';
 import '../cubit/add_comment_cubit.dart';
 import '../cubit/add_comment_states.dart';
@@ -37,7 +36,7 @@ class OrderCommentView extends StatelessWidget {
 }
 
 class _OrderCommentViewBuilder extends StatelessWidget {
-  const _OrderCommentViewBuilder({super.key});
+  const _OrderCommentViewBuilder();
 
   @override
   Widget build(BuildContext context) {
@@ -115,11 +114,9 @@ class _OrderCommentViewBuilder extends StatelessWidget {
 
 class _CommentImagePicker extends StatelessWidget {
   const _CommentImagePicker(
-      {super.key,
-      this.image,
+      {this.image,
       required this.onPick,
-      this.url,
-      required this.title});
+      required this.title}) : url = null;
   final String title;
   final String? url;
   final File? image;

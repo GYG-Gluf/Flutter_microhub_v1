@@ -10,7 +10,6 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 
 import '../../../../app/di.dart';
-import '../../../../data/local/system_lookup.dart';
 import '../../../../domain/models/backend_models.dart';
 import '../../../common/freezed/freezed.dart';
 import '../../../common/widgets/day_periods_selector.dart';
@@ -38,7 +37,7 @@ class BranchTimeFrameView extends StatelessWidget {
 }
 
 class _BranchTimeFrameViewBuilder extends StatelessWidget {
-  const _BranchTimeFrameViewBuilder({super.key});
+  const _BranchTimeFrameViewBuilder();
 
   @override
   Widget build(BuildContext context) {

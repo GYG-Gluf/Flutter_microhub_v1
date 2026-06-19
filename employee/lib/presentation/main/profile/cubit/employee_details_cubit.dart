@@ -6,9 +6,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../../../../domain/usecases/backend/employees/artist_comments_usecase.dart';
 import '../../../../domain/usecases/backend/employees/get_profile_usecase.dart';
-import '../../../../domain/usecases/backend/employees/my_reviews_usecase.dart';
 // import '../../../../domain/usecases/backend/reports/artist_report_usecase.dart';
-import '../../../../domain/usecases/backend/reports/employee_orders_report_usecase.dart';
 import '../../../../domain/usecases/backend/reports/orders_report_usecase.dart';
 import '../../../common/freezed/freezed.dart';
 import '../../../resources/color_manager.dart';

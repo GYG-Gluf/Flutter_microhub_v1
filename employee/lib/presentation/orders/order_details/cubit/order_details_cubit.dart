@@ -1,7 +1,6 @@
 import 'dart:io';
 
 import 'package:easy_localization/easy_localization.dart';
-import 'package:easybook/app/app_preferences.dart';
 import 'package:easybook/app/di.dart';
 import 'package:easybook/app/extensions.dart';
 import 'package:easybook/domain/usecases/backend/coupons/create_gift_coupon_usecase.dart';
@@ -9,7 +8,6 @@ import 'package:easybook/presentation/resources/constants_manager.dart';
 import 'package:easybook/presentation/resources/popups_manager.dart';
 import 'package:easybook/presentation/resources/strings_manager.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter/widgets.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 import 'package:qr_bar_code_scanner_dialog/qr_bar_code_scanner_dialog.dart';
@@ -22,7 +20,6 @@ import '../../../../domain/usecases/backend/coupons/coupon_by_id_usecase.dart';
 import '../../../../domain/usecases/backend/coupons/update_coupon_usecase.dart';
 import '../../../../domain/usecases/backend/customers/customer_comments_usecase.dart';
 import '../../../../domain/usecases/backend/employees/get_employee_usecase.dart';
-import '../../../../domain/usecases/backend/orders/add_comment_usecase.dart';
 import '../../../../domain/usecases/backend/orders/assign_order_usecase.dart';
 import '../../../../domain/usecases/backend/orders/change_order_status_usecase.dart';
 import '../../../../domain/usecases/backend/orders/change_payment_status_usecase.dart';

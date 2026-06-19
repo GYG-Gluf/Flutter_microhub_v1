@@ -4,7 +4,6 @@ import 'package:bloc/bloc.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:easybook/app/constants.dart';
 import 'package:easybook/app/di.dart';
-import 'package:easybook/presentation/resources/constants_manager.dart';
 import 'package:firebase_app_check/firebase_app_check.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:firebase_crashlytics/firebase_crashlytics.dart';

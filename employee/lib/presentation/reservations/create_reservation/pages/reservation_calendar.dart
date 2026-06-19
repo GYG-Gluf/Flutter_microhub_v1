@@ -1,4 +1,3 @@
-import 'dart:io';
 
 import 'package:conditional_builder_null_safety/conditional_builder_null_safety.dart';
 import 'package:easy_localization/easy_localization.dart';
@@ -7,17 +6,12 @@ import 'package:easybook/presentation/common/widgets/shimmers.dart';
 import 'package:easybook/presentation/resources/assets_manager.dart';
 import 'package:easybook/presentation/resources/constants_manager.dart';
 import 'package:easybook/presentation/resources/date_fromatter.dart';
-import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_svg/svg.dart';
-import 'package:ionicons/ionicons.dart';
 
 import '../../../../domain/models/backend_models.dart';
-import '../../../common/widgets/app_button.dart';
 import '../../../resources/color_manager.dart';
-import '../../../resources/helpers.dart';
 import '../../../resources/strings_manager.dart';
 import '../../../resources/values_manager.dart';
 import '../cubit/create_reservation_cubit.dart';
@@ -159,7 +153,7 @@ class ReservationCaledarPage extends StatelessWidget {
 
 class _SuggestedSlotBuilder extends StatelessWidget {
   const _SuggestedSlotBuilder(
-      {super.key, required this.slot, required this.onSelect});
+      {required this.slot, required this.onSelect});
   final TimeSlot slot;
   final VoidCallback onSelect;
   @override

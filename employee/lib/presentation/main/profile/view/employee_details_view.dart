@@ -16,7 +16,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_rating_bar/flutter_rating_bar.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
-import 'package:ionicons/ionicons.dart';
+
 
 import '../../../../domain/models/backend_models.dart';
 import '../../../analysis/view/analysis_view.dart';
@@ -49,7 +49,7 @@ class MyProfileView extends StatelessWidget {
 }
 
 class _MyProfileViewBuilder extends StatelessWidget {
-  const _MyProfileViewBuilder({super.key});
+  const _MyProfileViewBuilder();
 
   @override
   Widget build(BuildContext context) {
@@ -228,7 +228,7 @@ class _MyProfileViewBuilder extends StatelessWidget {
                                   hintText: AppStrings.name.tr(),
                                   labelText: AppStrings.name.tr(),
                                   prefixIcon: const Icon(
-                                      Ionicons.person_circle_outline),
+                                      Icons.account_circle_outlined),
                                 ),
                               ),
                               /* ------------------------------ Email Address ----------------------------- */
@@ -239,7 +239,7 @@ class _MyProfileViewBuilder extends StatelessWidget {
                                 decoration: InputDecoration(
                                   hintText: AppStrings.email.tr(),
                                   labelText: AppStrings.email.tr(),
-                                  prefixIcon: const Icon(Ionicons.mail_outline),
+                                  prefixIcon: const Icon(Icons.mail_outline),
                                 ),
                               ),
                               /* ------------------------------ Email Address ----------------------------- */
@@ -251,7 +251,7 @@ class _MyProfileViewBuilder extends StatelessWidget {
                                   hintText: AppStrings.phoneNumber.tr(),
                                   labelText: AppStrings.phoneNumber.tr(),
                                   prefixIcon: const Icon(
-                                      Ionicons.phone_portrait_outline),
+                                      Icons.phone_android),
                                 ),
                               ),
                             ],
@@ -331,7 +331,7 @@ class _MyProfileViewBuilder extends StatelessWidget {
 }
 
 class _MyProfileBuilder extends StatelessWidget {
-  const _MyProfileBuilder({super.key, required this.employee});
+  const _MyProfileBuilder({required this.employee});
   final Employee employee;
 
   @override
@@ -530,8 +530,7 @@ class _MyProfileBuilder extends StatelessWidget {
 
 class _RatingBarBuilder extends StatelessWidget {
   const _RatingBarBuilder(
-      {super.key,
-      required this.rating,
+      {required this.rating,
       this.ignoreGestures = false,
       required this.onChange});
   final double rating;

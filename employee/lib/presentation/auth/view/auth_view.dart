@@ -1,14 +1,11 @@
 import 'package:easy_localization/easy_localization.dart';
 import 'package:easybook/app/di.dart';
-import 'package:easybook/app/extensions.dart';
 import 'package:easybook/presentation/cubit/app_cubit.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 import '../../common/widgets/expandable_scaffold_page_builder.dart';
 import '../../resources/strings_manager.dart';
-import '../../resources/values_manager.dart';
 import '../cubit/auth_cubit.dart';
 import '../cubit/auth_states.dart';
 import '../pages/login/view/login_page.dart';
@@ -16,7 +13,6 @@ import '../pages/otp/view/otp_view.dart';
 import '../pages/register/view/register_page.dart';
 import '../widgets/auth_layout_header.dart';
 import '../widgets/header_title.dart';
-import '../widgets/register_login_switch.dart';
 
 class AuthView extends StatelessWidget {
   const AuthView({super.key});

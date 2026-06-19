@@ -1,11 +1,8 @@
-import 'package:dartz/dartz.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:easybook/app/constants.dart';
 import 'package:easybook/app/di.dart';
 import 'package:easybook/app/extensions.dart';
 import 'package:easybook/domain/usecases/backend/customers/get_cutomer_usecase.dart';
-import 'package:easybook/presentation/common/freezed/freezed.dart';
-import 'package:easybook/presentation/main/home/view/home_view.dart';
 import 'package:easybook/presentation/resources/color_manager.dart';
 import 'package:easybook/presentation/resources/routes_manager.dart';
 import 'package:flutter/material.dart';
@@ -15,8 +12,6 @@ import 'package:qr_bar_code_scanner_dialog/qr_bar_code_scanner_dialog.dart';
 
 import '../../../../app/app_enums.dart';
 import '../../../../domain/models/backend_models.dart';
-import '../../../../domain/usecases/backend/branches/branches_usecase.dart';
-import '../../../../domain/usecases/backend/employees/get_profile_usecase.dart';
 import '../../../../domain/usecases/backend/employees/top_artists_usecase.dart';
 import '../../../../domain/usecases/backend/orders/artist_orders_usecase.dart';
 import '../../../../domain/usecases/backend/orders/order_details_usecase.dart';

@@ -1,6 +1,5 @@
 import 'package:easybook/app/constants.dart';
 import 'package:easybook/presentation/common/freezed/freezed.dart';
-import 'package:easybook/presentation/resources/color_manager.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../../../app/app_enums.dart';

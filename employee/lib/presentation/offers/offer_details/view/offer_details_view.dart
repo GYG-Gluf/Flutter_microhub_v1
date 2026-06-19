@@ -5,7 +5,6 @@ import 'package:easybook/presentation/common/widgets/price_discount_builder.dart
 import 'package:easybook/presentation/resources/date_fromatter.dart';
 import 'package:easybook/presentation/resources/font_manager.dart';
 import 'package:easybook/presentation/resources/strings_manager.dart';
-import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_svg/svg.dart';
@@ -14,7 +13,6 @@ import '../../../../domain/models/backend_models.dart';
 import '../../../resources/assets_manager.dart';
 import '../../../resources/color_manager.dart';
 import '../../../resources/values_manager.dart';
-import '../../edit_offer/view/edit_offer_view.dart';
 import '../../widgets/offer_percentage_builder.dart';
 import '../../widgets/offer_service_builder.dart';
 import '../cubit/offer_details_cubit.dart';
@@ -48,7 +46,7 @@ class OfferDetailsView extends StatelessWidget {
 }
 
 class _OfferDetailsViewBuilder extends StatelessWidget {
-  const _OfferDetailsViewBuilder({super.key});
+  const _OfferDetailsViewBuilder();
 
   @override
   Widget build(BuildContext context) {
@@ -248,7 +246,7 @@ class _OfferDetailsRow extends StatelessWidget {
 /* -------------------------------------------------------------------------- */
 class _ActiveStatusBuilder extends StatelessWidget {
   const _ActiveStatusBuilder(
-      {super.key, required this.active, required this.onSwitch});
+      {required this.active, required this.onSwitch});
   final bool active;
   final VoidCallback onSwitch;
 

@@ -1,11 +1,8 @@
-import 'dart:ffi';
 
 import 'package:easy_localization/easy_localization.dart';
 import 'package:easybook/app/di.dart';
 import 'package:easybook/app/extensions.dart';
 import 'package:easybook/presentation/common/widgets/shimmers.dart';
-import 'package:easybook/presentation/resources/assets_manager.dart';
-import 'package:easybook/presentation/resources/color_manager.dart';
 import 'package:easybook/presentation/resources/constants_manager.dart';
 import 'package:easybook/presentation/resources/strings_manager.dart';
 import 'package:easybook/presentation/resources/values_manager.dart';
@@ -13,7 +10,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:go_router/go_router.dart';
-import 'package:ionicons/ionicons.dart';
+
 
 import '../../../../domain/models/backend_models.dart';
 import '../../../common/widgets/price_discount_builder.dart';
@@ -22,8 +19,6 @@ import '../../widgets/offer_percentage_builder.dart';
 import '../../widgets/offer_service_builder.dart';
 import '../cubit/select_offer_cubit.dart';
 import '../cubit/select_offer_states.dart';
-import '../../create_offer/view/create_offer_view.dart';
-import '../../widgets/offer_list_tile_builder.dart';
 
 class SelectOfferView extends StatelessWidget {
   const SelectOfferView({
@@ -47,7 +42,7 @@ class SelectOfferView extends StatelessWidget {
 }
 
 class _SelectOfferViewBuilder extends StatelessWidget {
-  const _SelectOfferViewBuilder({super.key});
+  const _SelectOfferViewBuilder();
 
   @override
   Widget build(BuildContext context) {
@@ -90,7 +85,7 @@ class _SelectOfferViewBuilder extends StatelessWidget {
                   sliver: SliverToBoxAdapter(
                     child: TextField(
                       decoration: InputDecoration(
-                        prefixIcon: const Icon(Ionicons.search_outline),
+                        prefixIcon: const Icon(Icons.search),
                         labelText: AppStrings.search.tr(),
                         hintText: AppStrings.searchHere.tr(),
                       ),
@@ -140,8 +135,7 @@ class _SelectOfferViewBuilder extends StatelessWidget {
 
 class _OfferListItemBulder extends StatelessWidget {
   const _OfferListItemBulder(
-      {super.key,
-      required this.offer,
+      {required this.offer,
       required this.selected,
       required this.onSelection});
   final Offer offer;
@@ -220,14 +214,14 @@ class _OfferInfoBuilder extends StatelessWidget {
       children: [
         _getComponent(
           context,
-          icon: Ionicons.checkmark_done_sharp,
+          icon: Icons.done_all,
           title: "${offer.services.length}",
           value: AppStrings.services.tr(),
         ),
         AppSize.s5.height,
         _getComponent(
           context,
-          icon: Ionicons.calendar_outline,
+          icon: Icons.calendar_today,
           title: AppStrings.remainingTime.tr(),
           value: offer.endDateTime.remainingTime,
         ),

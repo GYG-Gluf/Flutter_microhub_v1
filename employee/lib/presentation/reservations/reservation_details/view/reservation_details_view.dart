@@ -1,33 +1,18 @@
-import 'package:cached_network_image/cached_network_image.dart';
-import 'package:conditional_builder_null_safety/conditional_builder_null_safety.dart';
-import 'package:easy_image_viewer/easy_image_viewer.dart';
 import 'package:easy_localization/easy_localization.dart';
-import 'package:easybook/app/di.dart';
 import 'package:easybook/app/extensions.dart';
-import 'package:easybook/presentation/common/widgets/app_button.dart';
 import 'package:easybook/presentation/common/widgets/horizontal_seperator.dart';
 import 'package:easybook/presentation/resources/assets_manager.dart';
-import 'package:easybook/presentation/resources/color_manager.dart';
 import 'package:easybook/presentation/resources/constants_manager.dart';
 import 'package:easybook/presentation/resources/date_fromatter.dart';
 import 'package:easybook/presentation/resources/font_manager.dart';
-import 'package:easybook/presentation/resources/routes_manager.dart';
 import 'package:easybook/presentation/resources/strings_manager.dart';
 import 'package:easybook/presentation/resources/values_manager.dart';
-import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:flutter_rating_bar/flutter_rating_bar.dart';
 import 'package:flutter_svg/svg.dart';
-import 'package:go_router/go_router.dart';
-import 'package:ionicons/ionicons.dart';
 
-import '../../../../app/app_enums.dart';
-import '../../../../app/constants.dart';
+
 import '../../../../domain/models/backend_models.dart';
-import '../../../common/widgets/items_sliding_selector.dart';
-import '../../../common/widgets/shimmers.dart';
-import '../../../orders/add_order_comment/view/add_comment_view.dart';
 import '../cubit/reservation_details_cubit.dart';
 import '../cubit/reservation_details_states.dart';
 import '../widgets/reservation_service_builder.dart';
@@ -45,7 +30,7 @@ class ReservationDetailsView extends StatelessWidget {
 }
 
 class _ReservationDetailsViewBuilder extends StatelessWidget {
-  const _ReservationDetailsViewBuilder({super.key});
+  const _ReservationDetailsViewBuilder();
 
   @override
   Widget build(BuildContext context) {
@@ -94,7 +79,7 @@ class _ReservationDetailsViewBuilder extends StatelessWidget {
                     Row(
                       children: [
                         const Icon(
-                          Ionicons.call_outline,
+                          Icons.call,
                           size: AppSize.s16,
                         ),
                         AppSize.s5.width,
@@ -203,7 +188,7 @@ class _ReservationDetailsViewBuilder extends StatelessWidget {
 
 class _OrderDetailRow extends StatelessWidget {
   const _OrderDetailRow(
-      {super.key, required this.svg, required this.titel, required this.value});
+      {required this.svg, required this.titel, required this.value});
   final String svg;
   final String titel;
   final String value;

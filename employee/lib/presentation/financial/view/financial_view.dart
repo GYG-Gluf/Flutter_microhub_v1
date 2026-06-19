@@ -1,29 +1,23 @@
 import 'package:easy_localization/easy_localization.dart';
-import 'package:easybook/app/app_enums.dart';
 import 'package:easybook/app/di.dart';
 import 'package:easybook/app/extensions.dart';
 import 'package:easybook/domain/models/backend_models.dart';
 import 'package:easybook/presentation/resources/assets_manager.dart';
 import 'package:easybook/presentation/resources/constants_manager.dart';
 import 'package:easybook/presentation/resources/font_manager.dart';
-import 'package:easybook/presentation/resources/helpers.dart';
 import 'package:easybook/presentation/resources/strings_manager.dart';
 import 'package:easybook/presentation/resources/values_manager.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
-import 'package:go_router/go_router.dart';
 import '../../../app/constants.dart';
-import '../../admin_panel/view/admin_panel_view.dart';
 import '../../common/widgets/chart_builder.dart';
 import '../../common/widgets/header_report_builder.dart';
-import '../../common/widgets/language_switcher.dart';
 import '../../common/widgets/reservation_item_builder.dart';
 import '../../common/widgets/shimmers.dart';
 import '../../cubit/app_cubit.dart';
 import '../../resources/color_manager.dart';
-import '../../resources/routes_manager.dart';
 import '../cubit/financial_cubit.dart';
 import '../cubit/financial_states.dart';
 
@@ -43,7 +37,7 @@ class FinancialView extends StatelessWidget {
 }
 
 class _FinancialViewBuilder extends StatelessWidget {
-  const _FinancialViewBuilder({super.key});
+  const _FinancialViewBuilder();
 
   @override
   Widget build(BuildContext context) {
@@ -331,7 +325,7 @@ class DateButtonPicker extends StatelessWidget {
 /*                           Top Reservation Builder                          */
 /* -------------------------------------------------------------------------- */
 class _TopReservationBuilder extends StatelessWidget {
-  const _TopReservationBuilder({super.key, required this.reservation});
+  const _TopReservationBuilder({required this.reservation});
   final TopReservation reservation;
   @override
   Widget build(BuildContext context) {
@@ -400,14 +394,12 @@ class _HeaderBuilder extends StatelessWidget {
 /* -------------------------------------------------------------------------- */
 class _ItemCountBuilder extends StatelessWidget {
   const _ItemCountBuilder({
-    super.key,
     required this.title,
     required this.count,
     required this.icon,
     required this.background,
     required this.isLoading,
-    this.onTap,
-  });
+  }) : onTap = null;
   final String title;
   final int count;
   final String icon;

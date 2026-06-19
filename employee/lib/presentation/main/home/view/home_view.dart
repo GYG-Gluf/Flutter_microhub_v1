@@ -1,5 +1,4 @@
 import 'package:cached_network_image/cached_network_image.dart';
-import 'package:conditional_builder_null_safety/conditional_builder_null_safety.dart';
 import 'package:easy_date_timeline/easy_date_timeline.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:easybook/app/app_enums.dart';
@@ -10,7 +9,6 @@ import 'package:easybook/presentation/common/widgets/reservation_item_builder.da
 import 'package:easybook/presentation/common/widgets/search_field.dart';
 import 'package:easybook/presentation/common/widgets/shimmers.dart';
 import 'package:easybook/presentation/cubit/app_cubit.dart';
-import 'package:easybook/presentation/branches/widgets/branch_item_builder.dart';
 import 'package:easybook/presentation/resources/assets_manager.dart';
 import 'package:easybook/presentation/resources/color_manager.dart';
 import 'package:easybook/presentation/resources/helpers.dart';
@@ -19,19 +17,15 @@ import 'package:easybook/presentation/resources/strings_manager.dart';
 import 'package:easybook/presentation/resources/values_manager.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:go_router/go_router.dart';
-import 'package:ionicons/ionicons.dart';
+
 
 import '../../../../app/app_preferences.dart';
 import '../../../../domain/models/backend_models.dart';
-import '../../../branches/create_branch/view/create_branch_view.dart';
-import '../../../branches/edit_branch/view/edit_branch_view.dart';
 import '../../../common/widgets/chart_builder.dart';
-import '../../../common/widgets/horizontal_seperator.dart';
 import '../../../common/widgets/language_switcher.dart';
 import '../../../receptionist_panel/view/receptionist_panel_view.dart';
 import '../../../resources/constants_manager.dart';
@@ -60,7 +54,7 @@ class ArtistHomeView extends StatelessWidget {
 }
 
 class _ArtistHomeViewBuilder extends StatelessWidget {
-  const _ArtistHomeViewBuilder({super.key});
+  const _ArtistHomeViewBuilder();
 
   @override
   Widget build(BuildContext context) {
@@ -120,7 +114,7 @@ class _ArtistHomeViewBuilder extends StatelessWidget {
                             IconButton(
                               onPressed: () => cubit.openOrderWithQr(context),
                               icon: Icon(
-                                Ionicons.qr_code_outline,
+                                Icons.qr_code,
                                 color: ColorManager.primary,
                               ),
                             ),
@@ -510,7 +504,7 @@ class _HeaderBuilder extends StatelessWidget {
 
 class _EmployeeListTile extends StatelessWidget {
   const _EmployeeListTile(
-      {super.key, required this.employee, required this.onTap});
+      {required this.employee, required this.onTap});
   final Employee employee;
   final VoidCallback onTap;
 

@@ -1,7 +1,6 @@
 import 'package:easybook/app/app_enums.dart';
 import 'package:easybook/app/constants.dart';
 import 'package:easybook/data/local/system_lookup.dart';
-import 'package:easybook/presentation/admin_panel/pages/employees_types/cubit/employees_types_states.dart';
 import 'package:flutter/material.dart';
 
 /* -------------------------------------------------------------------------- */

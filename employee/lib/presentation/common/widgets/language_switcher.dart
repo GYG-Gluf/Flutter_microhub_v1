@@ -49,7 +49,7 @@ class AppLanguageSwitch extends StatelessWidget {
 }
 
 class _LogoBuilder extends StatelessWidget {
-  const _LogoBuilder({super.key});
+  const _LogoBuilder();
 
   @override
   Widget build(BuildContext context) {

@@ -1,11 +1,7 @@
-import 'package:easybook/presentation/resources/language_manager.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
-import '../../../../app/app_enums.dart';
 import '../../../../domain/models/backend_models.dart';
-import '../../../../domain/usecases/backend/rootosh/rootosh_usecase.dart';
 import '../../../../domain/usecases/backend/rootosh/service_rootosh_usecase.dart';
-import '../../../../domain/usecases/backend/services/available_services_usecase.dart';
 import 'rootosh_states.dart';
 
 class ServiceRootoshCubit extends Cubit<ServiceRootoshStates> {

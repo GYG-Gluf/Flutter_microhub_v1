@@ -2,7 +2,7 @@ import 'package:easy_localization/easy_localization.dart';
 import 'package:easybook/app/extensions.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:ionicons/ionicons.dart';
+
 
 import '../../../../../common/widgets/app_button.dart';
 import '../../../../../resources/strings_manager.dart';
@@ -40,7 +40,7 @@ class ForgetPasswordEmailPage extends StatelessWidget {
                   decoration: InputDecoration(
                     hintText: AppStrings.email.tr(),
                     labelText: AppStrings.email.tr(),
-                    prefixIcon: const Icon(Ionicons.mail_outline),
+                    prefixIcon: const Icon(Icons.mail_outline),
                   ),
                 ),
                 AppSize.s40.height,

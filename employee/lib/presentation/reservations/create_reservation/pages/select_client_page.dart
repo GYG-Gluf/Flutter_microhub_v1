@@ -1,15 +1,13 @@
 import 'package:conditional_builder_null_safety/conditional_builder_null_safety.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:easybook/app/extensions.dart';
-import 'package:easybook/presentation/orders/order_action_history/view/order_action_history_view.dart';
 import 'package:easybook/presentation/resources/constants_manager.dart';
 import 'package:easybook/presentation/resources/date_fromatter.dart';
-import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
-import 'package:ionicons/ionicons.dart';
+
 
 import '../../../../domain/models/backend_models.dart';
 import '../../../common/widgets/country_picker.dart';
@@ -104,7 +102,7 @@ class SelectClientPage extends StatelessWidget {
                     suffixIcon: IconButton(
                       onPressed: () => cubit.getCustomer(),
                       icon: const Icon(
-                        Ionicons.search,
+                        Icons.search,
                         color: ColorManager.primary,
                       ),
                     ),

@@ -2,7 +2,6 @@ import 'package:easy_localization/easy_localization.dart';
 import 'package:easybook/app/constants.dart';
 import 'package:easybook/app/extensions.dart';
 import 'package:easybook/domain/usecases/backend/offers/update_offer_active_usecase.dart';
-import 'package:easybook/presentation/analysis/view/analysis_view.dart';
 import 'package:easybook/presentation/common/freezed/freezed.dart';
 import 'package:easybook/presentation/resources/popups_manager.dart';
 import 'package:flutter/cupertino.dart';

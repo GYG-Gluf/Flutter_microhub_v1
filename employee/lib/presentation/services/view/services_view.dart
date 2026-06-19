@@ -1,5 +1,4 @@
 import 'package:cached_network_image/cached_network_image.dart';
-import 'package:conditional_builder_null_safety/conditional_builder_null_safety.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:easybook/app/di.dart';
 import 'package:easybook/app/extensions.dart';
@@ -7,7 +6,6 @@ import 'package:easybook/domain/models/backend_models.dart';
 import 'package:easybook/presentation/common/widgets/shimmers.dart';
 import 'package:easybook/presentation/resources/assets_manager.dart';
 import 'package:easybook/presentation/resources/color_manager.dart';
-import 'package:easybook/presentation/resources/constants_manager.dart';
 import 'package:easybook/presentation/resources/font_manager.dart';
 import 'package:easybook/presentation/resources/routes_manager.dart';
 import 'package:easybook/presentation/resources/strings_manager.dart';
@@ -37,7 +35,7 @@ class ServicesView extends StatelessWidget {
 }
 
 class _ServicesViewBuilder extends StatelessWidget {
-  const _ServicesViewBuilder({super.key});
+  const _ServicesViewBuilder();
 
   @override
   Widget build(BuildContext context) {
@@ -81,7 +79,7 @@ class _ServicesViewBuilder extends StatelessWidget {
               //     decoration: InputDecoration(
               //       hintText: AppStrings.searchHere.tr(),
               //       labelText: AppStrings.search.tr(),
-              //       prefixIcon: const Icon(Ionicons.search_outline),
+              //       prefixIcon: const Icon(Icons.search),
               //       suffixIcon: IconButton(
               //         onPressed: () {},
               //         icon: SvgPicture.asset(
@@ -166,7 +164,7 @@ class _ServicesViewBuilder extends StatelessWidget {
 }
 
 class _ReportServiceBuilder extends StatelessWidget {
-  const _ReportServiceBuilder({super.key, required this.service});
+  const _ReportServiceBuilder({required this.service});
   final ServiceReport service;
   @override
   Widget build(BuildContext context) {
@@ -198,7 +196,7 @@ class _ReportServiceBuilder extends StatelessWidget {
 
 class _ServiceItemBuilder extends StatelessWidget {
   const _ServiceItemBuilder(
-      {super.key, required this.service, required this.onTap});
+      {required this.service, required this.onTap});
   final SystemService service;
   final VoidCallback onTap;
   @override

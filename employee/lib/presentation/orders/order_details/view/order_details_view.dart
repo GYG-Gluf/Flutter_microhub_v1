@@ -9,11 +9,8 @@ import 'package:easybook/app/constants.dart';
 import 'package:easybook/app/di.dart';
 import 'package:easybook/app/extensions.dart';
 import 'package:easybook/presentation/common/widgets/app_button.dart';
-import 'package:easybook/presentation/common/widgets/app_list_tile.dart';
-import 'package:easybook/presentation/common/widgets/expandable_scaffold_page_builder.dart';
 import 'package:easybook/presentation/common/widgets/horizontal_seperator.dart';
 import 'package:easybook/presentation/common/widgets/shimmers.dart';
-import 'package:easybook/presentation/orders/view/orders_view.dart';
 import 'package:easybook/presentation/reservations/reservation_details/widgets/reservation_service_builder.dart';
 import 'package:easybook/presentation/resources/assets_manager.dart';
 import 'package:easybook/presentation/resources/color_manager.dart';
@@ -21,7 +18,6 @@ import 'package:easybook/presentation/resources/constants_manager.dart';
 import 'package:easybook/presentation/resources/date_fromatter.dart';
 import 'package:easybook/presentation/resources/font_manager.dart';
 import 'package:easybook/presentation/resources/helpers.dart';
-import 'package:easybook/presentation/resources/popups_manager.dart';
 import 'package:easybook/presentation/resources/routes_manager.dart';
 import 'package:easybook/presentation/resources/strings_manager.dart';
 import 'package:easybook/presentation/resources/values_manager.dart';
@@ -30,14 +26,11 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_rating_bar/flutter_rating_bar.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:go_router/go_router.dart';
-import 'package:ionicons/ionicons.dart';
 import 'package:share_plus/share_plus.dart';
 
 import '../../../../../../domain/models/backend_models.dart';
-import '../../../common/widgets/items_selector_field.dart';
 import '../../../common/widgets/items_selector_selector.dart';
 import '../../../common/widgets/items_sliding_selector.dart';
 import '../../../common/widgets/reservation_item_builder.dart';
@@ -79,7 +72,7 @@ class OrderDetailsView extends StatelessWidget {
 }
 
 class _OrderDetailsViewBuilder extends StatelessWidget {
-  const _OrderDetailsViewBuilder({super.key});
+  const _OrderDetailsViewBuilder();
 
   @override
   Widget build(BuildContext context) {
@@ -319,19 +312,6 @@ class _OrderDetailsViewBuilder extends StatelessWidget {
                                               (amout, reason, image) async {
                                             /* -------------------------------------------------------------------------- */
                                             /*                                 No Receipt                                 */
-                                            /* -------------------------------------------------------------------------- */
-                                            if (image == null) {
-                                              cubit.refundOrder(
-                                                amout,
-                                                reason,
-                                                null,
-                                                image,
-                                              );
-                                              return;
-                                            }
-
-                                            /* -------------------------------------------------------------------------- */
-                                            /*                         Choose Payment Method First                        */
                                             /* -------------------------------------------------------------------------- */
                                             if (cubit.paymentTypes.isEmpty) {
                                               await cubit
@@ -919,7 +899,7 @@ class _OrderDetailsViewBuilder extends StatelessWidget {
 
 class _OrderActionButton extends StatelessWidget {
   const _OrderActionButton(
-      {super.key, required this.title, required this.onPressed, this.content});
+      {required this.title, required this.onPressed, this.content});
   final String title;
   final List<Widget>? content;
   final VoidCallback? onPressed;
@@ -956,7 +936,7 @@ class _OrderActionButton extends StatelessWidget {
 }
 
 class _ErrorCommentView extends StatelessWidget {
-  const _ErrorCommentView({super.key, required this.onRefresh});
+  const _ErrorCommentView({required this.onRefresh});
   final VoidCallback onRefresh;
 
   @override
@@ -992,7 +972,7 @@ class _ErrorCommentView extends StatelessWidget {
 /*                                Slider Items                                */
 /* -------------------------------------------------------------------------- */
 class _ServicesBuilder extends StatelessWidget {
-  const _ServicesBuilder({super.key, required this.services});
+  const _ServicesBuilder({required this.services});
   final List<SystemService> services;
 
   @override
@@ -1025,7 +1005,6 @@ class _ServicesBuilder extends StatelessWidget {
 /* -------------------------------------------------------------------------- */
 class _CommentViewBuilder extends StatelessWidget {
   const _CommentViewBuilder({
-    super.key,
     required this.orderId,
     required this.loading,
     required this.error,
@@ -1102,7 +1081,7 @@ class _CommentViewBuilder extends StatelessWidget {
 /*                               Artist Builder                               */
 /* -------------------------------------------------------------------------- */
 class _ArtistBuilder extends StatelessWidget {
-  const _ArtistBuilder({super.key, this.artist});
+  const _ArtistBuilder({this.artist});
   final Employee? artist;
   @override
   Widget build(BuildContext context) {
@@ -1147,7 +1126,7 @@ class _ArtistBuilder extends StatelessWidget {
 }
 
 class _EmptyCommentView extends StatelessWidget {
-  const _EmptyCommentView({super.key, required this.onAdd});
+  const _EmptyCommentView({required this.onAdd});
   final VoidCallback? onAdd;
 
   @override
@@ -1179,7 +1158,7 @@ class _EmptyCommentView extends StatelessWidget {
 }
 
 class _EmptyItemMessageBuilder extends StatelessWidget {
-  const _EmptyItemMessageBuilder({super.key, required this.message});
+  const _EmptyItemMessageBuilder({required this.message});
   final String message;
   @override
   Widget build(BuildContext context) {
@@ -1200,13 +1179,11 @@ class _EmptyItemMessageBuilder extends StatelessWidget {
 
 class _CommentItemBuilder extends StatelessWidget {
   const _CommentItemBuilder({
-    super.key,
     required this.comment,
     required this.loadingReview,
     required this.firstReview,
     required this.review,
-    this.onRating,
-  });
+  }) : onRating = null;
   final OrderComment comment;
   final bool loadingReview;
   final bool firstReview;
@@ -1389,7 +1366,7 @@ class _CommentItemBuilder extends StatelessWidget {
 }
 
 class _ImageBoxBuilder extends StatelessWidget {
-  const _ImageBoxBuilder({super.key, required this.url});
+  const _ImageBoxBuilder({required this.url});
   final String url;
   @override
   Widget build(BuildContext context) {
@@ -1419,7 +1396,6 @@ class _ImageBoxBuilder extends StatelessWidget {
 
 class _CommentReviewPicker extends StatefulWidget {
   const _CommentReviewPicker({
-    super.key,
     required this.imageBefore,
     required this.imageAfter,
     required this.onlyAfter,
@@ -1545,7 +1521,7 @@ class _CommentReviewPickerState extends State<_CommentReviewPicker> {
 
 class _OrderDetailRow extends StatelessWidget {
   const _OrderDetailRow(
-      {super.key, required this.svg, required this.titel, required this.value});
+      {required this.svg, required this.titel, required this.value});
   final String svg;
   final String titel;
   final String value;
@@ -1583,8 +1559,7 @@ class _OrderDetailRow extends StatelessWidget {
 
 class _RatingBarBuilder extends StatelessWidget {
   const _RatingBarBuilder(
-      {super.key,
-      required this.rating,
+      {required this.rating,
       this.ignoreGestures = false,
       required this.onChange});
   final double rating;
@@ -1623,7 +1598,7 @@ class _RatingBarBuilder extends StatelessWidget {
 /* -------------------------------------------------------------------------- */
 class _ConfrimByImageBuilder extends StatefulWidget {
   const _ConfrimByImageBuilder(
-      {super.key, required this.onConfirm, required this.imageRequired});
+      {required this.onConfirm, required this.imageRequired});
   final bool imageRequired;
   final Function(File?) onConfirm;
 
@@ -1670,7 +1645,6 @@ class _ConfrimByImageBuilderState extends State<_ConfrimByImageBuilder> {
 
 class _ChangeOrderStatusBuilder extends StatelessWidget {
   const _ChangeOrderStatusBuilder({
-    super.key,
     required this.onPaid,
     required this.onAbscent,
     required this.onCancel,

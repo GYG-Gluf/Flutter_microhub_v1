@@ -2,7 +2,6 @@ import 'package:easy_localization/easy_localization.dart';
 import 'package:easybook/app/di.dart';
 import 'package:easybook/app/extensions.dart';
 import 'package:easybook/presentation/common/widgets/app_button.dart';
-import 'package:easybook/presentation/resources/color_manager.dart';
 import 'package:easybook/presentation/resources/strings_manager.dart';
 import 'package:easybook/presentation/resources/values_manager.dart';
 import 'package:flutter/material.dart';
@@ -26,7 +25,7 @@ class CreateBranchView extends StatelessWidget {
 }
 
 class _CreateBranchViewBuilder extends StatelessWidget {
-  const _CreateBranchViewBuilder({super.key});
+  const _CreateBranchViewBuilder();
 
   @override
   Widget build(BuildContext context) {

@@ -6,7 +6,7 @@ import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
-import 'package:ionicons/ionicons.dart';
+
 
 import '../../../../common/widgets/app_button.dart';
 import '../../../../resources/constants_manager.dart';
@@ -40,7 +40,7 @@ class AuthRegisterPage extends StatelessWidget {
                   decoration: InputDecoration(
                     hintText: AppStrings.name.tr(),
                     labelText: AppStrings.name.tr(),
-                    prefixIcon: const Icon(Ionicons.person_add_outline),
+                    prefixIcon: const Icon(Icons.person_add_outlined),
                   ),
                 ),
                 AppSize.s20.height,
@@ -55,7 +55,7 @@ class AuthRegisterPage extends StatelessWidget {
                   decoration: InputDecoration(
                     hintText: AppStrings.email.tr(),
                     labelText: AppStrings.email.tr(),
-                    prefixIcon: const Icon(Ionicons.mail_outline),
+                    prefixIcon: const Icon(Icons.mail_outline),
                   ),
                 ),
                 AppSize.s20.height,
@@ -70,7 +70,7 @@ class AuthRegisterPage extends StatelessWidget {
                   decoration: InputDecoration(
                     hintText: AppStrings.phoneNumber.tr(),
                     labelText: AppStrings.phoneNumber.tr(),
-                    prefixIcon: const Icon(Ionicons.phone_portrait_outline),
+                    prefixIcon: const Icon(Icons.phone_android),
                   ),
                 ),
                 AppSize.s20.height,
@@ -85,13 +85,13 @@ class AuthRegisterPage extends StatelessWidget {
                   decoration: InputDecoration(
                     hintText: AppStrings.password.tr(),
                     labelText: AppStrings.password.tr(),
-                    prefixIcon: const Icon(Ionicons.lock_closed_outline),
+                    prefixIcon: const Icon(Icons.lock_outline),
                     suffixIcon: IconButton(
                       onPressed: cubit.switchShowRegisterPassword,
                       icon: Icon(
                         cubit.registerObject.showPassword
-                            ? Ionicons.eye_off_outline
-                            : Ionicons.eye_outline,
+                            ? Icons.visibility_off_outlined
+                            : Icons.visibility_outlined,
                       ),
                     ),
                   ),
@@ -109,13 +109,13 @@ class AuthRegisterPage extends StatelessWidget {
                   decoration: InputDecoration(
                     hintText: AppStrings.reInsertPassword.tr(),
                     labelText: AppStrings.reInsertPassword.tr(),
-                    prefixIcon: const Icon(Ionicons.lock_closed_outline),
+                    prefixIcon: const Icon(Icons.lock_outline),
                     suffixIcon: IconButton(
                       onPressed: cubit.switchShowRegisterRePassword,
                       icon: Icon(
                         cubit.registerObject.showRePassword
-                            ? Ionicons.eye_off_outline
-                            : Ionicons.eye_outline,
+                            ? Icons.visibility_off_outlined
+                            : Icons.visibility_outlined,
                       ),
                     ),
                   ),

@@ -167,14 +167,14 @@ class _TicketViewBuilder extends StatelessWidget {
                             /* -------------------------------------------------------------------------- */
                             AppButton(
                               background:
-                                  ColorManager.backgroundColor.withOpacity(0.5),
+                                  ColorManager.backgroundColor.withValues(alpha: 0.5),
                               textColor: ColorManager.primary,
                               text: AppStrings.download.tr(),
                               onPressed: cubit.downloadPdf,
                             ),
                             AppSize.s10.height,
                             AppButton(
-                              background: ColorManager.blue.withOpacity(0.2),
+                              background: ColorManager.blue.withValues(alpha: 0.2),
                               textColor: ColorManager.blue,
                               text: AppStrings.share.tr(),
                               onPressed: cubit.sharePdf,

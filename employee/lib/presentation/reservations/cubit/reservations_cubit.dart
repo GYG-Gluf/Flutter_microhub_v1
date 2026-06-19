@@ -6,7 +6,6 @@ import '../../../app/constants.dart';
 import '../../../domain/models/backend_models.dart';
 import '../../../domain/usecases/backend/branches/branches_usecase.dart';
 import '../../../domain/usecases/backend/orders/artist_orders_usecase.dart';
-import '../../../domain/usecases/backend/reservations/reservations_usecase.dart';
 import '../../common/freezed/freezed.dart';
 import 'reservations_states.dart';
 

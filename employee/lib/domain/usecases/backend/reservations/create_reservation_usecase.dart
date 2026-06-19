@@ -1,8 +1,6 @@
 import 'dart:io';
 
 import 'package:dartz/dartz.dart';
-import 'package:easybook/app/extensions.dart';
-import 'package:flutter/material.dart';
 
 import '../../../../data/network/handlers/failure.dart';
 import '../../../../data/network/request/backend/requests.dart';

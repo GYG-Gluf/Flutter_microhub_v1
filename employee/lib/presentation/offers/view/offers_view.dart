@@ -11,11 +11,10 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
-import 'package:ionicons/ionicons.dart';
+
 
 import '../../../domain/models/backend_models.dart';
 import '../../common/widgets/header_report_builder.dart';
-import '../create_offer/view/create_offer_view.dart';
 import '../cubit/offers_cubit.dart';
 import '../cubit/offers_states.dart';
 import '../widgets/offer_list_tile_builder.dart';
@@ -40,7 +39,7 @@ class OffersView extends StatelessWidget {
 }
 
 class _OffersViewBuilder extends StatelessWidget {
-  const _OffersViewBuilder({super.key});
+  const _OffersViewBuilder();
 
   @override
   Widget build(BuildContext context) {
@@ -119,7 +118,7 @@ class _OffersViewBuilder extends StatelessWidget {
                   sliver: SliverToBoxAdapter(
                     child: TextField(
                       decoration: InputDecoration(
-                        prefixIcon: const Icon(Ionicons.search_outline),
+                        prefixIcon: const Icon(Icons.search),
                         labelText: AppStrings.search.tr(),
                         hintText: AppStrings.searchHere.tr(),
                       ),
@@ -178,7 +177,7 @@ class _OffersViewBuilder extends StatelessWidget {
 
 class _OfferReportBuilder extends StatelessWidget {
   const _OfferReportBuilder(
-      {super.key, required this.report, required this.value});
+      {required this.report, required this.value});
   final OfferReport report;
   final String value;
   @override

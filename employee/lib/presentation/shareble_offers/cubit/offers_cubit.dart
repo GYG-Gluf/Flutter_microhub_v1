@@ -35,7 +35,7 @@ final SharableOffersReportUseCase _offersReportUseCase;
   /* -------------------------------------------------------------------------- */
   bool isLoading = false;
   List<Offer> availableOffers = [];
-  PaginationObject _paginationObject = PaginationObject(
+  final PaginationObject _paginationObject = PaginationObject(
     10,
     1,
     false,

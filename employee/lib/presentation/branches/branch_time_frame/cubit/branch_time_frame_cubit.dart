@@ -1,4 +1,3 @@
-import 'package:calendar_view/calendar_view.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:easybook/app/app_enums.dart';
 import 'package:easybook/app/constants.dart';
@@ -6,12 +5,10 @@ import 'package:easybook/app/di.dart';
 import 'package:easybook/app/extensions.dart';
 import 'package:easybook/data/local/system_lookup.dart';
 import 'package:easybook/domain/models/backend_models.dart';
-import 'package:easybook/domain/usecases/backend/branches/add_time_frame_usecase.dart';
 import 'package:easybook/presentation/resources/popups_manager.dart';
 import 'package:easybook/presentation/resources/strings_manager.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:go_router/go_router.dart';
 
 import '../../../../domain/usecases/backend/branches/branch_time_frames_usecase.dart';
 import '../../../../domain/usecases/backend/branches/edit_time_frame_usecase.dart';

@@ -1,4 +1,3 @@
-import 'package:calendar_view/calendar_view.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:easybook/app/extensions.dart';
 import 'package:easybook/presentation/resources/strings_manager.dart';
@@ -11,13 +10,11 @@ import '../../../../app/constants.dart';
 import '../../../../app/di.dart';
 import '../../../../data/local/system_lookup.dart';
 import '../../../../domain/models/backend_models.dart';
-import '../../../../domain/usecases/backend/branches/branch_time_frames_usecase.dart';
 import '../../../../domain/usecases/backend/employees/get_employee_usecase.dart';
 import '../../../../domain/usecases/backend/employees/update_employee_usecase.dart';
 import '../../../../domain/usecases/backend/orders/orders_usecase.dart';
 import '../../../../domain/usecases/backend/reports/branches_report_usecase.dart';
 import '../../../../domain/usecases/backend/reports/orders_report_usecase.dart';
-import '../../../../domain/usecases/backend/reservations/reservations_usecase.dart';
 import '../../../common/freezed/freezed.dart';
 import '../../../resources/color_manager.dart';
 import '../../../resources/popups_manager.dart';

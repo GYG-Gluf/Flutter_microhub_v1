@@ -48,7 +48,7 @@ class SharableOfferDetailsView extends StatelessWidget {
 }
 
 class _SharableOfferDetailsViewBuilder extends StatelessWidget {
-  const _SharableOfferDetailsViewBuilder({super.key});
+  const _SharableOfferDetailsViewBuilder();
 
   @override
   Widget build(BuildContext context) {
@@ -248,7 +248,7 @@ class _SharableOfferDetailsRow extends StatelessWidget {
 /* -------------------------------------------------------------------------- */
 class _ActiveStatusBuilder extends StatelessWidget {
   const _ActiveStatusBuilder(
-      {super.key, required this.active, required this.onSwitch});
+      {required this.active, required this.onSwitch});
   final bool active;
   final VoidCallback onSwitch;
 

@@ -48,7 +48,7 @@ class AnalysisHomeView extends StatelessWidget {
 }
 
 class _AnalysisHomeViewBuilder extends StatelessWidget {
-  const _AnalysisHomeViewBuilder({super.key});
+  const _AnalysisHomeViewBuilder();
 
   @override
   Widget build(BuildContext context) {
@@ -312,14 +312,13 @@ class _AnalysisHomeViewBuilder extends StatelessWidget {
 }
 
 class _AnalysisNumbersBuilder extends StatelessWidget {
-  const _AnalysisNumbersBuilder({super.key});
+  const _AnalysisNumbersBuilder();
 
   @override
   Widget build(BuildContext context) {
     return BlocBuilder<AnalysisHomeCubit, AnalysisHomeStates>(
         builder: (context, state) {
       final cubit = AnalysisHomeCubit.get(context);
-      ;
       return Column(
         children: [
           Row(
@@ -462,7 +461,7 @@ class DateButtonPicker extends StatelessWidget {
 /*                           Top Reservation Builder                          */
 /* -------------------------------------------------------------------------- */
 class _TopReservationBuilder extends StatelessWidget {
-  const _TopReservationBuilder({super.key, required this.reservation});
+  const _TopReservationBuilder({required this.reservation});
   final TopReservation reservation;
   @override
   Widget build(BuildContext context) {
@@ -531,7 +530,6 @@ class _HeaderBuilder extends StatelessWidget {
 /* -------------------------------------------------------------------------- */
 class _ItemCountBuilder extends StatelessWidget {
   const _ItemCountBuilder({
-    super.key,
     required this.title,
     required this.count,
     required this.icon,

@@ -25,7 +25,7 @@ class CreatePaymentTypeView extends StatelessWidget {
 }
 
 class _CreatePaymentTypeViewBuilder extends StatelessWidget {
-  const _CreatePaymentTypeViewBuilder({super.key});
+  const _CreatePaymentTypeViewBuilder();
 
   @override
   Widget build(BuildContext context) {

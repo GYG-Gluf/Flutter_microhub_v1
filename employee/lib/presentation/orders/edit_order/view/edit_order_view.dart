@@ -5,29 +5,19 @@ import 'package:easybook/app/constants.dart';
 import 'package:easybook/app/di.dart';
 import 'package:easybook/app/extensions.dart';
 import 'package:easybook/presentation/common/widgets/app_button.dart';
-import 'package:easybook/presentation/common/widgets/horizontal_seperator.dart';
-import 'package:easybook/presentation/common/widgets/items_selector_field.dart';
 import 'package:easybook/presentation/resources/assets_manager.dart';
 import 'package:easybook/presentation/resources/color_manager.dart';
 import 'package:easybook/presentation/resources/constants_manager.dart';
-import 'package:easybook/presentation/resources/date_fromatter.dart';
-import 'package:easybook/presentation/resources/font_manager.dart';
-import 'package:easybook/presentation/resources/routes_manager.dart';
 import 'package:easybook/presentation/resources/strings_manager.dart';
 import 'package:easybook/presentation/resources/values_manager.dart';
-import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_svg/svg.dart';
-import 'package:go_router/go_router.dart';
-import 'package:ionicons/ionicons.dart';
 
 import '../../../../../../domain/models/backend_models.dart';
 import '../../../common/widgets/app_calendar.dart';
 import '../../../common/widgets/shimmers.dart';
 import '../../../reservations/create_reservation/widgets/time_slots_builder.dart';
-import '../../../resources/helpers.dart';
-import '../../add_order_comment/view/add_comment_view.dart';
 import '../../assign_employee/view/assign_employee_view.dart';
 import '../cubit/edit_order_cubit.dart';
 import '../cubit/edit_order_states.dart';
@@ -55,7 +45,7 @@ class EditOrderView extends StatelessWidget {
 }
 
 class _EditOrderViewBuilder extends StatelessWidget {
-  const _EditOrderViewBuilder({super.key});
+  const _EditOrderViewBuilder();
 
   @override
   Widget build(BuildContext context) {
@@ -238,7 +228,7 @@ class _EditOrderViewBuilder extends StatelessWidget {
 
 class _OrderDetailRow extends StatelessWidget {
   const _OrderDetailRow(
-      {super.key, required this.svg, required this.titel, required this.value});
+      {required this.svg, required this.titel, required this.value});
   final String svg;
   final String titel;
   final String value;
@@ -275,7 +265,7 @@ class _OrderDetailRow extends StatelessWidget {
 }
 
 class _TitleBuilder extends StatelessWidget {
-  const _TitleBuilder({super.key, required this.title});
+  const _TitleBuilder({required this.title});
   final String title;
   @override
   Widget build(BuildContext context) {
@@ -298,7 +288,7 @@ class _TitleBuilder extends StatelessWidget {
 }
 
 class _OrderServiceBuilder extends StatelessWidget {
-  const _OrderServiceBuilder({super.key, required this.service});
+  const _OrderServiceBuilder({required this.service});
   final String service;
 
   @override

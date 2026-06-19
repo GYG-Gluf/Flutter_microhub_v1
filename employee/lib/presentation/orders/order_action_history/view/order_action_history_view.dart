@@ -1,7 +1,4 @@
-import 'package:cached_network_image/cached_network_image.dart';
 import 'package:easy_localization/easy_localization.dart';
-import 'package:easybook/app/app_enums.dart';
-import 'package:easybook/app/constants.dart';
 import 'package:easybook/app/di.dart';
 import 'package:easybook/app/extensions.dart';
 import 'package:easybook/presentation/common/widgets/shimmers.dart';
@@ -9,7 +6,6 @@ import 'package:easybook/presentation/orders/order_action_history/cubit/order_ac
 import 'package:easybook/presentation/orders/order_action_history/cubit/order_action_history_states.dart';
 import 'package:easybook/presentation/orders/order_action_history/view/widgets/custom_order_action_history.dart';
 import 'package:easybook/presentation/resources/constants_manager.dart';
-import 'package:easybook/presentation/resources/routes_manager.dart';
 import 'package:easybook/presentation/resources/strings_manager.dart';
 import 'package:easybook/presentation/resources/values_manager.dart';
 import 'package:flutter/material.dart';

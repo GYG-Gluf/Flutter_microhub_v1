@@ -8,7 +8,6 @@ import '../../../../domain/models/backend_models.dart';
 import '../../../resources/color_manager.dart';
 import '../../../resources/constants_manager.dart';
 import '../../../resources/font_manager.dart';
-import '../../../resources/local_numbers_converter.dart';
 import '../../../resources/strings_manager.dart';
 import '../../../resources/values_manager.dart';
 
