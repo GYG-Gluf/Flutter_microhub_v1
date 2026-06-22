@@ -9,7 +9,7 @@ import 'package:easybook/presentation/resources/popups_manager.dart';
 import 'package:easybook/presentation/resources/strings_manager.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:flutter_native_timezone_updated_gradle/flutter_native_timezone.dart';
+import 'package:flutter_timezone/flutter_timezone.dart';
 
 import '../../../../domain/usecases/backend/branches/branch_time_frames_usecase.dart';
 import '../../../../domain/usecases/backend/branches/edit_time_frame_usecase.dart';
@@ -40,7 +40,7 @@ class BranchTimeFrameCubit extends Cubit<BranchTimeFrameStates> {
       Constants.role == UserRole.ADMIN || Constants.role == UserRole.SUPERADMIN;
 
   /* -------------------------------------------------------------------------- */
-  /*                           initialize Time Frames                           */
+  /* initialize Time Frames                          */
   /* -------------------------------------------------------------------------- */
   bool loadingTimeFrames = false;
 // Assuming you have a TimeSlot class like this:
@@ -163,14 +163,15 @@ class BranchTimeFrameCubit extends Cubit<BranchTimeFrameStates> {
     return slots;
   }
 
-  Future getTimeZone() async {
-    String timezone = await FlutterNativeTimezone.getLocalTimezone();
-    print("Current Timezone: $timezone");
-    return timezone;
+  Future<String> getTimeZone() async {
+    var timezone = await FlutterTimezone.getLocalTimezone();
+    String tzString = timezone.toString();
+    print("Current Timezone: $tzString");
+    return tzString;
   }
 
   /* -------------------------------------------------------------------------- */
-  /*                              Save Time Frames                              */
+  /* Save Time Frames                              */
   /* -------------------------------------------------------------------------- */
   saveTimeFrames(BuildContext context) async {
     PopupsManager.showLoadingDialog();
@@ -230,7 +231,7 @@ class BranchTimeFrameCubit extends Cubit<BranchTimeFrameStates> {
       TimeOfDay(hour: date.hour, minute: date.minute);
 
   /* -------------------------------------------------------------------------- */
-  /*                                 Select Day                                 */
+  /* Select Day                                 */
   /* -------------------------------------------------------------------------- */
   selectDay(WeekDay day) {
     timeFrames = timeFrames.copyWith(selectedDay: day);

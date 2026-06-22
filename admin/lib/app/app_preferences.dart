@@ -1,5 +1,6 @@
 import 'dart:io';
 import 'dart:ui';
+import 'package:flutter/foundation.dart'; // تم إضافة هذا السطر للتعرف على بيئة الويب
 
 import 'package:easybook/app/extensions.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -25,7 +26,7 @@ class AppPreferences {
   }
 
   /* -------------------------------------------------------------------------- */
-  /*                                    Token                                   */
+  /* Token                                   */
   /* -------------------------------------------------------------------------- */
   setToken(String token) => _preferences.setString(
         PreferencesKeys.tokenKey,
@@ -35,7 +36,7 @@ class AppPreferences {
   String get token =>
       _preferences.getString(PreferencesKeys.tokenKey) ?? Constants.empty;
   /* -------------------------------------------------------------------------- */
-  /*                                Refresh Token                               */
+  /* Refresh Token                               */
   /* -------------------------------------------------------------------------- */
   setRefreshToken(String token) => _preferences.setString(
         PreferencesKeys.refreshTokenKey,
@@ -59,15 +60,22 @@ class AppPreferences {
   }
 
   /* -------------------------------------------------------------------------- */
-  /*                                  Language                                  */
+  /* Language                                  */
   /* -------------------------------------------------------------------------- */
   String getLanguage() {
     String? lang = _preferences.getString(PreferencesKeys.languageKey);
     if (lang != null && lang.isNotEmpty) {
       return lang;
     } else {
+      // التعديل تم هنا لحل مشكلة الويب
+      String currentLocaleName;
+      if (kIsWeb) {
+        currentLocaleName = PlatformDispatcher.instance.locale.languageCode;
+      } else {
+        currentLocaleName = Platform.localeName;
+      }
 
-      bool isAr = Platform.localeName.contains("ar");
+      bool isAr = currentLocaleName.contains("ar");
       return isAr
           ? LanguageType.ARABIC.getValue()
           : LanguageType.ENGLISH.getValue();
@@ -91,7 +99,7 @@ class AppPreferences {
   bool get isArabic => getLocale().languageCode == 'ar';
 
   /* -------------------------------------------------------------------------- */
-  /*                                    Email                                   */
+  /* Email                                   */
   /* -------------------------------------------------------------------------- */
   setEmail(String value) => _preferences.setString(
         PreferencesKeys.emailKey,
@@ -101,7 +109,7 @@ class AppPreferences {
   String get email =>
       _preferences.getString(PreferencesKeys.emailKey) ?? Constants.empty;
   /* -------------------------------------------------------------------------- */
-  /*                                    Name                                    */
+  /* Name                                    */
   /* -------------------------------------------------------------------------- */
   setName(String value) => _preferences.setString(
         PreferencesKeys.nameKey,
@@ -112,7 +120,7 @@ class AppPreferences {
       _preferences.getString(PreferencesKeys.nameKey) ?? Constants.empty;
 
   /* -------------------------------------------------------------------------- */
-  /*                                 First Open                                 */
+  /* First Open                                 */
   /* -------------------------------------------------------------------------- */
   setFirstOpen() async => _preferences.setBool(
         PreferencesKeys.firstOpen,
@@ -122,7 +130,7 @@ class AppPreferences {
 }
 
 /* -------------------------------------------------------------------------- */
-/*                              Preferences Keys                              */
+/* Preferences Keys                              */
 /* -------------------------------------------------------------------------- */
 class PreferencesKeys {
   static const String firstOpen = "First Open Key";

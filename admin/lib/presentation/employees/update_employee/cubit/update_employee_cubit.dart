@@ -48,22 +48,22 @@ class UpdateEmployeeCubit extends Cubit<UpdateEmployeeStates> {
     TextEditingController(text: employee.position?.positionInEnglish),
     employee.countryCode,
     int.tryParse(employee.workingHours) ?? 0,
-    null,
-    null,
-    null,
+    employee.branch,     // تم التعديل هنا: إعطاء قيمة الفرع الحالي بدل null
+    employee.type,       // تم التعديل هنا: إعطاء نوع العمل الحالي بدل null
+    employee.position,   // تم التعديل هنا: إعطاء المنصب الحالي بدل null
     null,
   );
 
   /* -------------------------------------------------------------------------- */
-  /*                                On Pick Icon                                */
+  /* On Pick Icon                                */
   /* -------------------------------------------------------------------------- */
-  onPickIcon(File file) {
+  onPickIcon(dynamic file) {
     employeeObject = employeeObject.copyWith(image: file);
     emit(PickIconState());
   }
 
   /* -------------------------------------------------------------------------- */
-  /*                                  Position                                  */
+  /* Position                                  */
   /* -------------------------------------------------------------------------- */
   selectEmployeePosition(EmployeePosition b) {
     employeeObject.positionController.text =
@@ -79,7 +79,7 @@ class UpdateEmployeeCubit extends Cubit<UpdateEmployeeStates> {
   }
 
   /* -------------------------------------------------------------------------- */
-  /*                               Employee Title                               */
+  /* Employee Title                               */
   /* -------------------------------------------------------------------------- */
   selectEmployeeType(EmployeeType b) {
     employeeObject.typeController.text =
@@ -96,7 +96,7 @@ class UpdateEmployeeCubit extends Cubit<UpdateEmployeeStates> {
   }
 
   /* -------------------------------------------------------------------------- */
-  /*                                   Branch                                   */
+  /* Branch                                   */
   /* -------------------------------------------------------------------------- */
   selectBranch(Branch b) {
     employeeObject.branchController.text = b.name;
@@ -111,7 +111,7 @@ class UpdateEmployeeCubit extends Cubit<UpdateEmployeeStates> {
   }
 
   /* -------------------------------------------------------------------------- */
-  /*                                Working Hours                               */
+  /* Working Hours                                */
   /* -------------------------------------------------------------------------- */
   setWorkingHours(int value) {
     employeeObject.workingHoursController.text = value.toString();
@@ -120,7 +120,7 @@ class UpdateEmployeeCubit extends Cubit<UpdateEmployeeStates> {
   }
 
   /* -------------------------------------------------------------------------- */
-  /*                               On Create Type                               */
+  /* On Create Type                               */
   /* -------------------------------------------------------------------------- */
   updateEmployee(BuildContext context) async {
     FocusManager.instance.primaryFocus?.unfocus();
@@ -132,9 +132,10 @@ class UpdateEmployeeCubit extends Cubit<UpdateEmployeeStates> {
       id: employee.id,
       arabicName: name,
       englishName: name,
-      branch: employeeObject.branch!.id,
-      position: employeeObject.position!.id,
-      employeeType: employeeObject.type!.id,
+      // تم التعديل هنا للحماية من الانهيار إذا لم يتم تغيير القوائم
+      branch: employeeObject.branch?.id ?? employee.branch?.id ?? '',
+      position: employeeObject.position?.id ?? employee.position?.id ?? '',
+      employeeType: employeeObject.type?.id ?? employee.type?.id ?? '',
       email: employeeObject.emailController.text.trim(),
       workingHours: employeeObject.workingHours,
       countryCode: employeeObject.countryCode,
@@ -154,7 +155,7 @@ class UpdateEmployeeCubit extends Cubit<UpdateEmployeeStates> {
   }
 
 /* -------------------------------------------------------------------------- */
-  /*                             Available Branches                             */
+  /* Available Branches                             */
   /* -------------------------------------------------------------------------- */
   bool loadingBranches = false;
   List<Branch> availableBranches = [];
@@ -186,7 +187,7 @@ class UpdateEmployeeCubit extends Cubit<UpdateEmployeeStates> {
   }
 
   /* -------------------------------------------------------------------------- */
-  /*                                    Types                                   */
+  /* Types                                   */
   /* -------------------------------------------------------------------------- */
   bool loadingEmployeeTypes = false;
   List<EmployeeType> availableEmployeeTypes = [];
@@ -218,7 +219,7 @@ class UpdateEmployeeCubit extends Cubit<UpdateEmployeeStates> {
   }
 
   /* -------------------------------------------------------------------------- */
-  /*                                  Positions                                 */
+  /* Positions                                 */
   /* -------------------------------------------------------------------------- */
   bool loadingEmployeePositions = false;
   List<EmployeePosition> availableEmployeePositions = [];
@@ -250,7 +251,7 @@ class UpdateEmployeeCubit extends Cubit<UpdateEmployeeStates> {
   }
 
   /* -------------------------------------------------------------------------- */
-  /*                                  Validator                                 */
+  /* Validator                                 */
   /* -------------------------------------------------------------------------- */
   String? fieldsValidator(String? val) =>
       val == null || val.trim().isEmpty ? AppStrings.requiredMsg.tr() : null;

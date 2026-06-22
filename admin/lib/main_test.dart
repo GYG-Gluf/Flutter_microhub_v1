@@ -52,8 +52,10 @@ void main() async {
   // Activate Firebase App Check
   await activateFirebaseAppCheck();
 
-  // Set up Crashlytics error handling
-  setupCrashlytics();
+  // Set up Crashlytics error handling ONLY for Android and iOS
+  if (!kIsWeb && (defaultTargetPlatform == TargetPlatform.android || defaultTargetPlatform == TargetPlatform.iOS)) {
+    setupCrashlytics();
+  }
 
   // Start the app with localization
   runApp(
@@ -95,11 +97,6 @@ Future<void> activateFirebaseAppCheck() async {
 
 // Firebase Crashlytics setup for error reporting
 void setupCrashlytics() {
-  if (defaultTargetPlatform == TargetPlatform.windows ||
-      defaultTargetPlatform == TargetPlatform.linux) {
-    return;
-  }
-
   // Handle Flutter framework errors
   FlutterError.onError = (errorDetails) {
     FirebaseCrashlytics.instance.recordFlutterFatalError(errorDetails);

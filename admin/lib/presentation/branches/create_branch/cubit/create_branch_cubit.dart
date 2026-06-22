@@ -26,7 +26,7 @@ class CreateBranchCubit extends Cubit<CreateBranchStates> {
   /* -------------------------------------------------------------------------- */
   /*                                On Pick Icon                                */
   /* -------------------------------------------------------------------------- */
-  onPickIcon(File file) {
+  onPickIcon(dynamic file) {
     icon = file;
     emit(PickIconState());
   }

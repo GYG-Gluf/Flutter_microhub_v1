@@ -5,7 +5,7 @@ import 'package:easybook/app/extensions.dart';
 import 'package:easybook/data/mapper/backend_mapper.dart';
 import 'package:easybook/data/response/backend_responses/backend_responses.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_native_timezone_updated_gradle/flutter_native_timezone.dart';
+import 'package:flutter_timezone/flutter_timezone.dart';
 
 import '../../app/constants.dart';
 import '../../domain/models/backend_models.dart';
@@ -23,7 +23,7 @@ class BackendRepositoryImpl extends BackendRepository {
   BackendRepositoryImpl(this._remoteDataSource, this._networkInfo);
 
   /* -------------------------------------------------------------------------- */
-  /*                               Authentication                               */
+  /* Authentication                               */
   /* -------------------------------------------------------------------------- */
   @override
   Future<Either<Failure, AuthenticationResult>> login(
@@ -117,7 +117,7 @@ class BackendRepositoryImpl extends BackendRepository {
   }
 
   /* -------------------------------------------------------------------------- */
-  /*                                  Branches                                  */
+  /* Branches                                  */
   /* -------------------------------------------------------------------------- */
   @override
   Future<Either<Failure, PaginationResult<Branch>>> getBranches(
@@ -242,7 +242,7 @@ class BackendRepositoryImpl extends BackendRepository {
 
   /* ------------------------------------ - ----------------------------------- */
   Future getTimeZone() async {
-    String timezone = await FlutterNativeTimezone.getLocalTimezone();
+    String timezone = (await FlutterTimezone.getLocalTimezone()).identifier;
     print("Current Timezone: $timezone");
     return timezone;
   }
@@ -315,7 +315,7 @@ class BackendRepositoryImpl extends BackendRepository {
   }
 
   /* -------------------------------------------------------------------------- */
-  /*                               System Services                              */
+  /* System Services                              */
   /* -------------------------------------------------------------------------- */
   @override
   Future<Either<Failure, PaginationResult<SystemService>>>
@@ -877,7 +877,7 @@ class BackendRepositoryImpl extends BackendRepository {
   }
 
   /* -------------------------------------------------------------------------- */
-  /*                             Employee Positions                             */
+  /* Employee Positions                           */
   /* -------------------------------------------------------------------------- */
   @override
   Future<Either<Failure, EmployeePosition>> createEmployeePosition(
@@ -958,7 +958,7 @@ class BackendRepositoryImpl extends BackendRepository {
   }
 
   /* -------------------------------------------------------------------------- */
-  /*                                  Employees                                 */
+  /* Employees                                 */
   /* -------------------------------------------------------------------------- */
   @override
   Future<Either<Failure, Employee>> createEmployee(
@@ -1507,7 +1507,7 @@ class BackendRepositoryImpl extends BackendRepository {
   }
 
   /* -------------------------------------------------------------------------- */
-  /*                                Search Filter                               */
+  /* Search Filter                               */
   /* -------------------------------------------------------------------------- */
   @override
   Future<Either<Failure, SearchFilter>> searchFilter(
@@ -1671,7 +1671,7 @@ class BackendRepositoryImpl extends BackendRepository {
   }
 
 /* -------------------------------------------------------------------------- */
-  /*                                   Reports                                  */
+  /* Reports                                 */
   /* -------------------------------------------------------------------------- */
   @override
   Future<Either<Failure, Report>> getOrdersReport(
@@ -2062,7 +2062,7 @@ class BackendRepositoryImpl extends BackendRepository {
   }
 
   /* -------------------------------------------------------------------------- */
-  /*                                   Receipt                                  */
+  /* Receipt                                  */
   /* -------------------------------------------------------------------------- */
   @override
   Future<Either<Failure, OrderReceipt>> createReservationReceipt(
@@ -2150,7 +2150,7 @@ class BackendRepositoryImpl extends BackendRepository {
   }
 
   /* -------------------------------------------------------------------------- */
-  /*                                Gift Coupons                                */
+  /* Gift Coupons                                */
   /* -------------------------------------------------------------------------- */
 
   @override

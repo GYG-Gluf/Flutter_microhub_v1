@@ -4,7 +4,8 @@ import 'package:easybook/presentation/resources/color_manager.dart';
 import 'package:easybook/presentation/resources/strings_manager.dart';
 import 'package:easybook/presentation/resources/values_manager.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_html_to_pdf/flutter_html_to_pdf.dart';
+// تم تعطيل المكتبة القديمة هنا
+// import 'package:flutter_html_to_pdf/flutter_html_to_pdf.dart';
 import 'package:path_provider/path_provider.dart';
 import 'package:pdfx/pdfx.dart';
 
@@ -16,6 +17,8 @@ class HtmlToPdfExample extends StatelessWidget {
   });
 
   Future<String> convertAndView(BuildContext context, String pdf) async {
+    // تم تعطيل أكواد المكتبة القديمة مؤقتاً لتخطي مشكلة الـ Build
+    /*
     final directory = await getApplicationDocumentsDirectory();
     final targetPath = directory.path;
     final targetFileName = "example";
@@ -34,9 +37,10 @@ class HtmlToPdfExample extends StatelessWidget {
       }
     } catch (e) {
       return "";
-
       print("Error: $e");
     }
+    */
+    return ""; // إرجاع مسار فارغ مؤقتاً
   }
 
   @override
@@ -56,12 +60,21 @@ class HtmlToPdfExample extends StatelessWidget {
           future: convertAndView(context, pdf),
           builder: (context, snapshot) {
             if (snapshot.connectionState == ConnectionState.done) {
+              // حماية إضافية عشان التطبيق ما يقفلش لو المسار فارغ
+              if (snapshot.data == null || snapshot.data!.isEmpty) {
+                return const Center(
+                  child: Text(
+                    "ميزة طباعة التقارير معطلة مؤقتاً للتحديث",
+                    style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
+                  ),
+                );
+              }
               return PdfView(
                   controller: PdfController(
                 document: PdfDocument.openFile(snapshot.data!),
               ));
             } else {
-              return Center(child: CircularProgressIndicator());
+              return const Center(child: CircularProgressIndicator());
             }
           }),
     );

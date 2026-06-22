@@ -25,20 +25,23 @@ void main() async {
   PopupsManager.init();
   AppPdfGenerator.init();
 
-  // Load environment variables
-  await dotenv.load(fileName: "assets/.env.production");
+  // Load the .env.staging file or the correct env file for the build
+  await dotenv.load(fileName: "assets/.env.staging");
 
-  // Set up Bloc observer
+  // Debug: Print the BASE_URL to ensure environment is loaded correctly
+  print("BASE_URL: ${dotenv.env['BASE_URL']}");
+
+  // Initialize BLoC observer
   Bloc.observer = MyBlocObserver();
 
-  // Get the flavor (could be passed as an environment variable)
-  const flavor = String.fromEnvironment('FLAVOR', defaultValue: 'production');
+  // Fetch flavor from Dart environment variables
+  const flavor = String.fromEnvironment('FLAVOR', defaultValue: 'staging');
   Constants.currentFlavor = flavor;
 
-  // Initialize Firebase based on the flavor
+  // Initialize Firebase based on the flavor (production, staging, or development)
   await initializeFirebase(flavor);
 
-  // Ensure localization and app modules are initialized
+  // Wait for localization and app module initialization
   await Future.wait(
     [
       EasyLocalization.ensureInitialized(),
@@ -47,16 +50,12 @@ void main() async {
   );
 
   // Activate Firebase App Check
-  await FirebaseAppCheck.instance.activate(
-    webProvider:
-        ReCaptchaV3Provider('recaptcha-v3-site-key'), // Optional for web
-    androidProvider:
-        AndroidProvider.debug, // Use debug provider for development
-    appleProvider: AppleProvider.appAttest, // Use App Attest for production
-  );
+  await activateFirebaseAppCheck();
 
-  // Set up Crashlytics error handling
-  setupCrashlytics();
+  // Set up Crashlytics error handling ONLY for Android and iOS
+  if (!kIsWeb && (defaultTargetPlatform == TargetPlatform.android || defaultTargetPlatform == TargetPlatform.iOS)) {
+    setupCrashlytics();
+  }
 
   // Start the app with localization
   runApp(
@@ -82,16 +81,28 @@ Future<void> initializeFirebase(String flavor) async {
     // Handle errors here (maybe show an error dialog or fallback)
   }
 }
- 
 
-// Crashlytics setup for error logging
+Future<void> activateFirebaseAppCheck() async {
+  if (kIsWeb ||
+      defaultTargetPlatform == TargetPlatform.android ||
+      defaultTargetPlatform == TargetPlatform.iOS ||
+      defaultTargetPlatform == TargetPlatform.macOS) {
+    await FirebaseAppCheck.instance.activate(
+      webProvider: ReCaptchaV3Provider('recaptcha-v3-site-key'),
+      androidProvider: AndroidProvider.debug,
+      appleProvider: AppleProvider.appAttest,
+    );
+  }
+}
+
+// Firebase Crashlytics setup for error reporting
 void setupCrashlytics() {
   // Handle Flutter framework errors
   FlutterError.onError = (errorDetails) {
     FirebaseCrashlytics.instance.recordFlutterFatalError(errorDetails);
   };
 
-  // Handle uncaught errors
+  // Handle uncaught asynchronous errors
   PlatformDispatcher.instance.onError = (error, stack) {
     FirebaseCrashlytics.instance.recordError(error, stack, fatal: true);
     return true;

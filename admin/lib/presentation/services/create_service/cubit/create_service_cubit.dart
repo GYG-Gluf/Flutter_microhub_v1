@@ -49,7 +49,7 @@ class CreateServiceCubit extends Cubit<CreateServiceStates> {
   /* -------------------------------------------------------------------------- */
   /*                                 Servie Icon                                */
   /* -------------------------------------------------------------------------- */
-  onPickIcon(File image) {
+  onPickIcon(dynamic image) {
     serviceObject = serviceObject.copyWith(icon: image);
     emit(PickIconState());
   }

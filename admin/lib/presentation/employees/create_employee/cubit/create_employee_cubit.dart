@@ -57,7 +57,7 @@ class CreateEmployeeCubit extends Cubit<CreateEmployeeStates> {
   /* -------------------------------------------------------------------------- */
   /*                                On Pick Icon                                */
   /* -------------------------------------------------------------------------- */
-  onPickIcon(File file) {
+  onPickIcon(dynamic file) {
     FocusManager.instance.primaryFocus?.unfocus();
     employeeObject = employeeObject.copyWith(image: file);
     emit(PickIconState());

@@ -1,4 +1,6 @@
 import 'dart:async';
+import 'dart:io' show Platform; // تم إضافة الاستيراد
+import 'package:flutter/foundation.dart' show kIsWeb; // تم إضافة الاستيراد
 
 import 'package:dio/dio.dart';
 import 'package:easybook/app/extensions.dart';
@@ -19,11 +21,17 @@ class NotificationsCubit extends Cubit<NotificationsStates> {
   NotificationsCubit() : super(NotificatiosInitStates());
 
   /* -------------------------------------------------------------------------- */
-  /*                          Initialize Notifications                          */
+  /* Initialize Notifications                        */
   /* -------------------------------------------------------------------------- */
   StreamSubscription? onNotificationListener;
   StreamSubscription? onNotificationOpenAppListener;
+  
   initNotifications() async {
+    // التحقق من المنصة: لو ويندوز أو ويب، نخرج فوراً عشان نتجنب الـ Crash
+    if (kIsWeb || Platform.isWindows) {
+      return;
+    }
+
     final isGranted = await Permission.notification.isGranted;
     if (!isGranted || Constants.token.isEmpty) return;
 
@@ -46,7 +54,6 @@ class NotificationsCubit extends Cubit<NotificationsStates> {
           },
         );
 
-        // await NotificationService.initializeService();
         /* --------------------------- Handle Backgrounds --------------------------- */
         FirebaseMessaging.onBackgroundMessage(
             _firebaseMessagingBackgroundHandler);

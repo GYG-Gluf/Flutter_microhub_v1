@@ -27,10 +27,10 @@ void main() async {
 
   // Load environment file based on flavor (development, staging, production)
   const flavor = String.fromEnvironment('FLAVOR', defaultValue: 'development');
-    Constants.currentFlavor = flavor;
+  Constants.currentFlavor = flavor;
 
   await dotenv.load(fileName: 'assets/.env.$flavor');
- 
+  
   // Initialize BLoC observer for debugging state changes
   Bloc.observer = MyBlocObserver();
 
@@ -42,19 +42,24 @@ void main() async {
     EasyLocalization.ensureInitialized(),
     initAppModule(),
   ]);
- 
+  
 
-  // Activate Firebase App Check
-  await FirebaseAppCheck.instance.activate(
-    webProvider:
-        ReCaptchaV3Provider('recaptcha-v3-site-key'), // Optional for web
-    androidProvider:
-        AndroidProvider.debug, // Use debug provider for development
-    appleProvider: AppleProvider.appAttest, // Use App Attest for production
-  );
+  // Activate Firebase App Check ONLY if it's not running on Windows
+  if (kIsWeb || defaultTargetPlatform != TargetPlatform.windows) {
+    await FirebaseAppCheck.instance.activate(
+      webProvider:
+          ReCaptchaV3Provider('recaptcha-v3-site-key'), // Optional for web
+      androidProvider:
+          AndroidProvider.debug, // Use debug provider for development
+      appleProvider: AppleProvider.appAttest, // Use App Attest for production
+    );
+  }
 
-  // Set up Crashlytics error handling
-  setupCrashlytics();
+  // Set up Crashlytics error handling ONLY for Android and iOS
+  // لأن الـ Crashlytics بيعمل كراش لو اشتغل على الويندوز أو الويب
+  if (!kIsWeb && (defaultTargetPlatform == TargetPlatform.android || defaultTargetPlatform == TargetPlatform.iOS)) {
+    setupCrashlytics();
+  }
 
   // Start the app with localization
   runApp(

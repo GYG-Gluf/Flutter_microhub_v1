@@ -11,6 +11,7 @@ import 'package:easybook/domain/usecases/backend/reports/admin_report_usecase.da
 import 'package:easybook/domain/usecases/backend/reports/current_employee_orders_report_usecase.dart';
 import 'package:easybook/domain/usecases/backend/reports/services_report_usecase.dart';
 import 'package:file_picker/file_picker.dart';
+import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 import 'package:get_it/get_it.dart';
 import 'package:internet_connection_checker_plus/internet_connection_checker_plus.dart';
@@ -126,21 +127,14 @@ import 'app_preferences.dart';
 var instance = GetIt.instance;
 
 Future<void> initAppModule() async {
-  await GetIt.I.allReady(); // Wait for all services to be ready
+  await GetIt.I.allReady(); 
 
-  /* -------------------------- System Look Up Module ------------------------- */
   await initSystemLookUpModule();
-  /* ------------------------------ Cache Module ------------------------------ */
   await initCacheModule();
-  /* ------------------------------ Locale Services Module ------------------------------ */
   await initAppServicesModule();
-  /* ------------------------ Remote Data Source Module ----------------------- */
   await initRemoteSourceModule();
 }
 
-/* -------------------------------------------------------------------------- */
-/*                          Remote Data Source Module                         */
-/* -------------------------------------------------------------------------- */
 Future<void> initRemoteSourceModule() async {
   if (instance.isRegistered<DioFactory>()) {
     instance.unregister<NetworkInfo>();
@@ -153,36 +147,27 @@ Future<void> initRemoteSourceModule() async {
   instance.registerLazySingleton<NetworkInfo>(
       () => NetworkInfoImp(InternetConnection()));
 
-  /* ------------------------------- Dio Factory ------------------------------ */
   instance.registerLazySingleton<DioFactory>(() => DioFactory(instance()));
 
   Dio dio = instance<DioFactory>().dio;
 
-  /* ------------------------------- API Client ------------------------------- */
   instance.registerLazySingleton<AppServiceClient>(
     () => AppServiceClient(dio, baseUrl: Constants.baseUrl),
   );
 
-  /* --------------------------- Remote Data Source --------------------------- */
   instance.registerLazySingleton<RemoteDataSource>(
       () => RemoteDataSourceImpl(instance()));
 
-  /* ------------------------------- Repository ------------------------------- */
   instance.registerLazySingleton<BackendRepository>(
       () => BackendRepositoryImpl(instance(), instance()));
 }
 
-/* -------------------------------------------------------------------------- */
-/*                            Authentication Module                           */
-/* -------------------------------------------------------------------------- */
 Future<void> initAuthenticationModule() async {
-  /* ----------------------------- Login Use Case ----------------------------- */
   if (!instance.isRegistered<LoginUseCase>()) {
     instance.registerLazySingleton<LoginUseCase>(
       () => LoginUseCase(instance()),
     );
   }
-  /* ---------------------------- Register Use Case --------------------------- */
   if (!instance.isRegistered<RegisterUseCase>()) {
     instance.registerLazySingleton<RegisterUseCase>(
       () => RegisterUseCase(instance()),
@@ -190,9 +175,6 @@ Future<void> initAuthenticationModule() async {
   }
 }
 
-/* -------------------------------------------------------------------------- */
-/*                           Forget Password Module                           */
-/* -------------------------------------------------------------------------- */
 Future<void> initForgetPasswordModule() async {
   if (!instance.isRegistered<ForgetPasswordUseCase>()) {
     instance.registerLazySingleton<ForgetPasswordUseCase>(
@@ -211,9 +193,6 @@ Future<void> initForgetPasswordModule() async {
   }
 }
 
-/* -------------------------------------------------------------------------- */
-/*                                 Main Module                                */
-/* -------------------------------------------------------------------------- */
 initMainModule() {
   initBranchesModule();
   initRootoshModule();
@@ -223,14 +202,8 @@ initMainModule() {
   initReportsModule();
 }
 
-/* -------------------------------------------------------------------------- */
-/*                          Initialize Profile Module                         */
-/* -------------------------------------------------------------------------- */
 Future<void> initProfileModule() async {}
 
-/* -------------------------------------------------------------------------- */
-/*                                Cache Module                                */
-/* -------------------------------------------------------------------------- */
 Future<void> initCacheModule() async {
   final sharedPref = await SharedPreferences.getInstance();
   instance.registerLazySingleton<SharedPreferences>(() => sharedPref);
@@ -238,38 +211,29 @@ Future<void> initCacheModule() async {
       () => AppPreferences(instance<SharedPreferences>()));
 }
 
-/* -------------------------------------------------------------------------- */
-/*                            System LookUp Module                            */
-/* -------------------------------------------------------------------------- */
 Future<void> initSystemLookUpModule() async {
   final String response =
       await rootBundle.loadString('assets/lookup/lookup.json');
 
-  SystemLookUp lockUp = await Isolate.run<SystemLookUp>(() {
+  SystemLookUp lockUp;
+  if (kIsWeb) {
     final data = json.decode(response);
-    return SystemLookUp.fromJson(data);
-  });
+    lockUp = SystemLookUp.fromJson(data);
+  } else {
+    lockUp = await Isolate.run<SystemLookUp>(() {
+      final data = json.decode(response);
+      return SystemLookUp.fromJson(data);
+    });
+  }
 
   instance.registerLazySingleton<SystemLookUp>(() => lockUp);
 }
 
-/* -------------------------------------------------------------------------- */
-/*                               Services Module                              */
-/* -------------------------------------------------------------------------- */
 Future<void> initAppServicesModule() async {
-  // /* ---------------------------- Location Service ---------------------------- */
-  // instance.registerLazySingleton<LocationManager>(() => LocationManager());
-  // /* ---------------------------- Audio Service ---------------------------- */
-  // instance.registerLazySingleton<AppAudioManager>(
-  //     () => AppAudioManager(AudioPlayer()));
-  /* --------------------------- File Picker Service -------------------------- */
   instance.registerLazySingleton<AppFilePicker>(
       () => AppFilePicker(FilePicker.platform));
 }
 
-/* -------------------------------------------------------------------------- */
-/*                           System Services Module                           */
-/* -------------------------------------------------------------------------- */
 initSystemServicesModule() {
   if (!instance.isRegistered<SystemServicesUseCase>()) {
     instance.registerLazySingleton<SystemServicesUseCase>(
@@ -289,9 +253,6 @@ initSystemServicesModule() {
   }
 }
 
-/* -------------------------------------------------------------------------- */
-/*                              Employees Module                              */
-/* -------------------------------------------------------------------------- */
 initEmployeesModule() {
   if (!instance.isRegistered<EmployeesUseCase>()) {
     instance.registerLazySingleton<EmployeesUseCase>(
@@ -322,9 +283,6 @@ initEmployeesModule() {
         () => UpdateEmployeeUseCase(instance()));
   }
 
-  /* -------------------------------------------------------------------------- */
-  /*                                    Types                                   */
-  /* -------------------------------------------------------------------------- */
   if (!instance.isRegistered<EmployeeTypesUseCase>()) {
     instance.registerLazySingleton<EmployeeTypesUseCase>(
         () => EmployeeTypesUseCase(instance()));
@@ -342,9 +300,6 @@ initEmployeesModule() {
         () => DeleteEmployeeTypeUseCase(instance()));
   }
 
-  /* -------------------------------------------------------------------------- */
-  /*                                  Positions                                 */
-  /* -------------------------------------------------------------------------- */
   if (!instance.isRegistered<EmployeePositionsUseCase>()) {
     instance.registerLazySingleton<EmployeePositionsUseCase>(
         () => EmployeePositionsUseCase(instance()));
@@ -363,9 +318,6 @@ initEmployeesModule() {
   }
 }
 
-/* -------------------------------------------------------------------------- */
-/*                                Reservations                                */
-/* -------------------------------------------------------------------------- */
 initReservationsModule() {
   initPaymentMethodsModule();
   initReceiptModule();
@@ -502,9 +454,6 @@ initReservationsModule() {
   }
 }
 
-/* -------------------------------------------------------------------------- */
-/*                                  Branches                                  */
-/* -------------------------------------------------------------------------- */
 initBranchesModule() {
   if (!instance.isRegistered<SearchFilterUseCase>()) {
     instance.registerLazySingleton<SearchFilterUseCase>(
@@ -551,13 +500,9 @@ initBranchesModule() {
   }
 }
 
-/* -------------------------------------------------------------------------- */
-/*                                   Offers                                   */
-/* -------------------------------------------------------------------------- */
 initOffersModule() {
   initBranchesModule();
   initSystemServicesModule();
-  /* --------------------------------- Offers --------------------------------- */
   if (!instance.isRegistered<OffersUseCase>()) {
     instance.registerLazySingleton<OffersUseCase>(
       () => OffersUseCase(instance()),
@@ -588,7 +533,6 @@ initOffersModule() {
       () => UpdateOfferActiveUseCase(instance()),
     );
   }
-  /* ----------------------------- Sharable Offer ----------------------------- */
   if (!instance.isRegistered<SharableOffersUseCase>()) {
     instance.registerLazySingleton<SharableOffersUseCase>(
       () => SharableOffersUseCase(instance()),
@@ -621,9 +565,6 @@ initOffersModule() {
   }
 }
 
-/* -------------------------------------------------------------------------- */
-/*                               Rootosh Module                               */
-/* -------------------------------------------------------------------------- */
 initRootoshModule() {
   if (!instance.isRegistered<RootoshUseCase>()) {
     instance.registerLazySingleton<RootoshUseCase>(
@@ -647,9 +588,6 @@ initRootoshModule() {
   }
 }
 
-/* -------------------------------------------------------------------------- */
-/*                             Paymet types Module                            */
-/* -------------------------------------------------------------------------- */
 initPaymentMethodsModule() {
   if (!instance.isRegistered<PaymentMethodsUseCase>()) {
     instance.registerLazySingleton<PaymentMethodsUseCase>(
@@ -673,9 +611,6 @@ initPaymentMethodsModule() {
   }
 }
 
-/* -------------------------------------------------------------------------- */
-/*                                   Reports                                  */
-/* -------------------------------------------------------------------------- */
 initReportsModule() {
   if (!instance.isRegistered<OrdersReportUseCase>()) {
     instance.registerLazySingleton<OrdersReportUseCase>(
@@ -750,9 +685,6 @@ initReportsModule() {
   }
 }
 
-/* -------------------------------------------------------------------------- */
-/*                               Receipt Module                               */
-/* -------------------------------------------------------------------------- */
 initReceiptModule() {
   if (!instance.isRegistered<CreateReservationReceiptUseCase>()) {
     instance.registerLazySingleton<CreateReservationReceiptUseCase>(
@@ -771,9 +703,6 @@ initReceiptModule() {
   }
 }
 
-/* -------------------------------------------------------------------------- */
-/*                        INitialize Gift Coupon Module                       */
-/* -------------------------------------------------------------------------- */
 initCouponModule() {
   if (!instance.isRegistered<CreateGiftCouponUseCase>()) {
     instance.registerLazySingleton<CreateGiftCouponUseCase>(
