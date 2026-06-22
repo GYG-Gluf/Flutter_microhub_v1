@@ -34,7 +34,7 @@ class EditPaymentTypeCubit extends Cubit<EditPaymentTypeStates> {
   /* -------------------------------------------------------------------------- */
   /*                                On Pick Icon                                */
   /* -------------------------------------------------------------------------- */
-  onPickIcon(File file) {
+  onPickIcon(dynamic file) {
     icon = file;
     emit(PickIconState());
   }

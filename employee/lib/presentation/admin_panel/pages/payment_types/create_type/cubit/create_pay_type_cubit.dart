@@ -25,7 +25,7 @@ class CreatePaymentTypeCubit extends Cubit<CreatePaymentTypeStates> {
   /* -------------------------------------------------------------------------- */
   /*                                On Pick Icon                                */
   /* -------------------------------------------------------------------------- */
-  onPickIcon(File file) {
+  onPickIcon(dynamic file) {
     icon = file;
     emit(PickIconState());
   }

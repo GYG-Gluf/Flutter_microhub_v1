@@ -5,7 +5,7 @@ import 'package:easybook/app/extensions.dart';
 import 'package:easybook/data/mapper/backend_mapper.dart';
 import 'package:easybook/data/response/backend_responses/backend_responses.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_native_timezone_updated_gradle/flutter_native_timezone.dart';
+import 'package:flutter_timezone/flutter_timezone.dart';
 
 import '../../app/constants.dart';
 import '../../domain/models/backend_models.dart';
@@ -240,7 +240,7 @@ class BackendRepositoryImpl extends BackendRepository {
   }
 
   Future getTimeZone() async {
-    String timezone = await FlutterNativeTimezone.getLocalTimezone();
+    String timezone = (await FlutterTimezone.getLocalTimezone()).identifier;
     print("Current Timezone: $timezone");
     return timezone;
   }

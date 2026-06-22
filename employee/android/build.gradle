@@ -16,3 +16,12 @@ subprojects {
 tasks.register("clean", Delete) {
     delete rootProject.buildDir
 }
+
+// الطريقة الصحيحة لحل مشكلة الباركود بدون ما تسبب كراش للأندرويد
+subprojects {
+    project.plugins.withId("com.android.library") {
+        project.android {
+            namespace = project.group ?: "com.example.namespace"
+        }
+    }
+}

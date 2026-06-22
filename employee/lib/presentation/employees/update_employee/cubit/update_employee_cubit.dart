@@ -57,7 +57,7 @@ class UpdateEmployeeCubit extends Cubit<UpdateEmployeeStates> {
   /* -------------------------------------------------------------------------- */
   /*                                On Pick Icon                                */
   /* -------------------------------------------------------------------------- */
-  onPickIcon(File file) {
+  onPickIcon(dynamic file) {
     employeeObject = employeeObject.copyWith(image: file);
     emit(PickIconState());
   }

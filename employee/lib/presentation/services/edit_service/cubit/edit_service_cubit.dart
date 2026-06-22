@@ -1,5 +1,3 @@
-import 'dart:io';
-
 import 'package:easy_localization/easy_localization.dart';
 import 'package:easybook/presentation/resources/popups_manager.dart';
 import 'package:flutter/material.dart';
@@ -36,7 +34,7 @@ class EditServiceCubit extends Cubit<EditServiceStates> {
   // }
 
   /* -------------------------------------------------------------------------- */
-  /*                                   Object                                   */
+  /* Object                                   */
   /* -------------------------------------------------------------------------- */
   late ServiceObject serviceObject = ServiceObject(
     TextEditingController(text: service.arName),
@@ -58,15 +56,15 @@ class EditServiceCubit extends Cubit<EditServiceStates> {
   }
 
   /* -------------------------------------------------------------------------- */
-  /*                                 Servie Icon                                */
+  /* Servie Icon                               */
   /* -------------------------------------------------------------------------- */
-  onPickIcon(File image) {
+  onPickIcon(dynamic image) {
     serviceObject = serviceObject.copyWith(icon: image);
     emit(PickIconState());
   }
 
   /* -------------------------------------------------------------------------- */
-  /*                           Service Period Duration                          */
+  /* Service Period Duration                          */
   /* -------------------------------------------------------------------------- */
   setServiceDuration(Duration d) {
     final duratioString =
@@ -77,7 +75,7 @@ class EditServiceCubit extends Cubit<EditServiceStates> {
   }
 
   /* -------------------------------------------------------------------------- */
-  /*                                 Expires At                                 */
+  /* Expires At                                 */
   /* -------------------------------------------------------------------------- */
 
   setMonthsToExpire(int d) {
@@ -87,7 +85,7 @@ class EditServiceCubit extends Cubit<EditServiceStates> {
   }
 
   /* -------------------------------------------------------------------------- */
-  /*                               Rootosh Number                               */
+  /* Rootosh Number                               */
   /* -------------------------------------------------------------------------- */
 
   setRootoshNumber(int d) {
@@ -96,7 +94,7 @@ class EditServiceCubit extends Cubit<EditServiceStates> {
   }
 
   /* -------------------------------------------------------------------------- */
-  /*                                  On Create                                 */
+  /* On Create                                 */
   /* -------------------------------------------------------------------------- */
   final formKey = GlobalKey<FormState>();
   onEditService(BuildContext context) async {
@@ -124,7 +122,7 @@ class EditServiceCubit extends Cubit<EditServiceStates> {
   }
 
   /* -------------------------------------------------------------------------- */
-  /*                                  Validator                                 */
+  /* Validator                                 */
   /* -------------------------------------------------------------------------- */
   String? fieldsValidator(String? val) =>
       val == null || val.isEmpty ? AppStrings.requiredMsg.tr() : null;

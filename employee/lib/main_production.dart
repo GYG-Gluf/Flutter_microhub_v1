@@ -1,4 +1,5 @@
 import 'dart:developer';
+import 'dart:io' show Platform;
 
 import 'package:bloc/bloc.dart';
 import 'package:easy_localization/easy_localization.dart';
@@ -21,24 +22,18 @@ import 'presentation/resources/popups_manager.dart';
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
 
-  // Initialize services
   PopupsManager.init();
   AppPdfGenerator.init();
 
-  // Load environment variables
   await dotenv.load(fileName: "assets/.env.production");
 
-  // Set up Bloc observer
   Bloc.observer = MyBlocObserver();
 
-  // Get the flavor (could be passed as an environment variable)
   const flavor = String.fromEnvironment('FLAVOR', defaultValue: 'production');
   Constants.currentFlavor = flavor;
 
-  // Initialize Firebase based on the flavor
   await initializeFirebase(flavor);
 
-  // Ensure localization and app modules are initialized
   await Future.wait(
     [
       EasyLocalization.ensureInitialized(),
@@ -46,19 +41,17 @@ void main() async {
     ],
   );
 
-  // Activate Firebase App Check
-  await FirebaseAppCheck.instance.activate(
-    webProvider:
-        ReCaptchaV3Provider('recaptcha-v3-site-key'), // Optional for web
-    androidProvider:
-        AndroidProvider.debug, // Use debug provider for development
-    appleProvider: AppleProvider.appAttest, // Use App Attest for production
-  );
+  if (!kIsWeb && Platform.isWindows) {
+    log("Skipping Firebase App Check and Crashlytics on Windows.");
+  } else {
+    await FirebaseAppCheck.instance.activate(
+      webProvider: ReCaptchaV3Provider('recaptcha-v3-site-key'),
+      androidProvider: AndroidProvider.debug,
+      appleProvider: AppleProvider.appAttest,
+    );
+    setupCrashlytics();
+  }
 
-  // Set up Crashlytics error handling
-  setupCrashlytics();
-
-  // Start the app with localization
   runApp(
     EasyLocalization(
       supportedLocales: const [ENGLISH_LOCALE, ARABIC_LOCALE],
@@ -68,30 +61,22 @@ void main() async {
   );
 }
 
-// Firebase Initialization based on the flavor
 Future<void> initializeFirebase(String flavor) async {
   try {
-    // Initialize Firebase with the default app name
     await Firebase.initializeApp(
       options: DefaultFirebaseOptions.currentPlatform,
     );
-
     log("Firebase initialized successfully for $flavor flavor.");
   } catch (e) {
     log("Error initializing Firebase for $flavor flavor: $e");
-    // Handle errors here (maybe show an error dialog or fallback)
   }
 }
- 
 
-// Crashlytics setup for error logging
 void setupCrashlytics() {
-  // Handle Flutter framework errors
   FlutterError.onError = (errorDetails) {
     FirebaseCrashlytics.instance.recordFlutterFatalError(errorDetails);
   };
 
-  // Handle uncaught errors
   PlatformDispatcher.instance.onError = (error, stack) {
     FirebaseCrashlytics.instance.recordError(error, stack, fatal: true);
     return true;

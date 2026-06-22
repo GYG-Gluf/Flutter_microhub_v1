@@ -49,7 +49,7 @@ dependencies:
   blur: ^4.0.0
   cached_network_image: ^3.4.1
   lottie: ^3.2.0
-  flutter_native_timezone_updated_gradle: ^2.0.3
+  flutter_timezone: ^5.1.0
   flutter_svg: ^2.0.16
   flutter_screenutil: ^5.9.3
   flutter_easyloading: ^3.0.5
@@ -72,7 +72,7 @@ dependencies:
   #  easy_date_timeline: ^2.0.6
   pdf: ^3.11.1
   open_file: ^3.5.10
-  awesome_notifications: ^0.10.0
+  awesome_notifications: ^0.10.1
   firebase_core: ^3.9.0
   firebase_messaging: ^15.1.6
   firebase_app_check: ^0.3.1+7
@@ -119,7 +119,7 @@ flutter_native_splash:
 # 716
 
 # ---------------------------------------------------------------------------- #
-#                           App Icon Launcher Creator                          #
+#                          App Icon Launcher Creator                           #
 # ---------------------------------------------------------------------------- #
 #  dart run icons_launcher:create
 icons_launcher:
@@ -133,7 +133,7 @@ icons_launcher:
 flutter:
   uses-material-design: true
   # ---------------------------------------------------------------------------- #
-  #                                    Assets                                    #
+  #                                      Assets                                    #
   # ---------------------------------------------------------------------------- #
   assets:
     - assets/.env.production
@@ -228,3 +228,8 @@ flutter:
 
 dependency_overrides:
   intl: ^0.20.2
+  # تم إضافة هذا الجزء لحل مشكلة إشعارات awesome_notifications من جذورها
+  awesome_notifications:
+    git:
+      url: https://github.com/rafaelsetragni/awesome_notifications.git
+      ref: master
