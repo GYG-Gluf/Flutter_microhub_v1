@@ -2,7 +2,6 @@ import 'package:dartz/dartz.dart';
 import 'package:easybook/app/extensions.dart';
 import 'package:flutter/material.dart';
 
-
 import '../../../../data/local/system_lookup.dart';
 import '../../../../data/network/handlers/failure.dart';
 import '../../../../data/network/request/backend/requests.dart';
@@ -15,7 +14,7 @@ class GetBranchTimeFramesUseCase
   final BackendRepository _repository;
 
   GetBranchTimeFramesUseCase(this._repository);
-  /* --------------------------- Input -> Branch Id --------------------------- */
+  
   @override
   Future<Either<Failure, List<BranchWorkingDay>>> execute(String input) async =>
       _repository.getBranchTimeFrame(input);
@@ -24,8 +23,8 @@ class GetBranchTimeFramesUseCase
 class BranchDayFrameUseCaseInputs {
   final String branchId;
   final WeekDay dayOfWeek;
-  final List<TimeOfDay> workingHours;
-  String timeZoneName  ;
+  final List<String> workingHours;
+  String timeZoneName;
 
   BranchDayFrameUseCaseInputs({
     required this.branchId,
@@ -34,19 +33,28 @@ class BranchDayFrameUseCaseInputs {
     required this.timeZoneName,
   });
 
-  BranchTimeFrameRequest get request => BranchTimeFrameRequest(
-        dayOfWeek.enFullName,
-        workingHours.map((item) => item.toStringPeriod).toList(),
-        timeZoneName,
-      );
+  BranchTimeFrameRequest get request {
+    String cleanedZone = timeZoneName;
+    if (cleanedZone.contains('TimezoneInfo')) {
+      cleanedZone = cleanedZone.replaceAll('TimezoneInfo(', '').split(',').first.trim();
+    }
+    
+    return BranchTimeFrameRequest(
+      dayOfWeek.enFullName,
+      workingHours,
+      cleanedZone,
+    );
+  }
 }
 
 class BranchTimeFrameUseCaseInputs {
   final String branchId;
   final List<BranchDayFrameUseCaseInputs> timeFrames;
 
-  BranchTimeFrameUseCaseInputs(
-      {required this.branchId, required this.timeFrames});
+  BranchTimeFrameUseCaseInputs({
+    required this.branchId,
+    required this.timeFrames,
+  });
 
   List<BranchTimeFrameRequest> get request =>
       timeFrames.map((item) => item.request).toList();

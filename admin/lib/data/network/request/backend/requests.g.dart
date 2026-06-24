@@ -7,62 +7,56 @@ part of 'requests.dart';
 // **************************************************************************
 
 BranchRequest _$BranchRequestFromJson(Map<String, dynamic> json) =>
-    BranchRequest(
-      json['name'] as String,
-      json['location'] as String,
-    );
+    BranchRequest(json['name'] as String, json['location'] as String);
 
 Map<String, dynamic> _$BranchRequestToJson(BranchRequest instance) =>
-    <String, dynamic>{
-      'name': instance.name,
-      'location': instance.location,
-    };
+    <String, dynamic>{'name': instance.name, 'location': instance.location};
 
 BranchTimeFrameRequest _$BranchTimeFrameRequestFromJson(
-        Map<String, dynamic> json) =>
-    BranchTimeFrameRequest(
-      json['dayOfWeek'] as String,
-      (json['workingHours'] as List<dynamic>).map((e) => e as String).toList(),
-      json['timezone'] as String,
-    );
+  Map<String, dynamic> json,
+) => BranchTimeFrameRequest(
+  json['dayOfWeek'] as String,
+  (json['workingHours'] as List<dynamic>).map((e) => e as String).toList(),
+  json['timezone'] as String,
+);
 
 Map<String, dynamic> _$BranchTimeFrameRequestToJson(
-        BranchTimeFrameRequest instance) =>
-    <String, dynamic>{
-      'dayOfWeek': instance.dayOfWeek,
-      'workingHours': instance.workingHours,
-      'timezone': instance.timezone,
-    };
+  BranchTimeFrameRequest instance,
+) => <String, dynamic>{
+  'dayOfWeek': instance.dayOfWeek,
+  'workingHours': instance.workingHours,
+  'timezone': instance.timezone,
+};
 
 PaymentMethodRequest _$PaymentMethodRequestFromJson(
-        Map<String, dynamic> json) =>
-    PaymentMethodRequest(
-      json['methodEnglish'] as String,
-      json['methodArabic'] as String,
-    );
+  Map<String, dynamic> json,
+) => PaymentMethodRequest(
+  json['methodEnglish'] as String,
+  json['methodArabic'] as String,
+);
 
 Map<String, dynamic> _$PaymentMethodRequestToJson(
-        PaymentMethodRequest instance) =>
-    <String, dynamic>{
-      'methodEnglish': instance.methodEnglish,
-      'methodArabic': instance.methodArabic,
-    };
+  PaymentMethodRequest instance,
+) => <String, dynamic>{
+  'methodEnglish': instance.methodEnglish,
+  'methodArabic': instance.methodArabic,
+};
 
 EmployeePositionRequest _$EmployeePositionRequestFromJson(
-        Map<String, dynamic> json) =>
-    EmployeePositionRequest(
-      $enumDecode(_$UserRoleEnumMap, json['postion']),
-      json['positionInEnglish'] as String,
-      json['positionInArabic'] as String,
-    );
+  Map<String, dynamic> json,
+) => EmployeePositionRequest(
+  $enumDecode(_$UserRoleEnumMap, json['postion']),
+  json['positionInEnglish'] as String,
+  json['positionInArabic'] as String,
+);
 
 Map<String, dynamic> _$EmployeePositionRequestToJson(
-        EmployeePositionRequest instance) =>
-    <String, dynamic>{
-      'postion': _$UserRoleEnumMap[instance.postion]!,
-      'positionInEnglish': instance.positionInEnglish,
-      'positionInArabic': instance.positionInArabic,
-    };
+  EmployeePositionRequest instance,
+) => <String, dynamic>{
+  'postion': _$UserRoleEnumMap[instance.postion]!,
+  'positionInEnglish': instance.positionInEnglish,
+  'positionInArabic': instance.positionInArabic,
+};
 
 const _$UserRoleEnumMap = {
   UserRole.ADMIN: 'ADMIN',
@@ -111,22 +105,17 @@ EmployeeTypeRequest _$EmployeeTypeRequestFromJson(Map<String, dynamic> json) =>
     );
 
 Map<String, dynamic> _$EmployeeTypeRequestToJson(
-        EmployeeTypeRequest instance) =>
-    <String, dynamic>{
-      'typeEnglish': instance.typeEnglish,
-      'typeArabic': instance.typeArabic,
-    };
+  EmployeeTypeRequest instance,
+) => <String, dynamic>{
+  'typeEnglish': instance.typeEnglish,
+  'typeArabic': instance.typeArabic,
+};
 
-LoginRequest _$LoginRequestFromJson(Map<String, dynamic> json) => LoginRequest(
-      json['email'] as String,
-      json['password'] as String,
-    );
+LoginRequest _$LoginRequestFromJson(Map<String, dynamic> json) =>
+    LoginRequest(json['email'] as String, json['password'] as String);
 
 Map<String, dynamic> _$LoginRequestToJson(LoginRequest instance) =>
-    <String, dynamic>{
-      'email': instance.email,
-      'password': instance.password,
-    };
+    <String, dynamic>{'email': instance.email, 'password': instance.password};
 
 PaginationRequest _$PaginationRequestFromJson(Map<String, dynamic> json) =>
     PaginationRequest(
@@ -157,35 +146,32 @@ PaginationRequest _$PaginationRequestFromJson(Map<String, dynamic> json) =>
 
 Map<String, dynamic> _$PaginationRequestToJson(PaginationRequest instance) =>
     <String, dynamic>{
-      if (instance.file case final value?) 'file': value,
-      if (instance.page case final value?) 'page': value,
-      if (instance.limit case final value?) 'limit': value,
-      if (instance.keyword case final value?) 'keyword': value,
-      if (instance.sortBy case final value?) 'sortBy': value,
-      if (instance.branchId case final value?) 'branchId': value,
-      if (instance.employeeId case final value?) 'employeeId': value,
-      if (instance.dayOfWeek case final value?) 'dayOfWeek': value,
-      if (instance.dayDate case final value?) 'dayDate': value,
-      if (instance.fromDate case final value?) 'fromDate': value,
-      if (instance.toDate case final value?) 'toDate': value,
-      if (instance.orderId case final value?) 'orderId': value,
-      if (instance.filterText case final value?) 'filterText': value,
-      if (instance.orderStatus case final value?) 'orderStatus': value,
-      if (instance.payment case final value?) 'payment': value,
-      if (instance.paymentStatus case final value?) 'paymentStatus': value,
-      if (instance.branch case final value?) 'branch': value,
-      if (instance.customerId case final value?) 'customerId': value,
-      if (instance.serviceId case final value?) 'serviceId': value,
-      if (_$SortTypeEnumMap[instance.order] case final value?) 'order': value,
-      if (instance.sort case final value?) 'sort': value,
-      if (instance.role case final value?) 'role': value,
-      if (instance.timeZoneName case final value?) 'timeZoneName': value,
+      'file': ?instance.file,
+      'page': ?instance.page,
+      'limit': ?instance.limit,
+      'keyword': ?instance.keyword,
+      'sortBy': ?instance.sortBy,
+      'branchId': ?instance.branchId,
+      'employeeId': ?instance.employeeId,
+      'dayOfWeek': ?instance.dayOfWeek,
+      'dayDate': ?instance.dayDate,
+      'fromDate': ?instance.fromDate,
+      'toDate': ?instance.toDate,
+      'orderId': ?instance.orderId,
+      'filterText': ?instance.filterText,
+      'orderStatus': ?instance.orderStatus,
+      'payment': ?instance.payment,
+      'paymentStatus': ?instance.paymentStatus,
+      'branch': ?instance.branch,
+      'customerId': ?instance.customerId,
+      'serviceId': ?instance.serviceId,
+      'order': ?_$SortTypeEnumMap[instance.order],
+      'sort': ?instance.sort,
+      'role': ?instance.role,
+      'timeZoneName': ?instance.timeZoneName,
     };
 
-const _$SortTypeEnumMap = {
-  SortType.ASC: 'ASC',
-  SortType.DESC: 'DESC',
-};
+const _$SortTypeEnumMap = {SortType.ASC: 'ASC', SortType.DESC: 'DESC'};
 
 DateRangeRequest _$DateRangeRequestFromJson(Map<String, dynamic> json) =>
     DateRangeRequest(
@@ -194,10 +180,7 @@ DateRangeRequest _$DateRangeRequestFromJson(Map<String, dynamic> json) =>
     );
 
 Map<String, dynamic> _$DateRangeRequestToJson(DateRangeRequest instance) =>
-    <String, dynamic>{
-      'fromDate': instance.fromDate,
-      'toDate': instance.toDate,
-    };
+    <String, dynamic>{'fromDate': instance.fromDate, 'toDate': instance.toDate};
 
 RegisterRequest _$RegisterRequestFromJson(Map<String, dynamic> json) =>
     RegisterRequest(
@@ -258,13 +241,13 @@ Map<String, dynamic> _$RootoshRequestToJson(RootoshRequest instance) =>
     };
 
 OfferRequest _$OfferRequestFromJson(Map<String, dynamic> json) => OfferRequest(
-      json['offerName'] as String,
-      DateTime.parse(json['startDateTime'] as String),
-      DateTime.parse(json['endDateTime'] as String),
-      (json['discountPercentage'] as num).toDouble(),
-      (json['serviceIds'] as List<dynamic>).map((e) => e as String).toList(),
-      (json['branchIds'] as List<dynamic>).map((e) => e as String).toList(),
-    );
+  json['offerName'] as String,
+  DateTime.parse(json['startDateTime'] as String),
+  DateTime.parse(json['endDateTime'] as String),
+  (json['discountPercentage'] as num).toDouble(),
+  (json['serviceIds'] as List<dynamic>).map((e) => e as String).toList(),
+  (json['branchIds'] as List<dynamic>).map((e) => e as String).toList(),
+);
 
 Map<String, dynamic> _$OfferRequestToJson(OfferRequest instance) =>
     <String, dynamic>{

@@ -24,7 +24,7 @@ class CreateBranchUseCase
 class CreateBranchUseCaseInputs {
   final String name;
   final String location;
-  final File image;
+  final dynamic image;
 
   CreateBranchUseCaseInputs({
     required this.name,

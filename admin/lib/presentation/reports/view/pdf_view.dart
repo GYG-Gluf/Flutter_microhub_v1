@@ -6,7 +6,6 @@ import 'package:easybook/presentation/resources/values_manager.dart';
 import 'package:flutter/material.dart';
 // تم تعطيل المكتبة القديمة هنا
 // import 'package:flutter_html_to_pdf/flutter_html_to_pdf.dart';
-import 'package:path_provider/path_provider.dart';
 import 'package:pdfx/pdfx.dart';
 
 class HtmlToPdfExample extends StatelessWidget {

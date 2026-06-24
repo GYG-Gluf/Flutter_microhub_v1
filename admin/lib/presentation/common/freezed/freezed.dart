@@ -10,10 +10,10 @@ import '../../../data/local/system_lookup.dart';
 part 'freezed.freezed.dart';
 
 /* -------------------------------------------------------------------------- */
-/*                                Login Object                                */
+/* Login Object                                                               */
 /* -------------------------------------------------------------------------- */
 @freezed
-class LoginObject with _$LoginObject {
+abstract class LoginObject with _$LoginObject {
   factory LoginObject(
     TextEditingController emailController,
     TextEditingController passwordController,
@@ -23,10 +23,10 @@ class LoginObject with _$LoginObject {
 }
 
 /* -------------------------------------------------------------------------- */
-/*                               Register Object                              */
+/* Register Object                                                              */
 /* -------------------------------------------------------------------------- */
 @freezed
-class RegisterObject with _$RegisterObject {
+abstract class RegisterObject with _$RegisterObject {
   factory RegisterObject(
     TextEditingController nameController,
     TextEditingController emailController,
@@ -39,12 +39,11 @@ class RegisterObject with _$RegisterObject {
   ) = _RegisterObject;
 }
 
-
 /* -------------------------------------------------------------------------- */
-/*                           Forget Password Object                           */
+/* Forget Password Object                                                          */
 /* -------------------------------------------------------------------------- */
 @freezed
-class ForgetPasswordObject with _$ForgetPasswordObject {
+abstract class ForgetPasswordObject with _$ForgetPasswordObject {
   factory ForgetPasswordObject(
     TextEditingController emailController,
     TextEditingController passwordController,
@@ -55,12 +54,11 @@ class ForgetPasswordObject with _$ForgetPasswordObject {
   ) = _ForgetPasswordObject;
 }
 
-
 /* -------------------------------------------------------------------------- */
-/*                               Service Object                               */
+/* Service Object                                                              */
 /* -------------------------------------------------------------------------- */
 @freezed
-class ServiceObject with _$ServiceObject {
+abstract class ServiceObject with _$ServiceObject {
   factory ServiceObject(
     TextEditingController arName,
     TextEditingController enName,
@@ -71,18 +69,18 @@ class ServiceObject with _$ServiceObject {
     int rootoshs,
     int monthsToExpire,
     Duration? servicePeriodDuration,
-    File? icon,
+    dynamic icon,
   ) = _ServiceObject;
 }
 
 /* -------------------------------------------------------------------------- */
-/*                                Offer Object                                */
+/* Offer Object                                                               */
 /* -------------------------------------------------------------------------- */
 @freezed
-class OfferObject with _$OfferObject {
+abstract class OfferObject with _$OfferObject {
   factory OfferObject(
     TextEditingController arNameController,
-    TextEditingController enNameController,    
+    TextEditingController enNameController,   
     TextEditingController startsDateController,
     TextEditingController expiresDateController,
     TextEditingController startsTimeController,
@@ -101,10 +99,10 @@ class OfferObject with _$OfferObject {
 }
 
 /* -------------------------------------------------------------------------- */
-/*                              Paginaion Object                              */
+/* Paginaion Object                                                             */
 /* -------------------------------------------------------------------------- */
 @freezed
-class PaginationObject with _$PaginationObject {
+abstract class PaginationObject with _$PaginationObject {
   factory PaginationObject(
     int limit,
     int currentPage,
@@ -119,59 +117,57 @@ class PaginationObject with _$PaginationObject {
 }
 
 /* -------------------------------------------------------------------------- */
-/*                               Employee Object                              */
+/* Employee Object                                                             */
 /* -------------------------------------------------------------------------- */
 @freezed
-class EmployeeObject with _$EmployeeObject {
+abstract class EmployeeObject with _$EmployeeObject {
   factory EmployeeObject(
     TextEditingController arNameController,
-    TextEditingController enNameController,    
+    TextEditingController enNameController,   
     TextEditingController emailController,    
     TextEditingController phoneController,    
-    TextEditingController passwordController,    
+    TextEditingController passwordController,   
     TextEditingController workingHoursController,
-    TextEditingController branchController,    
-    TextEditingController typeController,    
-    TextEditingController positionController,    
+    TextEditingController branchController,   
+    TextEditingController typeController,   
+    TextEditingController positionController,   
     String countryCode,
     int workingHours,
-    Branch? branch,    
-    EmployeeType? type,    
-    EmployeePosition? position,    
-    File? image,
+    Branch? branch,   
+    EmployeeType? type,   
+    EmployeePosition? position,   
+    dynamic image,
   ) = _EmployeeObject;
 }
 
 /* -------------------------------------------------------------------------- */
-/*                             Reservation Object                             */
+/* Reservation Object                                                            */
 /* -------------------------------------------------------------------------- */
 @freezed
-class ReservationObject with _$ReservationObject {
-  factory ReservationObject(    
+abstract class ReservationObject with _$ReservationObject {
+  factory ReservationObject(  
     String countryCode,
     double totalCost,
     Duration totalDuration,
     DateTime? clientBirthdate,
     DateTime? date,
     DateTime? time,
-    File? deposit,
-    Branch? branch,    
-    Offer? offer,    
-    PaymentMethod? paymentMethod,    
+    dynamic deposit,
+    Branch? branch,   
+    Offer? offer,   
+    PaymentMethod? paymentMethod,   
     List<SystemService> services,
-    TextEditingController clientNameController,    
+    TextEditingController clientNameController,   
     TextEditingController phoneController,       
     TextEditingController notesController,       
   ) = _ReservationObject;
 }
 
-
-
 /* -------------------------------------------------------------------------- */
-/*                              Time Farme Object                             */
+/* Time Farme Object                                                            */
 /* -------------------------------------------------------------------------- */
 @freezed
-class WeekTimeFrameObject with _$WeekTimeFrameObject {
+abstract class WeekTimeFrameObject with _$WeekTimeFrameObject {
   factory WeekTimeFrameObject(
     WeekDay? selectedDay,
     List<DayTimeFrameObject> daysFrames
@@ -179,11 +175,9 @@ class WeekTimeFrameObject with _$WeekTimeFrameObject {
 }
 
 @freezed
-class DayTimeFrameObject with _$DayTimeFrameObject {
+abstract class DayTimeFrameObject with _$DayTimeFrameObject {
   factory DayTimeFrameObject(
     WeekDay day,
     List<TimeSlot> activePeriods,
-
   ) = _DayTimeFrameObject;
 }
-

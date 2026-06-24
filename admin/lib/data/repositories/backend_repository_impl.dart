@@ -242,7 +242,9 @@ class BackendRepositoryImpl extends BackendRepository {
 
   /* ------------------------------------ - ----------------------------------- */
   Future getTimeZone() async {
-    String timezone = (await FlutterTimezone.getLocalTimezone()).identifier;
+    // تم إيقاف سطر توقيت الجهاز المحلي وتثبيته على الرياض دائماً لحل مشكلة المواعيد
+    // String timezone = (await FlutterTimezone.getLocalTimezone()).identifier;
+    String timezone = "Asia/Riyadh"; 
     print("Current Timezone: $timezone");
     return timezone;
   }

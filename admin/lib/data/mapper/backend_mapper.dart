@@ -10,8 +10,13 @@ import '../response/backend_responses/backend_responses.dart';
 
 SystemLookUp get _lookup => instance<SystemLookUp>();
 
+String _secureUrl(String? url) {
+  if (url == null || url.isEmpty) return Constants.empty;
+  return url.replaceFirst('http://', 'https://');
+}
+
 /* -------------------------------------------------------------------------- */
-/*                               Authentication                               */
+/* Authentication                               */
 /* -------------------------------------------------------------------------- */
 extension NunNullAuthentication on AuthenticationResponse? {
   AuthenticationResult toDomain() => AuthenticationResult(
@@ -22,34 +27,39 @@ extension NunNullAuthentication on AuthenticationResponse? {
 }
 
 /* -------------------------------------------------------------------------- */
-/*                                   Branch                                   */
+/* Branch                                   */
 /* -------------------------------------------------------------------------- */
 extension NunNullBranch on BranchResponse? {
   Branch toDomain() => Branch(
         this?.id ?? Constants.empty,
         this?.name ?? Constants.empty,
         this?.location ?? Constants.empty,
-        this?.image ?? Constants.empty,
+        _secureUrl(this?.image),
       );
 }
 
 /* -------------------------------------------------------------------------- */
-/*                               Branch Calendar                              */
+/* Branch Calendar                              */
 /* -------------------------------------------------------------------------- */
 extension NunNullBranchCalendarResponse on BranchCalendarResponse? {
   BranchCalendar toDomain() => BranchCalendar(
         this?.branch?.toDomain(),
-        this
-                ?.workingHours
-                ?.map((hour) => TimeOfDay.fromDateTime(DateTime.parse(hour)))
-                .toList() ??
-            [],
+        this?.workingHours?.map((hour) => _parseTimeOfDay(hour)).toList() ?? [],
         this?.reservations?.map((item) => item.toDomain()).toList() ?? [],
       );
+
+  TimeOfDay _parseTimeOfDay(String time) {
+    try {
+      final parts = time.split(':');
+      return TimeOfDay(hour: int.parse(parts[0]), minute: int.parse(parts[1]));
+    } catch (e) {
+      return const TimeOfDay(hour: 0, minute: 0);
+    }
+  }
 }
 
 /* -------------------------------------------------------------------------- */
-/*                                 Workind Day                                */
+/* Workind Day                                */
 /* -------------------------------------------------------------------------- */
 extension NunNullBranchWorkingDayResponse on BranchWorkingDayResponse? {
   BranchWorkingDay toDomain() => BranchWorkingDay(
@@ -75,14 +85,14 @@ extension NunNullBranchWorkingDayResponse on BranchWorkingDayResponse? {
 }
 
 /* -------------------------------------------------------------------------- */
-/*                                   Service                                  */
+/* Service                                  */
 /* -------------------------------------------------------------------------- */
 extension NunNullService on ServiceResponse? {
   SystemService toDomain() => SystemService(
         this?.id ?? Constants.empty,
         (this?.arabicName ?? this?.name).orEmpty(),
         (this?.englishName ?? this?.name).orEmpty(),
-        this?.imageUrl ?? Constants.empty,
+        _secureUrl(this?.imageUrl),
         Duration(
             minutes: this?.durationMins ?? this?.duration ?? Constants.zero),
         this?.rootoshNumber ?? Constants.zero,
@@ -92,7 +102,7 @@ extension NunNullService on ServiceResponse? {
 }
 
 /* -------------------------------------------------------------------------- */
-/*                                    Offer                                   */
+/* Offer                                   */
 /* -------------------------------------------------------------------------- */
 extension NunNullOffer on OfferResponse? {
   Offer toDomain() => Offer(
@@ -111,7 +121,7 @@ extension NunNullOffer on OfferResponse? {
 }
 
 /* -------------------------------------------------------------------------- */
-/*                                 Pagination                                 */
+/* Pagination                                 */
 /* -------------------------------------------------------------------------- */
 extension NunNullPagination<T> on PaginationResponse? {
   PaginationResult<T> toDomain(T Function(Map<String, dynamic>) itemMapper) =>
@@ -124,7 +134,7 @@ extension NunNullPagination<T> on PaginationResponse? {
 }
 /* -------------------------------------------------------------------------- */
 
-/*                                 Pagination                                 */
+/* Pagination                                 */
 /* -------------------------------------------------------------------------- */
 extension NunNullExcel<T> on ExcelResponse? {
   ExcelReport toDomain() => ExcelReport(
@@ -142,7 +152,7 @@ extension NunNullExcelHistory<T> on ExcelHistoryResponse? {
 }
 
 /* -------------------------------------------------------------------------- */
-/*                                 UnPagination                                 */
+/* UnPagination                                 */
 /* -------------------------------------------------------------------------- */
 extension NunNullUnPagination<T> on PaginationResponse? {
   UnPaginationResult<T> toDomain(T Function(Map<String, dynamic>) itemMapper) =>
@@ -155,7 +165,7 @@ extension NunNullUnPagination<T> on PaginationResponse? {
 }
 
 /* -------------------------------------------------------------------------- */
-/*                              Employee Position                             */
+/* Employee Position                             */
 /* -------------------------------------------------------------------------- */
 extension NunNullEmployeeType on EmployeeTypeResponse? {
   EmployeeType toDomain() => EmployeeType(
@@ -167,19 +177,19 @@ extension NunNullEmployeeType on EmployeeTypeResponse? {
 }
 
 /* -------------------------------------------------------------------------- */
-/*                              Payment Position                              */
+/* Payment Position                              */
 /* -------------------------------------------------------------------------- */
 extension NunNullPaymentMethod on PaymentMethodResponse? {
   PaymentMethod toDomain() => PaymentMethod(
         this?.id ?? Constants.empty,
         this?.methodEnglish ?? Constants.empty,
         this?.methodArabic ?? Constants.empty,
-        this?.image ?? Constants.empty,
+        _secureUrl(this?.image),
       );
 }
 
 /* -------------------------------------------------------------------------- */
-/*                                Employee Type                               */
+/* Employee Type                               */
 /* -------------------------------------------------------------------------- */
 extension NunNullEmployeePosition on EmployeePositionResponse? {
   EmployeePosition toDomain() => EmployeePosition(
@@ -201,7 +211,7 @@ extension NunNullEmployeePosition on EmployeePositionResponse? {
 }
 
 /* -------------------------------------------------------------------------- */
-/*                                  Employee                                  */
+/* Employee                                  */
 /* -------------------------------------------------------------------------- */
 extension NunNullEmployee on EmployeeResponse? {
   Employee toDomain() => Employee(
@@ -209,7 +219,7 @@ extension NunNullEmployee on EmployeeResponse? {
         (this?.arName ?? this?.username).orEmpty(),
         (this?.enName ?? this?.username).orEmpty(),
         this?.role ?? Constants.empty,
-        this?.image ?? Constants.empty,
+        _secureUrl(this?.image),
         this?.workingHours?.toString() ?? Constants.empty,
         this?.email ?? Constants.empty,
         this?.countryCode ?? Constants.empty,
@@ -226,7 +236,7 @@ extension NunNullEmployee on EmployeeResponse? {
 }
 
 /* -------------------------------------------------------------------------- */
-/*                                 Reservation                                */
+/* Reservation                                */
 /* -------------------------------------------------------------------------- */
 extension NunNullReservation on ReservationResponse? {
   Reservation toDomain() => Reservation(
@@ -251,7 +261,7 @@ extension NunNullSearchFilter on SearchFilterResponse? {
 }
 
 /* -------------------------------------------------------------------------- */
-/*                                   Rootosh                                  */
+/* Rootosh                                  */
 /* -------------------------------------------------------------------------- */
 
 extension NunNullRootosh on RootoshResponse? {
@@ -269,7 +279,7 @@ extension NunNullRootosh on RootoshResponse? {
 }
 
 /* -------------------------------------------------------------------------- */
-/*                              Time Slot Mapper                              */
+/* Time Slot Mapper                             */
 /* -------------------------------------------------------------------------- */
 extension NunNullTimeSlot on TimeSlotResponse? {
   TimeSlot toDomain() => TimeSlot(
@@ -280,7 +290,7 @@ extension NunNullTimeSlot on TimeSlotResponse? {
 }
 
 /* -------------------------------------------------------------------------- */
-/*                           Active Time Slot Mapper                          */
+/* Active Time Slot Mapper                          */
 /* -------------------------------------------------------------------------- */
 extension NunNullActiveTimeSlot on ActiveTimeSlotResponse? {
   ActiveTimeSlot toDomain() => ActiveTimeSlot(
@@ -293,7 +303,7 @@ extension NunNullActiveTimeSlot on ActiveTimeSlotResponse? {
 }
 
 /* -------------------------------------------------------------------------- */
-/*                               Cutomer Mapper                               */
+/* Cutomer Mapper                               */
 /* -------------------------------------------------------------------------- */
 extension NunNullCustomer on CustomerResponse? {
   Customer toDomain() => Customer(
@@ -310,7 +320,7 @@ extension NunNullCustomer on CustomerResponse? {
 }
 
 /* -------------------------------------------------------------------------- */
-/*                                Order Receipt                               */
+/* Order Receipt                               */
 /* -------------------------------------------------------------------------- */
 extension NunNullOrderReceipt on OrderReceiptResponse? {
   OrderReceipt toDomain() => OrderReceipt(
@@ -322,31 +332,19 @@ extension NunNullOrderReceipt on OrderReceiptResponse? {
         (double.tryParse((this?.remaining).toString())).orZero(),
         (this?.generatedAt).dateTimeValue(),
         (this?.order).toDomain(),
-        // getPeriod((this?.reservationTimeSlot).orEmpty()),
         this?.paymentForServices?.map((item) => item.toDomain()).toList() ?? [],
       );
-
-  // TimeOfDay getPeriod(String value) {
-  //   if (value.isEmpty) return TimeOfDay(hour: 0, minute: 0);
-  //   final parts = value.split(":");
-  //   if (parts.isNotEmpty) {
-  //     int hour = int.parse(parts[0]);
-  //     int minute = int.parse(parts[1]);
-  //     return TimeOfDay(hour: hour, minute: minute);
-  //   }
-  //   return const TimeOfDay(hour: 0, minute: 0);
-  // }
 }
 
 /* -------------------------------------------------------------------------- */
-/*                                Order Comment                               */
+/* Order Comment                               */
 /* -------------------------------------------------------------------------- */
 extension NunNullOrderComment on OrderCommentResponse? {
   OrderComment toDomain() => OrderComment(
         (this?.id).orEmpty(),
         (this?.content).orEmpty(),
-        (this?.imageBeforeUrl).orEmpty(),
-        (this?.imageAfterUrl).orEmpty(),
+        _secureUrl(this?.imageBeforeUrl),
+        _secureUrl(this?.imageAfterUrl),
         (this?.createdAt).dateTimeValue(),
         (this?.employee).toDomain(),
         this?.reviews?.map((item) => item.toDomain()).toList() ?? [],
@@ -354,14 +352,14 @@ extension NunNullOrderComment on OrderCommentResponse? {
 }
 
 /* -------------------------------------------------------------------------- */
-/*                                Order Comment                               */
+/* Order Comment                               */
 /* -------------------------------------------------------------------------- */
 extension NunNullServicesReport on ServicesReportResponse? {
   ServicesReport toDomain() => ServicesReport(
         (this?.id).orEmpty(),
         (this?.arabic_Name).orEmpty(),
         (this?.duration_Mins).orZero(),
-        (this?.imageUrl).orEmpty(),
+        _secureUrl(this?.imageUrl),
         (this?.english_Name).orEmpty(),
         (this?.months_To_Expire).orZero(),
         (this?.price).orEmpty(),
@@ -371,13 +369,13 @@ extension NunNullServicesReport on ServicesReportResponse? {
 }
 
 /* -------------------------------------------------------------------------- */
-/*                                Order Comment                               */
+/* Order Comment                               */
 /* -------------------------------------------------------------------------- */
 extension NunNullOrderPaymentGetawayReport on PaymentGetawayReportResponse? {
   PaymentGetawayReport toDomain() => PaymentGetawayReport(
         (this?.paymentId).orEmpty(),
         (this?.methodName).orEmpty(),
-        (this?.methodImage).orEmpty(),
+        _secureUrl(this?.methodImage),
         (this?.numberOfTransactions).orEmpty(),
         (this?.totalIncome).orZero(),
         (this?.totalRefund).orZero(),
@@ -385,7 +383,7 @@ extension NunNullOrderPaymentGetawayReport on PaymentGetawayReportResponse? {
 }
 
 /* -------------------------------------------------------------------------- */
-/*                                Order Mapper                                */
+/* Order Mapper                                */
 /* -------------------------------------------------------------------------- */
 extension NunNullOrder on OrderResponse? {
   ReservationOrder toDomain() => ReservationOrder(
@@ -440,7 +438,7 @@ extension NunNullOrder on OrderResponse? {
 }
 
 /* -------------------------------------------------------------------------- */
-/*                               Report Comment                               */
+/* Report Comment                               */
 /* -------------------------------------------------------------------------- */
 extension NunNullReport on ReportResponse? {
   Report toDomain() => Report(
@@ -454,7 +452,7 @@ extension NunNullReport on ReportResponse? {
 }
 
 /* -------------------------------------------------------------------------- */
-/*                                Home Analysis                               */
+/* Home Analysis                                */
 /* -------------------------------------------------------------------------- */
 extension NunNullHomeAnalysis on HomeAnalysisResponse? {
   HomeAnalysis toDomain() => HomeAnalysis(
@@ -468,7 +466,7 @@ extension NunNullHomeAnalysis on HomeAnalysisResponse? {
 }
 
 /* -------------------------------------------------------------------------- */
-/*                                Home Analysis                               */
+/* Home Analysis                                */
 /* -------------------------------------------------------------------------- */
 extension NunNullAdminReport on AdminReportResponse? {
   AdminReport toDomain() => AdminReport(
@@ -482,7 +480,7 @@ extension NunNullAdminReport on AdminReportResponse? {
 }
 
 /* -------------------------------------------------------------------------- */
-/*                           Top Reservation Mapper                           */
+/* Top Reservation Mapper                           */
 /* -------------------------------------------------------------------------- */
 extension NunNullTopReservation on TopReservationResponse? {
   TopReservation toDomain() => TopReservation(
@@ -499,7 +497,7 @@ extension NunNullTopReservation on TopReservationResponse? {
 }
 
 /* -------------------------------------------------------------------------- */
-/*                               Services Report                              */
+/* Services Report                              */
 /* -------------------------------------------------------------------------- */
 
 extension NunNullSystemServicesReport on SystemServicesReportResponse? {
@@ -522,7 +520,7 @@ extension NunNullServiceReport on ServiceReportResponse? {
 }
 
 /* -------------------------------------------------------------------------- */
-/*                            Branch Report Mapper                            */
+/* Branch Report Mapper                            */
 /* -------------------------------------------------------------------------- */
 
 extension NunNullBranchReport on BranchReportResponse? {
@@ -536,7 +534,7 @@ extension NunNullBranchReport on BranchReportResponse? {
 }
 
 /* -------------------------------------------------------------------------- */
-/*                             Offer Report Mapper                            */
+/* Offer Report Mapper                            */
 /* -------------------------------------------------------------------------- */
 extension NunNullOfferReport on OfferReportResponse? {
   OfferReport toDomain() => OfferReport(
@@ -563,7 +561,7 @@ extension NunNullSharableOfferReport on SharableOfferReportResponse? {
 }
 
 /* -------------------------------------------------------------------------- */
-/*                               Order Financial                              */
+/* Order Financial                              */
 /* -------------------------------------------------------------------------- */
 
 extension NunNullFinancialOrders on FinancialOrdersResponse? {
@@ -585,14 +583,14 @@ extension NunNullOrderFinancial on OrderFinancialResponse? {
 }
 
 /* -------------------------------------------------------------------------- */
-/*                                 User Mapper                                */
+/* User Mapper                                */
 /* -------------------------------------------------------------------------- */
 extension NunNullUser on UserResponse? {
   User toDomain() => User(
         (this?.id).orEmpty(),
         (this?.username).orEmpty(),
         (this?.email).orEmpty(),
-        (this?.image).orEmpty(),
+        _secureUrl(this?.image),
         userRole,
       );
 
@@ -608,7 +606,7 @@ extension NunNullUser on UserResponse? {
 }
 
 /* -------------------------------------------------------------------------- */
-/*                           Employee Orders Report                           */
+/* Employee Orders Report                           */
 /* -------------------------------------------------------------------------- */
 extension NunNullEmployeeOrders on EmployeeOrdersResponse? {
   EmployeeOrdersReport toDomain() => EmployeeOrdersReport(
@@ -636,7 +634,7 @@ extension NunNullReview on ReviewResponse? {
   Review toDomain() => Review(
         (this?.id).orEmpty(),
         (this?.rating).orZero(),
-        (this?.imageOrder).orEmpty(),
+        _secureUrl(this?.imageOrder),
         (this?.commentBefore).orEmpty(),
         (this?.commenAfter).orEmpty(),
         (this?.reviewer).toDomain(),
@@ -645,7 +643,7 @@ extension NunNullReview on ReviewResponse? {
 }
 
 /* -------------------------------------------------------------------------- */
-/*                             Gift Coupon Mapper                             */
+/* Gift Coupon Mapper                             */
 /* -------------------------------------------------------------------------- */
 
 extension NunNullGiftCoupon on GiftCouponResponse? {
@@ -669,7 +667,7 @@ extension NunNullGiftCoupon on GiftCouponResponse? {
 }
 
 /* -------------------------------------------------------------------------- */
-/*                             Order Action Mapper                            */
+/* Order Action Mapper                            */
 /* -------------------------------------------------------------------------- */
 extension NunNullOrderAction on OrderActionResponse? {
   OrderAction toDomain() => OrderAction(
@@ -681,5 +679,3 @@ extension NunNullOrderAction on OrderActionResponse? {
         this?.createdBy?.toDomain(),
       );
 }
-
-// API -> data Source dn -> Repo -> Usecase

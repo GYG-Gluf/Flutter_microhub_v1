@@ -9,7 +9,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 
-
 import '../../../resources/color_manager.dart';
 import '../../../resources/routes_manager.dart';
 import '../../../resources/strings_manager.dart';
@@ -28,6 +27,12 @@ class SelectServicesPage extends StatelessWidget {
     return BlocBuilder<CreateReservationCubit, CreateReservationStates>(
         builder: (context, state) {
       final cubit = CreateReservationCubit.get(context);
+
+      // السطر ده هو السر: بيأمر السيستم يحمل الفروع لو كانت لسه فاضية
+      if (cubit.availableBranches.isEmpty && !cubit.loadingBranches) {
+        Future.microtask(() => cubit.getBranches());
+      }
+
       return Form(
         canPop: false,
         onPopInvoked: (_) => cubit.goPrevius(),
@@ -40,7 +45,7 @@ class SelectServicesPage extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               /* -------------------------------------------------------------------------- */
-              /*                               Header Builder                               */
+              /* Header Builder                               */
               /* -------------------------------------------------------------------------- */
               ReservationHeader(
                 onBack: cubit.goPrevius,
@@ -48,8 +53,65 @@ class SelectServicesPage extends StatelessWidget {
                 subTitle: AppStrings.selectServiceMsg.tr(),
               ),
               AppSize.s40.height,
+
               /* -------------------------------------------------------------------------- */
-              /*                                   Coupon                                   */
+              /* Branch Selector (Modern Buttons)                              */
+              /* -------------------------------------------------------------------------- */
+              if (cubit.loadingBranches)
+                ShimmerHelpers.getFieldShimmer(),
+              
+              if (!cubit.loadingBranches && cubit.availableBranches.isNotEmpty)
+                Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      "اختر الفرع",
+                      style: Theme.of(context).textTheme.titleMedium?.copyWith(
+                            fontWeight: FontWeight.bold,
+                          ),
+                    ),
+                    AppSize.s10.height,
+                    Wrap(
+                      spacing: 12,
+                      runSpacing: 12,
+                      children: cubit.availableBranches.map((branch) {
+                        bool isSelected = cubit.reservationObject.branch?.id == branch.id;
+                        return InkWell(
+                          onTap: () {
+                            cubit.selectBranch(branch);
+                          },
+                          borderRadius: BorderRadius.circular(AppSize.s8),
+                          child: Container(
+                            padding: const EdgeInsets.symmetric(
+                                horizontal: AppPadding.p20,
+                                vertical: AppPadding.p12),
+                            decoration: BoxDecoration(
+                              color: isSelected
+                                  ? ColorManager.primary
+                                  : Colors.transparent,
+                              border: Border.all(color: ColorManager.primary),
+                              borderRadius: BorderRadius.circular(AppSize.s8),
+                            ),
+                            child: Text(
+                              branch.name,
+                              style: TextStyle(
+                                color: isSelected
+                                    ? Colors.white
+                                    : ColorManager.primary,
+                                fontWeight: FontWeight.bold,
+                                fontSize: 14,
+                              ),
+                            ),
+                          ),
+                        );
+                      }).toList(),
+                    ),
+                  ],
+                ),
+              AppSize.s20.height,
+
+              /* -------------------------------------------------------------------------- */
+              /* Coupon                                   */
               /* -------------------------------------------------------------------------- */
               Center(
                 child: TextFormField(
@@ -71,7 +133,7 @@ class SelectServicesPage extends StatelessWidget {
               AppSize.s10.height,
 
               /* -------------------------------------------------------------------------- */
-              /*                              Services Selector                             */
+              /* Services Selector                             */
               /* -------------------------------------------------------------------------- */
               ConditionalBuilder(
                 condition: cubit.loadingServices,
@@ -125,7 +187,7 @@ class SelectServicesPage extends StatelessWidget {
               ),
 
               /* -------------------------------------------------------------------------- */
-              /*                            See Available Offers                            */
+              /* See Available Offers                            */
               /* -------------------------------------------------------------------------- */
               Align(
                 alignment: AlignmentDirectional.centerStart,
@@ -143,7 +205,7 @@ class SelectServicesPage extends StatelessWidget {
               ),
 
               /* -------------------------------------------------------------------------- */
-              /*                            See Available Offers                            */
+              /* See Sharable Offers                             */
               /* -------------------------------------------------------------------------- */
               Align(
                 alignment: AlignmentDirectional.centerStart,
@@ -161,7 +223,7 @@ class SelectServicesPage extends StatelessWidget {
               AppSize.s20.height,
 
               /* -------------------------------------------------------------------------- */
-              /*                                 Next Button                                */
+              /* Next Button                                */
               /* -------------------------------------------------------------------------- */
               ReservationButton(
                 text: AppStrings.next.tr(),
@@ -182,7 +244,7 @@ class SelectServicesPage extends StatelessWidget {
               ),
               AppSize.s20.width,
               /* -------------------------------------------------------------------------- */
-              /*                                  Safe Area                                 */
+              /* Safe Area                                 */
               /* -------------------------------------------------------------------------- */
               const SafeArea(
                 top: false,

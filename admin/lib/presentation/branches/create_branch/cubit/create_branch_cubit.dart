@@ -19,12 +19,14 @@ class CreateBranchCubit extends Cubit<CreateBranchStates> {
   final Function(Branch) onCreateBranch;
   final formKey = GlobalKey<FormState>();
   
-  File? icon;
+  // 🔴 التعديل هنا: استخدام dynamic ليدعم الويب (Uint8List) والموبايل (File)
+  dynamic icon; 
+  
   final nameController = TextEditingController();
   final locationController = TextEditingController();
 
   /* -------------------------------------------------------------------------- */
-  /*                                On Pick Icon                                */
+  /* On Pick Icon                                */
   /* -------------------------------------------------------------------------- */
   onPickIcon(dynamic file) {
     icon = file;
@@ -32,7 +34,7 @@ class CreateBranchCubit extends Cubit<CreateBranchStates> {
   }
 
   /* -------------------------------------------------------------------------- */
-  /*                               On Create Type                               */
+  /* On Create Type                               */
   /* -------------------------------------------------------------------------- */
   createBranch(BuildContext context) async {
 
@@ -63,7 +65,7 @@ class CreateBranchCubit extends Cubit<CreateBranchStates> {
   String get btnText =>
       icon == null ? AppStrings.uploadImage.tr() : AppStrings.addBranch.tr();
   /* -------------------------------------------------------------------------- */
-  /*                                  Validator                                 */
+  /* Validator                                 */
   /* -------------------------------------------------------------------------- */
   String? fieldsValidator(String? val) =>
       val == null || val.trim().isEmpty ? AppStrings.requiredMsg.tr() : null;

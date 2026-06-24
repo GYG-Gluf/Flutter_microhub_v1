@@ -65,7 +65,7 @@ class _AnalysisHomeViewBuilder extends StatelessWidget {
                 )
               : null,
           /* -------------------------------------------------------------------------- */
-          /*                                    Body                                    */
+          /* Body                                    */
           /* -------------------------------------------------------------------------- */
           body: RefreshIndicator(
             onRefresh: () async => {
@@ -115,7 +115,7 @@ class _AnalysisHomeViewBuilder extends StatelessWidget {
                     )),
                 SliverToBoxAdapter(child: AppSize.s20.height),
                 /* -------------------------------------------------------------------------- */
-                /*                                 Date Filter                                */
+                /* Date Filter                                */
                 /* -------------------------------------------------------------------------- */
                 SliverPadding(
                   padding:
@@ -149,7 +149,7 @@ class _AnalysisHomeViewBuilder extends StatelessWidget {
                 SliverToBoxAdapter(child: AppSize.s20.height),
 
                 /* -------------------------------------------------------------------------- */
-                /*                                   Reports                                  */
+                /* Reports                                  */
                 /* -------------------------------------------------------------------------- */
                 SliverPadding(
                   padding:
@@ -203,7 +203,7 @@ class _AnalysisHomeViewBuilder extends StatelessWidget {
                 ),
                 SliverToBoxAdapter(child: AppSize.s30.height),
                 /* -------------------------------------------------------------------------- */
-                /*                                   Counts                                   */
+                /* Counts                                   */
                 /* -------------------------------------------------------------------------- */
                 const SliverPadding(
                   padding: EdgeInsets.symmetric(horizontal: AppPadding.p10),
@@ -211,7 +211,7 @@ class _AnalysisHomeViewBuilder extends StatelessWidget {
                 ),
                 SliverToBoxAdapter(child: AppSize.s10.height),
                 /* -------------------------------------------------------------------------- */
-                /*                               Top Reserations                              */
+                /* Top Reserations                              */
                 /* -------------------------------------------------------------------------- */
                 SliverPadding(
                   padding: const EdgeInsets.all(AppPadding.p15),
@@ -264,7 +264,7 @@ class _AnalysisHomeViewBuilder extends StatelessWidget {
                 SliverToBoxAdapter(child: AppSize.s20.height),
 
                 /* -------------------------------------------------------------------------- */
-                /*                             Reservation Orders                             */
+                /* Reservation Orders                             */
                 /* -------------------------------------------------------------------------- */
                 if (Constants.role != UserRole.ACCOUNTANT) ...[
                   SliverPadding(
@@ -481,7 +481,7 @@ class DateButtonPicker extends StatelessWidget {
 }
 
 /* -------------------------------------------------------------------------- */
-/*                           Top Reservation Builder                          */
+/* Top Reservation Builder                          */
 /* -------------------------------------------------------------------------- */
 class _TopReservationBuilder extends StatelessWidget {
   const _TopReservationBuilder(
@@ -505,7 +505,7 @@ class _TopReservationBuilder extends StatelessWidget {
 }
 
 /* -------------------------------------------------------------------------- */
-/*                               Header Builder                               */
+/* Header Builder                              */
 /* -------------------------------------------------------------------------- */
 class _HeaderBuilder extends StatelessWidget {
   const _HeaderBuilder({required this.onLogout});
@@ -522,7 +522,7 @@ class _HeaderBuilder extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 /* -------------------------------------------------------------------------- */
-                /*                               Welcome Message                              */
+                /* Welcome Message                              */
                 /* -------------------------------------------------------------------------- */
                 Align(
                   alignment: AlignmentDirectional.centerStart,
@@ -550,7 +550,7 @@ class _HeaderBuilder extends StatelessWidget {
             ),
           ),
           /* -------------------------------------------------------------------------- */
-          /*                                Report Button                               */
+          /* Report Button                               */
           /* -------------------------------------------------------------------------- */
 
           if (Constants.role == UserRole.ADMIN ||
@@ -565,7 +565,7 @@ class _HeaderBuilder extends StatelessWidget {
               ),
             ),
           /* -------------------------------------------------------------------------- */
-          /*                                Logout Button                               */
+          /* Logout Button                               */
           /* -------------------------------------------------------------------------- */
           IconButton(
             onPressed: () => onLogout(context),
@@ -581,7 +581,7 @@ class _HeaderBuilder extends StatelessWidget {
 }
 
 /* -------------------------------------------------------------------------- */
-/*                             Ietm Count Builder                             */
+/* Ietm Count Builder                             */
 /* -------------------------------------------------------------------------- */
 class _ItemCountBuilder extends StatelessWidget {
   const _ItemCountBuilder({

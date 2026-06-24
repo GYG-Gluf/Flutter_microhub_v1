@@ -1,10 +1,11 @@
 import 'dart:io';
+import 'dart:typed_data';
+
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:easybook/app/di.dart';
 import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
-import 'package:file_picker/file_picker.dart';
 
 import '../../../data/local/file_picker.dart';
 import '../../resources/assets_manager.dart';
@@ -12,23 +13,28 @@ import '../../resources/color_manager.dart';
 import '../../resources/values_manager.dart';
 
 class CircularImagePicker extends StatelessWidget {
-  const CircularImagePicker(
-      {super.key, this.selected, required this.onPick, this.url});
+  const CircularImagePicker({
+    super.key,
+    this.selected,
+    required this.onPick,
+    this.url,
+  });
+
   final String? url;
-  final dynamic selected; // تم التعديل لدعم الويب
-  final Function(dynamic) onPick; // تم التعديل لدعم الويب
+  final dynamic selected;
+  final Function(dynamic) onPick;
 
   AppFilePicker get _filePicker => instance<AppFilePicker>();
-  
+
   @override
   Widget build(BuildContext context) {
     ImageProvider? imageProvider;
-    
+
     if (selected != null) {
-      if (kIsWeb && selected is PlatformFile) {
-        imageProvider = MemoryImage(selected.bytes!); // عرض الصورة من البيانات على الويب
+      if (kIsWeb && selected is Uint8List) {
+        imageProvider = MemoryImage(selected);
       } else if (selected is File) {
-        imageProvider = FileImage(selected as File); // عرض الصورة من المسار على الموبايل
+        imageProvider = FileImage(selected);
       }
     } else if (url != null) {
       imageProvider = CachedNetworkImageProvider(url!);
@@ -47,7 +53,7 @@ class CircularImagePicker extends StatelessWidget {
     );
   }
 
-  _onPickImage() {
+  void _onPickImage() {
     _filePicker.pickSingleImage().then(
       (image) {
         if (image == null) return;
