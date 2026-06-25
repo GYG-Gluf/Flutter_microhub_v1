@@ -639,7 +639,7 @@ class CreateReservationCubit extends Cubit<CreateReservationStates> {
   /* -------------------------------------------------------------------------- */
   /*                                   Deposit                                  */
   /* -------------------------------------------------------------------------- */
-  onPickDeposit(File image) {
+  onPickDeposit(dynamic image) {
     reservationObject = reservationObject.copyWith(deposit: image);
     emit(PickDepositState());
   }

@@ -1,5 +1,3 @@
-import 'dart:io';
-
 import 'package:dartz/dartz.dart';
 
 import '../../../../data/network/handlers/failure.dart';
@@ -31,7 +29,7 @@ class UpdateEmployeeUseCaseInputs {
   final String countryCode;
   final String phoneNumber;
   final String password;
-  final File? image;
+  final dynamic image; // التعديل هنا: تم تغيير File إلى dynamic
 
   UpdateEmployeeUseCaseInputs({
     required this.id,

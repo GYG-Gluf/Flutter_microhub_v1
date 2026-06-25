@@ -1,5 +1,3 @@
-import 'dart:io';
-
 import 'package:easy_localization/easy_localization.dart';
 import 'package:easybook/domain/models/backend_models.dart';
 import 'package:easybook/presentation/resources/popups_manager.dart';
@@ -19,12 +17,15 @@ class EditBranchCubit extends Cubit<EditBranchStates> {
   final Branch branch;
   final Function(Branch) onEditBranch;
   final formKey = GlobalKey<FormState>();
-  File? icon;
+  
+  // التعديل هنا: استخدام dynamic بدل File
+  dynamic icon;
+  
   late final nameController = TextEditingController(text: branch.name);
   late final locationController = TextEditingController(text: branch.location);
 
   /* -------------------------------------------------------------------------- */
-  /*                                On Pick Icon                                */
+  /* On Pick Icon                                */
   /* -------------------------------------------------------------------------- */
   onPickIcon(dynamic file) {
     icon = file;
@@ -32,7 +33,7 @@ class EditBranchCubit extends Cubit<EditBranchStates> {
   }
 
   /* -------------------------------------------------------------------------- */
-  /*                               On Create Type                               */
+  /* On Create Type                               */
   /* -------------------------------------------------------------------------- */
   editBranch(BuildContext context) async {
     FocusManager.instance.primaryFocus?.unfocus();
@@ -55,10 +56,8 @@ class EditBranchCubit extends Cubit<EditBranchStates> {
   }
   
   /* -------------------------------------------------------------------------- */
-  /*                                  Validator                                 */
+  /* Validator                                 */
   /* -------------------------------------------------------------------------- */
   String? fieldsValidator(String? val) =>
       val == null || val.trim().isEmpty ? AppStrings.requiredMsg.tr() : null;
 }
-
-

@@ -1,13 +1,16 @@
 import 'dart:io';
+import 'dart:typed_data';
 
+import 'package:dio/dio.dart';
 import 'package:easybook/app/extensions.dart';
+import 'package:flutter_image_compress/flutter_image_compress.dart';
 
 import '../network/api/app_api.dart';
 import '../network/request/backend/requests.dart';
 import '../response/backend_responses/backend_responses.dart';
 
 /* -------------------------------------------------------------------------- */
-/*                              Class Abstraction                             */
+/* Class Abstraction                                                          */
 /* -------------------------------------------------------------------------- */
 abstract class RemoteDataSource {
   /* ---------------------------------- Login --------------------------------- */
@@ -19,12 +22,12 @@ abstract class RemoteDataSource {
   Future<dynamic> verifyOtp(String token, String otp);
   Future<dynamic> resetPassword(String token, String otp);
   /* -------------------------------------------------------------------------- */
-  /*                                   Branchs                                  */
+  /* Branchs                                                                    */
   /* -------------------------------------------------------------------------- */
-  Future<BranchResponse> createBranch(BranchRequest reuest, File image);
+  Future<BranchResponse> createBranch(BranchRequest reuest, dynamic image);
   /* ------------------------------------ - ----------------------------------- */
   Future<BranchResponse> editBranch(
-      String id, BranchRequest reuest, File? image);
+      String id, BranchRequest reuest, dynamic image);
   /* ------------------------------------ - ----------------------------------- */
   Future<List<BranchWorkingDayResponse>> createBranchTimeFrame(
       String branchId, List<BranchTimeFrameRequest> request);
@@ -48,26 +51,26 @@ abstract class RemoteDataSource {
       String branchId, int duration, DateTime date , String timeZone);
   /* -------------------------------- Services -------------------------------- */
   Future<PaginationResponse> getServices(PaginationRequest reuest);
-  Future<ServiceResponse> createService(ServiceRequest reuest, File image);
+  Future<ServiceResponse> createService(ServiceRequest reuest, dynamic image);
   Future<ServiceResponse> updateService(
-      String id, ServiceRequest reuest, File? image);
+      String id, ServiceRequest reuest, dynamic image);
 
   /* -------------------------------------------------------------------------- */
-  /*                               Payment Methods                              */
+  /* Payment Methods                                                            */
   /* -------------------------------------------------------------------------- */
   Future<List<PaymentMethodResponse>> getPaymentMethods();
   Future<PaymentMethodResponse> createPaymentMethod(
     PaymentMethodRequest reuest,
-    File image,
+    dynamic image,
   );
   Future<PaymentMethodResponse> editPaymentMethod(
     String id,
     PaymentMethodRequest reuest,
-    File? image,
+    dynamic image,
   );
   Future<dynamic> deletePaymentMethod(String id);
   /* -------------------------------------------------------------------------- */
-  /*                               Employees Types                              */
+  /* Employees Types                                                            */
   /* -------------------------------------------------------------------------- */
   Future<List<EmployeeTypeResponse>> getEmployeesTypes(
       PaginationRequest reuest);
@@ -76,7 +79,7 @@ abstract class RemoteDataSource {
       String id, EmployeeTypeRequest reuest);
   Future<dynamic> deleteEmployeeType(String id);
   /* -------------------------------------------------------------------------- */
-  /*                             Employees Positions                            */
+  /* Employees Positions                                                        */
   /* -------------------------------------------------------------------------- */
   Future<List<EmployeePositionResponse>> getEmployeesPositions(
       PaginationRequest reuest);
@@ -86,16 +89,16 @@ abstract class RemoteDataSource {
       String id, EmployeePositionRequest reuest);
   Future<dynamic> deleteEmployeePosition(String id);
   /* -------------------------------------------------------------------------- */
-  /*                                  Employees                                 */
+  /* Employees                                                                  */
   /* -------------------------------------------------------------------------- */
   Future<PaginationResponse> getEmployees(PaginationRequest reuest);
   Future<List<EmployeeResponse>> getTopArtists(PaginationRequest reuest);
-  Future<EmployeeResponse> createEmployee(EmployeeRequest reuest, File image);
+  Future<EmployeeResponse> createEmployee(EmployeeRequest reuest, dynamic image);
   Future<EmployeeResponse> getProfile();
   Future<EmployeeResponse> updateEmployee(
-      String id, EmployeeRequest reuest, File? image);
+      String id, EmployeeRequest reuest, dynamic image);
   /* -------------------------------------------------------------------------- */
-  /*                                   Offers                                   */
+  /* Offers                                                                     */
   /* -------------------------------------------------------------------------- */
   Future<PaginationResponse> getOffers(PaginationRequest reuest);
   Future<List<OfferResponse>> getActiveOffers(String branch);
@@ -104,7 +107,7 @@ abstract class RemoteDataSource {
   Future<void> deleteOffer(String id);
   Future<OfferResponse> updateOfferActive(String id, bool active);
   /* -------------------------------------------------------------------------- */
-  /*                               Sharable Offers                              */
+  /* Sharable Offers                                                            */
   /* -------------------------------------------------------------------------- */
 
   Future<List<OfferResponse>> getSharableOffers(PaginationRequest reuest);
@@ -115,7 +118,7 @@ abstract class RemoteDataSource {
   Future<OfferResponse> updateSharableOfferActive(String id, bool active);
 
   /* -------------------------------------------------------------------------- */
-  /*                                   Rootosh                                  */
+  /* Rootosh                                                                    */
   /* -------------------------------------------------------------------------- */
   Future<PaginationResponse> getRootosh(PaginationRequest reuest);
   Future<List<RootoshResponse>> getServiceRootosh(String serviceId);
@@ -123,7 +126,7 @@ abstract class RemoteDataSource {
   Future<RootoshResponse> updateRootosh(String id, RootoshRequest reuest);
   Future<void> deleteRootosh(String id);
   /* -------------------------------------------------------------------------- */
-  /*                                  Customers                                 */
+  /* Customers                                                                  */
   /* -------------------------------------------------------------------------- */
   Future<PaginationResponse> getAllCustomers(PaginationRequest reuest);
   Future<SearchFilterResponse> searchFilter(PaginationRequest reuest);
@@ -134,10 +137,10 @@ abstract class RemoteDataSource {
   Future<CustomerResponse> createCustomer(CutomerRequest request);
   Future<CustomerResponse> getCustomer(String phone);
   /* -------------------------------------------------------------------------- */
-  /*                                Reservations                                */
+  /* Reservations                                                               */
   /* -------------------------------------------------------------------------- */
   Future<CreatedReservationResponse> createReservation(
-      ReservationRequest request, File? image);
+      ReservationRequest request, dynamic image);
   Future<PaginationResponse> getReservations(PaginationRequest request);
   Future<PaginationResponse> getOrders(PaginationRequest request);
   Future<PaginationResponse> getServicesReport(PaginationRequest request);
@@ -157,33 +160,33 @@ abstract class RemoteDataSource {
   Future<void> changeRootoshReservationTime(
       String reservationId, String dateTime);
   Future<void> assignOrder(String orderId, String artistId);
-  Future<void> changeOrderStatus(String orderId, String status, File? image);
+  Future<void> changeOrderStatus(String orderId, String status, dynamic image);
   Future<OrderResponse> refundOrderStatus(
     String orderId,
     String amount,
     String reason,
     String? paymentMethodId,
-    File? image,
+    dynamic image,
   );
   Future<void> cancelCoupon(String orderId);
   Future<void> changeOrderPaymentStatus(
     String orderId,
     String status,
     String paymentId,
-    File? image,
+    dynamic image,
   );
   Future<void> addReview(ReviewRequest request);
   Future<OrderCommentResponse?> getOrderComment(String id);
   Future<OrderCommentResponse> addComment(
     String orderId,
     String content,
-    List<File> images,
+    dynamic images,
   );
   Future<dynamic> firstTimeOrder(String id);
   Future<List<ReviewResponse>> orderReview(String id);
   Future<PaginationResponse> orderActionHistory(String id);
   /* -------------------------------------------------------------------------- */
-  /*                                   Reports                                  */
+  /* Reports                                                                    */
   /* -------------------------------------------------------------------------- */
   Future<ReportResponse> getOrdersReport(PaginationRequest request);
   /* ------------------------------------ - ----------------------------------- */
@@ -230,7 +233,7 @@ abstract class RemoteDataSource {
   Future<FinancialOrdersResponse> ordersFinancials(PaginationRequest request);
 
   /* -------------------------------------------------------------------------- */
-  /*                                   Receipt                                  */
+  /* Receipt                                                                    */
   /* -------------------------------------------------------------------------- */
   Future<CreatedReceiptResponse> createReservationReceipt(
       String reservatiodId, String message);
@@ -239,7 +242,7 @@ abstract class RemoteDataSource {
   Future<List<OrderReceiptResponse>> getReservationRefundReceipt(
       String reservatiodId);
   /* -------------------------------------------------------------------------- */
-  /*                                Gift Coupons                                */
+  /* Gift Coupons                                                               */
   /* -------------------------------------------------------------------------- */
   Future<GiftCouponResponse> createGiftCoupon(
     String orderId,
@@ -259,32 +262,46 @@ abstract class RemoteDataSource {
 }
 
 /* -------------------------------------------------------------------------- */
-/*                                      -                                     */
-/* -------------------------------------------------------------------------- */
-/* -------------------------------------------------------------------------- */
-/*                                      -                                     */
-/* -------------------------------------------------------------------------- */
-/* -------------------------------------------------------------------------- */
-/*                      Remote Data Source Implementation                     */
-/* -------------------------------------------------------------------------- */
-/* -------------------------------------------------------------------------- */
-/*                                      -                                     */
-/* -------------------------------------------------------------------------- */
-/* -------------------------------------------------------------------------- */
-/*                                      -                                     */
+/* Remote Data Source Implementation                                          */
 /* -------------------------------------------------------------------------- */
 class RemoteDataSourceImpl implements RemoteDataSource {
   RemoteDataSourceImpl(AppServiceClient serviceClient)
       : _serviceClient = serviceClient;
   final AppServiceClient _serviceClient;
+
+  Future<MultipartFile?> _getMultipart(dynamic image) async {
+    if (image == null) return null;
+    
+    Uint8List bytes;
+    if (image is Uint8List) {
+      bytes = image;
+    } else if (image is File) {
+      bytes = await image.readAsBytes();
+    } else {
+      return null;
+    }
+
+    var compressedBytes = await FlutterImageCompress.compressWithList(
+      bytes,
+      minWidth: 800,
+      minHeight: 800,
+      quality: 60,
+    );
+
+    return MultipartFile.fromBytes(
+      compressedBytes,
+      filename: 'upload_${DateTime.now().millisecondsSinceEpoch}.jpg',
+    );
+  }
+
 /* -------------------------------------------------------------------------- */
-/*                                    Login                                   */
+/* Login                                                                      */
 /* -------------------------------------------------------------------------- */
   @override
   Future<AuthenticationResponse> login(LoginRequest request) async =>
       await _serviceClient.login(request);
   /* -------------------------------------------------------------------------- */
-  /*                               Forget Password                              */
+  /* Forget Password                                                            */
   /* -------------------------------------------------------------------------- */
   @override
   Future<ForgetPasswordResponse> forgetPassword(String email) async =>
@@ -298,23 +315,23 @@ class RemoteDataSourceImpl implements RemoteDataSource {
   Future<dynamic> resetPassword(String token, String newPassword) async =>
       await _serviceClient.resetPassword(token, newPassword);
   /* -------------------------------------------------------------------------- */
-  /*                                   Signup                                   */
+  /* Signup                                                                     */
   /* -------------------------------------------------------------------------- */
   @override
   Future<dynamic> signup(RegisterRequest request) async =>
       await _serviceClient.signup(request);
 
   /* -------------------------------------------------------------------------- */
-  /*                                  Branches                                  */
+  /* Branches                                                                   */
   /* -------------------------------------------------------------------------- */
   @override
-  Future<BranchResponse> createBranch(BranchRequest reuest, File image) async =>
-      _serviceClient.createBranch(reuest.name, reuest.location, image);
+  Future<BranchResponse> createBranch(BranchRequest reuest, dynamic image) async =>
+      _serviceClient.createBranch(reuest.name, reuest.location, (await _getMultipart(image))!);
   /* ------------------------------------ - ----------------------------------- */
   @override
   Future<BranchResponse> editBranch(
-          String id, BranchRequest reuest, File? image) async =>
-      _serviceClient.editBranch(id, reuest.name, reuest.location, image);
+          String id, BranchRequest reuest, dynamic image) async =>
+      _serviceClient.editBranch(id, reuest.name, reuest.location, await _getMultipart(image));
   /* ------------------------------------ - ----------------------------------- */
   @override
   Future<PaginationResponse> getBranches(PaginationRequest reuest) async =>
@@ -366,7 +383,7 @@ class RemoteDataSourceImpl implements RemoteDataSource {
   /* ------------------------------------ - ----------------------------------- */
 
 /* -------------------------------------------------------------------------- */
-/*                                  Services                                  */
+/* Services                                                                   */
 /* -------------------------------------------------------------------------- */
 
   @override
@@ -375,7 +392,7 @@ class RemoteDataSourceImpl implements RemoteDataSource {
 
   @override
   Future<ServiceResponse> createService(
-          ServiceRequest reuest, File image) async =>
+          ServiceRequest reuest, dynamic image) async =>
       _serviceClient.createService(
         reuest.arabicName,
         reuest.englishName,
@@ -383,12 +400,12 @@ class RemoteDataSourceImpl implements RemoteDataSource {
         reuest.rootoshNumber,
         reuest.monthsToExpire,
         reuest.price,
-        image,
+        (await _getMultipart(image))!,
       );
 
   @override
   Future<ServiceResponse> updateService(
-          String id, ServiceRequest reuest, File? image) async =>
+          String id, ServiceRequest reuest, dynamic image) async =>
       _serviceClient.updateService(
         id,
         reuest.arabicName,
@@ -397,11 +414,11 @@ class RemoteDataSourceImpl implements RemoteDataSource {
         reuest.rootoshNumber,
         reuest.monthsToExpire,
         reuest.price,
-        image,
+        await _getMultipart(image),
       );
 
   /* -------------------------------------------------------------------------- */
-  /*                               Payment Methods                              */
+  /* Payment Methods                                                            */
   /* -------------------------------------------------------------------------- */
   @override
   Future<List<PaymentMethodResponse>> getPaymentMethods() async =>
@@ -410,31 +427,31 @@ class RemoteDataSourceImpl implements RemoteDataSource {
   @override
   Future<PaymentMethodResponse> createPaymentMethod(
     PaymentMethodRequest reuest,
-    File image,
+    dynamic image,
   ) async =>
       _serviceClient.createPaymentMethod(
         reuest.methodArabic,
         reuest.methodEnglish,
-        image,
+        (await _getMultipart(image))!,
       );
   @override
   Future<PaymentMethodResponse> editPaymentMethod(
     String id,
     PaymentMethodRequest reuest,
-    File? image,
+    dynamic image,
   ) async =>
       _serviceClient.updatePaymentMethod(
         id,
         reuest.methodArabic,
         reuest.methodEnglish,
-        image,
+        await _getMultipart(image),
       );
   @override
   Future<dynamic> deletePaymentMethod(String id) async =>
       _serviceClient.deletePaymentMethod(id);
 
   /* -------------------------------------------------------------------------- */
-  /*                               Employees Types                              */
+  /* Employees Types                                                            */
   /* -------------------------------------------------------------------------- */
   @override
   Future<List<EmployeeTypeResponse>> getEmployeesTypes(
@@ -454,7 +471,7 @@ class RemoteDataSourceImpl implements RemoteDataSource {
       _serviceClient.deleteEmployeeType(id);
 
   /* -------------------------------------------------------------------------- */
-  /*                             Employee Positions                             */
+  /* Employee Positions                                                         */
   /* -------------------------------------------------------------------------- */
   @override
   Future<List<EmployeePositionResponse>> getEmployeesPositions(
@@ -473,7 +490,7 @@ class RemoteDataSourceImpl implements RemoteDataSource {
   Future<dynamic> deleteEmployeePosition(String id) async =>
       _serviceClient.deleteEmployeePosition(id);
   /* -------------------------------------------------------------------------- */
-  /*                                  Employees                                 */
+  /* Employees                                                                  */
   /* -------------------------------------------------------------------------- */
   @override
   Future<PaginationResponse> getEmployees(PaginationRequest reuest) async =>
@@ -490,7 +507,7 @@ class RemoteDataSourceImpl implements RemoteDataSource {
 
   @override
   Future<EmployeeResponse> createEmployee(
-          EmployeeRequest reuest, File image) async =>
+          EmployeeRequest reuest, dynamic image) async =>
       _serviceClient.createEmployee(
         reuest.arabicName,
         reuest.englishName,
@@ -503,14 +520,14 @@ class RemoteDataSourceImpl implements RemoteDataSource {
         reuest.password.orEmpty(),
         reuest.available,
         reuest.workingHours,
-        image,
+        (await _getMultipart(image))!,
       );
 
   @override
   Future<EmployeeResponse> updateEmployee(
     String id,
     EmployeeRequest reuest,
-    File? image,
+    dynamic image,
   ) async =>
       _serviceClient.updateEmployee(
         id,
@@ -525,11 +542,11 @@ class RemoteDataSourceImpl implements RemoteDataSource {
         reuest.password,
         reuest.available,
         reuest.workingHours,
-        image,
+        await _getMultipart(image),
       );
 
   /* -------------------------------------------------------------------------- */
-  /*                                   Offers                                   */
+  /* Offers                                                                     */
   /* -------------------------------------------------------------------------- */
   @override
   Future<PaginationResponse> getOffers(PaginationRequest reuest) async =>
@@ -549,7 +566,7 @@ class RemoteDataSourceImpl implements RemoteDataSource {
   Future<OfferResponse> updateOfferActive(String id, bool active) async =>
       _serviceClient.updateOfferActive(id, active);
   /* -------------------------------------------------------------------------- */
-  /*                               Sharable Offers                              */
+  /* Sharable Offers                                                            */
   /* -------------------------------------------------------------------------- */
   @override
   Future<List<OfferResponse>> getSharableOffers(
@@ -574,7 +591,7 @@ class RemoteDataSourceImpl implements RemoteDataSource {
       _serviceClient.updateSharableOfferActive(id, active);
 
   /* -------------------------------------------------------------------------- */
-  /*                                   Rootosh                                  */
+  /* Rootosh                                                                    */
   /* -------------------------------------------------------------------------- */
   @override
   Future<PaginationResponse> getRootosh(PaginationRequest reuest) =>
@@ -592,7 +609,7 @@ class RemoteDataSourceImpl implements RemoteDataSource {
   Future<void> deleteRootosh(String id) => _serviceClient.deleteRootosh(id);
 
   /* -------------------------------------------------------------------------- */
-  /*                                Reservations                                */
+  /* Reservations                                                               */
   /* -------------------------------------------------------------------------- */
   @override
   Future<PaginationResponse> getReservations(PaginationRequest request) async =>
@@ -642,12 +659,12 @@ class RemoteDataSourceImpl implements RemoteDataSource {
   Future<void> changeOrderStatus(
     String orderId,
     String status,
-    File? image,
+    dynamic image,
   ) async =>
       _serviceClient.changeOrderStatus(
         orderId,
         status,
-        image,
+        await _getMultipart(image),
       );
   /* ------------------------------------ - ----------------------------------- */
   @override
@@ -656,14 +673,14 @@ class RemoteDataSourceImpl implements RemoteDataSource {
     String amount,
     String reason,
     String? paymentMethodId,
-    File? image,
+    dynamic image,
   ) async =>
       _serviceClient.refundOrderStatus(
         orderId,
         amount,
         reason,
         paymentMethodId,
-        image,
+        await _getMultipart(image),
       );
   /* ------------------------------------ - ----------------------------------- */
   @override
@@ -675,13 +692,13 @@ class RemoteDataSourceImpl implements RemoteDataSource {
     String orderId,
     String status,
     String paymentId,
-    File? image,
+    dynamic image,
   ) async =>
       _serviceClient.changeOrderPaymentStatus(
         orderId,
         status,
         paymentId,
-        image,
+        await _getMultipart(image),
       );
   /* ------------------------------------ - ----------------------------------- */
   @override
@@ -718,7 +735,7 @@ class RemoteDataSourceImpl implements RemoteDataSource {
       _serviceClient.getOrderComment(id);
   /* ------------------------------------ - ----------------------------------- */
   /* -------------------------------------------------------------------------- */
-  /*                                  Customers                                 */
+  /* Customers                                                                  */
   /* -------------------------------------------------------------------------- */
   @override
   Future<CustomerResponse> createCustomer(CutomerRequest request) async =>
@@ -745,9 +762,20 @@ class RemoteDataSourceImpl implements RemoteDataSource {
   Future<OrderCommentResponse> addComment(
     String orderId,
     String content,
-    List<File> images,
-  ) async =>
-      _serviceClient.addComment(orderId, content, images);
+    dynamic images,
+  ) async {
+    List<MultipartFile> multipartImages = [];
+    if (images is List) {
+      for (var img in images) {
+        final mp = await _getMultipart(img);
+        if (mp != null) multipartImages.add(mp);
+      }
+    } else {
+       final mp = await _getMultipart(images);
+       if (mp != null) multipartImages.add(mp);
+    }
+    return _serviceClient.addComment(orderId, content, multipartImages);
+  }
   /* ------------------------------------ - ----------------------------------- */
   @override
   Future<dynamic> firstTimeOrder(String id) =>
@@ -764,7 +792,7 @@ class RemoteDataSourceImpl implements RemoteDataSource {
   @override
   Future<CreatedReservationResponse> createReservation(
     ReservationRequest request,
-    File? image,
+    dynamic image,
   ) async =>
       _serviceClient.createReservation(
         request.branchId,
@@ -782,11 +810,11 @@ class RemoteDataSourceImpl implements RemoteDataSource {
         request.phoneNumber,
         request.deposit,
         request.customStartTime,
-        image,
+        await _getMultipart(image),
       );
 
   /* -------------------------------------------------------------------------- */
-  /*                                   Reports                                  */
+  /* Reports                                                                    */
   /* -------------------------------------------------------------------------- */
   @override
   Future<ReportResponse> getOrdersReport(PaginationRequest request) async =>
@@ -815,13 +843,13 @@ class RemoteDataSourceImpl implements RemoteDataSource {
 /* ------------------------------------ - ----------------------------------- */
   @override
   Future<List<EmployeeOrdersResponse>> getEmployeeOrdersreport(
-          PaginationRequest request) async =>
-      _serviceClient.getEmployeeOrdersreport(request);
+          PaginationRequest reuest) async =>
+      _serviceClient.getEmployeeOrdersreport(reuest);
 
   @override
   Future<List<EmployeeOrdersResponse>> getCurrentEmployeeOrdersreport(
-          PaginationRequest request) async =>
-      _serviceClient.getCurrentEmployeeOrdersreport(request);
+          PaginationRequest reuest) async =>
+      _serviceClient.getCurrentEmployeeOrdersreport(reuest);
 
   /* ------------------------------------ - ----------------------------------- */
   @override
@@ -855,7 +883,7 @@ class RemoteDataSourceImpl implements RemoteDataSource {
       _serviceClient.sharableOfferReport();
 
   /* -------------------------------------------------------------------------- */
-  /*                                   Receipt                                  */
+  /* Receipt                                                                    */
   /* -------------------------------------------------------------------------- */
   @override
   Future<CreatedReceiptResponse> createReservationReceipt(
@@ -894,7 +922,7 @@ class RemoteDataSourceImpl implements RemoteDataSource {
           String reservatiodId) =>
       _serviceClient.getReservationRefundReceipt(reservatiodId);
   /* -------------------------------------------------------------------------- */
-  /*                                Gift Coupons                                */
+  /* Gift Coupons                                                               */
   /* -------------------------------------------------------------------------- */
   @override
   Future<GiftCouponResponse> createGiftCoupon(

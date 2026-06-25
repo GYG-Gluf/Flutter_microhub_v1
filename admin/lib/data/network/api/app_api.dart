@@ -18,7 +18,7 @@ abstract class AppServiceClient {
     return _AppServiceClient(dio, baseUrl: baseUrl);
   }
   /* -------------------------------------------------------------------------- */
-  /*                                    Login                                   */
+  /* Login                                     */
   /* -------------------------------------------------------------------------- */
   @POST(ApiEndPoints.login)
   Future<AuthenticationResponse> login(@Body() LoginRequest request);
@@ -27,7 +27,7 @@ abstract class AppServiceClient {
   Future<EmployeeResponse> getProfile();
 
   /* -------------------------------------------------------------------------- */
-  /*                               Forget Passwrod                              */
+  /* Forget Passwrod                              */
   /* -------------------------------------------------------------------------- */
   @POST(ApiEndPoints.forgetPassword)
   Future<ForgetPasswordResponse> forgetPassword(@Field() String email);
@@ -44,13 +44,13 @@ abstract class AppServiceClient {
     @Field("newPassword") String newPassword,
   );
   /* -------------------------------------------------------------------------- */
-  /*                                   Signup                                   */
+  /* Signup                                  */
   /* -------------------------------------------------------------------------- */
   @POST(ApiEndPoints.signup)
   Future<dynamic> signup(@Body() RegisterRequest request);
 
   /* -------------------------------------------------------------------------- */
-  /*                                  Branches                                  */
+  /* Branches                                  */
   /* -------------------------------------------------------------------------- */
   @GET(ApiEndPoints.branches)
   Future<PaginationResponse> getBranches(@Queries() PaginationRequest reuest);
@@ -61,7 +61,7 @@ abstract class AppServiceClient {
   Future<BranchResponse> createBranch(
     @Part() String name,
     @Part() String location,
-    @Part() File image,
+    @Part(name: "image") MultipartFile image,
   );
   /* ------------------------------------ - ----------------------------------- */
   @PUT("${ApiEndPoints.branch}/{id}")
@@ -70,7 +70,7 @@ abstract class AppServiceClient {
     @Path("id") String branch,
     @Part() String name,
     @Part() String location,
-    @Part() File? image,
+    @Part(name: "image") MultipartFile? image,
   );
 
   /* ------------------------------------ - ----------------------------------- */
@@ -117,7 +117,7 @@ abstract class AppServiceClient {
   );
 
   /* -------------------------------------------------------------------------- */
-  /*                               Payment Methods                              */
+  /* Payment Methods                              */
   /* -------------------------------------------------------------------------- */
   @GET(ApiEndPoints.paymentMethods)
   Future<List<PaymentMethodResponse>> paymentMethods();
@@ -127,7 +127,7 @@ abstract class AppServiceClient {
   Future<PaymentMethodResponse> createPaymentMethod(
     @Part(name: "methodArabic") String arabicName,
     @Part(name: "methodEnglish") String englishName,
-    @Part() File image,
+    @Part(name: "image") MultipartFile image,
   );
   /* ------------------------------------ - ----------------------------------- */
   @PUT("${ApiEndPoints.paymentMethods}/{id}")
@@ -136,13 +136,13 @@ abstract class AppServiceClient {
     @Path("id") String id,
     @Part(name: "methodArabic") String arabicName,
     @Part(name: "methodEnglish") String englishName,
-    @Part() File? image,
+    @Part(name: "image") MultipartFile? image,
   );
   /* ------------------------------------ - ----------------------------------- */
   @DELETE("${ApiEndPoints.paymentMethods}/{id}")
   Future<dynamic> deletePaymentMethod(@Path("id") String id);
   /* -------------------------------------------------------------------------- */
-  /*                                  Services                                  */
+  /* Services                                  */
   /* -------------------------------------------------------------------------- */
   @GET(ApiEndPoints.getServices)
   Future<PaginationResponse> getServices(@Queries() PaginationRequest reuest);
@@ -157,7 +157,7 @@ abstract class AppServiceClient {
     @Part(name: "rootosh_Number") int rootoshNumber,
     @Part(name: "months_To_Expire") int monthsToExpire,
     @Part() double price,
-    @Part() File image,
+    @Part(name: "image") MultipartFile? image,
   );
   /* ------------------------------------ - ----------------------------------- */
   @PUT("${ApiEndPoints.services}/{id}")
@@ -170,11 +170,11 @@ abstract class AppServiceClient {
     @Part(name: "rootosh_Number") int rootoshNumber,
     @Part(name: "months_To_Expire") int monthsToExpire,
     @Part() double price,
-    @Part() File? image,
+    @Part(name: "image") MultipartFile? image,
   );
 
   /* -------------------------------------------------------------------------- */
-  /*                               Employees Types                              */
+  /* Employees Types                              */
   /* -------------------------------------------------------------------------- */
   @GET(ApiEndPoints.employeesTypes)
   Future<List<EmployeeTypeResponse>> getEmployeesTypes(
@@ -196,7 +196,7 @@ abstract class AppServiceClient {
   Future<dynamic> deleteEmployeeType(@Path("id") String id);
 
   /* -------------------------------------------------------------------------- */
-  /*                                  Positions                                 */
+  /* Positions                                 */
   /* -------------------------------------------------------------------------- */
   @GET(ApiEndPoints.positions)
   Future<List<EmployeePositionResponse>> getEmployeesPositions(
@@ -218,7 +218,7 @@ abstract class AppServiceClient {
   Future<dynamic> deleteEmployeePosition(@Path("id") String id);
 
   /* -------------------------------------------------------------------------- */
-  /*                                  Employees                                 */
+  /* Employees                                 */
   /* -------------------------------------------------------------------------- */
   @GET(ApiEndPoints.employees)
   Future<PaginationResponse> getEmployees(@Queries() PaginationRequest reuest);
@@ -241,7 +241,7 @@ abstract class AppServiceClient {
     @Part(name: "password") String password,
     @Part(name: "available") String available,
     @Part(name: "workingHours") int workingHours,
-    @Part() File image,
+    @Part(name: "image") MultipartFile image,
   );
   /* ------------------------------------ - ----------------------------------- */
   @PUT("${ApiEndPoints.employees}/{id}")
@@ -259,10 +259,10 @@ abstract class AppServiceClient {
     @Part(name: "password") String? password,
     @Part(name: "available") String available,
     @Part(name: "workingHours") int workingHours,
-    @Part() File? image,
+    @Part(name: "image") MultipartFile? image,
   );
   /* -------------------------------------------------------------------------- */
-  /*                                   Offers                                   */
+  /* Offers                                  */
   /* -------------------------------------------------------------------------- */
   @GET(ApiEndPoints.offers)
   Future<PaginationResponse> getOffers(@Queries() PaginationRequest reuest);
@@ -290,7 +290,7 @@ abstract class AppServiceClient {
     @Field("isActive") bool isActive,
   );
   /* -------------------------------------------------------------------------- */
-  /*                               Sharable Offers                              */
+  /* Sharable Offers                              */
   /* -------------------------------------------------------------------------- */
   @GET(ApiEndPoints.sharableOffers)
   Future<List<OfferResponse>> getSharableOffers(
@@ -320,7 +320,7 @@ abstract class AppServiceClient {
   );
 
   /* -------------------------------------------------------------------------- */
-  /*                                   Rootosh                                  */
+  /* Rootosh                                  */
   /* -------------------------------------------------------------------------- */
   @GET(ApiEndPoints.rootosh)
   Future<PaginationResponse> getRootosh(@Queries() PaginationRequest reuest);
@@ -341,7 +341,7 @@ abstract class AppServiceClient {
   Future<void> deleteRootosh(@Path("/id") String id);
 
   /* -------------------------------------------------------------------------- */
-  /*                                reservations                                */
+  /* reservations                                */
   /* -------------------------------------------------------------------------- */
   @POST(ApiEndPoints.reservations)
   @MultiPart()
@@ -357,7 +357,7 @@ abstract class AppServiceClient {
     @Part(name: "phone_Number") String phoneNumber,
     @Part(name: "deposit") double deposit,
     @Part(name: "customStartTime") String? customStartTime,
-    @Part(name: "deposit_Content") File? image,
+    @Part(name: "deposit_Content") MultipartFile? image,
     
   );
   /* ------------------------------------ - ----------------------------------- */
@@ -420,7 +420,7 @@ abstract class AppServiceClient {
   Future<void> changeOrderStatus(
     @Path("id") String orderId,
     @Part(name: "OrderStatus") String status,
-    @Part() File? image,
+    @Part(name: "image") MultipartFile? image,
   );
   /* ------------------------------------ - ----------------------------------- */
   @PATCH("${ApiEndPoints.refundOrder}/{id}")
@@ -430,7 +430,7 @@ abstract class AppServiceClient {
     @Part(name: "refundAmount") String amount,
     @Part(name: "refundReason") String reason,
     @Part(name: "paymentId") String? paymentMethodId,
-    @Part() File? image,
+    @Part(name: "image") MultipartFile? image,
   );
   /* ------------------------------------ - ----------------------------------- */
   @PATCH("gift/coupon/cancel/{id}")
@@ -442,7 +442,7 @@ abstract class AppServiceClient {
     @Path("id") String orderId,
     @Part(name: "paymentStatus") String status,
     @Part(name: "paymentId") String paymentId,
-    @Part() File? image,
+    @Part(name: "image") MultipartFile? image,
   );
   /* ------------------------------------ - ----------------------------------- */
   @PUT("${ApiEndPoints.changeReservationTime}/{id}")
@@ -470,7 +470,7 @@ abstract class AppServiceClient {
   Future<OrderCommentResponse> addComment(
     @Path("id") String orderId,
     @Part(name: "content") String content,
-    @Part(name: "image") List<File> images,
+    @Part(name: "image") List<MultipartFile> images,
   );
   /* ------------------------------------ - ----------------------------------- */
   @GET("${ApiEndPoints.orderComment}/{id}")
@@ -486,7 +486,7 @@ abstract class AppServiceClient {
   Future<List<ReviewResponse>> orderReview(@Path("id") String id);
 
   /* -------------------------------------------------------------------------- */
-  /*                                  Customers                                 */
+  /* Customers                                 */
   /* -------------------------------------------------------------------------- */
   @POST(ApiEndPoints.createCustomer)
   Future<CustomerResponse> createCustomer(@Body() CutomerRequest reuest);
@@ -514,7 +514,28 @@ abstract class AppServiceClient {
   @GET("${ApiEndPoints.getCustomer}/{phone}")
   Future<CustomerResponse> getCustomer(@Path("phone") String phone);
   /* -------------------------------------------------------------------------- */
-  /*                                   Reports                                  */
+  /* Coupons                                  */
+  /* -------------------------------------------------------------------------- */
+  @POST(ApiEndPoints.giftCoupon)
+  Future<GiftCouponResponse> createGiftCoupon(
+    @Field() String orderId,
+    @Field() String customerId,
+  );
+  /* ------------------------------------ - ----------------------------------- */
+  @GET("${ApiEndPoints.giftCoupon}/{id}")
+  Future<GiftCouponResponse> getGiftCoupon(@Path() String id);
+  /* ------------------------------------ - ----------------------------------- */
+  @PATCH("${ApiEndPoints.updateCouponServices}/{id}")
+  Future<GiftCouponResponse> updateCouponServices(
+    @Path() String id,
+    @Field("serviceIds") List<String> services,
+  );
+  /* ------------------------------------ - ----------------------------------- */
+  @GET("${ApiEndPoints.getCouponByCode}/{code}")
+  Future<GiftCouponResponse> getCouponByCode(@Path() String code);
+
+  /* -------------------------------------------------------------------------- */
+  /* Reports                                  */
   /* -------------------------------------------------------------------------- */
   @GET(ApiEndPoints.ordersStatusReport)
   Future<ReportResponse> getOrdersReport(@Queries() PaginationRequest request);
@@ -535,6 +556,19 @@ abstract class AppServiceClient {
   @GET(ApiEndPoints.servicesCount)
   Future<dynamic> getServicesCount(@Queries() PaginationRequest request);
   /* ------------------------------------ - ----------------------------------- */
+  @GET(ApiEndPoints.homeAnalysis)
+  Future<HomeAnalysisResponse> getHomeAnalysis();
+  /* ------------------------------------ - ----------------------------------- */
+  @GET(ApiEndPoints.adminReport)
+  Future<PaginationResponse> getAdminReport(
+    @Queries() PaginationRequest request,
+  );
+  /* ------------------------------------ - ----------------------------------- */
+  @GET(ApiEndPoints.analysisService)
+  Future<SystemServicesReportResponse> getServicesAnalysis({
+    @Query("limit") int limit = 200,
+  });
+  /* ------------------------------------ - ----------------------------------- */
   @GET(ApiEndPoints.branchsReport)
   Future<List<BranchReportResponse>> branchsReport(
       @Queries() PaginationRequest request);
@@ -549,21 +583,11 @@ abstract class AppServiceClient {
   @GET(ApiEndPoints.sharableOfferReport)
   Future<List<SharableOfferReportResponse>> sharableOfferReport();
   /* ------------------------------------ - ----------------------------------- */
-  @GET(ApiEndPoints.homeAnalysis)
-  Future<HomeAnalysisResponse> getHomeAnalysis();
-  /* ------------------------------------ - ----------------------------------- */
-  @GET(ApiEndPoints.adminReport)
-  Future<PaginationResponse> getAdminReport(
-    @Queries() PaginationRequest request,
-  );
-  /* ------------------------------------ - ----------------------------------- */
-  @GET(ApiEndPoints.analysisService)
-  Future<SystemServicesReportResponse> getServicesAnalysis({
-    @Query("limit") int limit = 200,
-  });
+  @GET(ApiEndPoints.myReviews)
+  Future<PaginationResponse> getMyReviews(@Queries() PaginationRequest request);
 
   /* -------------------------------------------------------------------------- */
-  /*                                   Receipt                                  */
+  /* Receipt                                  */
   /* -------------------------------------------------------------------------- */
   @POST(ApiEndPoints.reservationReceipt)
   Future<CreatedReceiptResponse> createReservationReceipt(
@@ -604,31 +628,6 @@ abstract class AppServiceClient {
   Future<PaginationResponse> getOrderActionHstory(
     @Path() String id,
   );
-
-  /* -------------------------------------------------------------------------- */
-  /*                                 Gft Coupons                                */
-  /* -------------------------------------------------------------------------- */
-  @POST(ApiEndPoints.giftCoupon)
-  Future<GiftCouponResponse> createGiftCoupon(
-    @Field() String orderId,
-    @Field() String customerId,
-  );
-  /* ------------------------------------ - ----------------------------------- */
-  @GET("${ApiEndPoints.giftCoupon}/{id}")
-  Future<GiftCouponResponse> getGiftCoupon(@Path() String id);
-  /* ------------------------------------ - ----------------------------------- */
-  @PATCH("${ApiEndPoints.updateCouponServices}/{id}")
-  Future<GiftCouponResponse> updateCouponServices(
-    @Path() String id,
-    @Field("serviceIds") List<String> services,
-  );
-  /* ------------------------------------ - ----------------------------------- */
-  @GET("${ApiEndPoints.getCouponByCode}/{code}")
-  Future<GiftCouponResponse> getCouponByCode(@Path() String code);
-  /* ------------------------------------ - ----------------------------------- */
-  /* ------------------------------------ - ----------------------------------- */
-  @GET(ApiEndPoints.myReviews)
-  Future<PaginationResponse> getMyReviews(@Queries() PaginationRequest request);
 }
 
 class ApiEndPoints {
@@ -703,20 +702,20 @@ class ApiEndPoints {
   static const String reservationReceipt = "receipt/reservation";
   static const String receipts = "receipt";
   /* -------------------------------------------------------------------------- */
-  /*                                  Customers                                 */
+  /* Customers                                  */
   /* -------------------------------------------------------------------------- */
   static const String createCustomer = "reservation/customer";
   static const String getAllCustomers = "customer/sorted";
   static const String getCustomer = "customer";
   /* -------------------------------------------------------------------------- */
-  /*                                   Coupons                                  */
+  /* Coupons                                   */
   /* -------------------------------------------------------------------------- */
   static const String giftCoupon = "gift/coupon";
   static const String getCouponByCode = "gift/coupon/couponCode";
   static const String updateCouponServices = "gift/coupon/update/services";
 
   /* -------------------------------------------------------------------------- */
-  /*                                   Reports                                  */
+  /* Reports                                   */
   /* -------------------------------------------------------------------------- */
   static const String ordersStatusReport = "order/status/count";
   static const String topReservations = "reservation/top5";
@@ -731,7 +730,7 @@ class ApiEndPoints {
   static const String ordersFinancials = "analysis/order";
   static const String myReviews = "review/mine";
   /* -------------------------------------------------------------------------- */
-  /*                                  Comments                                  */
+  /* Comments                                   */
   /* -------------------------------------------------------------------------- */
   static const String customerComments = "comment/customer";
   static const String artistComments = "comment/artist";

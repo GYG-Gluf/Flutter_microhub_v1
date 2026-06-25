@@ -1,5 +1,3 @@
-import 'dart:io';
-
 import 'package:dartz/dartz.dart';
 
 import '../../data/network/handlers/failure.dart';
@@ -8,7 +6,7 @@ import '../models/backend_models.dart';
 
 abstract class BackendRepository {
   /* -------------------------------------------------------------------------- */
-  /*                               Authentication                               */
+  /* Authentication                               */
   /* -------------------------------------------------------------------------- */
   Future<Either<Failure, AuthenticationResult>> login(LoginRequest request);
   Future<Either<Failure, String>> signup(RegisterRequest request);
@@ -20,10 +18,10 @@ abstract class BackendRepository {
   /* -------------------------------- Branches -------------------------------- */
   /* ------------------------------------ - ----------------------------------- */
   Future<Either<Failure, Branch>> createBranch(
-      BranchRequest request, File image);
+      BranchRequest request, dynamic image);
   /* ------------------------------------ - ----------------------------------- */
   Future<Either<Failure, Branch>> editBranch(
-      String id, BranchRequest request, File? image);
+      String id, BranchRequest request, dynamic image);
   /* ------------------------------------ - ----------------------------------- */
   Future<Either<Failure, PaginationResult<Branch>>> getBranches(
       PaginationRequest request);
@@ -54,9 +52,9 @@ abstract class BackendRepository {
   /* -------------------------------- Services -------------------------------- */
   /* ------------------------------------ - ----------------------------------- */
   Future<Either<Failure, SystemService>> createService(
-      ServiceRequest request, File image);
+      ServiceRequest request, dynamic image);
   Future<Either<Failure, SystemService>> updateService(
-      String id, ServiceRequest request, File? image);
+      String id, ServiceRequest request, dynamic image);
   Future<Either<Failure, PaginationResult<SystemService>>>
       getAvaialableServices(PaginationRequest request);
 
@@ -64,10 +62,10 @@ abstract class BackendRepository {
   /* ----------------------------- Payment Methods ---------------------------- */
   /* ------------------------------------ - ----------------------------------- */
   Future<Either<Failure, PaymentMethod>> createPaymentMethod(
-      PaymentMethodRequest request, File image);
+      PaymentMethodRequest request, dynamic image);
   Future<Either<Failure, List<PaymentMethod>>> getPaymentMethods();
   Future<Either<Failure, PaymentMethod>> editPaymentMethod(
-      String id, PaymentMethodRequest request, File? image);
+      String id, PaymentMethodRequest request, dynamic image);
   Future<Either<Failure, void>> deletePaymentMethod(String id);
 
   /* ------------------------------------ - ----------------------------------- */
@@ -94,14 +92,14 @@ abstract class BackendRepository {
   /* -------------------------------- Employees ------------------------------- */
   /* ------------------------------------ - ----------------------------------- */
   Future<Either<Failure, Employee>> createEmployee(
-      EmployeeRequest request, File image);
+      EmployeeRequest request, dynamic image);
   Future<Either<Failure, Employee>> getProfile();
 
   Future<Either<Failure, List<Employee>>> getTopArtists(
       PaginationRequest request);
 
   Future<Either<Failure, Employee>> updateEmployee(
-      String id, EmployeeRequest request, File? image);
+      String id, EmployeeRequest request, dynamic image);
   Future<Either<Failure, PaginationResult<Employee>>> getEmployees(
       PaginationRequest request);
 
@@ -177,13 +175,13 @@ abstract class BackendRepository {
       String id, PaginationRequest request);
   Future<Either<Failure, Reservation>> createReservation(
     ReservationRequest request,
-    File? image,
+    dynamic image,
   );
 
   Future<Either<Failure, OrderComment>> addComment(
     String orderId,
     String content,
-    List<File> images,
+    List<dynamic> images,
   );
   Future<Either<Failure, bool>> firstTimeOrder(String id);
   Future<Either<Failure, List<Review>>> orderReview(String id);
@@ -205,26 +203,26 @@ abstract class BackendRepository {
   Future<Either<Failure, void>> changeOrderStatus(
     String orderId,
     String status,
-    File? image,
+    dynamic image,
   );
   Future<Either<Failure, ReservationOrder>> refundOrder(
     String orderId,
     String amount,
     String reason,
     String? paymentMethodId,
-    File? image,
+    dynamic image,
   );
   Future<Either<Failure, void>> cancelCoupon(String couponCode);
   Future<Either<Failure, void>> changeOrderPaymentStatus(
     String orderId,
     String status,
     String paymentId,
-    File? image,
+    dynamic image,
   );
   Future<Either<Failure, PaginationResult<OrderAction>>> getOrderActionHistory(
       String id);
   /* -------------------------------------------------------------------------- */
-  /*                                   Reports                                  */
+  /* Reports                                  */
   /* -------------------------------------------------------------------------- */
   Future<Either<Failure, Report>> getOrdersReport(PaginationRequest request);
   /* ------------------------------------ - ----------------------------------- */
@@ -266,7 +264,7 @@ abstract class BackendRepository {
   Future<Either<Failure, ReservationOrder>> getOrder(String id);
 
   /* -------------------------------------------------------------------------- */
-  /*                                   Receipt                                  */
+  /* Receipt                                  */
   /* -------------------------------------------------------------------------- */
   Future<Either<Failure, OrderReceipt>> createReservationReceipt(
     String reservatiodId,
@@ -279,7 +277,7 @@ abstract class BackendRepository {
   Future<Either<Failure, List<OrderReceipt>>> getReservationRefundReceipt(
       String reservatiodId);
   /* -------------------------------------------------------------------------- */
-  /*                                Gift Coupons                                */
+  /* Gift Coupons                                */
   /* -------------------------------------------------------------------------- */
   Future<Either<Failure, GiftCoupon>> createGiftCoupon(
     String orderId,

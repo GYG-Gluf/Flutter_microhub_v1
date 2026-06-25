@@ -200,7 +200,7 @@ class _AppServiceClient implements AppServiceClient {
   Future<BranchResponse> createBranch(
     String name,
     String location,
-    File image,
+    MultipartFile image,
   ) async {
     final _extra = <String, dynamic>{};
     final queryParameters = <String, dynamic>{};
@@ -208,15 +208,7 @@ class _AppServiceClient implements AppServiceClient {
     final _data = FormData();
     _data.fields.add(MapEntry('name', name));
     _data.fields.add(MapEntry('location', location));
-    _data.files.add(
-      MapEntry(
-        'image',
-        MultipartFile.fromFileSync(
-          image.path,
-          filename: image.path.split(Platform.pathSeparator).last,
-        ),
-      ),
-    );
+    _data.files.add(MapEntry('image', image));
     final _options = _setStreamType<BranchResponse>(
       Options(
             method: 'POST',
@@ -248,7 +240,7 @@ class _AppServiceClient implements AppServiceClient {
     String branch,
     String name,
     String location,
-    File? image,
+    MultipartFile? image,
   ) async {
     final _extra = <String, dynamic>{};
     final queryParameters = <String, dynamic>{};
@@ -258,15 +250,7 @@ class _AppServiceClient implements AppServiceClient {
     _data.fields.add(MapEntry('name', name));
     _data.fields.add(MapEntry('location', location));
     if (image != null) {
-      _data.files.add(
-        MapEntry(
-          'image',
-          MultipartFile.fromFileSync(
-            image.path,
-            filename: image.path.split(Platform.pathSeparator).last,
-          ),
-        ),
-      );
+      _data.files.add(MapEntry('image', image));
     }
     final _options = _setStreamType<BranchResponse>(
       Options(
@@ -538,7 +522,7 @@ class _AppServiceClient implements AppServiceClient {
   Future<PaymentMethodResponse> createPaymentMethod(
     String arabicName,
     String englishName,
-    File image,
+    MultipartFile image,
   ) async {
     final _extra = <String, dynamic>{};
     final queryParameters = <String, dynamic>{};
@@ -546,15 +530,7 @@ class _AppServiceClient implements AppServiceClient {
     final _data = FormData();
     _data.fields.add(MapEntry('methodArabic', arabicName));
     _data.fields.add(MapEntry('methodEnglish', englishName));
-    _data.files.add(
-      MapEntry(
-        'image',
-        MultipartFile.fromFileSync(
-          image.path,
-          filename: image.path.split(Platform.pathSeparator).last,
-        ),
-      ),
-    );
+    _data.files.add(MapEntry('image', image));
     final _options = _setStreamType<PaymentMethodResponse>(
       Options(
             method: 'POST',
@@ -586,7 +562,7 @@ class _AppServiceClient implements AppServiceClient {
     String id,
     String arabicName,
     String englishName,
-    File? image,
+    MultipartFile? image,
   ) async {
     final _extra = <String, dynamic>{};
     final queryParameters = <String, dynamic>{};
@@ -596,15 +572,7 @@ class _AppServiceClient implements AppServiceClient {
     _data.fields.add(MapEntry('methodArabic', arabicName));
     _data.fields.add(MapEntry('methodEnglish', englishName));
     if (image != null) {
-      _data.files.add(
-        MapEntry(
-          'image',
-          MultipartFile.fromFileSync(
-            image.path,
-            filename: image.path.split(Platform.pathSeparator).last,
-          ),
-        ),
-      );
+      _data.files.add(MapEntry('image', image));
     }
     final _options = _setStreamType<PaymentMethodResponse>(
       Options(
@@ -689,10 +657,11 @@ class _AppServiceClient implements AppServiceClient {
     int rootoshNumber,
     int monthsToExpire,
     double price,
-    File image,
+    MultipartFile? image,
   ) async {
     final _extra = <String, dynamic>{};
     final queryParameters = <String, dynamic>{};
+    queryParameters.removeWhere((k, v) => v == null);
     final _headers = <String, dynamic>{};
     final _data = FormData();
     _data.fields.add(MapEntry('arabic_Name', arabicName));
@@ -701,15 +670,9 @@ class _AppServiceClient implements AppServiceClient {
     _data.fields.add(MapEntry('rootosh_Number', rootoshNumber.toString()));
     _data.fields.add(MapEntry('months_To_Expire', monthsToExpire.toString()));
     _data.fields.add(MapEntry('price', price.toString()));
-    _data.files.add(
-      MapEntry(
-        'image',
-        MultipartFile.fromFileSync(
-          image.path,
-          filename: image.path.split(Platform.pathSeparator).last,
-        ),
-      ),
-    );
+    if (image != null) {
+      _data.files.add(MapEntry('image', image));
+    }
     final _options = _setStreamType<ServiceResponse>(
       Options(
             method: 'POST',
@@ -745,7 +708,7 @@ class _AppServiceClient implements AppServiceClient {
     int rootoshNumber,
     int monthsToExpire,
     double price,
-    File? image,
+    MultipartFile? image,
   ) async {
     final _extra = <String, dynamic>{};
     final queryParameters = <String, dynamic>{};
@@ -759,15 +722,7 @@ class _AppServiceClient implements AppServiceClient {
     _data.fields.add(MapEntry('months_To_Expire', monthsToExpire.toString()));
     _data.fields.add(MapEntry('price', price.toString()));
     if (image != null) {
-      _data.files.add(
-        MapEntry(
-          'image',
-          MultipartFile.fromFileSync(
-            image.path,
-            filename: image.path.split(Platform.pathSeparator).last,
-          ),
-        ),
-      );
+      _data.files.add(MapEntry('image', image));
     }
     final _options = _setStreamType<ServiceResponse>(
       Options(
@@ -1102,7 +1057,7 @@ class _AppServiceClient implements AppServiceClient {
     String password,
     String available,
     int workingHours,
-    File image,
+    MultipartFile image,
   ) async {
     final _extra = <String, dynamic>{};
     final queryParameters = <String, dynamic>{};
@@ -1119,15 +1074,7 @@ class _AppServiceClient implements AppServiceClient {
     _data.fields.add(MapEntry('password', password));
     _data.fields.add(MapEntry('available', available));
     _data.fields.add(MapEntry('workingHours', workingHours.toString()));
-    _data.files.add(
-      MapEntry(
-        'image',
-        MultipartFile.fromFileSync(
-          image.path,
-          filename: image.path.split(Platform.pathSeparator).last,
-        ),
-      ),
-    );
+    _data.files.add(MapEntry('image', image));
     final _options = _setStreamType<EmployeeResponse>(
       Options(
             method: 'POST',
@@ -1168,7 +1115,7 @@ class _AppServiceClient implements AppServiceClient {
     String? password,
     String available,
     int workingHours,
-    File? image,
+    MultipartFile? image,
   ) async {
     final _extra = <String, dynamic>{};
     final queryParameters = <String, dynamic>{};
@@ -1189,15 +1136,7 @@ class _AppServiceClient implements AppServiceClient {
     _data.fields.add(MapEntry('available', available));
     _data.fields.add(MapEntry('workingHours', workingHours.toString()));
     if (image != null) {
-      _data.files.add(
-        MapEntry(
-          'image',
-          MultipartFile.fromFileSync(
-            image.path,
-            filename: image.path.split(Platform.pathSeparator).last,
-          ),
-        ),
-      );
+      _data.files.add(MapEntry('image', image));
     }
     final _options = _setStreamType<EmployeeResponse>(
       Options(
@@ -1703,7 +1642,7 @@ class _AppServiceClient implements AppServiceClient {
     String phoneNumber,
     double deposit,
     String? customStartTime,
-    File? image,
+    MultipartFile? image,
   ) async {
     final _extra = <String, dynamic>{};
     final queryParameters = <String, dynamic>{};
@@ -1734,15 +1673,7 @@ class _AppServiceClient implements AppServiceClient {
       _data.fields.add(MapEntry('customStartTime', customStartTime));
     }
     if (image != null) {
-      _data.files.add(
-        MapEntry(
-          'deposit_Content',
-          MultipartFile.fromFileSync(
-            image.path,
-            filename: image.path.split(Platform.pathSeparator).last,
-          ),
-        ),
-      );
+      _data.files.add(MapEntry('deposit_Content', image));
     }
     final _options = _setStreamType<CreatedReservationResponse>(
       Options(
@@ -2096,7 +2027,7 @@ class _AppServiceClient implements AppServiceClient {
   Future<void> changeOrderStatus(
     String orderId,
     String status,
-    File? image,
+    MultipartFile? image,
   ) async {
     final _extra = <String, dynamic>{};
     final queryParameters = <String, dynamic>{};
@@ -2105,15 +2036,7 @@ class _AppServiceClient implements AppServiceClient {
     final _data = FormData();
     _data.fields.add(MapEntry('OrderStatus', status));
     if (image != null) {
-      _data.files.add(
-        MapEntry(
-          'image',
-          MultipartFile.fromFileSync(
-            image.path,
-            filename: image.path.split(Platform.pathSeparator).last,
-          ),
-        ),
-      );
+      _data.files.add(MapEntry('image', image));
     }
     final _options = _setStreamType<void>(
       Options(
@@ -2139,7 +2062,7 @@ class _AppServiceClient implements AppServiceClient {
     String amount,
     String reason,
     String? paymentMethodId,
-    File? image,
+    MultipartFile? image,
   ) async {
     final _extra = <String, dynamic>{};
     final queryParameters = <String, dynamic>{};
@@ -2152,15 +2075,7 @@ class _AppServiceClient implements AppServiceClient {
       _data.fields.add(MapEntry('paymentId', paymentMethodId));
     }
     if (image != null) {
-      _data.files.add(
-        MapEntry(
-          'image',
-          MultipartFile.fromFileSync(
-            image.path,
-            filename: image.path.split(Platform.pathSeparator).last,
-          ),
-        ),
-      );
+      _data.files.add(MapEntry('image', image));
     }
     final _options = _setStreamType<OrderResponse>(
       Options(
@@ -2212,7 +2127,7 @@ class _AppServiceClient implements AppServiceClient {
     String orderId,
     String status,
     String paymentId,
-    File? image,
+    MultipartFile? image,
   ) async {
     final _extra = <String, dynamic>{};
     final queryParameters = <String, dynamic>{};
@@ -2222,15 +2137,7 @@ class _AppServiceClient implements AppServiceClient {
     _data.fields.add(MapEntry('paymentStatus', status));
     _data.fields.add(MapEntry('paymentId', paymentId));
     if (image != null) {
-      _data.files.add(
-        MapEntry(
-          'image',
-          MultipartFile.fromFileSync(
-            image.path,
-            filename: image.path.split(Platform.pathSeparator).last,
-          ),
-        ),
-      );
+      _data.files.add(MapEntry('image', image));
     }
     final _options = _setStreamType<void>(
       Options(
@@ -2322,24 +2229,14 @@ class _AppServiceClient implements AppServiceClient {
   Future<OrderCommentResponse> addComment(
     String orderId,
     String content,
-    List<File> images,
+    List<MultipartFile> images,
   ) async {
     final _extra = <String, dynamic>{};
     final queryParameters = <String, dynamic>{};
     final _headers = <String, dynamic>{};
     final _data = FormData();
     _data.fields.add(MapEntry('content', content));
-    _data.files.addAll(
-      images.map(
-        (i) => MapEntry(
-          'image',
-          MultipartFile.fromFileSync(
-            i.path,
-            filename: i.path.split(Platform.pathSeparator).last,
-          ),
-        ),
-      ),
-    );
+    _data.files.addAll(images.map((i) => MapEntry('image', i)));
     final _options = _setStreamType<OrderCommentResponse>(
       Options(
             method: 'POST',
@@ -2641,6 +2538,120 @@ class _AppServiceClient implements AppServiceClient {
   }
 
   @override
+  Future<GiftCouponResponse> createGiftCoupon(
+    String orderId,
+    String customerId,
+  ) async {
+    final _extra = <String, dynamic>{};
+    final queryParameters = <String, dynamic>{};
+    final _headers = <String, dynamic>{};
+    final _data = {'orderId': orderId, 'customerId': customerId};
+    final _options = _setStreamType<GiftCouponResponse>(
+      Options(method: 'POST', headers: _headers, extra: _extra)
+          .compose(
+            _dio.options,
+            'gift/coupon',
+            queryParameters: queryParameters,
+            data: _data,
+          )
+          .copyWith(baseUrl: _combineBaseUrls(_dio.options.baseUrl, baseUrl)),
+    );
+    final _result = await _dio.fetch<Map<String, dynamic>>(_options);
+    late GiftCouponResponse _value;
+    try {
+      _value = GiftCouponResponse.fromJson(_result.data!);
+    } on Object catch (e, s) {
+      errorLogger?.logError(e, s, _options, response: _result);
+      rethrow;
+    }
+    return _value;
+  }
+
+  @override
+  Future<GiftCouponResponse> getGiftCoupon(String id) async {
+    final _extra = <String, dynamic>{};
+    final queryParameters = <String, dynamic>{};
+    final _headers = <String, dynamic>{};
+    const Map<String, dynamic>? _data = null;
+    final _options = _setStreamType<GiftCouponResponse>(
+      Options(method: 'GET', headers: _headers, extra: _extra)
+          .compose(
+            _dio.options,
+            'gift/coupon/${id}',
+            queryParameters: queryParameters,
+            data: _data,
+          )
+          .copyWith(baseUrl: _combineBaseUrls(_dio.options.baseUrl, baseUrl)),
+    );
+    final _result = await _dio.fetch<Map<String, dynamic>>(_options);
+    late GiftCouponResponse _value;
+    try {
+      _value = GiftCouponResponse.fromJson(_result.data!);
+    } on Object catch (e, s) {
+      errorLogger?.logError(e, s, _options, response: _result);
+      rethrow;
+    }
+    return _value;
+  }
+
+  @override
+  Future<GiftCouponResponse> updateCouponServices(
+    String id,
+    List<String> services,
+  ) async {
+    final _extra = <String, dynamic>{};
+    final queryParameters = <String, dynamic>{};
+    final _headers = <String, dynamic>{};
+    final _data = {'serviceIds': services};
+    final _options = _setStreamType<GiftCouponResponse>(
+      Options(method: 'PATCH', headers: _headers, extra: _extra)
+          .compose(
+            _dio.options,
+            'gift/coupon/update/services/${id}',
+            queryParameters: queryParameters,
+            data: _data,
+          )
+          .copyWith(baseUrl: _combineBaseUrls(_dio.options.baseUrl, baseUrl)),
+    );
+    final _result = await _dio.fetch<Map<String, dynamic>>(_options);
+    late GiftCouponResponse _value;
+    try {
+      _value = GiftCouponResponse.fromJson(_result.data!);
+    } on Object catch (e, s) {
+      errorLogger?.logError(e, s, _options, response: _result);
+      rethrow;
+    }
+    return _value;
+  }
+
+  @override
+  Future<GiftCouponResponse> getCouponByCode(String code) async {
+    final _extra = <String, dynamic>{};
+    final queryParameters = <String, dynamic>{};
+    final _headers = <String, dynamic>{};
+    const Map<String, dynamic>? _data = null;
+    final _options = _setStreamType<GiftCouponResponse>(
+      Options(method: 'GET', headers: _headers, extra: _extra)
+          .compose(
+            _dio.options,
+            'gift/coupon/couponCode/${code}',
+            queryParameters: queryParameters,
+            data: _data,
+          )
+          .copyWith(baseUrl: _combineBaseUrls(_dio.options.baseUrl, baseUrl)),
+    );
+    final _result = await _dio.fetch<Map<String, dynamic>>(_options);
+    late GiftCouponResponse _value;
+    try {
+      _value = GiftCouponResponse.fromJson(_result.data!);
+    } on Object catch (e, s) {
+      errorLogger?.logError(e, s, _options, response: _result);
+      rethrow;
+    }
+    return _value;
+  }
+
+  @override
   Future<ReportResponse> getOrdersReport(PaginationRequest request) async {
     final _extra = <String, dynamic>{};
     final queryParameters = <String, dynamic>{};
@@ -2792,6 +2803,90 @@ class _AppServiceClient implements AppServiceClient {
   }
 
   @override
+  Future<HomeAnalysisResponse> getHomeAnalysis() async {
+    final _extra = <String, dynamic>{};
+    final queryParameters = <String, dynamic>{};
+    final _headers = <String, dynamic>{};
+    const Map<String, dynamic>? _data = null;
+    final _options = _setStreamType<HomeAnalysisResponse>(
+      Options(method: 'GET', headers: _headers, extra: _extra)
+          .compose(
+            _dio.options,
+            'analysis/count',
+            queryParameters: queryParameters,
+            data: _data,
+          )
+          .copyWith(baseUrl: _combineBaseUrls(_dio.options.baseUrl, baseUrl)),
+    );
+    final _result = await _dio.fetch<Map<String, dynamic>>(_options);
+    late HomeAnalysisResponse _value;
+    try {
+      _value = HomeAnalysisResponse.fromJson(_result.data!);
+    } on Object catch (e, s) {
+      errorLogger?.logError(e, s, _options, response: _result);
+      rethrow;
+    }
+    return _value;
+  }
+
+  @override
+  Future<PaginationResponse> getAdminReport(PaginationRequest request) async {
+    final _extra = <String, dynamic>{};
+    final queryParameters = <String, dynamic>{};
+    queryParameters.addAll(request.toJson());
+    final _headers = <String, dynamic>{};
+    const Map<String, dynamic>? _data = null;
+    final _options = _setStreamType<PaginationResponse>(
+      Options(method: 'GET', headers: _headers, extra: _extra)
+          .compose(
+            _dio.options,
+            'transaction/employee',
+            queryParameters: queryParameters,
+            data: _data,
+          )
+          .copyWith(baseUrl: _combineBaseUrls(_dio.options.baseUrl, baseUrl)),
+    );
+    final _result = await _dio.fetch<Map<String, dynamic>>(_options);
+    late PaginationResponse _value;
+    try {
+      _value = PaginationResponse.fromJson(_result.data!);
+    } on Object catch (e, s) {
+      errorLogger?.logError(e, s, _options, response: _result);
+      rethrow;
+    }
+    return _value;
+  }
+
+  @override
+  Future<SystemServicesReportResponse> getServicesAnalysis({
+    int limit = 200,
+  }) async {
+    final _extra = <String, dynamic>{};
+    final queryParameters = <String, dynamic>{r'limit': limit};
+    final _headers = <String, dynamic>{};
+    const Map<String, dynamic>? _data = null;
+    final _options = _setStreamType<SystemServicesReportResponse>(
+      Options(method: 'GET', headers: _headers, extra: _extra)
+          .compose(
+            _dio.options,
+            'analysis/service',
+            queryParameters: queryParameters,
+            data: _data,
+          )
+          .copyWith(baseUrl: _combineBaseUrls(_dio.options.baseUrl, baseUrl)),
+    );
+    final _result = await _dio.fetch<Map<String, dynamic>>(_options);
+    late SystemServicesReportResponse _value;
+    try {
+      _value = SystemServicesReportResponse.fromJson(_result.data!);
+    } on Object catch (e, s) {
+      errorLogger?.logError(e, s, _options, response: _result);
+      rethrow;
+    }
+    return _value;
+  }
+
+  @override
   Future<List<BranchReportResponse>> branchsReport(
     PaginationRequest request,
   ) async {
@@ -2921,34 +3016,7 @@ class _AppServiceClient implements AppServiceClient {
   }
 
   @override
-  Future<HomeAnalysisResponse> getHomeAnalysis() async {
-    final _extra = <String, dynamic>{};
-    final queryParameters = <String, dynamic>{};
-    final _headers = <String, dynamic>{};
-    const Map<String, dynamic>? _data = null;
-    final _options = _setStreamType<HomeAnalysisResponse>(
-      Options(method: 'GET', headers: _headers, extra: _extra)
-          .compose(
-            _dio.options,
-            'analysis/count',
-            queryParameters: queryParameters,
-            data: _data,
-          )
-          .copyWith(baseUrl: _combineBaseUrls(_dio.options.baseUrl, baseUrl)),
-    );
-    final _result = await _dio.fetch<Map<String, dynamic>>(_options);
-    late HomeAnalysisResponse _value;
-    try {
-      _value = HomeAnalysisResponse.fromJson(_result.data!);
-    } on Object catch (e, s) {
-      errorLogger?.logError(e, s, _options, response: _result);
-      rethrow;
-    }
-    return _value;
-  }
-
-  @override
-  Future<PaginationResponse> getAdminReport(PaginationRequest request) async {
+  Future<PaginationResponse> getMyReviews(PaginationRequest request) async {
     final _extra = <String, dynamic>{};
     final queryParameters = <String, dynamic>{};
     queryParameters.addAll(request.toJson());
@@ -2958,7 +3026,7 @@ class _AppServiceClient implements AppServiceClient {
       Options(method: 'GET', headers: _headers, extra: _extra)
           .compose(
             _dio.options,
-            'transaction/employee',
+            'review/mine',
             queryParameters: queryParameters,
             data: _data,
           )
@@ -2968,35 +3036,6 @@ class _AppServiceClient implements AppServiceClient {
     late PaginationResponse _value;
     try {
       _value = PaginationResponse.fromJson(_result.data!);
-    } on Object catch (e, s) {
-      errorLogger?.logError(e, s, _options, response: _result);
-      rethrow;
-    }
-    return _value;
-  }
-
-  @override
-  Future<SystemServicesReportResponse> getServicesAnalysis({
-    int limit = 200,
-  }) async {
-    final _extra = <String, dynamic>{};
-    final queryParameters = <String, dynamic>{r'limit': limit};
-    final _headers = <String, dynamic>{};
-    const Map<String, dynamic>? _data = null;
-    final _options = _setStreamType<SystemServicesReportResponse>(
-      Options(method: 'GET', headers: _headers, extra: _extra)
-          .compose(
-            _dio.options,
-            'analysis/service',
-            queryParameters: queryParameters,
-            data: _data,
-          )
-          .copyWith(baseUrl: _combineBaseUrls(_dio.options.baseUrl, baseUrl)),
-    );
-    final _result = await _dio.fetch<Map<String, dynamic>>(_options);
-    late SystemServicesReportResponse _value;
-    try {
-      _value = SystemServicesReportResponse.fromJson(_result.data!);
     } on Object catch (e, s) {
       errorLogger?.logError(e, s, _options, response: _result);
       rethrow;
@@ -3250,148 +3289,6 @@ class _AppServiceClient implements AppServiceClient {
           .compose(
             _dio.options,
             'action/${id}',
-            queryParameters: queryParameters,
-            data: _data,
-          )
-          .copyWith(baseUrl: _combineBaseUrls(_dio.options.baseUrl, baseUrl)),
-    );
-    final _result = await _dio.fetch<Map<String, dynamic>>(_options);
-    late PaginationResponse _value;
-    try {
-      _value = PaginationResponse.fromJson(_result.data!);
-    } on Object catch (e, s) {
-      errorLogger?.logError(e, s, _options, response: _result);
-      rethrow;
-    }
-    return _value;
-  }
-
-  @override
-  Future<GiftCouponResponse> createGiftCoupon(
-    String orderId,
-    String customerId,
-  ) async {
-    final _extra = <String, dynamic>{};
-    final queryParameters = <String, dynamic>{};
-    final _headers = <String, dynamic>{};
-    final _data = {'orderId': orderId, 'customerId': customerId};
-    final _options = _setStreamType<GiftCouponResponse>(
-      Options(method: 'POST', headers: _headers, extra: _extra)
-          .compose(
-            _dio.options,
-            'gift/coupon',
-            queryParameters: queryParameters,
-            data: _data,
-          )
-          .copyWith(baseUrl: _combineBaseUrls(_dio.options.baseUrl, baseUrl)),
-    );
-    final _result = await _dio.fetch<Map<String, dynamic>>(_options);
-    late GiftCouponResponse _value;
-    try {
-      _value = GiftCouponResponse.fromJson(_result.data!);
-    } on Object catch (e, s) {
-      errorLogger?.logError(e, s, _options, response: _result);
-      rethrow;
-    }
-    return _value;
-  }
-
-  @override
-  Future<GiftCouponResponse> getGiftCoupon(String id) async {
-    final _extra = <String, dynamic>{};
-    final queryParameters = <String, dynamic>{};
-    final _headers = <String, dynamic>{};
-    const Map<String, dynamic>? _data = null;
-    final _options = _setStreamType<GiftCouponResponse>(
-      Options(method: 'GET', headers: _headers, extra: _extra)
-          .compose(
-            _dio.options,
-            'gift/coupon/${id}',
-            queryParameters: queryParameters,
-            data: _data,
-          )
-          .copyWith(baseUrl: _combineBaseUrls(_dio.options.baseUrl, baseUrl)),
-    );
-    final _result = await _dio.fetch<Map<String, dynamic>>(_options);
-    late GiftCouponResponse _value;
-    try {
-      _value = GiftCouponResponse.fromJson(_result.data!);
-    } on Object catch (e, s) {
-      errorLogger?.logError(e, s, _options, response: _result);
-      rethrow;
-    }
-    return _value;
-  }
-
-  @override
-  Future<GiftCouponResponse> updateCouponServices(
-    String id,
-    List<String> services,
-  ) async {
-    final _extra = <String, dynamic>{};
-    final queryParameters = <String, dynamic>{};
-    final _headers = <String, dynamic>{};
-    final _data = {'serviceIds': services};
-    final _options = _setStreamType<GiftCouponResponse>(
-      Options(method: 'PATCH', headers: _headers, extra: _extra)
-          .compose(
-            _dio.options,
-            'gift/coupon/update/services/${id}',
-            queryParameters: queryParameters,
-            data: _data,
-          )
-          .copyWith(baseUrl: _combineBaseUrls(_dio.options.baseUrl, baseUrl)),
-    );
-    final _result = await _dio.fetch<Map<String, dynamic>>(_options);
-    late GiftCouponResponse _value;
-    try {
-      _value = GiftCouponResponse.fromJson(_result.data!);
-    } on Object catch (e, s) {
-      errorLogger?.logError(e, s, _options, response: _result);
-      rethrow;
-    }
-    return _value;
-  }
-
-  @override
-  Future<GiftCouponResponse> getCouponByCode(String code) async {
-    final _extra = <String, dynamic>{};
-    final queryParameters = <String, dynamic>{};
-    final _headers = <String, dynamic>{};
-    const Map<String, dynamic>? _data = null;
-    final _options = _setStreamType<GiftCouponResponse>(
-      Options(method: 'GET', headers: _headers, extra: _extra)
-          .compose(
-            _dio.options,
-            'gift/coupon/couponCode/${code}',
-            queryParameters: queryParameters,
-            data: _data,
-          )
-          .copyWith(baseUrl: _combineBaseUrls(_dio.options.baseUrl, baseUrl)),
-    );
-    final _result = await _dio.fetch<Map<String, dynamic>>(_options);
-    late GiftCouponResponse _value;
-    try {
-      _value = GiftCouponResponse.fromJson(_result.data!);
-    } on Object catch (e, s) {
-      errorLogger?.logError(e, s, _options, response: _result);
-      rethrow;
-    }
-    return _value;
-  }
-
-  @override
-  Future<PaginationResponse> getMyReviews(PaginationRequest request) async {
-    final _extra = <String, dynamic>{};
-    final queryParameters = <String, dynamic>{};
-    queryParameters.addAll(request.toJson());
-    final _headers = <String, dynamic>{};
-    const Map<String, dynamic>? _data = null;
-    final _options = _setStreamType<PaginationResponse>(
-      Options(method: 'GET', headers: _headers, extra: _extra)
-          .compose(
-            _dio.options,
-            'review/mine',
             queryParameters: queryParameters,
             data: _data,
           )

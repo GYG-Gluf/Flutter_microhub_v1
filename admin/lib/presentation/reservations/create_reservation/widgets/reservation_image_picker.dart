@@ -1,7 +1,6 @@
-import 'dart:io';
-
 import 'package:easy_localization/easy_localization.dart';
 import 'package:easybook/presentation/resources/constants_manager.dart';
+import 'package:flutter/foundation.dart'; // ضروري للتعامل مع kIsWeb و Uint8List
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/svg.dart';
@@ -23,12 +22,15 @@ class ReservationImagePicker extends StatelessWidget {
     this.enabled = true,
     required this.onPick,
   });
-  final File? selected;
-  final Function(File) onPick;
+  
+  // التعديل الرئيسي: استخدام dynamic بدل File
+  final dynamic selected; 
+  final Function(dynamic) onPick;
   final bool enabled;
   final String? title;
   final String? subTitle;
   final Widget? leading;
+
   @override
   Widget build(BuildContext context) {
     return Container(
@@ -47,9 +49,6 @@ class ReservationImagePicker extends StatelessWidget {
       child: ListTile(
         onTap: enabled ? _onPickImage : null,
         contentPadding: EdgeInsets.zero,
-        /* -------------------------------------------------------------------------- */
-        /*                                   Leading                                  */
-        /* -------------------------------------------------------------------------- */
         leading: leading ??
             Container(
               padding: const EdgeInsets.all(AppPadding.p10),
@@ -59,14 +58,8 @@ class ReservationImagePicker extends StatelessWidget {
               ),
               child: SvgPicture.asset(SvgAssets.upload),
             ),
-        /* -------------------------------------------------------------------------- */
-        /*                                    Title                                   */
-        /* -------------------------------------------------------------------------- */
         title: Text(title ?? AppStrings.uploadImage.tr()),
         subtitle: Text(subTitle ?? AppStrings.requiredMsg.tr()),
-        /* -------------------------------------------------------------------------- */
-        /*                                  Trailing                                  */
-        /* -------------------------------------------------------------------------- */
         trailing: selected == null
             ? null
             : Container(
@@ -75,7 +68,10 @@ class ReservationImagePicker extends StatelessWidget {
                   color: ColorManager.white,
                   borderRadius: BorderRadius.circular(AppSize.s5),
                   image: DecorationImage(
-                    image: FileImage(selected!),
+                    // تعديل طريقة عرض الصورة لتناسب الويب والموبايل
+                    image: kIsWeb 
+                        ? MemoryImage(selected) as ImageProvider 
+                        : FileImage(selected),
                     fit: BoxFit.cover,
                   ),
                 ),

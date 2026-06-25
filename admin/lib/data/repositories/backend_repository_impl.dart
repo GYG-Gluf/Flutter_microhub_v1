@@ -5,7 +5,6 @@ import 'package:easybook/app/extensions.dart';
 import 'package:easybook/data/mapper/backend_mapper.dart';
 import 'package:easybook/data/response/backend_responses/backend_responses.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_timezone/flutter_timezone.dart';
 
 import '../../app/constants.dart';
 import '../../domain/models/backend_models.dart';
@@ -142,7 +141,7 @@ class BackendRepositoryImpl extends BackendRepository {
   /* ------------------------------------ - ----------------------------------- */
   @override
   Future<Either<Failure, Branch>> createBranch(
-      BranchRequest request, File image) async {
+      BranchRequest request, dynamic image) async {
     if (await _networkInfo.isConnected) {
       try {
         final response = await _remoteDataSource.createBranch(request, image);
@@ -162,7 +161,7 @@ class BackendRepositoryImpl extends BackendRepository {
   /* ------------------------------------ - ----------------------------------- */
   @override
   Future<Either<Failure, Branch>> editBranch(
-      String id, BranchRequest request, File? image) async {
+      String id, BranchRequest request, dynamic image) async {
     if (await _networkInfo.isConnected) {
       try {
         final response = await _remoteDataSource.editBranch(id, request, image);
@@ -317,7 +316,7 @@ class BackendRepositoryImpl extends BackendRepository {
   }
 
   /* -------------------------------------------------------------------------- */
-  /* System Services                              */
+  /* System Services                               */
   /* -------------------------------------------------------------------------- */
   @override
   Future<Either<Failure, PaginationResult<SystemService>>>
@@ -342,7 +341,7 @@ class BackendRepositoryImpl extends BackendRepository {
   /* ------------------------------------ - ----------------------------------- */
   @override
   Future<Either<Failure, SystemService>> createService(
-      ServiceRequest request, File image) async {
+      ServiceRequest request, dynamic image) async {
     if (await _networkInfo.isConnected) {
       try {
         final response = await _remoteDataSource.createService(request, image);
@@ -362,7 +361,7 @@ class BackendRepositoryImpl extends BackendRepository {
   /* ------------------------------------ - ----------------------------------- */
   @override
   Future<Either<Failure, SystemService>> updateService(
-      String id, ServiceRequest request, File? image) async {
+      String id, ServiceRequest request, dynamic image) async {
     if (await _networkInfo.isConnected) {
       try {
         final response =
@@ -719,7 +718,7 @@ class BackendRepositoryImpl extends BackendRepository {
   /* ------------------------------------ - ----------------------------------- */
   @override
   Future<Either<Failure, PaymentMethod>> createPaymentMethod(
-      PaymentMethodRequest request, File image) async {
+      PaymentMethodRequest request, dynamic image) async {
     if (await _networkInfo.isConnected) {
       try {
         final response =
@@ -762,7 +761,7 @@ class BackendRepositoryImpl extends BackendRepository {
   Future<Either<Failure, PaymentMethod>> editPaymentMethod(
     String id,
     PaymentMethodRequest request,
-    File? image,
+    dynamic image,
   ) async {
     if (await _networkInfo.isConnected) {
       try {
@@ -964,7 +963,7 @@ class BackendRepositoryImpl extends BackendRepository {
   /* -------------------------------------------------------------------------- */
   @override
   Future<Either<Failure, Employee>> createEmployee(
-      EmployeeRequest request, File image) async {
+      EmployeeRequest request, dynamic image) async {
     if (await _networkInfo.isConnected) {
       try {
         final response = await _remoteDataSource.createEmployee(request, image);
@@ -1003,7 +1002,7 @@ class BackendRepositoryImpl extends BackendRepository {
   /* ------------------------------------ - ----------------------------------- */
   @override
   Future<Either<Failure, Employee>> updateEmployee(
-      String id, EmployeeRequest request, File? image) async {
+      String id, EmployeeRequest request, dynamic image) async {
     if (await _networkInfo.isConnected) {
       try {
         final response =
@@ -1264,7 +1263,7 @@ class BackendRepositoryImpl extends BackendRepository {
   @override
   Future<Either<Failure, Reservation>> createReservation(
     ReservationRequest request,
-    File? image,
+    dynamic image,
   ) async {
     if (await _networkInfo.isConnected) {
       try {
@@ -1367,7 +1366,7 @@ class BackendRepositoryImpl extends BackendRepository {
   /* ------------------------------------ - ----------------------------------- */
   @override
   Future<Either<Failure, void>> changeOrderStatus(
-      String orderId, String status, File? image) async {
+      String orderId, String status, dynamic image) async {
     if (await _networkInfo.isConnected) {
       try {
         await _remoteDataSource.changeOrderStatus(orderId, status, image);
@@ -1389,7 +1388,7 @@ class BackendRepositoryImpl extends BackendRepository {
     String amount,
     String reason,
     String? paymentMethodId,
-    File? image,
+    dynamic image,
   ) async {
     if (await _networkInfo.isConnected) {
       try {
@@ -1451,7 +1450,7 @@ class BackendRepositoryImpl extends BackendRepository {
     String orderId,
     String status,
     String paymentId,
-    File? image,
+    dynamic image,
   ) async {
     if (await _networkInfo.isConnected) {
       try {
@@ -1613,7 +1612,7 @@ class BackendRepositoryImpl extends BackendRepository {
   Future<Either<Failure, OrderComment>> addComment(
     String orderId,
     String content,
-    List<File> images,
+    List<dynamic> images,
   ) async {
     if (await _networkInfo.isConnected) {
       try {

@@ -27,7 +27,7 @@ class UpdateServiceUseCaseInputs {
   final int rootoshNumber;
   final int monthsToExpire;
   final double price;
-  final File? image;
+  final dynamic image;
 
   UpdateServiceUseCaseInputs({
     required this.id,
