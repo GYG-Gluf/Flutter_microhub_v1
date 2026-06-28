@@ -7,7 +7,7 @@ import 'package:easybook/presentation/cubit/app_cubit.dart';
 import 'package:easybook/presentation/resources/color_manager.dart';
 import 'package:easybook/presentation/resources/font_manager.dart';
 import 'package:easybook/presentation/resources/values_manager.dart';
-import 'package:flutter/cupertino.dart';
+import 'package:flutter/cupertino.dart'; // ignore: unnecessary_import
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
@@ -17,7 +17,7 @@ import 'package:syncfusion_flutter_calendar/calendar.dart';
 
 import '../../../../app/constants.dart';
 import '../../../resources/routes_manager.dart';
-import '../../../resources/strings_manager.dart';
+import '../../../resources/strings_manager.dart'; // ignore: unused_import
 import '../cubit/branch_calendar_cubit.dart';
 import '../cubit/branch_calendar_states.dart';
 
@@ -109,37 +109,12 @@ class _BranchCalendarViewBuilder extends StatelessWidget {
               ),
               const SizedBox(width: AppSize.s10),
             ],
-            title: PopupMenuButton<Branch>(
-              color: ColorManager.white,
-              child: Row(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  Text(
-                    (cubit.branch?.name).orEmpty(),
-                    style: context.textTheme.titleLarge?.copyWith(
-                      fontFamily: FontConstants.cairo,
-                      color: ColorManager.white,
-                    ),
-                  ),
-                  const Padding(
-                    padding:
-                        EdgeInsets.symmetric(horizontal: AppPadding.p10),
-                    child: Icon(
-                      Icons.keyboard_arrow_down_rounded,
-                      color: ColorManager.white,
-                    ),
-                  ),
-                ],
+            title: Text(
+              (cubit.branch?.name).orEmpty(),
+              style: context.textTheme.titleLarge?.copyWith(
+                fontFamily: FontConstants.cairo,
+                color: ColorManager.white,
               ),
-              onSelected: (value) => cubit.changeBranch(context, value),
-              itemBuilder: (context) => cubit.availableBranches
-                  .map(
-                    (item) => PopupMenuItem(
-                      value: item,
-                      child: Text(item.name),
-                    ),
-                  )
-                  .toList(),
             ),
             titleTextStyle:
                 context.theme.appBarTheme.titleTextStyle?.copyWith(
@@ -148,12 +123,49 @@ class _BranchCalendarViewBuilder extends StatelessWidget {
             toolbarHeight: AppSize.s70,
             backgroundColor: ColorManager.primary,
             bottom: PreferredSize(
-                    preferredSize: Size.fromHeight(
-                      AppSize.s45 + (Constants.role == UserRole.ACCOUNTANT ? 0 : AppSize.s45),
-                    ),
+                    preferredSize: Size.fromHeight(AppSize.s45 * 2),
                     child: Column(
                       mainAxisSize: MainAxisSize.min,
                       children: [
+                        /* ------------ تابات الفروع القابلة للتمرير (Google Calendar Style) ------------ */
+                        Container(
+                          height: AppSize.s45,
+                          color: ColorManager.white,
+                          child: ListView.builder(
+                            scrollDirection: Axis.horizontal,
+                            itemCount: cubit.availableBranches.length,
+                            itemBuilder: (context, index) {
+                              final branch = cubit.availableBranches[index];
+                              final isSelected = cubit.branch?.id == branch.id;
+                              return InkWell(
+                                onTap: () => cubit.changeBranch(context, branch),
+                                child: Container(
+                                  padding: const EdgeInsets.symmetric(horizontal: 16),
+                                  height: AppSize.s45,
+                                  decoration: BoxDecoration(
+                                    border: Border(
+                                      bottom: BorderSide(
+                                        color: isSelected ? ColorManager.primary : Colors.transparent,
+                                        width: 2.5,
+                                      ),
+                                    ),
+                                  ),
+                                  child: Center(
+                                    child: Text(
+                                      branch.name,
+                                      style: TextStyle(
+                                        color: isSelected ? ColorManager.primary : Colors.grey.shade600,
+                                        fontFamily: FontConstants.cairo,
+                                        fontSize: 14,
+                                        fontWeight: isSelected ? FontWeight.bold : FontWeight.w500,
+                                      ),
+                                    ),
+                                  ),
+                                ),
+                              );
+                            },
+                          ),
+                        ),
                         /* ------------ تابات يومي / أسبوعي / شهري (Google Calendar Style) ------------ */
                         Container(
                           height: AppSize.s45,
@@ -191,30 +203,25 @@ class _BranchCalendarViewBuilder extends StatelessWidget {
                             }).toList(),
                           ),
                         ),
-                        /* ------------ زر إضافة الحجز (مخفي للمحاسب) ------------ */
-                        if (Constants.role != UserRole.ACCOUNTANT)
-                          Container(
-                            width: double.infinity,
-                            color: ColorManager.white,
-                            child: TextButton.icon(
-                              onPressed: () => context.push(
-                                Routes.addReservation,
-                                extra: [
-                                  cubit.branch,
-                                  (_) {},
-                                  cubit.currentDate,
-                                ],
-                              ).then((_) {
-                                if (context.mounted) cubit.initCalendar(context);
-                              }),
-                              label: Text(AppStrings.addReservation.tr()),
-                              icon: const Icon(CupertinoIcons.plus),
-                            ),
-                          ),
                       ],
                     ),
                   ),
           ),
+          /* -------------------------------------------------------------------------- */
+          /* FAB لإضافة الحجز                                                        */
+          /* -------------------------------------------------------------------------- */
+          floatingActionButton: Constants.role != UserRole.ACCOUNTANT
+              ? FloatingActionButton(
+                  onPressed: () => context.push(
+                    Routes.addReservation,
+                    extra: [cubit.branch, (_) {}, cubit.currentDate],
+                  ).then((_) {
+                    if (context.mounted) cubit.initCalendar(context);
+                  }),
+                  backgroundColor: ColorManager.primary,
+                  child: const Icon(Icons.add, color: Colors.white, size: 28),
+                )
+              : null,
           /* -------------------------------------------------------------------------- */
           /* Syncfusion Calendar Body                          */
           /* -------------------------------------------------------------------------- */
