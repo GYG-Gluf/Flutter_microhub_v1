@@ -1,16 +1,15 @@
-import 'package:calendar_view/calendar_view.dart';
 import 'package:easybook/app/constants.dart';
 import 'package:easybook/app/extensions.dart';
 import 'package:easybook/domain/usecases/backend/branches/branch_calendar_usecase.dart';
 import 'package:easybook/presentation/cubit/app_cubit.dart';
-import 'package:easybook/presentation/resources/font_manager.dart';
 import 'package:easybook/presentation/resources/popups_manager.dart';
 import 'package:easybook/presentation/resources/routes_manager.dart';
-import 'package:easybook/presentation/resources/styles_manager.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:go_router/go_router.dart';
+
+// استدعاء مكتبة Syncfusion بدل Calendar_view القديمة
+import 'package:syncfusion_flutter_calendar/calendar.dart';
 
 import '../../../../app/app_enums.dart';
 import '../../../../domain/models/backend_models.dart';
@@ -27,20 +26,23 @@ class BranchCalendarCubit extends Cubit<BranchCalendarStates> {
     this._orderDetailsUseCase,
     this._branchesUseCase,
   ) : super(BranchCalendarInitState());
+
   static BranchCalendarCubit get(context) => BlocProvider.of(context);
   final Branch? initialBranch;
   final AppCubit _appCubit;
   final BranchesCalendarUseCase _calendarUseCase;
   final OrderDetailsUseCase _orderDetailsUseCase;
   final BranchesUseCase _branchesUseCase;
-  EventController calendarEventsController = EventController();
 
-  // List<Branch> get allBranches => _appCubit.cachedBranchs;
+  // الكنترولر الجديد بتاع Syncfusion
+  final CalendarController syncfusionController = CalendarController();
+
+  // لستة الحجوزات اللي الكليندر هتقرا منها
+  List<Appointment> appointmentsList = [];
 
   /* -------------------------------------------------------------------------- */
-  /*                           Change Selected Branch                           */
+  /* Change Selected Branch                           */
   /* -------------------------------------------------------------------------- */
-
   Branch? branch;
   changeBranch(BuildContext context, Branch b) {
     branch = b;
@@ -85,9 +87,22 @@ class BranchCalendarCubit extends Cubit<BranchCalendarStates> {
   //                          Change Calendar type
   //      └──────────────────────────────────────────────────────────┘
   FilterPeriod periodFilter = FilterPeriod.monthly;
+
+  CalendarView getSyncfusionView(FilterPeriod period) {
+    switch (period) {
+      case FilterPeriod.daily:
+        return CalendarView.day;
+      case FilterPeriod.weekly:
+        return CalendarView.week;
+      case FilterPeriod.monthly:
+        return CalendarView.month;
+    }
+  }
+
   changePeriodFilter(BuildContext context, FilterPeriod value,
       {bool updateCalendar = true}) {
     periodFilter = value;
+    syncfusionController.view = getSyncfusionView(value);
     emit(ChangeCalendarTimeState());
     if (updateCalendar) {
       initCalendar(context);
@@ -97,12 +112,12 @@ class BranchCalendarCubit extends Cubit<BranchCalendarStates> {
   //      ┌──────────────────────────────────────────────────────────┐
   //                           Change Start Date
   //      └──────────────────────────────────────────────────────────┘
-  DateTime previousDate =
-      DateTime.now().copyWith(day: 1); // Used To Clear Calendar
+  DateTime previousDate = DateTime.now().copyWith(day: 1);
   DateTime currentDate = DateTime.now().copyWith(day: 1);
   onChangeDate(BuildContext context, DateTime date,
       {bool updateCalendar = true}) {
     currentDate = date;
+    syncfusionController.displayDate = date;
     if (updateCalendar) {
       initCalendar(context);
     }
@@ -129,18 +144,12 @@ class BranchCalendarCubit extends Cubit<BranchCalendarStates> {
     if (branch == null) return;
     PopupsManager.showLoadingDialog();
 
-    /* -------------------------------------------------------------------------- */
-    /*                              Iitialize Filters                             */
-    /* -------------------------------------------------------------------------- */
     final input = BranchesCalendarUseCaseInputs(
       branchId: branch!.id,
       fromDate: dateFilter.$1,
       toDate: dateFilter.$2,
     );
 
-    /* -------------------------------------------------------------------------- */
-    /*                                Call Use Case                               */
-    /* -------------------------------------------------------------------------- */
     (_calendarUseCase.execute(input)).then(
       (fold) => fold.fold(
         (failure) {
@@ -149,57 +158,46 @@ class BranchCalendarCubit extends Cubit<BranchCalendarStates> {
         },
         (events) {
           PopupsManager.dismiss();
-          /* --------------------------- Clear Current Data --------------------------- */
           previousDate = currentDate;
-          calendarEventsController
-              .removeAll(calendarEventsController.allEvents.toList());
+          
+          // تفريغ الحجوزات القديمة
+          appointmentsList.clear();
+
+          // تحويل الداتا لـ Appointment بتاع Syncfusion
           for (var item in events.items) {
-            calendarEventsController.add(
-              CalendarEventData(
-                title:
-                    "${(item.customer?.fullName).orEmpty()} ${(item.order?.status?.localName).orEmpty()} ${item.from.toLocal().localTimeFormat}",
-                event: item.order?.id,
-                date: item.from.toLocal(),
-                titleStyle: getSemiBoldStyle(
-                  color: ColorManager.white,
-                  fontSize: FontSize.s13.sp,
-                  // w: FontWeightManager.semiBold,
-                ),
-                color: item.order?.status == null
-                    ? ColorManager.blue
-                    : getStatusColor(item.order!.status!),
+            appointmentsList.add(
+              Appointment(
+                id: item.order?.id,
                 startTime: item.from.toLocal(),
                 endTime: (item.to.compareTo(item.from) == 0
                         ? item.to.copyWith(minute: item.to.minute + 15)
                         : item.to)
                     .toLocal(),
+                subject: "${(item.customer?.fullName).orEmpty()} ${(item.order?.status?.localName).orEmpty()}",
+                color: item.order?.status == null
+                    ? ColorManager.blue
+                    : getStatusColor(item.order!.status!),
               ),
             );
           }
+          // تحديث الشاشة
+          emit(BranchCalendarSuccessState());
         },
       ),
     );
   }
 
   Color getStatusColor(OrderStatus status) {
-    if (status == OrderStatus.Completed) {
-      return ColorManager.blue;
-    }
-    if (status == OrderStatus.Reviewed) {
-      return ColorManager.green;
-    }
-    if (status == OrderStatus.InQueue || status == OrderStatus.Working) {
-      return ColorManager.primary;
-    }
-
+    if (status == OrderStatus.Completed) return ColorManager.blue;
+    if (status == OrderStatus.Reviewed) return ColorManager.green;
+    if (status == OrderStatus.InQueue || status == OrderStatus.Working) return ColorManager.primary;
     if (status == OrderStatus.Canceled) return ColorManager.red;
     if (status == OrderStatus.Pending) return ColorManager.indigo;
-
     return ColorManager.orange;
   }
 
   /* -------------------------------------------------------------------------- */
-  /*                             Open Order Details                             */
+  /* Open Order Details                             */
   /* -------------------------------------------------------------------------- */
   openOrderDetails(BuildContext context, String orderId) {
     PopupsManager.showLoadingDialog();

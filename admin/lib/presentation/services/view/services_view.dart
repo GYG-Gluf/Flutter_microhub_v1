@@ -149,7 +149,7 @@ class _ServicesViewBuilder extends StatelessWidget {
                 maxCrossAxisExtent: AppSize.s100,
                 crossAxisSpacing: AppSize.s30,
                 mainAxisSpacing: AppSize.s15,
-                childAspectRatio: 0.7.spMax,
+                childAspectRatio: 0.63.spMax,
                 children: List.generate(
                   cubit.loadingServices
                       ? cubit.availableServices.length + 6

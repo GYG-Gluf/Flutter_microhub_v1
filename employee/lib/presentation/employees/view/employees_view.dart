@@ -1,6 +1,7 @@
 import 'package:easy_localization/easy_localization.dart';
 import 'package:easybook/app/di.dart';
 import 'package:easybook/app/extensions.dart';
+import 'package:easybook/domain/models/backend_models.dart';
 import 'package:easybook/presentation/common/widgets/shimmers.dart';
 import 'package:easybook/presentation/resources/routes_manager.dart';
 import 'package:easybook/presentation/resources/strings_manager.dart';
@@ -12,6 +13,7 @@ import 'package:go_router/go_router.dart';
 
 
 import '../../common/widgets/app_list_tile.dart';
+import '../../common/widgets/items_sliding_selector.dart';
 import '../../resources/constants_manager.dart';
 import '../cubit/employees_cubit.dart';
 import '../cubit/employees_states.dart';
@@ -23,9 +25,9 @@ class EmployeesView extends StatelessWidget {
   Widget build(BuildContext context) {
     return BlocProvider(
       create: (context) =>
-          EmployeesCubit(instance(), instance())..getEmployees()
-      // ..getBranches()
-      ,
+          EmployeesCubit(instance(), instance())
+            ..getBranches()
+            ..getEmployees(),
       child: const _EmployeesViewBuilder(),
     );
   }
@@ -65,34 +67,34 @@ class _EmployeesViewBuilder extends StatelessWidget {
                 /*                               Branch Selector                              */
                 /* -------------------------------------------------------------------------- */
 
-                // SliverToBoxAdapter(
-                //   child: ConditionalBuilder(
-                //     condition: cubit.loadingBranches,
-                //     builder: (context) => Padding(
-                //       padding: const EdgeInsets.symmetric(
-                //         vertical: AppPadding.p15,
-                //         horizontal: AppPadding.p15,
-                //       ),
-                //       child: ShimmerHelpers.getFieldShimmer(
-                //           borderRadius: AppSize.s40),
-                //     ),
-                //     fallback: (context) => SingleChildScrollView(
-                //       padding: const EdgeInsets.symmetric(
-                //         vertical: AppPadding.p15,
-                //         horizontal: AppPadding.p15,
-                //       ),
-                //       scrollDirection: Axis.horizontal,
-                //       child: ItemsSlidingSelector<Branch>(
-                //         children: cubit.availableBranches,
-                //         selected: cubit.selectedBranch,
-                //         onChange: cubit.onSelectBranch,
-                //         textBuilder: (b) => b.name,
-                //         selectAll: cubit.selectedBranch == null,
-                //         onSelectAll: () => cubit.onSelectBranch(null),
-                //       ),
-                //     ),
-                //   ),
-                // ),
+                SliverToBoxAdapter(
+                  child: cubit.loadingBranches
+                      ? Padding(
+                          padding: const EdgeInsets.symmetric(
+                            vertical: AppPadding.p15,
+                            horizontal: AppPadding.p15,
+                          ),
+                          child: ShimmerHelpers.getFieldShimmer(
+                              borderRadius: AppSize.s40),
+                        )
+                      : cubit.availableBranches.isEmpty
+                          ? const SizedBox.shrink()
+                          : SingleChildScrollView(
+                              padding: const EdgeInsets.symmetric(
+                                vertical: AppPadding.p15,
+                                horizontal: AppPadding.p15,
+                              ),
+                              scrollDirection: Axis.horizontal,
+                              child: ItemsSlidingSelector<Branch>(
+                                children: cubit.availableBranches,
+                                selected: cubit.selectedBranch,
+                                onChange: cubit.onSelectBranch,
+                                textBuilder: (b) => b.name,
+                                selectAll: cubit.selectedBranch == null,
+                                onSelectAll: () => cubit.onSelectBranch(null),
+                              ),
+                            ),
+                ),
 
                 /* -------------------------------------------------------------------------- */
                 /*                                 Search Bar                                 */

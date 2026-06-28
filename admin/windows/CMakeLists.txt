@@ -1,5 +1,5 @@
 # Project level configuration.
-cmake_minimum_required(VERSION 3.14...3.25)
+cmake_minimum_required(VERSION 3.10)
 set(CMAKE_POLICY_VERSION_MINIMUM "3.5" CACHE STRING "" FORCE)
 cmake_policy(SET CMP0091 NEW)
 project(easybook LANGUAGES CXX)
