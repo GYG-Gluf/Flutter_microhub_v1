@@ -101,36 +101,6 @@ class _BranchCalendarViewBuilder extends StatelessWidget {
                         : context.pop()),
             actions: [
               /* -------------------------------------------------------------------------- */
-              /* Period Button Builder                            */
-              /* -------------------------------------------------------------------------- */
-              PopupMenuButton<FilterPeriod>(
-                color: ColorManager.white,
-                child: Row(
-                  children: [
-                    Text(
-                      cubit.periodFilter.localName,
-                      style: context.textTheme.titleLarge,
-                    ),
-                    const Padding(
-                      padding:
-                          EdgeInsets.symmetric(horizontal: AppPadding.p10),
-                      child: Icon(Icons.keyboard_arrow_down_rounded),
-                    ),
-                  ],
-                ),
-                onSelected: (value) =>
-                    cubit.changePeriodFilter(context, value),
-                itemBuilder: (context) => FilterPeriod.values
-                    .map(
-                      (item) => PopupMenuItem(
-                        value: item,
-                        child: Text(item.localName),
-                      ),
-                    )
-                    .toList(),
-              ),
-              const SizedBox(width: AppSize.s20),
-              /* -------------------------------------------------------------------------- */
               /* Refresh Button                               */
               /* -------------------------------------------------------------------------- */
               IconButton(
@@ -184,35 +154,41 @@ class _BranchCalendarViewBuilder extends StatelessWidget {
                     child: Column(
                       mainAxisSize: MainAxisSize.min,
                       children: [
-                        /* ------------ شريط تنقل الشهور / الأسبوع / اليوم ------------ */
+                        /* ------------ تابات يومي / أسبوعي / شهري (Google Calendar Style) ------------ */
                         Container(
                           height: AppSize.s45,
-                          color: ColorManager.primary,
-                          padding: const EdgeInsets.symmetric(horizontal: AppPadding.p4),
+                          color: ColorManager.white,
                           child: Row(
-                            children: [
-                              IconButton(
-                                onPressed: () => cubit.goToNextPeriod(context),
-                                icon: const Icon(Icons.chevron_right, color: Colors.white, size: AppSize.s28),
-                                padding: EdgeInsets.zero,
-                              ),
-                              Expanded(
-                                child: Text(
-                                  _periodLabel(cubit, context),
-                                  textAlign: TextAlign.center,
-                                  style: context.textTheme.titleMedium?.copyWith(
-                                    color: ColorManager.white,
-                                    fontFamily: FontConstants.cairo,
-                                    fontWeight: FontWeight.bold,
+                            children: FilterPeriod.values.map((period) {
+                              final isSelected = cubit.periodFilter == period;
+                              return Expanded(
+                                child: InkWell(
+                                  onTap: () => cubit.changePeriodFilter(context, period),
+                                  child: Container(
+                                    height: AppSize.s45,
+                                    decoration: BoxDecoration(
+                                      border: Border(
+                                        bottom: BorderSide(
+                                          color: isSelected ? ColorManager.primary : Colors.transparent,
+                                          width: 2.5,
+                                        ),
+                                      ),
+                                    ),
+                                    child: Center(
+                                      child: Text(
+                                        period.localName,
+                                        style: TextStyle(
+                                          color: isSelected ? ColorManager.primary : Colors.grey.shade600,
+                                          fontFamily: FontConstants.cairo,
+                                          fontSize: 14,
+                                          fontWeight: isSelected ? FontWeight.bold : FontWeight.w500,
+                                        ),
+                                      ),
+                                    ),
                                   ),
                                 ),
-                              ),
-                              IconButton(
-                                onPressed: () => cubit.goToPreviousPeriod(context),
-                                icon: const Icon(Icons.chevron_left, color: Colors.white, size: AppSize.s28),
-                                padding: EdgeInsets.zero,
-                              ),
-                            ],
+                              );
+                            }).toList(),
                           ),
                         ),
                         /* ------------ زر إضافة الحجز (مخفي للمحاسب) ------------ */
@@ -250,7 +226,18 @@ class _BranchCalendarViewBuilder extends StatelessWidget {
               firstDayOfWeek: 6, // بداية الأسبوع السبت
               initialDisplayDate: cubit.currentDate,
               dataSource: MeetingDataSource(cubit.appointmentsList),
-              
+              showNavigationArrow: true,
+              headerStyle: CalendarHeaderStyle(
+                backgroundColor: ColorManager.primary,
+                textStyle: const TextStyle(
+                  color: Colors.white,
+                  fontFamily: FontConstants.cairo,
+                  fontSize: 16,
+                  fontWeight: FontWeight.bold,
+                ),
+                textAlign: TextAlign.center,
+              ),
+
               /* ------------------------- إعدادات عرض اليوم والأسبوع ------------------------ */
               timeSlotViewSettings: TimeSlotViewSettings(
                 startHour: 8,
