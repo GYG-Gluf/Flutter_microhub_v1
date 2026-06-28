@@ -38,7 +38,7 @@ class CouponDetailsBuilder extends StatelessWidget {
             style: context.textTheme.titleLarge,
           ),
           const SizedBox(height: AppSize.s20),
-          for (var service in coupon.leftServices ?? [])
+          for (var service in coupon.leftServices ?? []) // ignore: dead_null_aware_expression
             ReservationServiceBuilder(
               service: service,
               showPrice: false,
@@ -52,7 +52,7 @@ class CouponDetailsBuilder extends StatelessWidget {
             style: context.textTheme.titleLarge,
           ),
           const SizedBox(height: AppSize.s20),
-          for (var service in coupon.usedServices ?? [])
+          for (var service in coupon.usedServices ?? []) // ignore: dead_null_aware_expression
             ReservationServiceBuilder(
               service: service,
               showPrice: false,

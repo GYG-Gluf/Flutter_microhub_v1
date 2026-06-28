@@ -219,6 +219,7 @@ class _OrderDetailsViewBuilder extends StatelessWidget {
                         if (cubit.paymentTypes.isEmpty) {
                           await cubit.getPaymentTypes(context);
                         }
+                        if (!context.mounted) return;
 
                         showModalBottomSheet<PaymentMethod>(
                           context: context,
@@ -317,6 +318,7 @@ class _OrderDetailsViewBuilder extends StatelessWidget {
                                               await cubit
                                                   .getPaymentTypes(context);
                                             }
+                                            if (!context.mounted) return;
                                             showModalBottomSheet<PaymentMethod>(
                                               context: context,
                                               isScrollControlled: true,
@@ -477,7 +479,7 @@ class _OrderDetailsViewBuilder extends StatelessWidget {
                                 cubit.couponUpdated ||
                                 true
                             ? null
-                            : [
+                            : [ // ignore: dead_code
                                 /* -------------------------------------------------------------------------- */
                                 /*                               Select Services                              */
                                 /* -------------------------------------------------------------------------- */
@@ -509,7 +511,7 @@ class _OrderDetailsViewBuilder extends StatelessWidget {
                                     cubit.completedServieces.isEmpty) &&
                                 !cubit.couponUpdated &&
                                 false
-                            ? null
+                            ? null // ignore: dead_code
                             : () {
                                 cubit.scanQr(
                                   context,
