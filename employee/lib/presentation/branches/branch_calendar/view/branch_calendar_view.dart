@@ -5,7 +5,7 @@ import 'package:easybook/app/extensions.dart';
 import 'package:easybook/presentation/resources/color_manager.dart';
 import 'package:easybook/presentation/resources/font_manager.dart';
 import 'package:easybook/presentation/resources/values_manager.dart';
-import 'package:flutter/cupertino.dart';
+import 'package:flutter/cupertino.dart'; // ignore: unnecessary_import
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
@@ -16,7 +16,7 @@ import 'package:hijri/hijri_calendar.dart';
 import 'package:syncfusion_flutter_calendar/calendar.dart';
 
 import '../../../resources/routes_manager.dart';
-import '../../../resources/strings_manager.dart';
+import '../../../resources/strings_manager.dart'; // ignore: unused_import
 import '../cubit/branch_calendar_cubit.dart';
 import '../cubit/branch_calendar_states.dart';
 
@@ -114,9 +114,7 @@ class _BranchCalendarViewBuilder extends StatelessWidget {
             toolbarHeight: AppSize.s70,
             backgroundColor: ColorManager.primary,
             bottom: PreferredSize(
-                    preferredSize: Size.fromHeight(
-                      AppSize.s45 + (cubit.myBranch == null ? 0 : AppSize.s45),
-                    ),
+                    preferredSize: const Size.fromHeight(AppSize.s45),
                     child: Column(
                       mainAxisSize: MainAxisSize.min,
                       children: [
@@ -157,31 +155,26 @@ class _BranchCalendarViewBuilder extends StatelessWidget {
                             }).toList(),
                           ),
                         ),
-                        /* ------------ زر إضافة الحجز ------------ */
-                        if (cubit.myBranch != null)
-                          Container(
-                            color: ColorManager.white,
-                            width: double.infinity,
-                            child: TextButton.icon(
-                              onPressed: () => context.push(
-                                Routes.addReservation,
-                                extra: [
-                                  cubit.myBranch,
-                                  (reservation) => {},
-                                  cubit.currentDate,
-                                ],
-                              ).then((_) {
-                                if(context.mounted) cubit.initCalendar(context);
-                              }),
-                              label: Text(AppStrings.addReservation.tr()),
-                              icon: const Icon(CupertinoIcons.plus),
-                            ),
-                          ),
                       ],
                     ),
                   ),
           ),
 
+          /* -------------------------------------------------------------------------- */
+          /* FAB لإضافة الحجز                                                        */
+          /* -------------------------------------------------------------------------- */
+          floatingActionButton: cubit.myBranch != null
+              ? FloatingActionButton(
+                  onPressed: () => context.push(
+                    Routes.addReservation,
+                    extra: [cubit.myBranch, (reservation) => {}, cubit.currentDate],
+                  ).then((_) {
+                    if (context.mounted) cubit.initCalendar(context);
+                  }),
+                  backgroundColor: ColorManager.primary,
+                  child: const Icon(Icons.add, color: Colors.white, size: 28),
+                )
+              : null,
           /* -------------------------------------------------------------------------- */
           /* Body Builder                                */
           /* -------------------------------------------------------------------------- */
