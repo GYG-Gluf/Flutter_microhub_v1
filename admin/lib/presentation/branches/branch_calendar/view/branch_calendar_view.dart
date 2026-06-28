@@ -208,26 +208,20 @@ class _BranchCalendarViewBuilder extends StatelessWidget {
                   ),
           ),
           /* -------------------------------------------------------------------------- */
-          /* FAB لإضافة الحجز                                                        */
+          /* Syncfusion Calendar Body + FAB Stack                                    */
           /* -------------------------------------------------------------------------- */
-          floatingActionButton: Constants.role != UserRole.ACCOUNTANT
-              ? FloatingActionButton(
-                  onPressed: () => context.push(
-                    Routes.addReservation,
-                    extra: [cubit.branch, (_) {}, cubit.currentDate],
-                  ).then((_) {
-                    if (context.mounted) cubit.initCalendar(context);
-                  }),
-                  backgroundColor: ColorManager.primary,
-                  child: const Icon(Icons.add, color: Colors.white, size: 28),
-                )
-              : null,
-          /* -------------------------------------------------------------------------- */
-          /* Syncfusion Calendar Body                          */
-          /* -------------------------------------------------------------------------- */
-          body: RefreshIndicator(
-            onRefresh: () async => cubit.initCalendar(context),
-            child: SfCalendar(
+          body: Stack(
+            children: [
+              /* ── الكليندر مع padding لتجنب تداخل مع FAB وشريط التنقل السفلي ── */
+              Padding(
+                padding: EdgeInsets.only(
+                  bottom: Constants.role != UserRole.ACCOUNTANT
+                      ? kBottomNavigationBarHeight + AppSize.s20
+                      : 0,
+                ),
+                child: RefreshIndicator(
+                  onRefresh: () async => cubit.initCalendar(context),
+                  child: SfCalendar(
               controller: cubit.syncfusionController,
               view: cubit.getSyncfusionView(cubit.periodFilter),
               firstDayOfWeek: 6, // بداية الأسبوع السبت
@@ -383,7 +377,26 @@ class _BranchCalendarViewBuilder extends StatelessWidget {
                 }
               },
             ),
-          ),
+          ),       // close RefreshIndicator
+              ),   // close Padding
+              /* ── زرار الإضافة FAB برتقالي ── */
+              if (Constants.role != UserRole.ACCOUNTANT)
+                Positioned(
+                  bottom: 24,
+                  right: 24,
+                  child: FloatingActionButton(
+                    onPressed: () => context.push(
+                      Routes.addReservation,
+                      extra: [cubit.branch, (_) {}, cubit.currentDate],
+                    ).then((_) {
+                      if (context.mounted) cubit.initCalendar(context);
+                    }),
+                    backgroundColor: ColorManager.primary,
+                    child: const Icon(Icons.add, color: Colors.white, size: 28),
+                  ),
+                ),
+            ],       // close Stack children
+          ),         // close Stack
         );
       },
     );
