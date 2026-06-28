@@ -123,4 +123,34 @@ extension DateTimeHelper on DateTime {
     result = result.replaceAll(".", Constants.empty);
     return result;
   }
+
+  (DateTime, DateTime) get firstAndLastMonthDay {
+    final DateTime firstDay = copyWith(day: 1, hour: 0, minute: 0);
+    final DateTime lastDay = firstDay
+        .copyWith(month: firstDay.month + 1, hour: 23, minute: 59)
+        .subtract(const Duration(days: 1));
+    return (firstDay, lastDay);
+  }
+
+  (DateTime, DateTime) get firstAndLastDayOfWeek {
+    int diff = weekday - DateTime.saturday;
+    if (diff < 0) {
+      diff += 7;
+    }
+    final firstDay = subtract(Duration(days: diff)).copyWith(
+      hour: 0,
+      minute: 0,
+      second: 0,
+      millisecond: 0,
+      microsecond: 0,
+    );
+    final lastDay = firstDay.add(const Duration(days: 6)).copyWith(
+      hour: 23,
+      minute: 59,
+      second: 59,
+      millisecond: 999,
+      microsecond: 999,
+    );
+    return (firstDay, lastDay);
+  }
 }
