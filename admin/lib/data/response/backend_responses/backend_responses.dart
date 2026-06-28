@@ -161,6 +161,9 @@ class ServiceResponse {
   final int? monthsToExpire;
   final dynamic price;
   final String? imageUrl;
+  final bool? isactive;
+  @JsonKey(name: "deleted_at")
+  final String? deletedAt;
 
   ServiceResponse(
     this.id,
@@ -173,6 +176,8 @@ class ServiceResponse {
     this.monthsToExpire,
     this.price,
     this.imageUrl,
+    this.isactive,
+    this.deletedAt,
   );
   factory ServiceResponse.fromJson(Map<String, dynamic> json) =>
       _$ServiceResponseFromJson(json);
@@ -277,6 +282,9 @@ class EmployeeResponse {
   final BranchResponse? branch;
   final EmployeePositionResponse? position;
   final EmployeeTypeResponse? employeeType;
+  final bool? isactive;
+  @JsonKey(name: "deleted_at")
+  final String? deletedAt;
 
   factory EmployeeResponse.fromJson(Map<String, dynamic> json) =>
       _$EmployeeResponseFromJson(json);
@@ -300,6 +308,8 @@ class EmployeeResponse {
     this.branch,
     this.position,
     this.employeeType,
+    this.isactive,
+    this.deletedAt,
   );
 }
 

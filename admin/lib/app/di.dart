@@ -39,6 +39,8 @@ import '../domain/usecases/backend/branches/branches_usecase.dart';
 import '../domain/usecases/backend/branches/create_branch_usecase.dart';
 import '../domain/usecases/backend/branches/edit_branch_usecase.dart';
 import '../domain/usecases/backend/branches/edit_time_frame_usecase.dart';
+import '../domain/usecases/backend/branches/delete_branch_usecase.dart';
+import '../domain/usecases/backend/branches/update_branch_active_usecase.dart';
 import '../domain/usecases/backend/coupons/coupon_by_code_usecase.dart';
 import '../domain/usecases/backend/coupons/coupon_by_id_usecase.dart';
 import '../domain/usecases/backend/coupons/create_gift_coupon_usecase.dart';
@@ -58,10 +60,12 @@ import '../domain/usecases/backend/employee_types/edit_employee_type_usecase.dar
 import '../domain/usecases/backend/employee_types/get_employee_types_usecase.dart';
 import '../domain/usecases/backend/employees/artist_comments_usecase.dart';
 import '../domain/usecases/backend/employees/create_employee_usecase.dart';
+import '../domain/usecases/backend/employees/delete_employee_usecase.dart';
 import '../domain/usecases/backend/employees/get_employee_usecase.dart';
 import '../domain/usecases/backend/employees/get_profile_usecase.dart';
 import '../domain/usecases/backend/employees/my_reviews_usecase.dart';
 import '../domain/usecases/backend/employees/top_artists_usecase.dart';
+import '../domain/usecases/backend/employees/update_employee_active_usecase.dart';
 import '../domain/usecases/backend/employees/update_employee_usecase.dart';
 import '../domain/usecases/backend/offers/active_offers_usecase.dart';
 import '../domain/usecases/backend/offers/create_offer_usecase.dart';
@@ -113,8 +117,19 @@ import '../domain/usecases/backend/rootosh/delete_rootosh_usecase.dart';
 import '../domain/usecases/backend/rootosh/rootosh_usecase.dart';
 import '../domain/usecases/backend/rootosh/service_rootosh_usecase.dart';
 import '../domain/usecases/backend/rootosh/update_rootosh_usecase.dart';
+import '../domain/usecases/backend/branches/get_deleted_branches_usecase.dart';
+import '../domain/usecases/backend/branches/hard_delete_branch_usecase.dart';
+import '../domain/usecases/backend/branches/restore_branch_usecase.dart';
+import '../domain/usecases/backend/employees/get_deleted_employees_usecase.dart';
+import '../domain/usecases/backend/employees/hard_delete_employee_usecase.dart';
+import '../domain/usecases/backend/employees/restore_employee_usecase.dart';
 import '../domain/usecases/backend/services/available_services_usecase.dart';
 import '../domain/usecases/backend/services/create_service_usecase.dart';
+import '../domain/usecases/backend/services/delete_service_usecase.dart';
+import '../domain/usecases/backend/services/get_deleted_services_usecase.dart';
+import '../domain/usecases/backend/services/hard_delete_service_usecase.dart';
+import '../domain/usecases/backend/services/restore_service_usecase.dart';
+import '../domain/usecases/backend/services/update_service_active_usecase.dart';
 import '../domain/usecases/backend/services/update_service_usecase.dart';
 import '../domain/usecases/backend/sharable_offers/active_offers_usecase.dart';
 import '../domain/usecases/backend/sharable_offers/create_offer_usecase.dart';
@@ -200,6 +215,7 @@ initMainModule() {
   initEmployeesModule();
   initReservationsModule();
   initReportsModule();
+  initTrashModule();
 }
 
 Future<void> initProfileModule() async {}
@@ -247,6 +263,14 @@ initSystemServicesModule() {
     instance.registerLazySingleton<UpdateServiceUseCase>(
         () => UpdateServiceUseCase(instance()));
   }
+  if (!instance.isRegistered<DeleteServiceUseCase>()) {
+    instance.registerLazySingleton<DeleteServiceUseCase>(
+        () => DeleteServiceUseCase(instance()));
+  }
+  if (!instance.isRegistered<UpdateServiceActiveUseCase>()) {
+    instance.registerLazySingleton<UpdateServiceActiveUseCase>(
+        () => UpdateServiceActiveUseCase(instance()));
+  }
   if (!instance.isRegistered<ServiceRootoshUseCase>()) {
     instance.registerLazySingleton<ServiceRootoshUseCase>(
         () => ServiceRootoshUseCase(instance()));
@@ -281,6 +305,14 @@ initEmployeesModule() {
   if (!instance.isRegistered<UpdateEmployeeUseCase>()) {
     instance.registerLazySingleton<UpdateEmployeeUseCase>(
         () => UpdateEmployeeUseCase(instance()));
+  }
+  if (!instance.isRegistered<DeleteEmployeeUseCase>()) {
+    instance.registerLazySingleton<DeleteEmployeeUseCase>(
+        () => DeleteEmployeeUseCase(instance()));
+  }
+  if (!instance.isRegistered<UpdateEmployeeActiveUseCase>()) {
+    instance.registerLazySingleton<UpdateEmployeeActiveUseCase>(
+        () => UpdateEmployeeActiveUseCase(instance()));
   }
 
   if (!instance.isRegistered<EmployeeTypesUseCase>()) {
@@ -413,44 +445,54 @@ initReservationsModule() {
   }
   if (!instance.isRegistered<RefundOrderUseCase>()) {
     instance.registerLazySingleton<RefundOrderUseCase>(
-        () => RefundOrderUseCase(instance()));
+        () => RefundOrderUseCase(instance()),
+    );
   }
   if (!instance.isRegistered<ChangeOrderPaymentStatusUseCase>()) {
     instance.registerLazySingleton<ChangeOrderPaymentStatusUseCase>(
-        () => ChangeOrderPaymentStatusUseCase(instance()));
+        () => ChangeOrderPaymentStatusUseCase(instance()),
+    );
   }
   if (!instance.isRegistered<ReviewCommentUseCase>()) {
     instance.registerLazySingleton<ReviewCommentUseCase>(
-        () => ReviewCommentUseCase(instance()));
+        () => ReviewCommentUseCase(instance()),
+    );
   }
   if (!instance.isRegistered<ArtistOrdersUseCase>()) {
     instance.registerLazySingleton<ArtistOrdersUseCase>(
-        () => ArtistOrdersUseCase(instance()));
+        () => ArtistOrdersUseCase(instance()),
+    );
   }
   if (!instance.isRegistered<OrderCommentUseCase>()) {
     instance.registerLazySingleton<OrderCommentUseCase>(
-        () => OrderCommentUseCase(instance()));
+        () => OrderCommentUseCase(instance()),
+    );
   }
   if (!instance.isRegistered<CreateReservationUseCase>()) {
     instance.registerLazySingleton<CreateReservationUseCase>(
-        () => CreateReservationUseCase(instance()));
+        () => CreateReservationUseCase(instance()),
+    );
   }
 
   if (!instance.isRegistered<CreateCustomerUseCase>()) {
     instance.registerLazySingleton<CreateCustomerUseCase>(
-        () => CreateCustomerUseCase(instance()));
+        () => CreateCustomerUseCase(instance()),
+    );
   }
   if (!instance.isRegistered<CustomerCommentsUseCase>()) {
     instance.registerLazySingleton<CustomerCommentsUseCase>(
-        () => CustomerCommentsUseCase(instance()));
+        () => CustomerCommentsUseCase(instance()),
+    );
   }
   if (!instance.isRegistered<GetCustomerUseCase>()) {
     instance.registerLazySingleton<GetCustomerUseCase>(
-        () => GetCustomerUseCase(instance()));
+        () => GetCustomerUseCase(instance()),
+    );
   }
   if (!instance.isRegistered<CustomersUseCase>()) {
     instance.registerLazySingleton<CustomersUseCase>(
-        () => CustomersUseCase(instance()));
+        () => CustomersUseCase(instance()),
+    );
   }
 }
 
@@ -473,6 +515,18 @@ initBranchesModule() {
     instance.registerLazySingleton<EditBranchUseCase>(
         () => EditBranchUseCase(instance()));
   }
+
+  // --- التسجيل الصحيح هنا ---
+  if (!instance.isRegistered<DeleteBranchUseCase>()) {
+    instance.registerLazySingleton<DeleteBranchUseCase>(
+        () => DeleteBranchUseCase(instance()));
+  }
+  
+  if (!instance.isRegistered<UpdateBranchActiveUseCase>()) {
+    instance.registerLazySingleton<UpdateBranchActiveUseCase>(
+        () => UpdateBranchActiveUseCase(instance()));
+  }
+  // -------------------------
 
   if (!instance.isRegistered<AddBranchTimeFrameUseCase>()) {
     instance.registerLazySingleton<AddBranchTimeFrameUseCase>(
@@ -722,6 +776,54 @@ initCouponModule() {
   if (!instance.isRegistered<CouponByCodeUseCase>()) {
     instance.registerLazySingleton<CouponByCodeUseCase>(
       () => CouponByCodeUseCase(instance()),
+    );
+  }
+}
+
+initTrashModule() {
+  if (!instance.isRegistered<GetDeletedBranchesUseCase>()) {
+    instance.registerLazySingleton<GetDeletedBranchesUseCase>(
+      () => GetDeletedBranchesUseCase(instance()),
+    );
+  }
+  if (!instance.isRegistered<RestoreBranchUseCase>()) {
+    instance.registerLazySingleton<RestoreBranchUseCase>(
+      () => RestoreBranchUseCase(instance()),
+    );
+  }
+  if (!instance.isRegistered<HardDeleteBranchUseCase>()) {
+    instance.registerLazySingleton<HardDeleteBranchUseCase>(
+      () => HardDeleteBranchUseCase(instance()),
+    );
+  }
+  if (!instance.isRegistered<GetDeletedEmployeesUseCase>()) {
+    instance.registerLazySingleton<GetDeletedEmployeesUseCase>(
+      () => GetDeletedEmployeesUseCase(instance()),
+    );
+  }
+  if (!instance.isRegistered<RestoreEmployeeUseCase>()) {
+    instance.registerLazySingleton<RestoreEmployeeUseCase>(
+      () => RestoreEmployeeUseCase(instance()),
+    );
+  }
+  if (!instance.isRegistered<HardDeleteEmployeeUseCase>()) {
+    instance.registerLazySingleton<HardDeleteEmployeeUseCase>(
+      () => HardDeleteEmployeeUseCase(instance()),
+    );
+  }
+  if (!instance.isRegistered<GetDeletedServicesUseCase>()) {
+    instance.registerLazySingleton<GetDeletedServicesUseCase>(
+      () => GetDeletedServicesUseCase(instance()),
+    );
+  }
+  if (!instance.isRegistered<RestoreServiceUseCase>()) {
+    instance.registerLazySingleton<RestoreServiceUseCase>(
+      () => RestoreServiceUseCase(instance()),
+    );
+  }
+  if (!instance.isRegistered<HardDeleteServiceUseCase>()) {
+    instance.registerLazySingleton<HardDeleteServiceUseCase>(
+      () => HardDeleteServiceUseCase(instance()),
     );
   }
 }

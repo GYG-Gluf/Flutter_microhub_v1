@@ -4,7 +4,7 @@ import 'package:easybook/data/local/system_lookup.dart';
 import 'package:flutter/material.dart';
 
 /* -------------------------------------------------------------------------- */
-/* Authentication                               */
+/* Authentication                                                             */
 /* -------------------------------------------------------------------------- */
 
 class AuthenticationResult {
@@ -16,19 +16,24 @@ class AuthenticationResult {
 }
 
 /* -------------------------------------------------------------------------- */
-/* Branch                                   */
+/* Branch                                                                     */
 /* -------------------------------------------------------------------------- */
 class Branch {
   final String id;
   final String name;
   final String location;
   final String image;
+  
+  // تم إضافة المتغيرات الجديدة هنا
+  bool? isActive; 
+  DateTime? deletedAt; 
 
-  Branch(this.id, this.name, this.location, this.image);
+  // تم تعديل الـ Constructor لاستقبال المتغيرات الجديدة
+  Branch(this.id, this.name, this.location, this.image, {this.isActive, this.deletedAt});
 }
 
 /* -------------------------------------------------------------------------- */
-/* Branch Calendar                              */
+/* Branch Calendar                                                            */
 /* -------------------------------------------------------------------------- */
 class BranchCalendar {
   final Branch? branch;
@@ -43,7 +48,7 @@ class BranchCalendar {
 }
 
 /* -------------------------------------------------------------------------- */
-/* Branch Working Day                             */
+/* Branch Working Day                                                         */
 /* -------------------------------------------------------------------------- */
 class BranchWorkingDay {
   final String id;
@@ -55,7 +60,7 @@ class BranchWorkingDay {
 }
 
 /* -------------------------------------------------------------------------- */
-/* System Service                               */
+/* System Service                                                             */
 /* -------------------------------------------------------------------------- */
 class SystemService {
   final String id;
@@ -66,6 +71,8 @@ class SystemService {
   int rootoshNumber;
   int monthsToExpire;
   double price;
+  bool? isActive;
+  DateTime? deletedAt;
 
   SystemService(
     this.id,
@@ -75,12 +82,14 @@ class SystemService {
     this.duration,
     this.rootoshNumber,
     this.monthsToExpire,
-    this.price,
-  );
+    this.price, {
+    this.isActive,
+    this.deletedAt,
+  });
 }
 
 /* -------------------------------------------------------------------------- */
-/* Rootosh                                  */
+/* Rootosh                                                                    */
 /* -------------------------------------------------------------------------- */
 class Rootosh {
   final String id;
@@ -105,7 +114,7 @@ class Rootosh {
 }
 
 /* -------------------------------------------------------------------------- */
-/* Offer                                   */
+/* Offer                                                                      */
 /* -------------------------------------------------------------------------- */
 class Offer {
   final String id;
@@ -138,7 +147,7 @@ class Offer {
 }
 
 /* -------------------------------------------------------------------------- */
-/* User                                    */
+/* User                                                                       */
 /* -------------------------------------------------------------------------- */
 class User {
   final String id;
@@ -151,7 +160,7 @@ class User {
 }
 
 /* -------------------------------------------------------------------------- */
-/* Pagination Result                             */
+/* Pagination Result                                                          */
 /* -------------------------------------------------------------------------- */
 class PaginationResult<T> {
   final int total;
@@ -163,7 +172,7 @@ class PaginationResult<T> {
 }
 
 /* -------------------------------------------------------------------------- */
-/* UnPagination Result                            */
+/* UnPagination Result                                                        */
 /* -------------------------------------------------------------------------- */
 class UnPaginationResult<T> {
   final int total;
@@ -175,7 +184,7 @@ class UnPaginationResult<T> {
 }
 
 /* -------------------------------------------------------------------------- */
-/* Employee Type                               */
+/* Employee Type                                                              */
 /* -------------------------------------------------------------------------- */
 class EmployeeType {
   final String id;
@@ -187,7 +196,7 @@ class EmployeeType {
 }
 
 /* -------------------------------------------------------------------------- */
-/* Employee Position                             */
+/* Employee Position                                                          */
 /* -------------------------------------------------------------------------- */
 class EmployeePosition {
   final String id;
@@ -200,7 +209,7 @@ class EmployeePosition {
 }
 
 /* -------------------------------------------------------------------------- */
-/* Payment Position                              */
+/* Payment Position                                                           */
 /* -------------------------------------------------------------------------- */
 class PaymentMethod {
   final String id;
@@ -212,7 +221,7 @@ class PaymentMethod {
 }
 
 /* -------------------------------------------------------------------------- */
-/* Employee                                     */
+/* Employee                                                                   */
 /* -------------------------------------------------------------------------- */
 class Employee {
   final String id;
@@ -234,6 +243,8 @@ class Employee {
   Branch? branch;
   EmployeePosition? position;
   EmployeeType? type;
+  bool? isActive;
+  DateTime? deletedAt;
 
   String get formattedPhone => "$countryCode $phoneNumber";
 
@@ -254,12 +265,14 @@ class Employee {
     this.oldestAvgRating,
     this.branch,
     this.position,
-    this.type,
-  );
+    this.type, {
+    this.isActive,
+    this.deletedAt,
+  });
 }
 
 /* -------------------------------------------------------------------------- */
-/* Report Chart Result                            */
+/* Report Chart Result                                                        */
 /* -------------------------------------------------------------------------- */
 class ReportChart {
   final int percent;
@@ -270,7 +283,7 @@ class ReportChart {
 }
 
 /* -------------------------------------------------------------------------- */
-/* Reservation                                */
+/* Reservation                                                                */
 /* -------------------------------------------------------------------------- */
 class Reservation {
   final String id;
@@ -299,7 +312,7 @@ class Reservation {
 }
 
 /* -------------------------------------------------------------------------- */
-/* Order                                   */
+/* Order                                                                      */
 /* -------------------------------------------------------------------------- */
 class ReservationOrder {
   final String id;
@@ -354,7 +367,7 @@ class ReservationOrder {
 }
 
 /* -------------------------------------------------------------------------- */
-/* Order Receipt                               */
+/* Order Receipt                                                              */
 /* -------------------------------------------------------------------------- */
 class OrderReceipt {
   final String id;
@@ -384,7 +397,7 @@ class OrderReceipt {
 }
 
 /* -------------------------------------------------------------------------- */
-/* Payment Getaway Report                               */
+/* Payment Getaway Report                                                     */
 /* -------------------------------------------------------------------------- */
 class PaymentGetawayReport {
   final String paymentId;
@@ -405,7 +418,7 @@ class PaymentGetawayReport {
 }
 
 /* -------------------------------------------------------------------------- */
-/* Services Report                             */
+/* Services Report                                                            */
 /* -------------------------------------------------------------------------- */
 class ServicesReport {
   final String id;
@@ -432,7 +445,7 @@ class ServicesReport {
 }
 
 /* -------------------------------------------------------------------------- */
-/* Time Slot                                 */
+/* Time Slot                                                                  */
 /* -------------------------------------------------------------------------- */
 class TimeSlot {
   final DateTime from;
@@ -451,7 +464,7 @@ class TimeSlot {
 }
 
 /* -------------------------------------------------------------------------- */
-/* Active Time Slot                              */
+/* Active Time Slot                                                           */
 /* -------------------------------------------------------------------------- */
 class ActiveTimeSlot {
   final String id;
@@ -470,7 +483,7 @@ class ActiveTimeSlot {
 }
 
 /* -------------------------------------------------------------------------- */
-/* Cutomer                                  */
+/* Cutomer                                                                    */
 /* -------------------------------------------------------------------------- */
 
 class Customer {
@@ -498,7 +511,7 @@ class Customer {
 }
 
 /* -------------------------------------------------------------------------- */
-/* Comment                                  */
+/* Comment                                                                    */
 /* -------------------------------------------------------------------------- */
 class OrderComment {
   final String id;
@@ -521,7 +534,7 @@ class OrderComment {
 }
 
 /* -------------------------------------------------------------------------- */
-/* Report                                   */
+/* Report                                                                     */
 /* -------------------------------------------------------------------------- */
 
 class Report {
@@ -543,7 +556,7 @@ class Report {
 }
 
 /* -------------------------------------------------------------------------- */
-/* Home Analysis                               */
+/* Home Analysis                                                              */
 /* -------------------------------------------------------------------------- */
 class HomeAnalysis {
   final int branchCount;
@@ -564,7 +577,7 @@ class HomeAnalysis {
 }
 
 /* -------------------------------------------------------------------------- */
-/* Admin Report                               */
+/* Admin Report                                                               */
 /* -------------------------------------------------------------------------- */
 class AdminReport {
   final String userId;
@@ -585,7 +598,7 @@ class AdminReport {
 }
 
 /* -------------------------------------------------------------------------- */
-/* Top reservation                              */
+/* Top reservation                                                            */
 /* -------------------------------------------------------------------------- */
 class TopReservation {
   final String id;
@@ -612,7 +625,7 @@ class TopReservation {
 }
 
 /* -------------------------------------------------------------------------- */
-/* Service Report                               */
+/* Service Report                                                             */
 /* -------------------------------------------------------------------------- */
 class SystemServicesReport {
   final String totalRevenue;
@@ -642,7 +655,7 @@ class ServiceReport {
 }
 
 /* -------------------------------------------------------------------------- */
-/* Branch Report                               */
+/* Branch Report                                                              */
 /* -------------------------------------------------------------------------- */
 class BranchReport {
   final String branchId;
@@ -661,7 +674,7 @@ class BranchReport {
 }
 
 /* -------------------------------------------------------------------------- */
-/* Offers Report                               */
+/* Offers Report                                                              */
 /* -------------------------------------------------------------------------- */
 class OfferReport {
   final String offerId;
@@ -704,7 +717,7 @@ class SharableOfferReport {
 }
 
 /* -------------------------------------------------------------------------- */
-/* Order Financial                              */
+/* Order Financial                                                            */
 /* -------------------------------------------------------------------------- */
 class FinancialOrders {
   final String totalRevenue;
@@ -735,7 +748,7 @@ class OrderFinancial {
 }
 
 /* -------------------------------------------------------------------------- */
-/* Employee Orders Report                           */
+/* Employee Orders Report                                                     */
 /* -------------------------------------------------------------------------- */
 class EmployeeOrdersReport {
   final String userId;
@@ -751,7 +764,7 @@ class EmployeeOrdersReport {
 }
 
 /* -------------------------------------------------------------------------- */
-/* Employee Orders Report                           */
+/* Employee Orders Report                                                     */
 /* -------------------------------------------------------------------------- */
 class ExcelReport {
   final String url;
@@ -776,7 +789,7 @@ class ExcelHistory {
 }
 
 /* -------------------------------------------------------------------------- */
-/* Review                                   */
+/* Review                                                                     */
 /* -------------------------------------------------------------------------- */
 class Review {
   final String id;
@@ -800,7 +813,7 @@ class Review {
 }
 
 /* -------------------------------------------------------------------------- */
-/* Gift Coupon                                */
+/* Gift Coupon                                                                */
 /* -------------------------------------------------------------------------- */
 
 class GiftCoupon {
@@ -840,7 +853,7 @@ class GiftCoupon {
 }
 
 /* -------------------------------------------------------------------------- */
-/* Order Action History                            */
+/* Order Action History                                                       */
 /* -------------------------------------------------------------------------- */
 
 class OrderAction {

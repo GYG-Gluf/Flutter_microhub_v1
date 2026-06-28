@@ -1,17 +1,28 @@
+import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../../../app/app_enums.dart';
 import '../../../domain/models/backend_models.dart';
 import '../../../domain/usecases/backend/reports/services_report_usecase.dart';
 import '../../../domain/usecases/backend/services/available_services_usecase.dart';
+import '../../../domain/usecases/backend/services/delete_service_usecase.dart';
+import '../../../domain/usecases/backend/services/update_service_active_usecase.dart';
+import '../../resources/helpers.dart';
+import '../../resources/popups_manager.dart';
 import 'services_states.dart';
 
 class ServicesCubit extends Cubit<ServicesStates> {
-  ServicesCubit(this._servicesUseCase, this._servicesReportUseCase)
-      : super(ServicesInitState());
+  ServicesCubit(
+    this._servicesUseCase,
+    this._servicesReportUseCase,
+    this._deleteServiceUseCase,
+    this._updateServiceActiveUseCase,
+  ) : super(ServicesInitState());
   static ServicesCubit get(context) => BlocProvider.of(context);
   final SystemServicesUseCase _servicesUseCase;
   final ServicesReportUseCase _servicesReportUseCase;
+  final DeleteServiceUseCase _deleteServiceUseCase;
+  final UpdateServiceActiveUseCase _updateServiceActiveUseCase;
 
   /* -------------------------------------------------------------------------- */
   /*                                 Get Report                                 */
@@ -78,6 +89,52 @@ class ServicesCubit extends Cubit<ServicesStates> {
         break;
       }
     }
+  }
+
+  /* -------------------------------------------------------------------------- */
+  /*                           Delete & Toggle Active                           */
+  /* -------------------------------------------------------------------------- */
+  onDeleteService(BuildContext context, SystemService service) {
+    DialogsHelper.showActionConfirm(
+      context,
+      message: "هل أنت متأكد من حذف هذه الخدمة؟",
+      onConfirm: () async {
+        PopupsManager.showLoadingDialog();
+        (await _deleteServiceUseCase.execute(service.id)).fold(
+          (failure) {
+            PopupsManager.dismiss();
+            PopupsManager.showExceptionDialog(failure.message);
+          },
+          (_) {
+            PopupsManager.dismiss();
+            availableServices.removeWhere((s) => s.id == service.id);
+            emit(GetServicesSuccessState());
+          },
+        );
+      },
+    );
+  }
+
+  onToggleServiceActive(SystemService service, bool isActive) async {
+    PopupsManager.showLoadingDialog();
+    final input = UpdateServiceActiveUseCaseInputs(
+      id: service.id,
+      isActive: isActive,
+    );
+    (await _updateServiceActiveUseCase.execute(input)).fold(
+      (failure) {
+        PopupsManager.dismiss();
+        PopupsManager.showExceptionDialog(failure.message);
+      },
+      (_) {
+        PopupsManager.dismiss();
+        final index = availableServices.indexWhere((s) => s.id == service.id);
+        if (index != -1) {
+          availableServices[index].isActive = isActive;
+          emit(GetServicesSuccessState());
+        }
+      },
+    );
   }
 
   // /* -------------------------------------------------------------------------- */

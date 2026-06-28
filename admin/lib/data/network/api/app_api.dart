@@ -74,6 +74,29 @@ abstract class AppServiceClient {
   );
 
   /* ------------------------------------ - ----------------------------------- */
+  @DELETE("${ApiEndPoints.branch}/{id}")
+  Future<void> deleteBranch(@Path("id") String id);
+
+  /* ------------------------------------ - ----------------------------------- */
+  @PATCH("${ApiEndPoints.branch}/{id}/active")
+  Future<void> updateBranchActive(
+    @Path("id") String id,
+    @Field("isActive") bool isActive,
+  );
+
+  /* ------------------------------------ - ----------------------------------- */
+  @GET("${ApiEndPoints.branch}/trash")
+  Future<List<BranchResponse>> getDeletedBranches();
+
+  /* ------------------------------------ - ----------------------------------- */
+  @PATCH("${ApiEndPoints.branch}/{id}/restore")
+  Future<BranchResponse> restoreBranch(@Path("id") String id);
+
+  /* ------------------------------------ - ----------------------------------- */
+  @DELETE("${ApiEndPoints.branch}/{id}/force")
+  Future<void> hardDeleteBranch(@Path("id") String id);
+
+  /* ------------------------------------ - ----------------------------------- */
   @GET(ApiEndPoints.branchCalender)
   Future<PaginationResponse> getBranchCalender(
       @Queries() PaginationRequest request);
@@ -173,6 +196,29 @@ abstract class AppServiceClient {
     @Part(name: "image") MultipartFile? image,
   );
 
+  /* ------------------------------------ - ----------------------------------- */
+  @DELETE("${ApiEndPoints.services}/{id}")
+  Future<void> deleteService(@Path("id") String id);
+
+  /* ------------------------------------ - ----------------------------------- */
+  @PATCH("${ApiEndPoints.services}/{id}/toggle")
+  Future<void> updateServiceActive(
+    @Path("id") String id,
+    @Field("isActive") bool isActive,
+  );
+
+  /* ------------------------------------ - ----------------------------------- */
+  @GET("${ApiEndPoints.services}/trash")
+  Future<List<ServiceResponse>> getDeletedServices();
+
+  /* ------------------------------------ - ----------------------------------- */
+  @PATCH("${ApiEndPoints.services}/{id}/restore")
+  Future<ServiceResponse> restoreService(@Path("id") String id);
+
+  /* ------------------------------------ - ----------------------------------- */
+  @DELETE("${ApiEndPoints.services}/{id}/force")
+  Future<void> hardDeleteService(@Path("id") String id);
+
   /* -------------------------------------------------------------------------- */
   /* Employees Types                              */
   /* -------------------------------------------------------------------------- */
@@ -243,6 +289,29 @@ abstract class AppServiceClient {
     @Part(name: "workingHours") int workingHours,
     @Part(name: "image") MultipartFile image,
   );
+  /* ------------------------------------ - ----------------------------------- */
+  @DELETE("${ApiEndPoints.employees}/{id}")
+  Future<void> deleteEmployee(@Path("id") String id);
+
+  /* ------------------------------------ - ----------------------------------- */
+  @PATCH("${ApiEndPoints.employees}/{id}/toggle")
+  Future<void> updateEmployeeActive(
+    @Path("id") String id,
+    @Field("isActive") bool isActive,
+  );
+
+  /* ------------------------------------ - ----------------------------------- */
+  @GET("${ApiEndPoints.employees}/trash")
+  Future<List<EmployeeResponse>> getDeletedEmployees();
+
+  /* ------------------------------------ - ----------------------------------- */
+  @PATCH("${ApiEndPoints.employees}/{id}/restore")
+  Future<EmployeeResponse> restoreEmployee(@Path("id") String id);
+
+  /* ------------------------------------ - ----------------------------------- */
+  @DELETE("${ApiEndPoints.employees}/{id}/force")
+  Future<void> hardDeleteEmployee(@Path("id") String id);
+
   /* ------------------------------------ - ----------------------------------- */
   @PUT("${ApiEndPoints.employees}/{id}")
   @MultiPart()

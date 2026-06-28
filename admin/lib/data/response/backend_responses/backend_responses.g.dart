@@ -148,6 +148,8 @@ ServiceResponse _$ServiceResponseFromJson(Map<String, dynamic> json) =>
       (json['months_To_Expire'] as num?)?.toInt(),
       json['price'],
       json['imageUrl'] as String?,
+      json['isactive'] as bool?,
+      json['deleted_at'] as String?,
     );
 
 Map<String, dynamic> _$ServiceResponseToJson(ServiceResponse instance) =>
@@ -162,6 +164,8 @@ Map<String, dynamic> _$ServiceResponseToJson(ServiceResponse instance) =>
       'months_To_Expire': instance.monthsToExpire,
       'price': instance.price,
       'imageUrl': instance.imageUrl,
+      'isactive': instance.isactive,
+      'deleted_at': instance.deletedAt,
     };
 
 RootoshResponse _$RootoshResponseFromJson(Map<String, dynamic> json) =>
@@ -258,6 +262,8 @@ EmployeeResponse _$EmployeeResponseFromJson(Map<String, dynamic> json) =>
           : EmployeeTypeResponse.fromJson(
               json['employeeType'] as Map<String, dynamic>,
             ),
+      json['isactive'] as bool?,
+      json['deleted_at'] as String?,
     );
 
 Map<String, dynamic> _$EmployeeResponseToJson(EmployeeResponse instance) =>
@@ -280,6 +286,8 @@ Map<String, dynamic> _$EmployeeResponseToJson(EmployeeResponse instance) =>
       'branch': instance.branch,
       'position': instance.position,
       'employeeType': instance.employeeType,
+      'isactive': instance.isactive,
+      'deleted_at': instance.deletedAt,
     };
 
 OfferResponse _$OfferResponseFromJson(Map<String, dynamic> json) =>

@@ -38,6 +38,9 @@ abstract class BackendRepository {
   Future<Either<Failure, void>> editBranchTimeFrame(
       String branchId, BranchTimeFrameRequest request);
   /* ------------------------------------ - ----------------------------------- */
+  Future<Either<Failure, List<Branch>>> getDeletedBranches();
+  Future<Either<Failure, Branch>> restoreBranch(String branchId);
+  Future<Either<Failure, void>> hardDeleteBranch(String branchId);
   /* ------------------------------------ - ----------------------------------- */
   Future<Either<Failure, TimeSlot>> branchNearestTimeSlot(
     String branchId,
@@ -57,6 +60,11 @@ abstract class BackendRepository {
       String id, ServiceRequest request, dynamic image);
   Future<Either<Failure, PaginationResult<SystemService>>>
       getAvaialableServices(PaginationRequest request);
+  Future<Either<Failure, void>> deleteService(String id);
+  Future<Either<Failure, void>> updateServiceActive(String id, bool isActive);
+  Future<Either<Failure, List<SystemService>>> getDeletedServices();
+  Future<Either<Failure, SystemService>> restoreService(String id);
+  Future<Either<Failure, void>> hardDeleteService(String id);
 
   /* ------------------------------------ - ----------------------------------- */
   /* ----------------------------- Payment Methods ---------------------------- */
@@ -102,6 +110,11 @@ abstract class BackendRepository {
       String id, EmployeeRequest request, dynamic image);
   Future<Either<Failure, PaginationResult<Employee>>> getEmployees(
       PaginationRequest request);
+  Future<Either<Failure, void>> deleteEmployee(String id);
+  Future<Either<Failure, void>> updateEmployeeActive(String id, bool isActive);
+  Future<Either<Failure, List<Employee>>> getDeletedEmployees();
+  Future<Either<Failure, Employee>> restoreEmployee(String id);
+  Future<Either<Failure, void>> hardDeleteEmployee(String id);
 
   /* ------------------------------------ - ----------------------------------- */
   /* --------------------------------- Offers --------------------------------- */
@@ -291,5 +304,8 @@ abstract class BackendRepository {
   Future<Either<Failure, GiftCoupon>> getCouponByCode(String code);
   /* ------------------------------------ - ----------------------------------- */
   Future<Either<Failure, PaginationResult<Review>>> getMyReviews(
-      PaginationRequest request);
+      PaginationRequest request
+      );
+      Future<Either<Failure, void>> deleteBranch(String branchId);
+      Future<Either<Failure, void>> updateBranchActive(String branchId, bool isActive);
 }

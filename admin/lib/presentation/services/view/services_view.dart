@@ -12,6 +12,7 @@ import 'package:easybook/presentation/resources/font_manager.dart';
 import 'package:easybook/presentation/resources/routes_manager.dart';
 import 'package:easybook/presentation/resources/strings_manager.dart';
 import 'package:easybook/presentation/resources/values_manager.dart';
+import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -28,9 +29,10 @@ class ServicesView extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return BlocProvider(
-      create: (context) => ServicesCubit(instance(), instance())
-        ..getServices()
-        ..getReport(),
+      create: (context) =>
+          ServicesCubit(instance(), instance(), instance(), instance())
+            ..getServices()
+            ..getReport(),
       child: const _ServicesViewBuilder(),
     );
   }
@@ -163,6 +165,10 @@ class _ServicesViewBuilder extends StatelessWidget {
                               cubit.onEditService,
                             ],
                           ),
+                          onDelete: () => cubit.onDeleteService(
+                              context, cubit.availableServices[index]),
+                          onToggleActive: (val) => cubit.onToggleServiceActive(
+                              cubit.availableServices[index], val),
                         ),
                 ),
               ),
@@ -218,10 +224,17 @@ class _ReportServiceBuilder extends StatelessWidget {
 }
 
 class _ServiceItemBuilder extends StatelessWidget {
-  const _ServiceItemBuilder(
-      {required this.service, required this.onTap});
+  const _ServiceItemBuilder({
+    required this.service,
+    required this.onTap,
+    this.onDelete,
+    this.onToggleActive,
+  });
   final SystemService service;
   final VoidCallback onTap;
+  final VoidCallback? onDelete;
+  final ValueChanged<bool>? onToggleActive;
+
   @override
   Widget build(BuildContext context) {
     return InkWell(
@@ -231,16 +244,40 @@ class _ServiceItemBuilder extends StatelessWidget {
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.center,
         children: [
-          Container(
-            padding: const EdgeInsets.symmetric(vertical: AppPadding.p30),
-            decoration: BoxDecoration(
-              color: ColorManager.offWhite,
-              borderRadius: BorderRadius.circular(AppSize.s10),
-              image: DecorationImage(
-                image: CachedNetworkImageProvider(service.imageUrl),
-                fit: BoxFit.cover,
+          Stack(
+            children: [
+              Container(
+                width: double.infinity,
+                padding: const EdgeInsets.symmetric(vertical: AppPadding.p30),
+                decoration: BoxDecoration(
+                  color: ColorManager.offWhite,
+                  borderRadius: BorderRadius.circular(AppSize.s10),
+                  image: DecorationImage(
+                    image: CachedNetworkImageProvider(service.imageUrl),
+                    fit: BoxFit.cover,
+                  ),
+                ),
               ),
-            ),
+              if (onDelete != null)
+                Positioned(
+                  top: 0,
+                  right: 0,
+                  child: GestureDetector(
+                    onTap: onDelete,
+                    child: Container(
+                      decoration: BoxDecoration(
+                        color: Colors.red.withOpacity(0.85),
+                        borderRadius: const BorderRadius.only(
+                          topRight: Radius.circular(AppSize.s10),
+                          bottomLeft: Radius.circular(AppSize.s10),
+                        ),
+                      ),
+                      child: const Icon(Icons.delete,
+                          color: Colors.white, size: AppSize.s20),
+                    ),
+                  ),
+                ),
+            ],
           ),
           AppSize.s10.height,
           Padding(
@@ -265,6 +302,12 @@ class _ServiceItemBuilder extends StatelessWidget {
               style: context.textTheme.bodyMedium,
             ),
           ),
+          if (onToggleActive != null)
+            CupertinoSwitch(
+              value: service.isActive ?? true,
+              onChanged: onToggleActive,
+              activeColor: ColorManager.primary,
+            ),
         ],
       ),
     );

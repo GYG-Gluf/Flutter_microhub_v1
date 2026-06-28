@@ -42,6 +42,36 @@ class BackendRepositoryImpl extends BackendRepository {
       return Left(DataSource.NO_INTERNET_CONNCETION.getFailure());
     }
   }
+  /* ------------------------------------ - ----------------------------------- */
+  @override
+  Future<Either<Failure, void>> deleteBranch(String branchId) async {
+    if (await _networkInfo.isConnected) {
+      try {
+        await _remoteDataSource.deleteBranch(branchId);
+        return const Right(null);
+      } catch (e) {
+        debugPrint(e.toString());
+        return Left(ErrorHandler.handle(e).failure);
+      }
+    } else {
+      return Left(DataSource.NO_INTERNET_CONNCETION.getFailure());
+    }
+  }
+
+  @override
+  Future<Either<Failure, void>> updateBranchActive(String branchId, bool isActive) async {
+    if (await _networkInfo.isConnected) {
+      try {
+        await _remoteDataSource.updateBranchActive(branchId, isActive);
+        return const Right(null);
+      } catch (e) {
+        debugPrint(e.toString());
+        return Left(ErrorHandler.handle(e).failure);
+      }
+    } else {
+      return Left(DataSource.NO_INTERNET_CONNCETION.getFailure());
+    }
+  }
 
   /* ------------------------------------ - ----------------------------------- */
   @override
@@ -370,6 +400,130 @@ class BackendRepositoryImpl extends BackendRepository {
         final result = response.toDomain();
         /* ------------------------------ Return Result ----------------------------- */
         return Right(result);
+      } catch (e) {
+        debugPrint(e.toString());
+        return Left(ErrorHandler.handle(e).failure);
+      }
+    } else {
+      return Left(DataSource.NO_INTERNET_CONNCETION.getFailure());
+    }
+  }
+
+  /* ------------------------------------ - ----------------------------------- */
+  @override
+  Future<Either<Failure, List<SystemService>>> getDeletedServices() async {
+    if (await _networkInfo.isConnected) {
+      try {
+        final response = await _remoteDataSource.getDeletedServices();
+        return Right(response.map((s) => s.toDomain()).toList());
+      } catch (e) {
+        debugPrint(e.toString());
+        return Left(ErrorHandler.handle(e).failure);
+      }
+    } else {
+      return Left(DataSource.NO_INTERNET_CONNCETION.getFailure());
+    }
+  }
+
+  @override
+  Future<Either<Failure, SystemService>> restoreService(String id) async {
+    if (await _networkInfo.isConnected) {
+      try {
+        final response = await _remoteDataSource.restoreService(id);
+        return Right(response.toDomain());
+      } catch (e) {
+        debugPrint(e.toString());
+        return Left(ErrorHandler.handle(e).failure);
+      }
+    } else {
+      return Left(DataSource.NO_INTERNET_CONNCETION.getFailure());
+    }
+  }
+
+  @override
+  Future<Either<Failure, void>> hardDeleteService(String id) async {
+    if (await _networkInfo.isConnected) {
+      try {
+        await _remoteDataSource.hardDeleteService(id);
+        return const Right(null);
+      } catch (e) {
+        debugPrint(e.toString());
+        return Left(ErrorHandler.handle(e).failure);
+      }
+    } else {
+      return Left(DataSource.NO_INTERNET_CONNCETION.getFailure());
+    }
+  }
+
+  /* ------------------------------------ - ----------------------------------- */
+  @override
+  Future<Either<Failure, void>> deleteService(String id) async {
+    if (await _networkInfo.isConnected) {
+      try {
+        await _remoteDataSource.deleteService(id);
+        return const Right(null);
+      } catch (e) {
+        debugPrint(e.toString());
+        return Left(ErrorHandler.handle(e).failure);
+      }
+    } else {
+      return Left(DataSource.NO_INTERNET_CONNCETION.getFailure());
+    }
+  }
+
+  @override
+  Future<Either<Failure, void>> updateServiceActive(
+      String id, bool isActive) async {
+    if (await _networkInfo.isConnected) {
+      try {
+        await _remoteDataSource.updateServiceActive(id, isActive);
+        return const Right(null);
+      } catch (e) {
+        debugPrint(e.toString());
+        return Left(ErrorHandler.handle(e).failure);
+      }
+    } else {
+      return Left(DataSource.NO_INTERNET_CONNCETION.getFailure());
+    }
+  }
+
+  /* ------------------------------------ - ----------------------------------- */
+  @override
+  Future<Either<Failure, List<Branch>>> getDeletedBranches() async {
+    if (await _networkInfo.isConnected) {
+      try {
+        final response = await _remoteDataSource.getDeletedBranches();
+        return Right(response.map((b) => b.toDomain()).toList());
+      } catch (e) {
+        debugPrint(e.toString());
+        return Left(ErrorHandler.handle(e).failure);
+      }
+    } else {
+      return Left(DataSource.NO_INTERNET_CONNCETION.getFailure());
+    }
+  }
+
+  @override
+  Future<Either<Failure, Branch>> restoreBranch(String branchId) async {
+    if (await _networkInfo.isConnected) {
+      try {
+        final response = await _remoteDataSource.restoreBranch(branchId);
+        return Right(response.toDomain());
+      } catch (e) {
+        debugPrint(e.toString());
+        return Left(ErrorHandler.handle(e).failure);
+      }
+    } else {
+      return Left(DataSource.NO_INTERNET_CONNCETION.getFailure());
+    }
+  }
+
+  @override
+  Future<Either<Failure, void>> hardDeleteBranch(String branchId) async {
+    if (await _networkInfo.isConnected) {
+      try {
+        await _remoteDataSource.hardDeleteBranch(branchId);
+        return const Right(null);
       } catch (e) {
         debugPrint(e.toString());
         return Left(ErrorHandler.handle(e).failure);
@@ -1052,6 +1206,84 @@ class BackendRepositoryImpl extends BackendRepository {
         final result = response.map((type) => type.toDomain()).toList();
         /* ------------------------------ Return Result ----------------------------- */
         return Right(result);
+      } catch (e) {
+        debugPrint(e.toString());
+        return Left(ErrorHandler.handle(e).failure);
+      }
+    } else {
+      return Left(DataSource.NO_INTERNET_CONNCETION.getFailure());
+    }
+  }
+
+  /* ------------------------------------ - ----------------------------------- */
+  @override
+  Future<Either<Failure, List<Employee>>> getDeletedEmployees() async {
+    if (await _networkInfo.isConnected) {
+      try {
+        final response = await _remoteDataSource.getDeletedEmployees();
+        return Right(response.map((e) => e.toDomain()).toList());
+      } catch (e) {
+        debugPrint(e.toString());
+        return Left(ErrorHandler.handle(e).failure);
+      }
+    } else {
+      return Left(DataSource.NO_INTERNET_CONNCETION.getFailure());
+    }
+  }
+
+  @override
+  Future<Either<Failure, Employee>> restoreEmployee(String id) async {
+    if (await _networkInfo.isConnected) {
+      try {
+        final response = await _remoteDataSource.restoreEmployee(id);
+        return Right(response.toDomain());
+      } catch (e) {
+        debugPrint(e.toString());
+        return Left(ErrorHandler.handle(e).failure);
+      }
+    } else {
+      return Left(DataSource.NO_INTERNET_CONNCETION.getFailure());
+    }
+  }
+
+  @override
+  Future<Either<Failure, void>> hardDeleteEmployee(String id) async {
+    if (await _networkInfo.isConnected) {
+      try {
+        await _remoteDataSource.hardDeleteEmployee(id);
+        return const Right(null);
+      } catch (e) {
+        debugPrint(e.toString());
+        return Left(ErrorHandler.handle(e).failure);
+      }
+    } else {
+      return Left(DataSource.NO_INTERNET_CONNCETION.getFailure());
+    }
+  }
+
+  /* ------------------------------------ - ----------------------------------- */
+  @override
+  Future<Either<Failure, void>> deleteEmployee(String id) async {
+    if (await _networkInfo.isConnected) {
+      try {
+        await _remoteDataSource.deleteEmployee(id);
+        return const Right(null);
+      } catch (e) {
+        debugPrint(e.toString());
+        return Left(ErrorHandler.handle(e).failure);
+      }
+    } else {
+      return Left(DataSource.NO_INTERNET_CONNCETION.getFailure());
+    }
+  }
+
+  @override
+  Future<Either<Failure, void>> updateEmployeeActive(
+      String id, bool isActive) async {
+    if (await _networkInfo.isConnected) {
+      try {
+        await _remoteDataSource.updateEmployeeActive(id, isActive);
+        return const Right(null);
       } catch (e) {
         debugPrint(e.toString());
         return Left(ErrorHandler.handle(e).failure);

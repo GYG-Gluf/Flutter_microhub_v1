@@ -30,12 +30,23 @@ extension NunNullAuthentication on AuthenticationResponse? {
 /* Branch                                   */
 /* -------------------------------------------------------------------------- */
 extension NunNullBranch on BranchResponse? {
-  Branch toDomain() => Branch(
-        this?.id ?? Constants.empty,
-        this?.name ?? Constants.empty,
-        this?.location ?? Constants.empty,
-        _secureUrl(this?.image),
-      );
+  Branch toDomain() {
+    final branch = Branch(
+      this?.id ?? Constants.empty,
+      this?.name ?? Constants.empty,
+      this?.location ?? Constants.empty,
+      _secureUrl(this?.image),
+    );
+
+    // --- التعديل هنا: حماية كاملة من الـ Null لتفادي الشاشة الحمراء ---
+    try {
+      branch.isActive = (this as dynamic)?.isActive ?? (this as dynamic)?.isactive ?? true;
+    } catch (_) {
+      branch.isActive = true;
+    }
+
+    return branch;
+  }
 }
 
 /* -------------------------------------------------------------------------- */
@@ -98,6 +109,8 @@ extension NunNullService on ServiceResponse? {
         this?.rootoshNumber ?? Constants.zero,
         this?.monthsToExpire ?? Constants.zero,
         double.tryParse(this?.price.toString() ?? "0.0") ?? Constants.zeroD,
+        isActive: this?.isactive ?? true,
+        deletedAt: this?.deletedAt != null ? DateTime.tryParse(this!.deletedAt!) : null,
       );
 }
 
@@ -232,6 +245,8 @@ extension NunNullEmployee on EmployeeResponse? {
         this?.branch?.toDomain(),
         this?.position?.toDomain(),
         this?.employeeType?.toDomain(),
+        isActive: this?.isactive ?? true,
+        deletedAt: this?.deletedAt != null ? DateTime.tryParse(this!.deletedAt!) : null,
       );
 }
 

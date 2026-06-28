@@ -41,6 +41,12 @@ abstract class RemoteDataSource {
   /* ------------------------------------ - ----------------------------------- */
   Future<List<BranchWorkingDayResponse>> getBranchTimeFrame(String id , String timezone);
   /* ------------------------------------ - ----------------------------------- */
+  Future<void> deleteBranch(String branchId);
+  Future<void> updateBranchActive(String branchId, bool isActive);
+  Future<List<BranchResponse>> getDeletedBranches();
+  Future<BranchResponse> restoreBranch(String branchId);
+  Future<void> hardDeleteBranch(String branchId);
+  /* ------------------------------------ - ----------------------------------- */
   Future<TimeSlotResponse> branchNearestTimeSlot(
     String branchId,
     List<String> services,
@@ -54,6 +60,11 @@ abstract class RemoteDataSource {
   Future<ServiceResponse> createService(ServiceRequest reuest, dynamic image);
   Future<ServiceResponse> updateService(
       String id, ServiceRequest reuest, dynamic image);
+  Future<void> deleteService(String id);
+  Future<void> updateServiceActive(String id, bool isActive);
+  Future<List<ServiceResponse>> getDeletedServices();
+  Future<ServiceResponse> restoreService(String id);
+  Future<void> hardDeleteService(String id);
 
   /* -------------------------------------------------------------------------- */
   /* Payment Methods                                                            */
@@ -95,6 +106,11 @@ abstract class RemoteDataSource {
   Future<List<EmployeeResponse>> getTopArtists(PaginationRequest reuest);
   Future<EmployeeResponse> createEmployee(EmployeeRequest reuest, dynamic image);
   Future<EmployeeResponse> getProfile();
+  Future<void> deleteEmployee(String id);
+  Future<void> updateEmployeeActive(String id, bool isActive);
+  Future<List<EmployeeResponse>> getDeletedEmployees();
+  Future<EmployeeResponse> restoreEmployee(String id);
+  Future<void> hardDeleteEmployee(String id);
   Future<EmployeeResponse> updateEmployee(
       String id, EmployeeRequest reuest, dynamic image);
   /* -------------------------------------------------------------------------- */
@@ -357,6 +373,26 @@ class RemoteDataSourceImpl implements RemoteDataSource {
       _serviceClient.editBranchTimeFrame(branchId, request);
   /* ------------------------------------ - ----------------------------------- */
   @override
+  Future<void> deleteBranch(String branchId) =>
+      _serviceClient.deleteBranch(branchId);
+  /* ------------------------------------ - ----------------------------------- */
+  @override
+  Future<void> updateBranchActive(String branchId, bool isActive) =>
+      _serviceClient.updateBranchActive(branchId, isActive);
+
+  @override
+  Future<List<BranchResponse>> getDeletedBranches() =>
+      _serviceClient.getDeletedBranches();
+
+  @override
+  Future<BranchResponse> restoreBranch(String branchId) =>
+      _serviceClient.restoreBranch(branchId);
+
+  @override
+  Future<void> hardDeleteBranch(String branchId) =>
+      _serviceClient.hardDeleteBranch(branchId);
+  /* ------------------------------------ - ----------------------------------- */
+  @override
   Future<TimeSlotResponse> branchNearestTimeSlot(
     String branchId,
     List<String> services,
@@ -416,6 +452,25 @@ class RemoteDataSourceImpl implements RemoteDataSource {
         reuest.price,
         await _getMultipart(image),
       );
+
+  @override
+  Future<void> deleteService(String id) => _serviceClient.deleteService(id);
+
+  @override
+  Future<void> updateServiceActive(String id, bool isActive) =>
+      _serviceClient.updateServiceActive(id, isActive);
+
+  @override
+  Future<List<ServiceResponse>> getDeletedServices() =>
+      _serviceClient.getDeletedServices();
+
+  @override
+  Future<ServiceResponse> restoreService(String id) =>
+      _serviceClient.restoreService(id);
+
+  @override
+  Future<void> hardDeleteService(String id) =>
+      _serviceClient.hardDeleteService(id);
 
   /* -------------------------------------------------------------------------- */
   /* Payment Methods                                                            */
@@ -544,6 +599,25 @@ class RemoteDataSourceImpl implements RemoteDataSource {
         reuest.workingHours,
         await _getMultipart(image),
       );
+
+  @override
+  Future<void> deleteEmployee(String id) => _serviceClient.deleteEmployee(id);
+
+  @override
+  Future<void> updateEmployeeActive(String id, bool isActive) =>
+      _serviceClient.updateEmployeeActive(id, isActive);
+
+  @override
+  Future<List<EmployeeResponse>> getDeletedEmployees() =>
+      _serviceClient.getDeletedEmployees();
+
+  @override
+  Future<EmployeeResponse> restoreEmployee(String id) =>
+      _serviceClient.restoreEmployee(id);
+
+  @override
+  Future<void> hardDeleteEmployee(String id) =>
+      _serviceClient.hardDeleteEmployee(id);
 
   /* -------------------------------------------------------------------------- */
   /* Offers                                                                     */

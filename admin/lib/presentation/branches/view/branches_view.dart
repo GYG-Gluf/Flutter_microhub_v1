@@ -43,6 +43,8 @@ class BranchesView extends StatelessWidget {
         AppCubit.get(context),
         instance(),
         instance(),
+        instance(), // تم إضافة الـ DeleteBranchUseCase
+        instance(), // تم إضافة الـ UpdateBranchActiveUseCase
       )
         ..getBranches()
         ..getReport(),
@@ -92,38 +94,13 @@ class _HomeViewBuilder extends StatelessWidget {
                   ),
                 ),
 
-                // /* -------------------------------------------------------------------------- */
-                // /*                                   Reports                                  */
-                // /* -------------------------------------------------------------------------- */
-                // SliverToBoxAdapter(
-                //   child: Wrap(
-                //     alignment: WrapAlignment.center,
-                //     spacing: AppSize.s10,
-                //     runSpacing: AppSize.s10,
-                //     children: List.generate(
-                //       4,
-                //       (index) {
-                //         /* ----------------------------- Loading Handler ---------------------------- */
-                //         if (index > cubit.reports.length - 1) {
-                //           return ShimmerHelpers.getBoxShimmer(
-                //             width: AppSize.s1,
-                //             height: AppSize.s1,
-                //             borderRadius: AppSize.s15,
-                //           );
-                //         }
-                //         /* ----------------------------- Branch Builder ---------------------------- */
-                //         return AppPieChart(
-                //           percent: cubit.reports[index].percent,
-                //           color: cubit.reports[index].color,
-                //           label: cubit.reports[index].label,
-                //         );
-                //       },
-                //     ),
-                //   ),
-                // ),
-
                 /* -------------------------------------------------------------------------- */
-                /*                         Select Branch Builder Title                        */
+                /* Reports                                  */
+                /* -------------------------------------------------------------------------- */
+                // (هنا كان كود قديم معطل)
+                
+                /* -------------------------------------------------------------------------- */
+                /* Select Branch Builder Title                        */
                 /* -------------------------------------------------------------------------- */
                 SliverToBoxAdapter(child: AppSize.s20.height),
                 SliverPadding(
@@ -132,14 +109,12 @@ class _HomeViewBuilder extends StatelessWidget {
                   sliver: SliverToBoxAdapter(
                     child: Row(
                       children: [
-                        /* --------------------------- Select Branch Text --------------------------- */
                         Expanded(
                           child: Text(
                             AppStrings.selectBranch.tr(),
                             style: context.textTheme.headlineSmall,
                           ),
                         ),
-                        /* ---------------------------- Add Branch Button --------------------------- */
                         if (cubit.canAddBranch)
                           TextButton(
                             onPressed: () => showModalBottomSheet(
@@ -161,7 +136,7 @@ class _HomeViewBuilder extends StatelessWidget {
                 const SliverToBoxAdapter(child: HorizontalSeperator()),
 
                 /* -------------------------------------------------------------------------- */
-                /*                             Phone Number Field                             */
+                /* Phone Number Field                             */
                 /* -------------------------------------------------------------------------- */
 
                 SliverPadding(
@@ -206,7 +181,7 @@ class _HomeViewBuilder extends StatelessWidget {
                 ),
 
                 /* -------------------------------------------------------------------------- */
-                /*                                 Date Filter                                */
+                /* Date Filter                                */
                 /* -------------------------------------------------------------------------- */
                 if (cubit.seeReports) ...[
                   SliverToBoxAdapter(child: AppSize.s20.height),
@@ -238,14 +213,11 @@ class _HomeViewBuilder extends StatelessWidget {
                 ],
 
                 /* -------------------------------------------------------------------------- */
-                /*                                   Revenue                                  */
+                /* Revenue                                  */
                 /* -------------------------------------------------------------------------- */
                 if (Constants.role != UserRole.COORDINATOR &&
                     Constants.role != UserRole.ARTISTMANAGER) ...[
                   SliverToBoxAdapter(child: AppSize.s20.height),
-                  /* -------------------------------------------------------------------------- */
-                  /*                                   Report                                   */
-                  /* -------------------------------------------------------------------------- */
                   SliverPadding(
                     padding:
                         const EdgeInsets.symmetric(horizontal: AppPadding.p15),
@@ -288,14 +260,11 @@ class _HomeViewBuilder extends StatelessWidget {
 
                 SliverToBoxAdapter(child: AppSize.s30.height),
                 /* ------------------------------------ - ----------------------------------- */
-                /* ------------------------------------ - ----------------------------------- */
-                /* ------------------------------------ - ----------------------------------- */
+                /* Branches Builder                              */
+                /* -------------------------------------------------------------------------- */
                 SliverPadding(
                   padding:
                       const EdgeInsets.symmetric(horizontal: AppPadding.p15),
-                  /* -------------------------------------------------------------------------- */
-                  /*                              Branches Builder                              */
-                  /* -------------------------------------------------------------------------- */
                   sliver: SliverGrid(
                     gridDelegate:
                         const SliverGridDelegateWithMaxCrossAxisExtent(
@@ -309,7 +278,6 @@ class _HomeViewBuilder extends StatelessWidget {
                           ? cubit.branches.length + 3
                           : cubit.branches.length,
                       (BuildContext context, int index) {
-                        /* ----------------------------- Loading Handler ---------------------------- */
                         if (index > cubit.branches.length - 1) {
                           return ShimmerHelpers.getBoxShimmer(
                             width: AppSize.s1,
@@ -317,22 +285,13 @@ class _HomeViewBuilder extends StatelessWidget {
                             borderRadius: AppSize.s15,
                           );
                         }
-                        /* ----------------------------- Branch Builder ---------------------------- */
+                        final branch = cubit.branches[index];
                         return BranchItemBuilder(
-                          // onTap: cubit.onClickBranch,
+                          branch: branch,
                           onTap: (b) {
-                            context.push(
-                              Routes.branchDetails,
-                              extra: b,
-                            );
+                            context.push(Routes.branchDetails, extra: b);
                             if (Constants.role == UserRole.COORDINATOR) {
-                              context.push(
-                                Routes.addReservation,
-                                extra: [
-                                  b,
-                                  (_) {},
-                                ],
-                              );
+                              context.push(Routes.addReservation, extra: [b, (_) {}]);
                             }
                           },
                           onEdit: !cubit.canAddBranch
@@ -348,7 +307,9 @@ class _HomeViewBuilder extends StatelessWidget {
                                       onEditBranch: cubit.onEditBranch,
                                     ),
                                   ),
-                          branch: cubit.branches[index],
+                          // إضافات التفعيل والحذف
+                          onDelete: (b) => cubit.onDeleteBranch(context, b),
+                          onToggleActive: (b, val) => cubit.onToggleBranchActive(b, val),
                         );
                       },
                     ),
@@ -360,22 +321,6 @@ class _HomeViewBuilder extends StatelessWidget {
               ],
             ),
           ),
-
-          /* -------------------------------------------------------------------------- */
-          /*                               Floating Button                              */
-          /* -------------------------------------------------------------------------- */
-          // floatingActionButtonLocation:
-          //     FloatingActionButtonLocation.centerDocked,
-          // floatingActionButton: cubit.selectedBranch == null ||
-          //         MediaQuery.of(context).viewInsets.bottom > 0
-          //     ? null
-          //     : FloatingActionButton.extended(
-          //         extendedPadding: EdgeInsets.all(AppSize.s150.w),
-          //         onPressed: () {},
-          //         label: Text(
-          //           AppStrings.enter.tr(),
-          //         ),
-          //       ),
         );
       },
     );
@@ -396,9 +341,6 @@ class _HeaderBuilder extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                /* -------------------------------------------------------------------------- */
-                /*                               Welcome Message                              */
-                /* -------------------------------------------------------------------------- */
                 Align(
                   alignment: AlignmentDirectional.centerStart,
                   child: Text(
@@ -418,9 +360,11 @@ class _HeaderBuilder extends StatelessWidget {
               ],
             ),
           ),
-          /* -------------------------------------------------------------------------- */
-          /*                                Logout Button                               */
-          /* -------------------------------------------------------------------------- */
+          IconButton(
+            tooltip: "سلة المحذوفات",
+            onPressed: () => context.push(Routes.trash),
+            icon: const Icon(Icons.delete_sweep_outlined, size: AppSize.s30),
+          ),
           IconButton(
             onPressed: () => onLogout(context),
             icon: SvgPicture.asset(
@@ -442,7 +386,6 @@ class _BranchReportBuilder extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return ListTile(
-      // isThreeLine: true,
       contentPadding: EdgeInsets.zero,
       shape: const RoundedRectangleBorder(),
 

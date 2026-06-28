@@ -48,6 +48,7 @@ import '../shareble_offers/select_offer/view/select_offer_view.dart';
 import '../shareble_offers/view/offers_view.dart';
 import '../terms_and_conditions/terms_and_conditions_view.dart';
 import '../ticket/view/ticket_view.dart';
+import '../trash/view/trash_view.dart';
 
 class Routes {
   static const String auth = "/auth";
@@ -96,6 +97,7 @@ class Routes {
   static const String paymentMethodsReport = "/paymentMethodsReport";
   static const String servicesReport = "/servicesReport";
   static const String orderActionHistoryView = "/orderActionHistoryView";
+  static const String trash = "/trash";
 }
 
 class RouteGenerator {
@@ -546,6 +548,16 @@ class RouteGenerator {
           return const OrderActionHistoryView(
             orderId: 'ee11448d-2715-43b6-8d92-c52a149ec461',
           );
+        },
+      ),
+      /* -------------------------------------------------------------------------- */
+      /*                                    Trash                                   */
+      /* -------------------------------------------------------------------------- */
+      GoRoute(
+        path: Routes.trash,
+        builder: (context, state) {
+          initTrashModule();
+          return const TrashView();
         },
       ),
     ],

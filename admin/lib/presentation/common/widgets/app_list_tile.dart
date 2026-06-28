@@ -1,5 +1,6 @@
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:easybook/app/extensions.dart';
+import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 
@@ -92,9 +93,17 @@ class AppListTile extends StatelessWidget {
 /* -------------------------------------------------------------------------- */
 
 class EmployeeListTile extends StatelessWidget {
-  const EmployeeListTile({super.key, required this.employee, required this.onTap});
+  const EmployeeListTile({
+    super.key,
+    required this.employee,
+    required this.onTap,
+    this.onDelete,
+    this.onToggleActive,
+  });
   final Employee employee;
   final VoidCallback onTap;
+  final VoidCallback? onDelete;
+  final ValueChanged<bool>? onToggleActive;
 
   @override
   Widget build(BuildContext context) {
@@ -123,6 +132,19 @@ class EmployeeListTile extends StatelessWidget {
             branch.orEmpty(),
             style: context.textTheme.bodyMedium,
           ),
+          if (onToggleActive != null) ...[
+            AppSize.s5.width,
+            CupertinoSwitch(
+              value: employee.isActive ?? true,
+              onChanged: onToggleActive,
+              activeColor: ColorManager.primary,
+            ),
+          ],
+          if (onDelete != null)
+            IconButton(
+              onPressed: onDelete,
+              icon: const Icon(Icons.delete, color: Colors.red),
+            ),
         ],
       ),
     );

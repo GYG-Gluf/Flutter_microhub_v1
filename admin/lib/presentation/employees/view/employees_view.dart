@@ -31,9 +31,10 @@ class EmployeesView extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return BlocProvider(
-      create: (context) => EmployeesCubit(instance(), instance(), branch)
-        ..getEmployees()
-        ..getBranches(),
+      create: (context) =>
+          EmployeesCubit(instance(), instance(), instance(), instance(), branch)
+            ..getEmployees()
+            ..getBranches(),
       child: const _EmployeesViewBuilder(),
     );
   }
@@ -198,6 +199,10 @@ class _EmployeesViewBuilder extends StatelessWidget {
                           cubit.onUpdateEmployee,
                         ],
                       ),
+                      onDelete: () => cubit.onDeleteEmployee(
+                          context, cubit.employees[index]),
+                      onToggleActive: (val) => cubit.onToggleEmployeeActive(
+                          cubit.employees[index], val),
                     );
                   },
                 ),

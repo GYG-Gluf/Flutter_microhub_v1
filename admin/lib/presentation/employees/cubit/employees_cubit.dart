@@ -1,20 +1,31 @@
+import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../../../app/app_enums.dart';
 import '../../../app/constants.dart';
 import '../../../domain/models/backend_models.dart';
 import '../../../domain/usecases/backend/branches/branches_usecase.dart';
+import '../../../domain/usecases/backend/employees/delete_employee_usecase.dart';
 import '../../../domain/usecases/backend/employees/get_employee_usecase.dart';
+import '../../../domain/usecases/backend/employees/update_employee_active_usecase.dart';
 import '../../common/freezed/freezed.dart';
+import '../../resources/helpers.dart';
+import '../../resources/popups_manager.dart';
 import 'employees_states.dart';
 
 class EmployeesCubit extends Cubit<EmployeesStates> {
   EmployeesCubit(
-      this._employeesUseCase, this._branchesUseCase, this.initialBranch)
-      : super(EmployeesInitState());
+    this._employeesUseCase,
+    this._branchesUseCase,
+    this._deleteEmployeeUseCase,
+    this._updateEmployeeActiveUseCase,
+    this.initialBranch,
+  ) : super(EmployeesInitState());
   static EmployeesCubit get(context) => BlocProvider.of(context);
   final EmployeesUseCase _employeesUseCase;
   final BranchesUseCase _branchesUseCase;
+  final DeleteEmployeeUseCase _deleteEmployeeUseCase;
+  final UpdateEmployeeActiveUseCase _updateEmployeeActiveUseCase;
   final Branch? initialBranch;
   final List<Employee> employees = [];
   PaginationObject _paginationObject = PaginationObject(
@@ -139,5 +150,51 @@ class EmployeesCubit extends Cubit<EmployeesStates> {
       }
     }
     emit(GetEmployeesSuccessState());
+  }
+
+  /* -------------------------------------------------------------------------- */
+  /*                           Delete & Toggle Active                           */
+  /* -------------------------------------------------------------------------- */
+  onDeleteEmployee(BuildContext context, Employee employee) {
+    DialogsHelper.showActionConfirm(
+      context,
+      message: "هل أنت متأكد من حذف هذا الموظف؟",
+      onConfirm: () async {
+        PopupsManager.showLoadingDialog();
+        (await _deleteEmployeeUseCase.execute(employee.id)).fold(
+          (failure) {
+            PopupsManager.dismiss();
+            PopupsManager.showExceptionDialog(failure.message);
+          },
+          (_) {
+            PopupsManager.dismiss();
+            employees.removeWhere((e) => e.id == employee.id);
+            emit(GetEmployeesSuccessState());
+          },
+        );
+      },
+    );
+  }
+
+  onToggleEmployeeActive(Employee employee, bool isActive) async {
+    PopupsManager.showLoadingDialog();
+    final input = UpdateEmployeeActiveUseCaseInputs(
+      id: employee.id,
+      isActive: isActive,
+    );
+    (await _updateEmployeeActiveUseCase.execute(input)).fold(
+      (failure) {
+        PopupsManager.dismiss();
+        PopupsManager.showExceptionDialog(failure.message);
+      },
+      (_) {
+        PopupsManager.dismiss();
+        final index = employees.indexWhere((e) => e.id == employee.id);
+        if (index != -1) {
+          employees[index].isActive = isActive;
+          emit(GetEmployeesSuccessState());
+        }
+      },
+    );
   }
 }
