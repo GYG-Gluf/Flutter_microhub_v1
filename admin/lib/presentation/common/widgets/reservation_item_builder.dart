@@ -553,7 +553,7 @@ class ServiceIconSigma extends StatelessWidget {
           SvgPicture.asset(
             svg ?? SvgAssets.redSparkle,
             height: AppSize.s40,
-            color: color ?? ColorManager.grey2,
+            colorFilter: ColorFilter.mode(color ?? ColorManager.grey2, BlendMode.srcIn),
           ),
     );
   }

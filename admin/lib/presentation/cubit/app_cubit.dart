@@ -147,7 +147,7 @@ class AppCubit extends Cubit<AppStates> {
     _preferences.destroy().then(
           (_) => initRemoteSourceModule().then(
             (_) {
-              context.replace(Routes.auth);
+              if (context.mounted) context.replace(Routes.auth);
             },
           ),
         );

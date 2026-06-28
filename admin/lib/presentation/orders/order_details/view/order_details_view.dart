@@ -232,7 +232,7 @@ class _OrderDetailsViewBuilder extends StatelessWidget {
                               if (cubit.paymentTypes.isEmpty) {
                                 await cubit.getPaymentTypes(context);
                               }
-
+                              if (!context.mounted) return;
                               showModalBottomSheet<PaymentMethod>(
                                 context: context,
                                 isScrollControlled: true,
@@ -344,6 +344,7 @@ class _OrderDetailsViewBuilder extends StatelessWidget {
                                                     await cubit.getPaymentTypes(
                                                         context);
                                                   }
+                                                  if (!context.mounted) return;
                                                   showModalBottomSheet<
                                                       PaymentMethod>(
                                                     context: context,
@@ -434,6 +435,7 @@ class _OrderDetailsViewBuilder extends StatelessWidget {
                           if (cubit.paymentTypes.isEmpty) {
                             await cubit.getPaymentTypes(context);
                           }
+                          if (!context.mounted) return;
                           showModalBottomSheet<PaymentMethod>(
                             context: context,
                             isScrollControlled: true,

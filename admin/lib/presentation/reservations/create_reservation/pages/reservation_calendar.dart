@@ -30,7 +30,7 @@ class ReservationCaledarPage extends StatelessWidget {
       final cubit = CreateReservationCubit.get(context);
       return Form(
         canPop: false,
-        onPopInvoked: (_) => cubit.goPrevius(),
+        onPopInvokedWithResult: (_, __) => cubit.goPrevius(),
         child: SingleChildScrollView(
           padding: const EdgeInsets.symmetric(
             horizontal: AppPadding.p20,
@@ -42,7 +42,7 @@ class ReservationCaledarPage extends StatelessWidget {
             child: Column(
               children: [
                 /* -------------------------------------------------------------------------- */
-                /*                               Header Builder                               */
+                /* Header Builder                             */
                 /* -------------------------------------------------------------------------- */
                 ReservationHeader(
                   onBack: cubit.goPrevius,
@@ -51,7 +51,7 @@ class ReservationCaledarPage extends StatelessWidget {
                 ),
                 AppSize.s30.height,
                 /* -------------------------------------------------------------------------- */
-                /*                               Suggested Time                               */
+                /* Suggested Time                             */
                 /* -------------------------------------------------------------------------- */
 
                 ConditionalBuilder(
@@ -66,7 +66,7 @@ class ReservationCaledarPage extends StatelessWidget {
                 ),
                 AppSize.s30.height,
                 /* -------------------------------------------------------------------------- */
-                /*                               Caledar Builder                              */
+                /* Caledar Builder                           */
                 /* -------------------------------------------------------------------------- */
                 AppCalenderPicker(
                   selectedDay: cubit.reservationObject.date,
@@ -74,7 +74,7 @@ class ReservationCaledarPage extends StatelessWidget {
                   onDaySelection: cubit.selectDate,
                 ),
                 /* -------------------------------------------------------------------------- */
-                /*                             Time Slot Selector                             */
+                /* Time Slot Selector                           */
                 /* -------------------------------------------------------------------------- */
                 ConditionalBuilder(
                   condition: cubit.loadingAvaiableSlots,
@@ -94,7 +94,7 @@ class ReservationCaledarPage extends StatelessWidget {
 
                 AppSize.s30.height,
                 // /* -------------------------------------------------------------------------- */
-                // /*                                Time Selector                               */
+                // /* Time Selector                                */
                 // /* -------------------------------------------------------------------------- */
                 // GestureDetector(
                 //   onTap: () => DialogsHelper.showTimePicker(
@@ -116,7 +116,7 @@ class ReservationCaledarPage extends StatelessWidget {
                 // ),
                 // AppSize.s30.height,
                 /* -------------------------------------------------------------------------- */
-                /*                                 Next Button                                */
+                /* Next Button                                */
                 /* -------------------------------------------------------------------------- */
                 ReservationButton(
                     text: AppStrings.next.tr(),
@@ -135,7 +135,7 @@ class ReservationCaledarPage extends StatelessWidget {
                           }),
 
                 /* -------------------------------------------------------------------------- */
-                /*                                  Safe Area                                 */
+                /* Safe Area                                  */
                 /* -------------------------------------------------------------------------- */
                 const SafeArea(
                   top: false,

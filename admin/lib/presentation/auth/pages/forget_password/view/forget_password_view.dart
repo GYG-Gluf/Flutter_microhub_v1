@@ -40,7 +40,7 @@ class _ForgetPasswrodViewBuilder extends StatelessWidget {
         var cubit = ForgetPasswordCubit.get(context);
 
         return Form(
-          onPopInvoked: (didPop) => cubit.dispose(),
+          onPopInvokedWithResult: (didPop, _) => cubit.dispose(),
           child: ExpandableScaffoldPageBuilder(
             controller: cubit.viewsController,
             header: [

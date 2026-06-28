@@ -1,4 +1,4 @@
-import 'package:easy_localization/easy_localization.dart';
+﻿import 'package:easy_localization/easy_localization.dart';
 import 'package:easybook/app/constants.dart';
 import 'package:easybook/domain/models/backend_models.dart';
 import 'package:easybook/presentation/resources/date_fromatter.dart';
@@ -220,8 +220,8 @@ class CreateSharableOfferCubit extends Cubit<CreateSharableOfferStates> {
 /* -------------------------------------------------------------------------- */
   double calculatePercentage(double totalValue, double totalAfterDiscount) {
     if (totalValue == 0) return 0.0;
-    print('totalValue: $totalValue');
-    print('totalAfterDiscount: $totalAfterDiscount');
+    debugPrint('totalValue: $totalValue');
+    debugPrint('totalAfterDiscount: $totalAfterDiscount');
     final percentage = ((totalValue - totalAfterDiscount) / totalValue) * 100;
     offerObject = offerObject.copyWith(
       percentage: percentage ,
@@ -270,8 +270,8 @@ class CreateSharableOfferCubit extends Cubit<CreateSharableOfferStates> {
         services.map((item) => item.price).reduce((a, b) => a + b);
     final percent = offerObject.percentage / 100;
     final totalAfterDiscount = totalValue - totalValue * percent;
-    print('totalValue: $totalValue');
-    print('totalAfterDiscount: $totalAfterDiscount');
+    debugPrint('totalValue: $totalValue');
+    debugPrint('totalAfterDiscount: $totalAfterDiscount');
     offerObject = offerObject.copyWith(
       totalValue: totalValue,
       totalAfterDiscount: totalAfterDiscount < 0 ? 0 : totalAfterDiscount,

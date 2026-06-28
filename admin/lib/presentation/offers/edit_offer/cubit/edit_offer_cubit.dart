@@ -1,4 +1,4 @@
-import 'package:easy_localization/easy_localization.dart';
+﻿import 'package:easy_localization/easy_localization.dart';
 import 'package:easybook/app/constants.dart';
 import 'package:easybook/domain/models/backend_models.dart';
 import 'package:easybook/presentation/resources/date_fromatter.dart';
@@ -53,7 +53,7 @@ class EditOfferCubit extends Cubit<EditOfferStates> {
   /*                                  Init View                                 */
   /* -------------------------------------------------------------------------- */
   init() {
-    print("Offer: ${offer.percentage}");
+    debugPrint("Offer: ${offer.percentage}");
     offerObject.arNameController.text = offer.arName;
     offerObject.enNameController.text = offer.enName;
     /* ----------------------------- Start Date/Time ---------------------------- */
@@ -305,8 +305,8 @@ class EditOfferCubit extends Cubit<EditOfferStates> {
         services.map((item) => item.price).reduce((a, b) => a + b);
     final percent = offerObject.percentage / 100;
     final totalAfterDiscount = totalValue - totalValue * percent;
-    print('totalValue: $totalValue');
-    print('totalAfterDiscount: $totalAfterDiscount');
+    debugPrint('totalValue: $totalValue');
+    debugPrint('totalAfterDiscount: $totalAfterDiscount');
     offerObject = offerObject.copyWith(
       totalValue: totalValue,
       totalAfterDiscount: totalAfterDiscount < 0 ? 0 : totalAfterDiscount,

@@ -1,4 +1,4 @@
-import 'package:cached_network_image/cached_network_image.dart';
+﻿import 'package:cached_network_image/cached_network_image.dart';
 import 'package:conditional_builder_null_safety/conditional_builder_null_safety.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:easybook/app/app_enums.dart';
@@ -56,7 +56,7 @@ class _MyProfileViewBuilder extends StatelessWidget {
     return BlocBuilder<MyProfileCubit, MyProfileStates>(
       builder: (context, state) {
         final cubit = MyProfileCubit.get(context);
-        print('${cubit.reports.length} reports');
+        debugPrint('${cubit.reports.length} reports');
 
         return Scaffold(
           /* -------------------------------------------------------------------------- */

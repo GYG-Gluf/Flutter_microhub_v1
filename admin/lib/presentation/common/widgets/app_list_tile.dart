@@ -137,7 +137,7 @@ class EmployeeListTile extends StatelessWidget {
             CupertinoSwitch(
               value: employee.isActive ?? true,
               onChanged: onToggleActive,
-              activeColor: ColorManager.primary,
+              activeTrackColor: ColorManager.primary,
             ),
           ],
           if (onDelete != null)

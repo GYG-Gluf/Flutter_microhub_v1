@@ -29,7 +29,7 @@ class ReservationDepositPage extends StatelessWidget {
       return Form(
         key: cubit.depositKey,
         canPop: false,
-        onPopInvoked: (_) => cubit.goPrevius(),
+        onPopInvokedWithResult: (_, __) => cubit.goPrevius(),
         child: SingleChildScrollView(
           padding: const EdgeInsets.symmetric(
             horizontal: AppPadding.p20,

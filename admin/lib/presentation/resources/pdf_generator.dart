@@ -1,5 +1,6 @@
-import 'dart:io';
+﻿import 'dart:io';
 
+import 'package:flutter/foundation.dart';
 import 'package:easybook/app/extensions.dart';
 import 'package:easybook/domain/models/backend_models.dart';
 import 'package:easybook/presentation/resources/values_manager.dart';
@@ -78,7 +79,7 @@ class AppPdfGenerator {
   }
 
   static List<String> _getMessage(OrderReceipt receipt) {
-    print(receipt.message);
+    debugPrint(receipt.message);
     String text = (receipt.message).replaceAll("🌸", "").replaceAll("💕", "");
 
     if (text.contains("\n")) {
@@ -104,7 +105,7 @@ class AppPdfGenerator {
   /*                                Receipt Page                                */
   /* -------------------------------------------------------------------------- */
   static _createReceiptPage(OrderReceipt receipt) {
-    print(receipt.services.first.enName.toString());
+    debugPrint(receipt.services.first.enName.toString());
     List<String> message = _getMessage(receipt);
     double discount = receipt.discount <= 0
         ? 0

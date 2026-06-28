@@ -1,5 +1,4 @@
-import 'dart:io';
-
+﻿
 import 'package:easy_localization/easy_localization.dart';
 import 'package:easybook/app/constants.dart';
 import 'package:easybook/app/extensions.dart';
@@ -668,9 +667,9 @@ class CreateReservationCubit extends Cubit<CreateReservationStates> {
       reservationTime.hour,
       reservationTime.minute,
     );
-    print(reservationDate);
-    print(DateFormat('yyyy-MM-dd').format(reservationDate));
-    print(reservationObject.branch!.id);
+    debugPrint(reservationDate.toString());
+    debugPrint(DateFormat('yyyy-MM-dd').format(reservationDate));
+    debugPrint(reservationObject.branch!.id);
 
     final input = CreateReservationUseCaseInputs(
       branchId: reservationObject.branch!.id,
@@ -773,7 +772,7 @@ class CreateReservationCubit extends Cubit<CreateReservationStates> {
             },
             (result) {
               giftCoupon = result;
-              selectServices(result.leftServices ?? []);
+              selectServices(result.leftServices);
 
               reservationObject = reservationObject.copyWith(offer: null);
 

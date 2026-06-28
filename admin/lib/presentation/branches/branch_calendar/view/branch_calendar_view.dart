@@ -156,7 +156,7 @@ class _BranchCalendarViewBuilder extends StatelessWidget {
                                 (_) {},
                                 cubit.currentDate,
                               ],
-                            ).then((_) => cubit.initCalendar(context)),
+                            ).then((_) { if (context.mounted) cubit.initCalendar(context); }),
                             label: Text(AppStrings.addReservation.tr()),
                             icon: const Icon(CupertinoIcons.plus),
                           ),
@@ -299,7 +299,7 @@ class _MonthlyBuilder extends StatelessWidget {
                       firstDate: DateTime(1900),
                       lastDate: DateTime(3000),
                     ).then((date) {
-                      if (date != null) {
+                      if (date != null && context.mounted) {
                         cubit.onChangeDate(context, date);
                       }
                     });
@@ -326,10 +326,12 @@ class _MonthlyBuilder extends StatelessWidget {
                     ? null
                     : (events, date) async {
                         await cubit.onChangeDate(context, date);
-                        await cubit.changePeriodFilter(
-                          context,
-                          FilterPeriod.daily,
-                        );
+                        if (context.mounted) {
+                          await cubit.changePeriodFilter(
+                            context,
+                            FilterPeriod.daily,
+                          );
+                        }
                       },
                 controller: cubit.calendarEventsController,
                 onPageChange: (date, index) =>

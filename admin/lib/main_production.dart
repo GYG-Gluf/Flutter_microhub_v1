@@ -29,7 +29,7 @@ void main() async {
   await dotenv.load(fileName: "assets/.env.staging");
 
   // Debug: Print the BASE_URL to ensure environment is loaded correctly
-  print("BASE_URL: ${dotenv.env['BASE_URL']}");
+  debugPrint("BASE_URL: ${dotenv.env['BASE_URL']}");
 
   // Initialize BLoC observer
   Bloc.observer = MyBlocObserver();

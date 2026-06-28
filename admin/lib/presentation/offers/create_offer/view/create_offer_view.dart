@@ -128,7 +128,7 @@ class _CreateOfferViewBuilder extends StatelessWidget {
 
                   if (cubit.offerObject.totalValue != 0) ...[
                     PriceDiscountBuilderEditable(
-                      priceValue: cubit.offerObject.totalValue.toString() ?? '',
+                      priceValue: cubit.offerObject.totalValue.toString(),
                       discountedValue:
                           cubit.offerObject.totalAfterDiscount.toString(),
                       onDiscountChanged: (value) => cubit.calculatePercentage(

@@ -57,7 +57,7 @@ class _FinancialViewBuilder extends StatelessWidget {
           ),
 
           /* -------------------------------------------------------------------------- */
-          /*                                    Body                                    */
+          /* Body                                   */
           /* -------------------------------------------------------------------------- */
           body: RefreshIndicator(
             onRefresh: () async => {
@@ -69,7 +69,7 @@ class _FinancialViewBuilder extends StatelessWidget {
               slivers: [
                 SliverToBoxAdapter(child: AppSize.s20.height),
                 /* -------------------------------------------------------------------------- */
-                /*                                 Date Filter                                */
+                /* Date Filter                                */
                 /* -------------------------------------------------------------------------- */
                 SliverPadding(
                   padding:
@@ -103,7 +103,7 @@ class _FinancialViewBuilder extends StatelessWidget {
                 SliverToBoxAdapter(child: AppSize.s20.height),
 
                 /* -------------------------------------------------------------------------- */
-                /*                                   Reports                                  */
+                /* Reports                                  */
                 /* -------------------------------------------------------------------------- */
                 SliverPadding(
                   padding:
@@ -158,7 +158,7 @@ class _FinancialViewBuilder extends StatelessWidget {
                 SliverToBoxAdapter(child: AppSize.s40.height),
 
                 /* -------------------------------------------------------------------------- */
-                /*                               Ammout Summary                               */
+                /* Ammout Summary                               */
                 /* -------------------------------------------------------------------------- */
 
                 SliverPadding(
@@ -202,7 +202,7 @@ class _FinancialViewBuilder extends StatelessWidget {
                 ),
                 SliverToBoxAdapter(child: AppSize.s40.height),
                 /* -------------------------------------------------------------------------- */
-                /*                              Employees Builder                             */
+                /* Employees Builder                             */
                 /* -------------------------------------------------------------------------- */
                 SliverPadding(
                   padding:
@@ -262,7 +262,7 @@ class _FinancialViewBuilder extends StatelessWidget {
                 ),
                 SliverToBoxAdapter(child: AppSize.s40.height),
                 /* -------------------------------------------------------------------------- */
-                /*                              Latest Tranctions                             */
+                /* Latest Tranctions                             */
                 /* -------------------------------------------------------------------------- */
                 SliverPadding(
                   padding:
@@ -308,7 +308,7 @@ class _FinancialViewBuilder extends StatelessWidget {
                   ),
                 SliverToBoxAdapter(child: AppSize.s20.height),
                 /* -------------------------------------------------------------------------- */
-                /*                             Latest Transactions                            */
+                /* Latest Transactions                             */
                 /* -------------------------------------------------------------------------- */
 
                 SliverGrid.builder(
@@ -338,7 +338,7 @@ class _FinancialViewBuilder extends StatelessWidget {
                     return ListTile(
                       shape: const RoundedRectangleBorder(),
                       /* -------------------------------------------------------------------------- */
-                      /*                                   Leading                                  */
+                      /* Leading                                  */
                       /* -------------------------------------------------------------------------- */
                       leading: ServiceIconSigma(
                         background:
@@ -394,7 +394,7 @@ class DateButtonPicker extends StatelessWidget {
                 context: context,
                 initialDate: current,
                 firstDate: DateTime(2000),
-                lastDate: DateTime(2026),
+                lastDate: DateTime(2050), // التعديل تم هنا (توسيع النتيجة لعام 2050)
               ).then(
                 (value) {
                   if (value != null) {

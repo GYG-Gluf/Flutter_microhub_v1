@@ -1,5 +1,4 @@
-import 'dart:io';
-
+﻿
 import 'package:dartz/dartz.dart';
 import 'package:easybook/app/extensions.dart';
 import 'package:easybook/data/mapper/backend_mapper.dart';
@@ -274,7 +273,7 @@ class BackendRepositoryImpl extends BackendRepository {
     // تم إيقاف سطر توقيت الجهاز المحلي وتثبيته على الرياض دائماً لحل مشكلة المواعيد
     // String timezone = (await FlutterTimezone.getLocalTimezone()).identifier;
     String timezone = "Asia/Riyadh"; 
-    print("Current Timezone: $timezone");
+    debugPrint("Current Timezone: $timezone");
     return timezone;
   }
 

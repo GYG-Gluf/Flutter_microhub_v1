@@ -1,6 +1,4 @@
 import 'package:dartz/dartz.dart';
-import 'package:easybook/app/extensions.dart';
-import 'package:flutter/material.dart';
 
 import '../../../../data/local/system_lookup.dart';
 import '../../../../data/network/handlers/failure.dart';

@@ -274,7 +274,7 @@ class DateButtonPicker extends StatelessWidget {
                 context: context,
                 initialDate: current,
                 firstDate: DateTime(2000),
-                lastDate: DateTime(2026),
+                lastDate: DateTime(2050),
               ).then(
                 (value) {
                   if (value != null) {

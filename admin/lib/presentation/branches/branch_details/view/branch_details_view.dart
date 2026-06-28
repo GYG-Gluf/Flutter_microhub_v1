@@ -671,7 +671,6 @@ class _BranchDetailsViewBuilder extends StatelessWidget {
 
 class _CellItemBuilder extends StatelessWidget {
   const _CellItemBuilder({
-    super.key,
     required this.text,
     this.color,
     this.myFontWeight,

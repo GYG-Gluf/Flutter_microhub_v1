@@ -33,8 +33,7 @@ class _OtpViewBuilder extends StatelessWidget {
         var cubit = OtpCubit.get(context);
         return Form(
           canPop: false,
-          onPopInvoked: (didPop) => cubit.onPop(),
-          // onPopInvokedWithResult: (_, x) => cubit.onPop(),
+          onPopInvokedWithResult: (didPop, _) => cubit.onPop(),
           child: SingleChildScrollView(
             padding: const EdgeInsets.all(AppPadding.p25),
             child: Column(

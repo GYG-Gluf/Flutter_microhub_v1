@@ -72,7 +72,7 @@ class OfferListItemBulder extends StatelessWidget {
                 width: AppSize.s50,
                 child: FittedBox(
                   child: Switch.adaptive(
-                    activeColor: ColorManager.primary,
+                    activeTrackColor: ColorManager.primary,
                     inactiveThumbColor: ColorManager.grey2,
                     value: offer.isActive,
                     onChanged: (_) => onSwitchActive?.call(offer),

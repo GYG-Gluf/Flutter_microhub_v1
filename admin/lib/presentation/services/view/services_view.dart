@@ -266,7 +266,7 @@ class _ServiceItemBuilder extends StatelessWidget {
                     onTap: onDelete,
                     child: Container(
                       decoration: BoxDecoration(
-                        color: Colors.red.withOpacity(0.85),
+                        color: Colors.red.withValues(alpha: 0.85),
                         borderRadius: const BorderRadius.only(
                           topRight: Radius.circular(AppSize.s10),
                           bottomLeft: Radius.circular(AppSize.s10),
@@ -306,7 +306,7 @@ class _ServiceItemBuilder extends StatelessWidget {
             CupertinoSwitch(
               value: service.isActive ?? true,
               onChanged: onToggleActive,
-              activeColor: ColorManager.primary,
+              activeTrackColor: ColorManager.primary,
             ),
         ],
       ),

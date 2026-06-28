@@ -282,7 +282,7 @@ class _ActiveStatusBuilder extends StatelessWidget {
             ),
           ),
           Switch.adaptive(
-            activeColor: ColorManager.primary,
+            activeTrackColor: ColorManager.primary,
             inactiveThumbColor: ColorManager.grey2,
             value: active,
             onChanged: (_) => onSwitch?.call(),

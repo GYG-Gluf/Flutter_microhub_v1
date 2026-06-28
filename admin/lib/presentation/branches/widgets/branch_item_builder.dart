@@ -83,7 +83,7 @@ class BranchItemBuilder extends StatelessWidget {
                         scale: 0.7,
                         child: CupertinoSwitch(
                           value: branch.isActive ?? true,
-                          activeColor: ColorManager.primary,
+                          activeTrackColor: ColorManager.primary,
                           onChanged: (val) => onToggleActive?.call(branch, val),
                         ),
                       ),

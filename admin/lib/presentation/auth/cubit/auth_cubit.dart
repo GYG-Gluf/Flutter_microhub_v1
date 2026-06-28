@@ -144,7 +144,7 @@ class AuthCubit extends Cubit<AuthStates> {
                   } else {
                     RouteGenerator.initRoute = Routes.adminMain;
                   }
-                  context.replace(RouteGenerator.initRoute!);
+                  if (context.mounted) context.replace(RouteGenerator.initRoute!);
                 },
               );
             },

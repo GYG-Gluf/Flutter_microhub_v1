@@ -1,4 +1,4 @@
-import 'package:easy_localization/easy_localization.dart';
+﻿import 'package:easy_localization/easy_localization.dart';
 import 'package:easybook/app/constants.dart';
 import 'package:easybook/app/extensions.dart';
 import 'package:easybook/domain/usecases/backend/offers/update_offer_active_usecase.dart';
@@ -57,7 +57,7 @@ class OffersCubit extends Cubit<OffersStates> {
   getOffers() async {
     if (_paginationObject.reachedMaxPages) return;
 
-    print('Pagination Object: $_paginationObject');
+    debugPrint('Pagination Object: $_paginationObject');
 
     _paginationObject = _paginationObject.copyWith(
         currentPage: _paginationObject.currentPage + 1);

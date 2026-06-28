@@ -1,4 +1,4 @@
-import 'package:easybook/app/app_enums.dart';
+﻿import 'package:easybook/app/app_enums.dart';
 import 'package:easybook/app/constants.dart';
 import 'package:easybook/app/di.dart';
 import 'package:easybook/data/network/request/backend/requests.dart';
@@ -89,8 +89,8 @@ class ReportCubit extends Cubit<ReportStates> {
     );
     emit(ChangeBranchState());
 
-    print(branch);
-    print(availableBranches);
+    debugPrint(branch.toString());
+    debugPrint(availableBranches.toString());
 
     if (branch.id == "") {
       for (var br in availableBranches) {
@@ -137,7 +137,7 @@ class ReportCubit extends Cubit<ReportStates> {
   ///////////////////////////// getAdminReportForAllBranches/////////////////
 
   getAdminReportForAllBranches(String branchId) async {
-    print(loadingAdminReports);
+    debugPrint(loadingAdminReports.toString());
     if (loadingAdminReports) return;
 
     _adminReportPaginationObject = _adminReportPaginationObject.copyWith(
@@ -316,7 +316,7 @@ class ReportCubit extends Cubit<ReportStates> {
 
     (await _ordersByEmployeeUseCase.execute(input)).fold(
       (failure) {
-        print("Error fetching orders: ${failure.message}");
+        debugPrint("Error fetching orders: ${failure.message}");
         loadingOrders = false;
         emit(GetOrdersErrorState());
       },
@@ -456,7 +456,7 @@ class ReportCubit extends Cubit<ReportStates> {
             reachedMaxPages: true,
           );
         }
-        print(result.items);
+        debugPrint(result.items.toString());
         excelHistory.addAll(result.items);
         loadingExcelHistory = false;
         emit(GetAdminReportExcelHistorySuccessState());

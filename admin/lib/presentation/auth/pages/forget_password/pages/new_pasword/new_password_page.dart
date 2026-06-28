@@ -21,7 +21,7 @@ class ForgetPasswordNewPassPage extends StatelessWidget {
         return Form(
           key: cubit.newPasswordFormKey,
           canPop: false,
-          onPopInvoked: (_) => cubit.goBack(steps: 2),
+          onPopInvokedWithResult: (_, __) => cubit.goBack(steps: 2),
           child: SingleChildScrollView(
             padding: const EdgeInsets.all(AppPadding.p25),
             child: Column(
