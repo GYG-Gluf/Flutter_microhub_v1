@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:easybook/app/constants.dart';
 import 'package:easybook/app/extensions.dart';
 import 'package:easybook/domain/usecases/backend/branches/branch_calendar_usecase.dart';
@@ -36,6 +38,9 @@ class BranchCalendarCubit extends Cubit<BranchCalendarStates> {
 
   // الكنترولر الجديد بتاع Syncfusion
   final CalendarController syncfusionController = CalendarController();
+
+  // debounce عشان نمنع burst API calls لو المستخدم سحب بسرعة
+  Timer? _viewChangedDebounce;
 
   // لستة الحجوزات اللي الكليندر هتقرا منها
   List<Appointment> appointmentsList = [];
@@ -169,7 +174,11 @@ class BranchCalendarCubit extends Cubit<BranchCalendarStates> {
     if (visibleMonth != currentMonth) {
       currentDate = visibleMonth;
       emit(ChangeCalendarTimeState());
-      initCalendar(context);
+      // debounce: ننتظر 600ms قبل الـ API call عشان لو المستخدم سحب بسرعة نعمل call واحدة بس
+      _viewChangedDebounce?.cancel();
+      _viewChangedDebounce = Timer(const Duration(milliseconds: 600), () {
+        initCalendar(context);
+      });
     }
   }
 

@@ -123,7 +123,8 @@ class AppCubit extends Cubit<AppStates> {
           ),
         ),
       );
-  get adminMainViews => [
+  // late final: يتبني مرة واحدة بس عشان IndexedStack يحافظ على الـ cubits حية
+  late final List<Widget> adminMainViews = [
         /* ---------------------------------- home ---------------------------------- */
         if (!isAdmin && !isAccountant && !isCoordinator)
           const BranchesView(), // index 0 for non-admin, non-accountant, non-coordinator

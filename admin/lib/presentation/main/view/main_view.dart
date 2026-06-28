@@ -31,9 +31,13 @@ class _MainView extends StatelessWidget {
         return Scaffold(
           extendBody: true,
           /* ------------------------------ Body Builder ------------------------------ */
-          body: cubit.isAdmin || cubit.isAccountant || cubit.isCoordinator
-              ? cubit.adminMainViews[cubit.bnbIndex]
-              : cubit.adminMainViews[0],
+          // IndexedStack: يحافظ على كل tabs حية → الـ cubits مبتتعملش تاني على كل تبديل tab
+          body: IndexedStack(
+            index: cubit.isAdmin || cubit.isAccountant || cubit.isCoordinator
+                ? cubit.bnbIndex
+                : 0,
+            children: cubit.adminMainViews,
+          ),
           /* ----------------------------------- BNB ---------------------------------- */
           bottomNavigationBar:
               cubit.isAdmin || cubit.isAccountant || cubit.isCoordinator
