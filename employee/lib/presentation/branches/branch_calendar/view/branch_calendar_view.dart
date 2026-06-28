@@ -64,6 +64,16 @@ class _BranchCalendarViewBuilder extends StatelessWidget {
     }
   }
 
+  String _hijriPeriodLabel(DateTime date) {
+    final hijri = HijriCalendar.fromDate(date);
+    const hijriMonths = [
+      'محرم', 'صفر', 'ربيع الأول', 'ربيع الثاني',
+      'جمادى الأولى', 'جمادى الثانية', 'رجب', 'شعبان',
+      'رمضان', 'شوال', 'ذو القعدة', 'ذو الحجة'
+    ];
+    return '${hijriMonths[hijri.hMonth - 1]} ${hijri.hYear}هـ';
+  }
+
   @override
   Widget build(BuildContext context) {
     return BlocBuilder<BranchCalendarCubit, BranchCalendarStates>(
@@ -167,32 +177,68 @@ class _BranchCalendarViewBuilder extends StatelessWidget {
           /* -------------------------------------------------------------------------- */
           body: Stack(
             children: [
-              /* ── الكليندر مع padding لتجنب التداخل مع شريط التنقل السفلي ── */
-              Padding(
-                padding: EdgeInsets.only(
-                  bottom: cubit.myBranch != null
-                      ? kBottomNavigationBarHeight + AppSize.s20
-                      : 0,
-                ),
-                child: RefreshIndicator(
-                  onRefresh: () async => cubit.initCalendar(context),
-                  child: SfCalendar(
+              /* ── رأس التنقل البرتقالي + الكليندر ── */
+              Column(
+                children: [
+                  /* رأس برتقالي: سهمين + التاريخ الميلادي والهجري */
+                  Container(
+                    height: AppSize.s55,
+                    color: ColorManager.primary,
+                    child: Row(
+                      children: [
+                        IconButton(
+                          onPressed: () => cubit.goToNextPeriod(context),
+                          icon: const Icon(Icons.chevron_right, color: Colors.white, size: AppSize.s28),
+                        ),
+                        Expanded(
+                          child: Column(
+                            mainAxisAlignment: MainAxisAlignment.center,
+                            children: [
+                              Text(
+                                _periodLabel(cubit, context),
+                                style: const TextStyle(
+                                  color: Colors.white,
+                                  fontFamily: FontConstants.cairo,
+                                  fontSize: 16,
+                                  fontWeight: FontWeight.bold,
+                                ),
+                              ),
+                              Text(
+                                _hijriPeriodLabel(cubit.currentDate),
+                                style: TextStyle(
+                                  color: Colors.white.withOpacity(0.85),
+                                  fontFamily: FontConstants.cairo,
+                                  fontSize: 11,
+                                ),
+                              ),
+                            ],
+                          ),
+                        ),
+                        IconButton(
+                          onPressed: () => cubit.goToPreviousPeriod(context),
+                          icon: const Icon(Icons.chevron_left, color: Colors.white, size: AppSize.s28),
+                        ),
+                      ],
+                    ),
+                  ),
+                  /* الكليندر */
+                  Expanded(
+                    child: Padding(
+                      padding: EdgeInsets.only(
+                        bottom: cubit.myBranch != null
+                            ? kBottomNavigationBarHeight + AppSize.s20
+                            : 0,
+                      ),
+                      child: RefreshIndicator(
+                        onRefresh: () async => cubit.initCalendar(context),
+                        child: SfCalendar(
               controller: cubit.syncfusionController,
               view: cubit.getSyncfusionView(cubit.periodFilter),
               firstDayOfWeek: 6, // بداية الأسبوع السبت
               initialDisplayDate: cubit.currentDate,
               dataSource: MeetingDataSource(cubit.appointmentsList),
-              showNavigationArrow: true,
-              headerStyle: CalendarHeaderStyle(
-                backgroundColor: ColorManager.primary,
-                textStyle: const TextStyle(
-                  color: Colors.white,
-                  fontFamily: FontConstants.cairo,
-                  fontSize: 16,
-                  fontWeight: FontWeight.bold,
-                ),
-                textAlign: TextAlign.center,
-              ),
+              headerHeight: 0,
+              showNavigationArrow: false,
 
               /* ----------------- إعدادات العرض اليومي والأسبوعي ----------------- */
               timeSlotViewSettings: TimeSlotViewSettings(
@@ -213,6 +259,7 @@ class _BranchCalendarViewBuilder extends StatelessWidget {
               monthViewSettings: const MonthViewSettings(
                 appointmentDisplayMode: MonthAppointmentDisplayMode.appointment,
                 showAgenda: false,
+                showTrailingAndLeadingDates: false,
                 dayFormat: 'EEE',
                 monthCellStyle: MonthCellStyle(
                   textStyle: TextStyle(
@@ -246,7 +293,7 @@ class _BranchCalendarViewBuilder extends StatelessWidget {
                           mainAxisAlignment: MainAxisAlignment.spaceBetween,
                           children: [
                             Text(
-                              date.day.toString(),
+                              '${date.day}م',
                               style: TextStyle(
                                 fontSize: 14,
                                 fontFamily: FontConstants.cairo,
@@ -259,7 +306,7 @@ class _BranchCalendarViewBuilder extends StatelessWidget {
                               ),
                             ),
                             Text(
-                              hijriDate.hDay.toString(),
+                              '${hijriDate.hDay}هـ',
                               style: TextStyle(
                                 fontSize: 12,
                                 fontFamily: FontConstants.cairo,
@@ -333,14 +380,17 @@ class _BranchCalendarViewBuilder extends StatelessWidget {
                   }
                 }
               },
-            ),
-          ),       // close RefreshIndicator
-              ),   // close Padding
+                        ),
+                      ),       // close RefreshIndicator
+                    ),         // close Padding
+                  ),           // close Expanded
+                ],             // close Column children
+              ),               // close Column
               /* ── زرار الإضافة FAB برتقالي ── */
               if (cubit.myBranch != null)
                 Positioned(
-                  bottom: 24,
-                  right: 24,
+                  bottom: kBottomNavigationBarHeight + 16,
+                  right: 16,
                   child: FloatingActionButton(
                     onPressed: () => context.push(
                       Routes.addReservation,
