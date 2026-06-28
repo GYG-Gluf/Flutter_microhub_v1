@@ -140,6 +140,7 @@ class AuthCubit extends Cubit<AuthStates> {
                  
                     RouteGenerator.initRoute = Routes.employeeMain;
                   
+                  if (!context.mounted) return;
                   context.replace(RouteGenerator.initRoute!);
                   NotificationsCubit.get(context).initNotifications();
                 },

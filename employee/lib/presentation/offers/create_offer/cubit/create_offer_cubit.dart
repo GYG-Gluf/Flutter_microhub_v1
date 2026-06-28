@@ -256,8 +256,8 @@ class CreateOfferCubit extends Cubit<CreateOfferStates> {
         services.map((item) => item.price).reduce((a, b) => a + b);
     final percent = offerObject.percentage / 100;
     final totalAfterDiscount = totalValue - totalValue * percent;
-    print('totalValue: $totalValue');
-    print('totalAfterDiscount: $totalAfterDiscount');
+    print('totalValue: $totalValue'); // ignore: avoid_print
+    print('totalAfterDiscount: $totalAfterDiscount'); // ignore: avoid_print
     offerObject = offerObject.copyWith(
       totalValue: totalValue,
       totalAfterDiscount: totalAfterDiscount < 0 ? 0 : totalAfterDiscount,

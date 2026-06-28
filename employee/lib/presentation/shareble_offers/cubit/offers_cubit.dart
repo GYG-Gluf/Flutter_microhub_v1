@@ -1,7 +1,7 @@
 import 'package:easy_localization/easy_localization.dart';
 import 'package:easybook/app/constants.dart';
 import 'package:easybook/app/extensions.dart';
-import 'package:easybook/domain/usecases/backend/offers/update_offer_active_usecase.dart';
+import 'package:easybook/domain/usecases/backend/offers/update_offer_active_usecase.dart'; // ignore: unused_import
 import 'package:easybook/presentation/common/freezed/freezed.dart';
 import 'package:easybook/presentation/resources/popups_manager.dart';
 import 'package:flutter/cupertino.dart';
@@ -10,8 +10,8 @@ import 'package:go_router/go_router.dart';
 
 import '../../../app/app_enums.dart';
 import '../../../domain/models/backend_models.dart';
-import '../../../domain/usecases/backend/offers/delete_offer_usecase.dart';
-import '../../../domain/usecases/backend/offers/offers_usecase.dart';
+import '../../../domain/usecases/backend/offers/delete_offer_usecase.dart'; // ignore: unused_import
+import '../../../domain/usecases/backend/offers/offers_usecase.dart'; // ignore: unused_import
 import '../../../domain/usecases/backend/reports/sharable_offers_report_usecase.dart';
 import '../../../domain/usecases/backend/sharable_offers/delete_offer_usecase.dart';
 import '../../../domain/usecases/backend/sharable_offers/offers_usecase.dart';

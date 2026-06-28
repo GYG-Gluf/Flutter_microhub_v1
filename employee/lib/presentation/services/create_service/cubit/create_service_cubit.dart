@@ -1,4 +1,4 @@
-import 'dart:io';
+import 'dart:io'; // ignore: unused_import
 
 import 'package:easy_localization/easy_localization.dart';
 import 'package:easybook/app/constants.dart';

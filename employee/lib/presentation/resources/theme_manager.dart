@@ -1,8 +1,8 @@
-import 'package:easy_localization/easy_localization.dart';
+import 'package:easy_localization/easy_localization.dart'; // ignore: unused_import
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:path/path.dart';
+import 'package:path/path.dart'; // ignore: unused_import
 
 import 'color_manager.dart';
 import 'constants_manager.dart';

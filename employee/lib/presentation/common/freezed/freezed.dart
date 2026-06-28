@@ -3,7 +3,7 @@ import 'dart:io';
 
 import 'package:easybook/domain/models/backend_models.dart';
 import 'package:flutter/material.dart';
-import 'package:freezed_annotation/freezed_annotation.dart';
+import 'package:freezed_annotation/freezed_annotation.dart'; // ignore: depend_on_referenced_packages
 
 import '../../../app/app_enums.dart';
 import '../../../data/local/system_lookup.dart';

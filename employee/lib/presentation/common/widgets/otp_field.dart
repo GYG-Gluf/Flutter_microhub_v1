@@ -1,7 +1,7 @@
 import 'dart:async';
 
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
+import 'package:flutter/services.dart'; // ignore: unnecessary_import
 import 'package:pin_code_fields/pin_code_fields.dart';
 
 import '../../resources/color_manager.dart';

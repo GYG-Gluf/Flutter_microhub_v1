@@ -39,6 +39,31 @@ class BranchCalendarView extends StatelessWidget {
 class _BranchCalendarViewBuilder extends StatelessWidget {
   const _BranchCalendarViewBuilder();
 
+  /* -------------------------------------------------------------------------- */
+  /* تسمية الفترة الحالية (شهر / أسبوع / يوم) لشريط التنقل                      */
+  /* -------------------------------------------------------------------------- */
+  String _periodLabel(BranchCalendarCubit cubit, BuildContext context) {
+    const arabicMonths = [
+      'يناير', 'فبراير', 'مارس', 'أبريل', 'مايو', 'يونيو',
+      'يوليو', 'أغسطس', 'سبتمبر', 'أكتوبر', 'نوفمبر', 'ديسمبر'
+    ];
+    const englishMonths = [
+      'January', 'February', 'March', 'April', 'May', 'June',
+      'July', 'August', 'September', 'October', 'November', 'December'
+    ];
+    final months = context.locale.languageCode == 'ar' ? arabicMonths : englishMonths;
+    final date = cubit.currentDate;
+    switch (cubit.periodFilter) {
+      case FilterPeriod.monthly:
+        return '${months[date.month - 1]} ${date.year}';
+      case FilterPeriod.daily:
+        return date.localFormat;
+      case FilterPeriod.weekly:
+        final (from, to) = date.firstAndLastDayOfWeek;
+        return '${from.day} - ${to.day} ${months[date.month - 1]} ${date.year}';
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     return BlocBuilder<BranchCalendarCubit, BranchCalendarStates>(
@@ -110,27 +135,65 @@ class _BranchCalendarViewBuilder extends StatelessWidget {
             ),
             toolbarHeight: AppSize.s70,
             backgroundColor: ColorManager.primary,
-            bottom: cubit.myBranch == null
-                ? null
-                : PreferredSize(
-                    preferredSize: const Size.fromHeight(AppSize.s45),
-                    child: Container(
-                      color: ColorManager.white,
-                      width: double.infinity,
-                      child: TextButton.icon(
-                        onPressed: () => context.push(
-                          Routes.addReservation,
-                          extra: [
-                            cubit.myBranch,
-                            (reservation) => {},
-                            cubit.currentDate,
-                          ],
-                        ).then((_) {
-                          if(context.mounted) cubit.initCalendar(context);
-                        }),
-                        label: Text(AppStrings.addReservation.tr()),
-                        icon: const Icon(CupertinoIcons.plus),
-                      ),
+            bottom: PreferredSize(
+                    preferredSize: Size.fromHeight(
+                      AppSize.s45 + (cubit.myBranch == null ? 0 : AppSize.s45),
+                    ),
+                    child: Column(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        /* ------------ شريط تنقل الشهور / الأسبوع / اليوم ------------ */
+                        Container(
+                          height: AppSize.s45,
+                          color: ColorManager.primary,
+                          padding: const EdgeInsets.symmetric(horizontal: AppPadding.p4),
+                          child: Row(
+                            children: [
+                              IconButton(
+                                onPressed: () => cubit.goToNextPeriod(context),
+                                icon: const Icon(Icons.chevron_right, color: Colors.white, size: AppSize.s28),
+                                padding: EdgeInsets.zero,
+                              ),
+                              Expanded(
+                                child: Text(
+                                  _periodLabel(cubit, context),
+                                  textAlign: TextAlign.center,
+                                  style: context.textTheme.titleMedium?.copyWith(
+                                    color: ColorManager.white,
+                                    fontFamily: FontConstants.cairo,
+                                    fontWeight: FontWeight.bold,
+                                  ),
+                                ),
+                              ),
+                              IconButton(
+                                onPressed: () => cubit.goToPreviousPeriod(context),
+                                icon: const Icon(Icons.chevron_left, color: Colors.white, size: AppSize.s28),
+                                padding: EdgeInsets.zero,
+                              ),
+                            ],
+                          ),
+                        ),
+                        /* ------------ زر إضافة الحجز ------------ */
+                        if (cubit.myBranch != null)
+                          Container(
+                            color: ColorManager.white,
+                            width: double.infinity,
+                            child: TextButton.icon(
+                              onPressed: () => context.push(
+                                Routes.addReservation,
+                                extra: [
+                                  cubit.myBranch,
+                                  (reservation) => {},
+                                  cubit.currentDate,
+                                ],
+                              ).then((_) {
+                                if(context.mounted) cubit.initCalendar(context);
+                              }),
+                              label: Text(AppStrings.addReservation.tr()),
+                              icon: const Icon(CupertinoIcons.plus),
+                            ),
+                          ),
+                      ],
                     ),
                   ),
           ),
@@ -259,6 +322,16 @@ class _BranchCalendarViewBuilder extends StatelessWidget {
                     overflow: TextOverflow.ellipsis,
                   ),
                 );
+              },
+
+              /* ----------------- تنقل بالسحب (swipe) بين الفترات ----------------- */
+              onViewChanged: (ViewChangedDetails details) {
+                if (details.visibleDates.isEmpty) return;
+                WidgetsBinding.instance.addPostFrameCallback((_) {
+                  if (!context.mounted) return;
+                  final mid = details.visibleDates[details.visibleDates.length ~/ 2];
+                  cubit.handleViewChanged(context, mid);
+                });
               },
 
               /* ----------------- التفاعلات والضغطات ----------------- */

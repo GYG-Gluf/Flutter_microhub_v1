@@ -118,6 +118,7 @@ class BranchCalendarCubit extends Cubit<BranchCalendarStates> {
       {bool updateCalendar = true}) {
     currentDate = date;
     syncfusionController.displayDate = date;
+    emit(ChangeCalendarTimeState());
     if (updateCalendar) {
       initCalendar(context);
     }
@@ -135,6 +136,41 @@ class BranchCalendarCubit extends Cubit<BranchCalendarStates> {
       FilterPeriod.weekly => currentDate.firstAndLastDayOfWeek,
       FilterPeriod.monthly => currentDate.firstAndLastMonthDay,
     };
+  }
+
+  //      ┌──────────────────────────────────────────────────────────┐
+  //                      Period Navigation Methods
+  //      └──────────────────────────────────────────────────────────┘
+  goToPreviousPeriod(BuildContext context) {
+    switch (periodFilter) {
+      case FilterPeriod.monthly:
+        onChangeDate(context, DateTime(currentDate.year, currentDate.month - 1, 1));
+      case FilterPeriod.weekly:
+        onChangeDate(context, currentDate.subtract(const Duration(days: 7)));
+      case FilterPeriod.daily:
+        onChangeDate(context, currentDate.subtract(const Duration(days: 1)));
+    }
+  }
+
+  goToNextPeriod(BuildContext context) {
+    switch (periodFilter) {
+      case FilterPeriod.monthly:
+        onChangeDate(context, DateTime(currentDate.year, currentDate.month + 1, 1));
+      case FilterPeriod.weekly:
+        onChangeDate(context, currentDate.add(const Duration(days: 7)));
+      case FilterPeriod.daily:
+        onChangeDate(context, currentDate.add(const Duration(days: 1)));
+    }
+  }
+
+  handleViewChanged(BuildContext context, DateTime visibleDate) {
+    final visibleMonth = DateTime(visibleDate.year, visibleDate.month, 1);
+    final currentMonth = DateTime(currentDate.year, currentDate.month, 1);
+    if (visibleMonth != currentMonth) {
+      currentDate = visibleMonth;
+      emit(ChangeCalendarTimeState());
+      initCalendar(context);
+    }
   }
 
   //      ┌──────────────────────────────────────────────────────────┐

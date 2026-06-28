@@ -767,7 +767,7 @@ class CreateReservationCubit extends Cubit<CreateReservationStates> {
             },
             (result) {
               giftCoupon = result;
-              selectServices(result.leftServices ?? []);
+              selectServices(result.leftServices ?? []); // ignore: dead_null_aware_expression
 
               reservationObject = reservationObject.copyWith(offer: null);
 

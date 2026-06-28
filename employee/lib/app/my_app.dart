@@ -55,7 +55,7 @@ class _MyAppState extends State<MyApp> {
     bool expiredToken = true;
     try {
       expiredToken = JwtDecoder.isExpired(_preferences.token);
-    } catch (e) {}
+    } catch (e) {} // ignore: empty_catches
 
     if (expiredToken) {
       _preferences.setToken("");
