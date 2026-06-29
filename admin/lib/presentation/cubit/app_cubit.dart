@@ -10,6 +10,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 
+import '../all_bookings/view/all_bookings_view.dart';
 import '../analysis/view/analysis_view.dart';
 import '../branches/branch_calendar/view/branch_calendar_view.dart';
 import '../branches/view/branches_view.dart';
@@ -73,6 +74,13 @@ class AppCubit extends Cubit<AppStates> {
             icon: IconsAssets.analysis,
             isSelected: _bnbIndex == (!isAdmin ? 1 : 2),
           ),
+        /* -------------------------------- All Bookings -------------------------------- */
+        if (isAdmin)
+          _getBnbMaterialItem(
+            label: 'كل الحجوزات',
+            icon: Icons.list_alt_rounded,
+            isSelected: _bnbIndex == 3,
+          ),
         /* -------------------------------- Refunded Orders -------------------------------- */
         if (isAccountant)
           _getBnbItem(
@@ -123,6 +131,23 @@ class AppCubit extends Cubit<AppStates> {
           ),
         ),
       );
+
+  _getBnbMaterialItem({
+    required String label,
+    required IconData icon,
+    required bool isSelected,
+  }) =>
+      BottomNavigationBarItem(
+        label: label,
+        icon: Padding(
+          padding: const EdgeInsets.only(top: AppPadding.p10),
+          child: Icon(
+            icon,
+            size: AppSize.s27,
+            color: isSelected ? ColorManager.primary : ColorManager.grey2,
+          ),
+        ),
+      );
   late final List<Widget> adminMainViews = [
         /* ---------------------------------- home ---------------------------------- */
         if (!isAdmin && !isAccountant && !isCoordinator)
@@ -135,6 +160,8 @@ class AppCubit extends Cubit<AppStates> {
                   null), // index 1 for admin (if not accountant) or coordinator
         if (isAdmin || isAccountant)
           const FinancialView(), // index 2 for admin or accountant
+        if (isAdmin)
+          const AllBookingsView(), // index 3 for admin
         if (isAccountant || isCoordinator)
           const OrdersView(), // index 3 for accountant or coordinator
         if (isCoordinator) const MyProfileView(), // index 4 for coordinator
