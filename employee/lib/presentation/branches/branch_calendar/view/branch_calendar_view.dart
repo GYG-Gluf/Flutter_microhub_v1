@@ -180,15 +180,19 @@ class _BranchCalendarViewBuilder extends StatelessWidget {
               /* ── رأس التنقل البرتقالي + الكليندر ── */
               Column(
                 children: [
-                  /* رأس برتقالي: سهمين + التاريخ الميلادي والهجري */
+                  /* رأس برتقالي: سهمين (Google Calendar style) + التاريخ الميلادي والهجري */
                   Container(
                     height: AppSize.s55,
                     color: ColorManager.primary,
                     child: Row(
                       children: [
-                        IconButton(
-                          onPressed: () => cubit.goToNextPeriod(context),
-                          icon: const Icon(Icons.chevron_right, color: Colors.white, size: AppSize.s28),
+                        InkWell(
+                          onTap: () => cubit.goToNextPeriod(context),
+                          borderRadius: BorderRadius.circular(20),
+                          child: const Padding(
+                            padding: EdgeInsets.all(10),
+                            child: Icon(Icons.chevron_right, color: Colors.white, size: 22),
+                          ),
                         ),
                         Expanded(
                           child: Column(
@@ -199,24 +203,28 @@ class _BranchCalendarViewBuilder extends StatelessWidget {
                                 style: const TextStyle(
                                   color: Colors.white,
                                   fontFamily: FontConstants.cairo,
-                                  fontSize: 16,
+                                  fontSize: 15,
                                   fontWeight: FontWeight.bold,
                                 ),
                               ),
                               Text(
                                 _hijriPeriodLabel(cubit.currentDate),
                                 style: TextStyle(
-                                  color: Colors.white.withOpacity(0.85),
+                                  color: Colors.white.withOpacity(0.8),
                                   fontFamily: FontConstants.cairo,
-                                  fontSize: 11,
+                                  fontSize: 10,
                                 ),
                               ),
                             ],
                           ),
                         ),
-                        IconButton(
-                          onPressed: () => cubit.goToPreviousPeriod(context),
-                          icon: const Icon(Icons.chevron_left, color: Colors.white, size: AppSize.s28),
+                        InkWell(
+                          onTap: () => cubit.goToPreviousPeriod(context),
+                          borderRadius: BorderRadius.circular(20),
+                          child: const Padding(
+                            padding: EdgeInsets.all(10),
+                            child: Icon(Icons.chevron_left, color: Colors.white, size: 22),
+                          ),
                         ),
                       ],
                     ),
@@ -269,56 +277,108 @@ class _BranchCalendarViewBuilder extends StatelessWidget {
                 ),
               ),
 
-              /* ----------------- رسم المربع (ميلادي وهجري مع بعض) ----------------- */
+              /* ----------------- رسم المربع (ميلادي وهجري + شريط الحجوزات) ----------------- */
               monthCellBuilder: (BuildContext context, MonthCellDetails details) {
                 final DateTime date = details.date;
                 final HijriCalendar hijriDate = HijriCalendar.fromDate(date);
                 final bool isToday = date.year == DateTime.now().year &&
                     date.month == DateTime.now().month &&
                     date.day == DateTime.now().day;
+                final bool isCurrentMonth = details.visibleDates.contains(date);
+                final List<dynamic> apts = details.appointments;
+                const int maxBars = 2;
 
                 return Container(
                   decoration: BoxDecoration(
                     color: isToday
-                        ? ColorManager.lightPrimary.withOpacity(0.1)
+                        ? ColorManager.lightPrimary.withOpacity(0.08)
                         : Colors.white,
                     border: Border.all(color: Colors.grey.shade200, width: 0.5),
                   ),
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
+                      /* ── رقم اليوم الميلادي والهجري ── */
                       Padding(
-                        padding: const EdgeInsets.all(4.0),
+                        padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 3),
                         child: Row(
                           mainAxisAlignment: MainAxisAlignment.spaceBetween,
                           children: [
-                            Text(
-                              '${date.day}م',
-                              style: TextStyle(
-                                fontSize: 14,
-                                fontFamily: FontConstants.cairo,
-                                fontWeight: isToday
-                                    ? FontWeight.bold
-                                    : FontWeight.w600,
-                                color: details.visibleDates.contains(date)
-                                    ? (isToday ? ColorManager.primary : Colors.black87)
-                                    : Colors.grey.shade400,
-                              ),
-                            ),
+                            isToday
+                                ? CircleAvatar(
+                                    radius: 10,
+                                    backgroundColor: ColorManager.primary,
+                                    child: Text(
+                                      '${date.day}',
+                                      style: const TextStyle(
+                                        color: Colors.white,
+                                        fontSize: 10,
+                                        fontFamily: FontConstants.cairo,
+                                        fontWeight: FontWeight.bold,
+                                      ),
+                                    ),
+                                  )
+                                : Text(
+                                    '${date.day}م',
+                                    style: TextStyle(
+                                      fontSize: 12,
+                                      fontFamily: FontConstants.cairo,
+                                      fontWeight: FontWeight.w600,
+                                      color: isCurrentMonth
+                                          ? Colors.black87
+                                          : Colors.grey.shade400,
+                                    ),
+                                  ),
                             Text(
                               '${hijriDate.hDay}هـ',
                               style: TextStyle(
-                                fontSize: 12,
+                                fontSize: 9,
                                 fontFamily: FontConstants.cairo,
-                                fontWeight: FontWeight.bold,
                                 color: isToday
                                     ? ColorManager.primary
-                                    : Colors.blueGrey.shade500,
+                                    : Colors.blueGrey.shade400,
                               ),
                             ),
                           ],
                         ),
                       ),
+                      /* ── شريط الحجوزات (أول 2) ── */
+                      ...apts.take(maxBars).map((apt) {
+                        final ap = apt as Appointment;
+                        return Container(
+                          height: 14,
+                          margin: const EdgeInsets.symmetric(horizontal: 2, vertical: 1),
+                          padding: const EdgeInsets.symmetric(horizontal: 3),
+                          decoration: BoxDecoration(
+                            color: ap.color,
+                            borderRadius: BorderRadius.circular(2),
+                          ),
+                          child: Text(
+                            ap.subject,
+                            style: const TextStyle(
+                              color: Colors.white,
+                              fontSize: 9,
+                              fontFamily: FontConstants.cairo,
+                            ),
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                          ),
+                        );
+                      }),
+                      /* ── "+N أكثر" إذا في حجوزات إضافية ── */
+                      if (apts.length > maxBars)
+                        Padding(
+                          padding: const EdgeInsets.symmetric(horizontal: 3),
+                          child: Text(
+                            '+${apts.length - maxBars} أكثر',
+                            style: TextStyle(
+                              fontSize: 9,
+                              fontFamily: FontConstants.cairo,
+                              color: ColorManager.primary,
+                              fontWeight: FontWeight.w600,
+                            ),
+                          ),
+                        ),
                     ],
                   ),
                 );
