@@ -78,16 +78,7 @@ class _BranchCalendarViewBuilder extends StatelessWidget {
         final isRtl = context.locale.languageCode == 'ar';
         return Scaffold(
           appBar: AppBar(
-            leadingWidth: AppSize.s75,
-            leading: cubit.periodFilter == FilterPeriod.monthly
-                ? null
-                : BackButton(
-                    onPressed: () =>
-                        cubit.periodFilter == FilterPeriod.daily ||
-                                cubit.periodFilter == FilterPeriod.weekly
-                            ? cubit.changePeriodFilter(
-                                context, FilterPeriod.monthly)
-                            : context.pop()),
+            automaticallyImplyLeading: false,
             actions: [
               IconButton(
                 onPressed: () => cubit.initCalendar(context),
@@ -95,24 +86,39 @@ class _BranchCalendarViewBuilder extends StatelessWidget {
               ),
               const SizedBox(width: AppSize.s10),
             ],
-            title: GestureDetector(
-              onTap: cubit.myBranch == null
-                  ? null
-                  : () => context.push(Routes.branchDetails,
-                      extra: cubit.myBranch),
-              child: Text(
-                (cubit.myBranch?.name).orEmpty(),
-                style: context.textTheme.titleLarge?.copyWith(
-                  fontFamily: FontConstants.cairo,
-                  color: ColorManager.white,
+            title: Align(
+              alignment: AlignmentDirectional.centerStart,
+              child: GestureDetector(
+                onTap: cubit.myBranch == null
+                    ? null
+                    : cubit.periodFilter != FilterPeriod.monthly
+                        ? () => cubit.changePeriodFilter(context, FilterPeriod.monthly)
+                        : () => context.push(Routes.branchDetails, extra: cubit.myBranch),
+                child: Row(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    Flexible(
+                      child: Text(
+                        (cubit.myBranch?.name).orEmpty(),
+                        style: context.textTheme.titleLarge?.copyWith(
+                          fontFamily: FontConstants.cairo,
+                          color: ColorManager.white,
+                        ),
+                        overflow: TextOverflow.ellipsis,
+                      ),
+                    ),
+                    const SizedBox(width: 4),
+                    const Icon(Icons.chevron_right, color: Colors.white, size: 22),
+                  ],
                 ),
               ),
             ),
+            titleSpacing: 0,
             titleTextStyle:
                 context.theme.appBarTheme.titleTextStyle?.copyWith(
               color: ColorManager.white,
             ),
-            toolbarHeight: AppSize.s70,
+            toolbarHeight: AppSize.s50,
             backgroundColor: ColorManager.primary,
             bottom: PreferredSize(
                     preferredSize: const Size.fromHeight(AppSize.s45),

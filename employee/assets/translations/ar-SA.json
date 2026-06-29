@@ -211,7 +211,7 @@
     "refund": "ارجاع",
     "amount" :"المبلغ",
     "reason" :"السبب",
-    "daily": "يومي",
+    "daily": "يوم",
 
     "latestTransactions": "أحدث المعاملات",
     "orderActionHistory": "سجل معاملات الحجز",
@@ -219,8 +219,8 @@
     
     
 
-        "weekly": "أسبوعي",
-        "monthly": "شهري" ,
+        "weekly": "أسبوع",
+        "monthly": "شهر" ,
     "order_status": "حالة الطلب",
     "payment_status": "حالة الدفع",
     "payment_method": "طريقة الدفع",

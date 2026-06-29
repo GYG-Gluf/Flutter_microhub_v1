@@ -83,15 +83,7 @@ class _BranchCalendarViewBuilder extends StatelessWidget {
 
         return Scaffold(
           appBar: AppBar(
-            leadingWidth: AppSize.s75,
-            leading: cubit.periodFilter == FilterPeriod.monthly
-                ? null
-                : BackButton(
-                    onPressed: () => cubit.periodFilter == FilterPeriod.daily ||
-                            cubit.periodFilter == FilterPeriod.weekly
-                        ? cubit.changePeriodFilter(
-                            context, FilterPeriod.monthly)
-                        : context.pop()),
+            automaticallyImplyLeading: false,
             actions: [
               IconButton(
                 onPressed: () => cubit.initCalendar(context),
@@ -99,13 +91,32 @@ class _BranchCalendarViewBuilder extends StatelessWidget {
               ),
               const SizedBox(width: AppSize.s10),
             ],
-            title: Text(
-              (cubit.branch?.name).orEmpty(),
-              style: context.textTheme.titleLarge?.copyWith(
-                fontFamily: FontConstants.cairo,
-                color: ColorManager.white,
+            title: Align(
+              alignment: AlignmentDirectional.centerStart,
+              child: GestureDetector(
+                onTap: cubit.periodFilter != FilterPeriod.monthly
+                    ? () => cubit.changePeriodFilter(context, FilterPeriod.monthly)
+                    : null,
+                child: Row(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    Flexible(
+                      child: Text(
+                        (cubit.branch?.name).orEmpty(),
+                        style: context.textTheme.titleLarge?.copyWith(
+                          fontFamily: FontConstants.cairo,
+                          color: ColorManager.white,
+                        ),
+                        overflow: TextOverflow.ellipsis,
+                      ),
+                    ),
+                    const SizedBox(width: 4),
+                    const Icon(Icons.chevron_right, color: Colors.white, size: 22),
+                  ],
+                ),
               ),
             ),
+            titleSpacing: 0,
             titleTextStyle:
                 context.theme.appBarTheme.titleTextStyle?.copyWith(
               color: ColorManager.white,
