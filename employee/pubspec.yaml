@@ -87,7 +87,7 @@ dependencies:
   internet_connection_checker_plus: ^2.6.0
   
   # المكتبات الجديدة المضافة للفخامة
-  syncfusion_flutter_calendar: ^25.1.35
+  syncfusion_flutter_calendar: ^32.1.23
   hijri: ^3.0.1
 
 # ---------------------------------------------------------------------------- #
