@@ -166,96 +166,44 @@ class _BranchCalendarViewBuilder extends StatelessWidget {
             children: [
               Column(
                 children: [
-                  /* orange header: branch tabs + period nav */
+                  /* orange header: branch tabs only — navigation handled by SfCalendar header */
                   Container(
                     color: ColorManager.primary,
-                    child: Column(
-                      mainAxisSize: MainAxisSize.min,
-                      children: [
-                        SizedBox(
-                          height: 40,
-                          child: ListView.builder(
-                            scrollDirection: Axis.horizontal,
-                            itemCount: cubit.availableBranches.length,
-                            itemBuilder: (ctx, idx) {
-                              final b = cubit.availableBranches[idx];
-                              final isSelected = cubit.branch?.id == b.id;
-                              return GestureDetector(
-                                onTap: () => cubit.changeBranch(context, b),
-                                child: Container(
-                                  padding: const EdgeInsets.symmetric(horizontal: 14),
-                                  decoration: BoxDecoration(
-                                    border: Border(
-                                      bottom: BorderSide(
-                                        color: isSelected ? Colors.white : Colors.transparent,
-                                        width: 2.5,
-                                      ),
-                                    ),
-                                  ),
-                                  child: Center(
-                                    child: Text(
-                                      b.name,
-                                      style: TextStyle(
-                                        color: isSelected ? Colors.white : Colors.white.withOpacity(0.6),
-                                        fontFamily: FontConstants.cairo,
-                                        fontSize: 13,
-                                        fontWeight: isSelected ? FontWeight.bold : FontWeight.normal,
-                                      ),
-                                    ),
+                    child: SizedBox(
+                      height: 40,
+                      child: ListView.builder(
+                        scrollDirection: Axis.horizontal,
+                        itemCount: cubit.availableBranches.length,
+                        itemBuilder: (ctx, idx) {
+                          final b = cubit.availableBranches[idx];
+                          final isSelected = cubit.branch?.id == b.id;
+                          return GestureDetector(
+                            onTap: () => cubit.changeBranch(context, b),
+                            child: Container(
+                              padding: const EdgeInsets.symmetric(horizontal: 14),
+                              decoration: BoxDecoration(
+                                border: Border(
+                                  bottom: BorderSide(
+                                    color: isSelected ? Colors.white : Colors.transparent,
+                                    width: 2.5,
                                   ),
                                 ),
-                              );
-                            },
-                          ),
-                        ),
-                        SizedBox(
-                          height: AppSize.s48,
-                          child: Row(
-                            children: [
-                              InkWell(
-                                onTap: () => cubit.goToNextPeriod(context),
-                                borderRadius: BorderRadius.circular(20),
-                                child: const Padding(
-                                  padding: EdgeInsets.all(10),
-                                  child: Icon(Icons.chevron_right, color: Colors.white, size: 22),
+                              ),
+                              child: Center(
+                                child: Text(
+                                  b.name,
+                                  style: TextStyle(
+                                    color: isSelected ? Colors.white : Colors.white.withOpacity(0.6),
+                                    fontFamily: FontConstants.cairo,
+                                    fontSize: 13,
+                                    fontWeight: isSelected ? FontWeight.bold : FontWeight.normal,
+                                  ),
                                 ),
                               ),
-                              Expanded(
-                                child: Column(
-                                  mainAxisAlignment: MainAxisAlignment.center,
-                                  children: [
-                                    Text(
-                                      _periodLabel(cubit, context),
-                                      style: const TextStyle(
-                                        color: Colors.white,
-                                        fontFamily: FontConstants.cairo,
-                                        fontSize: 15,
-                                        fontWeight: FontWeight.bold,
-                                      ),
-                                    ),
-                                    Text(
-                                      _hijriPeriodLabel(cubit.currentDate),
-                                      style: TextStyle(
-                                        color: Colors.white.withOpacity(0.8),
-                                        fontFamily: FontConstants.cairo,
-                                        fontSize: 10,
-                                      ),
-                                    ),
-                                  ],
-                                ),
-                              ),
-                              InkWell(
-                                onTap: () => cubit.goToPreviousPeriod(context),
-                                borderRadius: BorderRadius.circular(20),
-                                child: const Padding(
-                                  padding: EdgeInsets.all(10),
-                                  child: Icon(Icons.chevron_left, color: Colors.white, size: 22),
-                                ),
-                              ),
-                            ],
-                          ),
-                        ),
-                      ],
+                            ),
+                          );
+                        },
+                      ),
                     ),
                   ),
                   Expanded(
@@ -265,16 +213,29 @@ class _BranchCalendarViewBuilder extends StatelessWidget {
                             ? kBottomNavigationBarHeight + AppSize.s20
                             : 0,
                       ),
-                      child: RefreshIndicator(
-                        onRefresh: () async => cubit.initCalendar(context),
-                        child: SfCalendar(
+                      child: LayoutBuilder(
+                        builder: (ctx, constraints) => RefreshIndicator(
+                          onRefresh: () async => cubit.initCalendar(context),
+                          child: SingleChildScrollView(
+                            physics: const AlwaysScrollableScrollPhysics(),
+                            child: SizedBox(
+                              height: constraints.maxHeight,
+                              child: SfCalendar(
                           controller: cubit.syncfusionController,
                           view: cubit.getSyncfusionView(cubit.periodFilter),
                           firstDayOfWeek: 6,
                           initialDisplayDate: cubit.currentDate,
                           dataSource: MeetingDataSource(cubit.appointmentsList),
-                          headerHeight: 0,
-                          showNavigationArrow: false,
+                          headerHeight: 44,
+                          showNavigationArrow: true,
+                          headerStyle: CalendarHeaderStyle(
+                            textStyle: TextStyle(
+                              fontFamily: FontConstants.cairo,
+                              fontSize: 15,
+                              fontWeight: FontWeight.bold,
+                              color: Colors.black87,
+                            ),
+                          ),
                           timeSlotViewSettings: TimeSlotViewSettings(
                             startHour: 8,
                             endHour: 24,
@@ -290,7 +251,7 @@ class _BranchCalendarViewBuilder extends StatelessWidget {
                           monthViewSettings: const MonthViewSettings(
                             appointmentDisplayMode: MonthAppointmentDisplayMode.appointment,
                             showAgenda: false,
-                            showTrailingAndLeadingDates: false,
+                            showTrailingAndLeadingDates: true,
                             dayFormat: 'EEE',
                             monthCellStyle: MonthCellStyle(
                               textStyle: TextStyle(
@@ -363,7 +324,7 @@ class _BranchCalendarViewBuilder extends StatelessWidget {
                                   ...apts.take(maxBars).map((apt) {
                                     final ap = apt as Appointment;
                                     return Container(
-                                      height: 14,
+                                      height: 16,
                                       alignment: Alignment.centerLeft,
                                       margin: const EdgeInsets.only(left: 1, right: 1, bottom: 1),
                                       padding: const EdgeInsets.symmetric(horizontal: 3),
@@ -375,7 +336,7 @@ class _BranchCalendarViewBuilder extends StatelessWidget {
                                         ap.subject,
                                         style: const TextStyle(
                                           color: Colors.white,
-                                          fontSize: 9,
+                                          fontSize: 10,
                                           height: 1.0,
                                           fontFamily: FontConstants.cairo,
                                         ),
@@ -388,7 +349,7 @@ class _BranchCalendarViewBuilder extends StatelessWidget {
                                     Padding(
                                       padding: const EdgeInsets.symmetric(horizontal: 2),
                                       child: Text(
-                                        '+${apts.length - maxBars}',
+                                        '+${apts.length - maxBars} more',
                                         style: TextStyle(
                                           fontSize: 8,
                                           fontFamily: FontConstants.cairo,
@@ -454,6 +415,9 @@ class _BranchCalendarViewBuilder extends StatelessWidget {
                       ),
                     ),
                   ),
+                ),
+              ),
+            ),
                 ],
               ),
               if (Constants.role != UserRole.ACCOUNTANT)
