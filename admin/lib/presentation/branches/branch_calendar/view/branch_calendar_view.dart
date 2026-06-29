@@ -431,10 +431,13 @@ class _BranchCalendarViewBuilder extends StatelessWidget {
                             if (cubit.periodFilter == FilterPeriod.monthly) {
                               return const SizedBox.shrink();
                             }
-                            if (calendarAppointmentDetails.appointments.isEmpty) {
+                            // Same dynamic cast as monthCellBuilder — Syncfusion JS can pass null
+                            final List<dynamic>? rawApts =
+                                (calendarAppointmentDetails as dynamic).appointments as List<dynamic>?;
+                            if (rawApts == null || rawApts.isEmpty) {
                               return const SizedBox.shrink();
                             }
-                            final dynamic rawApt = calendarAppointmentDetails.appointments.first;
+                            final dynamic rawApt = rawApts.first;
                             if (rawApt == null || rawApt is! Appointment) {
                               return const SizedBox.shrink();
                             }
