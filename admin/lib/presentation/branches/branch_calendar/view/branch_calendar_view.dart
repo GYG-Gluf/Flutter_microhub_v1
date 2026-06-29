@@ -375,6 +375,7 @@ class _BranchCalendarViewBuilder extends StatelessWidget {
                                     ),
                                   ),
                                   ...apts.take(maxBars).map((apt) {
+                                    if (apt == null) return const SizedBox.shrink();
                                     final ap = apt as Appointment;
                                     return Container(
                                       height: 15,
@@ -428,7 +429,14 @@ class _BranchCalendarViewBuilder extends StatelessWidget {
                             if (cubit.periodFilter == FilterPeriod.monthly) {
                               return const SizedBox.shrink();
                             }
-                            final Appointment apt = calendarAppointmentDetails.appointments.first;
+                            if (calendarAppointmentDetails.appointments.isEmpty) {
+                              return const SizedBox.shrink();
+                            }
+                            final dynamic rawApt = calendarAppointmentDetails.appointments.first;
+                            if (rawApt == null || rawApt is! Appointment) {
+                              return const SizedBox.shrink();
+                            }
+                            final Appointment apt = rawApt;
                             final String colorCode = apt.notes ?? '';
                             Color? dotColor;
                             if (colorCode.isNotEmpty) {
