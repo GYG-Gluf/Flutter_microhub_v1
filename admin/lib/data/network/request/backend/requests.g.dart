@@ -278,6 +278,7 @@ ReservationRequest _$ReservationRequestFromJson(Map<String, dynamic> json) =>
       (json['deposit'] as num).toDouble(),
       (json['servicesIds'] as List<dynamic>).map((e) => e as String).toList(),
       (json['rootoshIds'] as List<dynamic>).map((e) => e as String).toList(),
+      json['colorCode'] as String?,
     );
 
 Map<String, dynamic> _$ReservationRequestToJson(ReservationRequest instance) =>
