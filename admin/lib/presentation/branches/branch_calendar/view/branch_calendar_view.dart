@@ -428,11 +428,18 @@ class _BranchCalendarViewBuilder extends StatelessWidget {
                             if (cubit.periodFilter == FilterPeriod.monthly) {
                               return const SizedBox.shrink();
                             }
-                            final Appointment appointment = calendarAppointmentDetails.appointments.first;
+                            final Appointment apt = calendarAppointmentDetails.appointments.first;
+                            final String colorCode = apt.notes ?? '';
+                            Color? dotColor;
+                            if (colorCode.isNotEmpty) {
+                              try {
+                                dotColor = Color(int.parse('FF${colorCode.replaceAll('#', '')}', radix: 16));
+                              } catch (_) {}
+                            }
                             return Container(
-                              padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 2),
+                              padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
                               decoration: BoxDecoration(
-                                color: appointment.color,
+                                color: apt.color,
                                 borderRadius: BorderRadius.circular(4),
                                 boxShadow: [
                                   BoxShadow(
@@ -442,16 +449,34 @@ class _BranchCalendarViewBuilder extends StatelessWidget {
                                   ),
                                 ],
                               ),
-                              child: Text(
-                                appointment.subject,
-                                style: const TextStyle(
-                                  color: Colors.white,
-                                  fontSize: 10,
-                                  fontWeight: FontWeight.bold,
-                                  fontFamily: FontConstants.cairo,
-                                ),
-                                maxLines: 1,
-                                overflow: TextOverflow.ellipsis,
+                              child: Row(
+                                children: [
+                                  if (dotColor != null) ...[
+                                    Container(
+                                      width: 9,
+                                      height: 9,
+                                      decoration: BoxDecoration(
+                                        color: dotColor,
+                                        shape: BoxShape.circle,
+                                        border: Border.all(color: Colors.white, width: 1.5),
+                                      ),
+                                    ),
+                                    const SizedBox(width: 4),
+                                  ],
+                                  Expanded(
+                                    child: Text(
+                                      apt.subject,
+                                      style: const TextStyle(
+                                        color: Colors.white,
+                                        fontSize: 10,
+                                        fontWeight: FontWeight.bold,
+                                        fontFamily: FontConstants.cairo,
+                                      ),
+                                      maxLines: 1,
+                                      overflow: TextOverflow.ellipsis,
+                                    ),
+                                  ),
+                                ],
                               ),
                             );
                           },

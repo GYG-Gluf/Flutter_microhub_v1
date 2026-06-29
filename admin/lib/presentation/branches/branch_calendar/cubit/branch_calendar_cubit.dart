@@ -211,11 +211,9 @@ class BranchCalendarCubit extends Cubit<BranchCalendarStates> {
                         ? item.to.copyWith(minute: item.to.minute + 15)
                         : item.to)
                     .toLocal(),
-                subject: "${(item.customer?.fullName).orEmpty()} ${(item.order?.status?.localName).orEmpty()}",
-                color: _parseColorCode(item.order?.colorCode) ??
-                    (item.order?.status == null
-                        ? ColorManager.blue
-                        : getStatusColor(item.order!.status!)),
+                subject: (item.customer?.fullName).orEmpty(),
+                color: _getAppointmentColor(item.order),
+                notes: item.order?.colorCode ?? '',
               ),
             );
           }
@@ -223,6 +221,27 @@ class BranchCalendarCubit extends Cubit<BranchCalendarStates> {
         },
       ),
     );
+  }
+
+  Color _getAppointmentColor(ReservationOrder? order) {
+    final status = order?.status;
+    if (status == OrderStatus.Canceled) {
+      return const Color(0xFFEF9A9A);
+    }
+    final base = _parseColorCode(order?.colorCode);
+    if (base != null) {
+      if (status == OrderStatus.Completed || status == OrderStatus.Reviewed) {
+        return _darkenColor(base, 0.25);
+      }
+      return base;
+    }
+    if (status == null) return ColorManager.blue;
+    return getStatusColor(status);
+  }
+
+  Color _darkenColor(Color color, double amount) {
+    final hsl = HSLColor.fromColor(color);
+    return hsl.withLightness((hsl.lightness - amount).clamp(0.0, 1.0)).toColor();
   }
 
   Color? _parseColorCode(String? hex) {
