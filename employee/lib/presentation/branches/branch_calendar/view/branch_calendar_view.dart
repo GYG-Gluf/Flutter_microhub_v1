@@ -371,6 +371,9 @@ class _BranchCalendarViewBuilder extends StatelessWidget {
                             );
                           },
                           appointmentBuilder: (context, calendarAppointmentDetails) {
+                            if (cubit.periodFilter == FilterPeriod.monthly) {
+                              return const SizedBox.shrink();
+                            }
                             final Appointment appointment = calendarAppointmentDetails.appointments.first;
                             return Container(
                               margin: const EdgeInsets.symmetric(horizontal: 2, vertical: 1),
