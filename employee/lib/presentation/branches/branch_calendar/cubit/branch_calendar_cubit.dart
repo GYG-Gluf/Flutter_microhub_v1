@@ -11,7 +11,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 
-// استدعاء مكتبة Syncfusion بدل المكتبة القديمة
 import 'package:syncfusion_flutter_calendar/calendar.dart';
 
 import '../../../../app/app_enums.dart';
@@ -35,20 +34,18 @@ class BranchCalendarCubit extends Cubit<BranchCalendarStates> {
   final OrderDetailsUseCase _orderDetailsUseCase;
   final BranchesUseCase _branchesUseCase;
 
-  // الكنترولر الجديد الخاص بـ Syncfusion
   final CalendarController syncfusionController = CalendarController();
 
-  // debounce عشان نمنع burst API calls لو المستخدم سحب بسرعة
+  // 600ms debounce prevents burst API calls when user swipes quickly
   Timer? _viewChangedDebounce;
 
-  // ليستة الحجوزات اللي هنعرضها في الشاشة
   List<Appointment> appointmentsList = [];
 
   /* -------------------------------------------------------------------------- */
   /* Fetch Employee's Branch                                                    */
   /* -------------------------------------------------------------------------- */
   Branch? myBranch;
-  
+
   getBranches(BuildContext context) async {
     if (_appCubit.cachedBranchs.isNotEmpty) {
       myBranch = _appCubit.cachedBranchs.first;
@@ -109,7 +106,7 @@ class BranchCalendarCubit extends Cubit<BranchCalendarStates> {
   //      └──────────────────────────────────────────────────────────┘
   DateTime previousDate = DateTime.now().copyWith(day: 1);
   DateTime currentDate = DateTime.now().copyWith(day: 1);
-  
+
   onChangeDate(BuildContext context, DateTime date,
       {bool updateCalendar = true}) async {
     currentDate = date;
@@ -169,7 +166,6 @@ class BranchCalendarCubit extends Cubit<BranchCalendarStates> {
     if (visibleMonth != currentMonth) {
       currentDate = visibleMonth;
       emit(ChangeCalendarTimeState());
-      // debounce: ننتظر 600ms قبل الـ API call عشان لو المستخدم سحب بسرعة نعمل call واحدة بس
       _viewChangedDebounce?.cancel();
       _viewChangedDebounce = Timer(const Duration(milliseconds: 600), () {
         initCalendar(context);
@@ -199,10 +195,9 @@ class BranchCalendarCubit extends Cubit<BranchCalendarStates> {
         (events) {
           PopupsManager.dismiss();
           previousDate = currentDate;
-          
-          appointmentsList.clear(); // مسح الداتا القديمة
 
-          // تحويل الداتا لتتناسب مع المكتبة الجديدة وعرض الألوان
+          appointmentsList.clear();
+
           for (var item in events.items) {
             appointmentsList.add(
               Appointment(

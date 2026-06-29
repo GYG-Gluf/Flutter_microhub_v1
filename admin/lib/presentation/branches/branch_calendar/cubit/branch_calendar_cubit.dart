@@ -10,7 +10,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 
-// استدعاء مكتبة Syncfusion بدل Calendar_view القديمة
 import 'package:syncfusion_flutter_calendar/calendar.dart';
 
 import '../../../../app/app_enums.dart';
@@ -36,13 +35,11 @@ class BranchCalendarCubit extends Cubit<BranchCalendarStates> {
   final OrderDetailsUseCase _orderDetailsUseCase;
   final BranchesUseCase _branchesUseCase;
 
-  // الكنترولر الجديد بتاع Syncfusion
   final CalendarController syncfusionController = CalendarController();
 
-  // debounce عشان نمنع burst API calls لو المستخدم سحب بسرعة
+  // 600ms debounce prevents burst API calls when user swipes quickly
   Timer? _viewChangedDebounce;
 
-  // لستة الحجوزات اللي الكليندر هتقرا منها
   List<Appointment> appointmentsList = [];
 
   /* -------------------------------------------------------------------------- */
@@ -174,7 +171,6 @@ class BranchCalendarCubit extends Cubit<BranchCalendarStates> {
     if (visibleMonth != currentMonth) {
       currentDate = visibleMonth;
       emit(ChangeCalendarTimeState());
-      // debounce: ننتظر 600ms قبل الـ API call عشان لو المستخدم سحب بسرعة نعمل call واحدة بس
       _viewChangedDebounce?.cancel();
       _viewChangedDebounce = Timer(const Duration(milliseconds: 600), () {
         initCalendar(context);
@@ -204,11 +200,8 @@ class BranchCalendarCubit extends Cubit<BranchCalendarStates> {
         (events) {
           PopupsManager.dismiss();
           previousDate = currentDate;
-          
-          // تفريغ الحجوزات القديمة
           appointmentsList.clear();
 
-          // تحويل الداتا لـ Appointment بتاع Syncfusion
           for (var item in events.items) {
             appointmentsList.add(
               Appointment(
@@ -225,7 +218,6 @@ class BranchCalendarCubit extends Cubit<BranchCalendarStates> {
               ),
             );
           }
-          // تحديث الشاشة
           emit(BranchCalendarSuccessState());
         },
       ),

@@ -11,7 +11,6 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 import 'package:easybook/presentation/cubit/app_cubit.dart';
 
-// استدعاء مكتبات الفخامة (جوجل كليندر والهجري)
 import 'package:hijri/hijri_calendar.dart';
 import 'package:syncfusion_flutter_calendar/calendar.dart';
 
@@ -39,9 +38,6 @@ class BranchCalendarView extends StatelessWidget {
 class _BranchCalendarViewBuilder extends StatelessWidget {
   const _BranchCalendarViewBuilder();
 
-  /* -------------------------------------------------------------------------- */
-  /* تسمية الفترة الحالية (شهر / أسبوع / يوم) لشريط التنقل                      */
-  /* -------------------------------------------------------------------------- */
   String _periodLabel(BranchCalendarCubit cubit, BuildContext context) {
     const arabicMonths = [
       'يناير', 'فبراير', 'مارس', 'أبريل', 'مايو', 'يونيو',
@@ -80,9 +76,6 @@ class _BranchCalendarViewBuilder extends StatelessWidget {
       builder: (context, state) {
         final cubit = BranchCalendarCubit.get(context);
         return Scaffold(
-          /* -------------------------------------------------------------------------- */
-          /* App Bar                                  */
-          /* -------------------------------------------------------------------------- */
           appBar: AppBar(
             leadingWidth: AppSize.s75,
             leading: cubit.periodFilter == FilterPeriod.monthly
@@ -95,9 +88,6 @@ class _BranchCalendarViewBuilder extends StatelessWidget {
                                 context, FilterPeriod.monthly)
                             : context.pop()),
             actions: [
-              /* -------------------------------------------------------------------------- */
-              /* Refresh Button                               */
-              /* -------------------------------------------------------------------------- */
               IconButton(
                 onPressed: () => cubit.initCalendar(context),
                 icon: const Icon(Icons.refresh),
@@ -128,7 +118,6 @@ class _BranchCalendarViewBuilder extends StatelessWidget {
                     child: Column(
                       mainAxisSize: MainAxisSize.min,
                       children: [
-                        /* ------------ تابات يومي / أسبوعي / شهري (Google Calendar Style) ------------ */
                         Container(
                           height: AppSize.s45,
                           color: ColorManager.white,
@@ -169,18 +158,11 @@ class _BranchCalendarViewBuilder extends StatelessWidget {
                     ),
                   ),
           ),
-
-          /* -------------------------------------------------------------------------- */
-          /* FAB لإضافة الحجز                                                        */
-          /* -------------------------------------------------------------------------- */
-          /* Body Builder + FAB Stack                                                   */
-          /* -------------------------------------------------------------------------- */
           body: Stack(
             children: [
-              /* ── رأس التنقل البرتقالي + الكليندر ── */
               Column(
                 children: [
-                  /* رأس برتقالي: سهمين (Google Calendar style) + التاريخ الميلادي والهجري */
+                  /* orange nav header */
                   Container(
                     height: AppSize.s55,
                     color: ColorManager.primary,
@@ -229,7 +211,6 @@ class _BranchCalendarViewBuilder extends StatelessWidget {
                       ],
                     ),
                   ),
-                  /* الكليندر */
                   Expanded(
                     child: Padding(
                       padding: EdgeInsets.only(
@@ -240,213 +221,197 @@ class _BranchCalendarViewBuilder extends StatelessWidget {
                       child: RefreshIndicator(
                         onRefresh: () async => cubit.initCalendar(context),
                         child: SfCalendar(
-              controller: cubit.syncfusionController,
-              view: cubit.getSyncfusionView(cubit.periodFilter),
-              firstDayOfWeek: 6, // بداية الأسبوع السبت
-              initialDisplayDate: cubit.currentDate,
-              dataSource: MeetingDataSource(cubit.appointmentsList),
-              headerHeight: 0,
-              showNavigationArrow: false,
-
-              /* ----------------- إعدادات العرض اليومي والأسبوعي ----------------- */
-              timeSlotViewSettings: TimeSlotViewSettings(
-                startHour: 8,
-                endHour: 24,
-                timeIntervalHeight: 65,
-                timeFormat: 'h:mm a',
-                dayFormat: 'EEE',
-                timeTextStyle: TextStyle(
-                  fontSize: 12,
-                  fontFamily: FontConstants.cairo,
-                  fontWeight: FontWeight.w600,
-                  color: Colors.grey.shade700,
-                ),
-              ),
-
-              /* ----------------- إعدادات العرض الشهري (التصميم الفخم) ----------------- */
-              monthViewSettings: const MonthViewSettings(
-                appointmentDisplayMode: MonthAppointmentDisplayMode.appointment,
-                showAgenda: false,
-                showTrailingAndLeadingDates: false,
-                dayFormat: 'EEE',
-                monthCellStyle: MonthCellStyle(
-                  textStyle: TextStyle(
-                    fontSize: 12,
-                    fontFamily: FontConstants.cairo,
-                  ),
-                ),
-              ),
-
-              /* ----------------- رسم المربع (ميلادي وهجري + شريط الحجوزات) ----------------- */
-              monthCellBuilder: (BuildContext context, MonthCellDetails details) {
-                final DateTime date = details.date;
-                final HijriCalendar hijriDate = HijriCalendar.fromDate(date);
-                final bool isToday = date.year == DateTime.now().year &&
-                    date.month == DateTime.now().month &&
-                    date.day == DateTime.now().day;
-                final bool isCurrentMonth = details.visibleDates.contains(date);
-                final List<dynamic> apts = details.appointments;
-                const int maxBars = 2;
-
-                return Container(
-                  decoration: BoxDecoration(
-                    color: isToday
-                        ? ColorManager.lightPrimary.withOpacity(0.08)
-                        : Colors.white,
-                    border: Border.all(color: Colors.grey.shade200, width: 0.5),
-                  ),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      /* ── رقم اليوم الميلادي والهجري ── */
-                      Padding(
-                        padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 3),
-                        child: Row(
-                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                          children: [
-                            isToday
-                                ? CircleAvatar(
-                                    radius: 10,
-                                    backgroundColor: ColorManager.primary,
-                                    child: Text(
-                                      '${date.day}',
-                                      style: const TextStyle(
-                                        color: Colors.white,
-                                        fontSize: 10,
-                                        fontFamily: FontConstants.cairo,
-                                        fontWeight: FontWeight.bold,
-                                      ),
-                                    ),
-                                  )
-                                : Text(
-                                    '${date.day}م',
-                                    style: TextStyle(
-                                      fontSize: 12,
-                                      fontFamily: FontConstants.cairo,
-                                      fontWeight: FontWeight.w600,
-                                      color: isCurrentMonth
-                                          ? Colors.black87
-                                          : Colors.grey.shade400,
-                                    ),
-                                  ),
-                            Text(
-                              '${hijriDate.hDay}هـ',
-                              style: TextStyle(
-                                fontSize: 9,
+                          controller: cubit.syncfusionController,
+                          view: cubit.getSyncfusionView(cubit.periodFilter),
+                          firstDayOfWeek: 6,
+                          initialDisplayDate: cubit.currentDate,
+                          dataSource: MeetingDataSource(cubit.appointmentsList),
+                          headerHeight: 0,
+                          showNavigationArrow: false,
+                          timeSlotViewSettings: TimeSlotViewSettings(
+                            startHour: 8,
+                            endHour: 24,
+                            timeIntervalHeight: 65,
+                            timeFormat: 'h:mm a',
+                            dayFormat: 'EEE',
+                            timeTextStyle: TextStyle(
+                              fontSize: 12,
+                              fontFamily: FontConstants.cairo,
+                              fontWeight: FontWeight.w600,
+                              color: Colors.grey.shade700,
+                            ),
+                          ),
+                          monthViewSettings: const MonthViewSettings(
+                            appointmentDisplayMode: MonthAppointmentDisplayMode.appointment,
+                            showAgenda: false,
+                            showTrailingAndLeadingDates: false,
+                            dayFormat: 'EEE',
+                            monthCellStyle: MonthCellStyle(
+                              textStyle: TextStyle(
+                                fontSize: 12,
                                 fontFamily: FontConstants.cairo,
-                                color: isToday
-                                    ? ColorManager.primary
-                                    : Colors.blueGrey.shade400,
                               ),
                             ),
-                          ],
-                        ),
-                      ),
-                      /* ── شريط الحجوزات (أول 2) ── */
-                      ...apts.take(maxBars).map((apt) {
-                        final ap = apt as Appointment;
-                        return Container(
-                          height: 14,
-                          margin: const EdgeInsets.symmetric(horizontal: 2, vertical: 1),
-                          padding: const EdgeInsets.symmetric(horizontal: 3),
-                          decoration: BoxDecoration(
-                            color: ap.color,
-                            borderRadius: BorderRadius.circular(2),
                           ),
-                          child: Text(
-                            ap.subject,
-                            style: const TextStyle(
-                              color: Colors.white,
-                              fontSize: 9,
-                              fontFamily: FontConstants.cairo,
-                            ),
-                            maxLines: 1,
-                            overflow: TextOverflow.ellipsis,
-                          ),
-                        );
-                      }),
-                      /* ── "+N أكثر" إذا في حجوزات إضافية ── */
-                      if (apts.length > maxBars)
-                        Padding(
-                          padding: const EdgeInsets.symmetric(horizontal: 3),
-                          child: Text(
-                            '+${apts.length - maxBars} أكثر',
-                            style: TextStyle(
-                              fontSize: 9,
-                              fontFamily: FontConstants.cairo,
-                              color: ColorManager.primary,
-                              fontWeight: FontWeight.w600,
-                            ),
-                          ),
-                        ),
-                    ],
-                  ),
-                );
-              },
+                          monthCellBuilder: (BuildContext context, MonthCellDetails details) {
+                            final DateTime date = details.date;
+                            final HijriCalendar hijriDate = HijriCalendar.fromDate(date);
+                            final bool isToday = date.year == DateTime.now().year &&
+                                date.month == DateTime.now().month &&
+                                date.day == DateTime.now().day;
+                            final bool isCurrentMonth = details.visibleDates.contains(date);
+                            final List<dynamic> apts = details.appointments;
+                            const int maxBars = 2;
 
-              /* ----------------- رسم الحجز (نفس شكل AppSheet الدائري الملون) ----------------- */
-              appointmentBuilder: (context, calendarAppointmentDetails) {
-                final Appointment appointment = calendarAppointmentDetails.appointments.first;
-                return Container(
-                  margin: const EdgeInsets.symmetric(horizontal: 2, vertical: 1),
-                  padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 2),
-                  decoration: BoxDecoration(
-                    color: appointment.color,
-                    borderRadius: BorderRadius.circular(4),
-                    boxShadow: [
-                      BoxShadow(
-                        color: Colors.black.withOpacity(0.1),
-                        blurRadius: 1,
-                        offset: const Offset(0, 1),
+                            return Container(
+                              decoration: BoxDecoration(
+                                color: isToday
+                                    ? ColorManager.lightPrimary.withOpacity(0.08)
+                                    : Colors.white,
+                                border: Border.all(color: Colors.grey.shade200, width: 0.5),
+                              ),
+                              child: Column(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
+                                  Padding(
+                                    padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 3),
+                                    child: Row(
+                                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                                      children: [
+                                        isToday
+                                            ? CircleAvatar(
+                                                radius: 10,
+                                                backgroundColor: ColorManager.primary,
+                                                child: Text(
+                                                  '${date.day}',
+                                                  style: const TextStyle(
+                                                    color: Colors.white,
+                                                    fontSize: 10,
+                                                    fontFamily: FontConstants.cairo,
+                                                    fontWeight: FontWeight.bold,
+                                                  ),
+                                                ),
+                                              )
+                                            : Text(
+                                                '${date.day}م',
+                                                style: TextStyle(
+                                                  fontSize: 12,
+                                                  fontFamily: FontConstants.cairo,
+                                                  fontWeight: FontWeight.w600,
+                                                  color: isCurrentMonth
+                                                      ? Colors.black87
+                                                      : Colors.grey.shade400,
+                                                ),
+                                              ),
+                                        Text(
+                                          '${hijriDate.hDay}هـ',
+                                          style: TextStyle(
+                                            fontSize: 9,
+                                            fontFamily: FontConstants.cairo,
+                                            color: isToday
+                                                ? ColorManager.primary
+                                                : Colors.blueGrey.shade400,
+                                          ),
+                                        ),
+                                      ],
+                                    ),
+                                  ),
+                                  ...apts.take(maxBars).map((apt) {
+                                    final ap = apt as Appointment;
+                                    return Container(
+                                      height: 14,
+                                      margin: const EdgeInsets.symmetric(horizontal: 2, vertical: 1),
+                                      padding: const EdgeInsets.symmetric(horizontal: 3),
+                                      decoration: BoxDecoration(
+                                        color: ap.color,
+                                        borderRadius: BorderRadius.circular(2),
+                                      ),
+                                      child: Text(
+                                        ap.subject,
+                                        style: const TextStyle(
+                                          color: Colors.white,
+                                          fontSize: 9,
+                                          fontFamily: FontConstants.cairo,
+                                        ),
+                                        maxLines: 1,
+                                        overflow: TextOverflow.ellipsis,
+                                      ),
+                                    );
+                                  }),
+                                  if (apts.length > maxBars)
+                                    Padding(
+                                      padding: const EdgeInsets.symmetric(horizontal: 3),
+                                      child: Text(
+                                        '+${apts.length - maxBars} أكثر',
+                                        style: TextStyle(
+                                          fontSize: 9,
+                                          fontFamily: FontConstants.cairo,
+                                          color: ColorManager.primary,
+                                          fontWeight: FontWeight.w600,
+                                        ),
+                                      ),
+                                    ),
+                                ],
+                              ),
+                            );
+                          },
+                          appointmentBuilder: (context, calendarAppointmentDetails) {
+                            final Appointment appointment = calendarAppointmentDetails.appointments.first;
+                            return Container(
+                              margin: const EdgeInsets.symmetric(horizontal: 2, vertical: 1),
+                              padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 2),
+                              decoration: BoxDecoration(
+                                color: appointment.color,
+                                borderRadius: BorderRadius.circular(4),
+                                boxShadow: [
+                                  BoxShadow(
+                                    color: Colors.black.withOpacity(0.1),
+                                    blurRadius: 1,
+                                    offset: const Offset(0, 1),
+                                  ),
+                                ],
+                              ),
+                              child: Text(
+                                appointment.subject,
+                                style: const TextStyle(
+                                  color: Colors.white,
+                                  fontSize: 10,
+                                  fontWeight: FontWeight.bold,
+                                  fontFamily: FontConstants.cairo,
+                                ),
+                                maxLines: 1,
+                                overflow: TextOverflow.ellipsis,
+                              ),
+                            );
+                          },
+                          onViewChanged: (ViewChangedDetails details) {
+                            if (details.visibleDates.isEmpty) return;
+                            WidgetsBinding.instance.addPostFrameCallback((_) {
+                              if (!context.mounted) return;
+                              final mid = details.visibleDates[details.visibleDates.length ~/ 2];
+                              cubit.handleViewChanged(context, mid);
+                            });
+                          },
+                          onTap: (CalendarTapDetails details) {
+                            if (details.targetElement == CalendarElement.appointment) {
+                              final Appointment appointment = details.appointments!.first;
+                              if (appointment.id != null) {
+                                cubit.openOrderDetails(context, appointment.id.toString());
+                              }
+                            } else if (details.targetElement == CalendarElement.calendarCell) {
+                              if (cubit.myBranch != null &&
+                                  cubit.periodFilter == FilterPeriod.monthly) {
+                                cubit.onChangeDate(context, details.date!, updateCalendar: false);
+                                cubit.changePeriodFilter(context, FilterPeriod.daily);
+                              }
+                            }
+                          },
+                        ),
                       ),
-                    ],
-                  ),
-                  child: Text(
-                    appointment.subject,
-                    style: const TextStyle(
-                      color: Colors.white,
-                      fontSize: 10,
-                      fontWeight: FontWeight.bold,
-                      fontFamily: FontConstants.cairo,
                     ),
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
                   ),
-                );
-              },
-
-              /* ----------------- تنقل بالسحب (swipe) بين الفترات ----------------- */
-              onViewChanged: (ViewChangedDetails details) {
-                if (details.visibleDates.isEmpty) return;
-                WidgetsBinding.instance.addPostFrameCallback((_) {
-                  if (!context.mounted) return;
-                  final mid = details.visibleDates[details.visibleDates.length ~/ 2];
-                  cubit.handleViewChanged(context, mid);
-                });
-              },
-
-              /* ----------------- التفاعلات والضغطات ----------------- */
-              onTap: (CalendarTapDetails details) {
-                if (details.targetElement == CalendarElement.appointment) {
-                  final Appointment appointment = details.appointments!.first;
-                  if (appointment.id != null) {
-                    cubit.openOrderDetails(context, appointment.id.toString());
-                  }
-                } else if (details.targetElement == CalendarElement.calendarCell) {
-                  if (cubit.myBranch != null &&
-                      cubit.periodFilter == FilterPeriod.monthly) {
-                    cubit.onChangeDate(context, details.date!, updateCalendar: false);
-                    cubit.changePeriodFilter(context, FilterPeriod.daily);
-                  }
-                }
-              },
-                        ),
-                      ),       // close RefreshIndicator
-                    ),         // close Padding
-                  ),           // close Expanded
-                ],             // close Column children
-              ),               // close Column
-              /* ── زرار الإضافة FAB برتقالي ── */
+                ],
+              ),
               if (cubit.myBranch != null)
                 Positioned(
                   bottom: kBottomNavigationBarHeight + 16,
@@ -462,17 +427,14 @@ class _BranchCalendarViewBuilder extends StatelessWidget {
                     child: const Icon(Icons.add, color: Colors.white, size: 28),
                   ),
                 ),
-            ],       // close Stack children
-          ),         // close Stack
+            ],
+          ),
         );
       },
     );
   }
 }
 
-/* -------------------------------------------------------------------------- */
-/* مصدر البيانات لمكتبة Syncfusion                                            */
-/* -------------------------------------------------------------------------- */
 class MeetingDataSource extends CalendarDataSource {
   MeetingDataSource(List<Appointment> source) {
     appointments = source;

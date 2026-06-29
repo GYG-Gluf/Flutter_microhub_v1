@@ -20,25 +20,37 @@ class AdminMainView extends StatelessWidget {
   }
 }
 
-class _MainView extends StatelessWidget {
+class _MainView extends StatefulWidget {
   const _MainView();
+
+  @override
+  State<_MainView> createState() => _MainViewState();
+}
+
+class _MainViewState extends State<_MainView> {
+  // tracks which tab indices have been visited at least once
+  final Set<int> _activated = {};
 
   @override
   Widget build(BuildContext context) {
     return BlocBuilder<AppCubit, AppStates>(
       builder: (context, state) {
         final cubit = AppCubit.get(context);
+        final index = cubit.isAdmin || cubit.isAccountant || cubit.isCoordinator
+            ? cubit.bnbIndex
+            : 0;
+
+        // only build a tab widget the first time it is selected
+        _activated.add(index);
+
         return Scaffold(
           extendBody: true,
-          /* ------------------------------ Body Builder ------------------------------ */
-          // IndexedStack: يحافظ على كل tabs حية → الـ cubits مبتتعملش تاني على كل تبديل tab
           body: IndexedStack(
-            index: cubit.isAdmin || cubit.isAccountant || cubit.isCoordinator
-                ? cubit.bnbIndex
-                : 0,
-            children: cubit.adminMainViews,
+            index: index,
+            children: cubit.adminMainViews.asMap().entries.map((e) {
+              return _activated.contains(e.key) ? e.value : const SizedBox.shrink();
+            }).toList(),
           ),
-          /* ----------------------------------- BNB ---------------------------------- */
           bottomNavigationBar:
               cubit.isAdmin || cubit.isAccountant || cubit.isCoordinator
                   ? BottomNavigationBar(
