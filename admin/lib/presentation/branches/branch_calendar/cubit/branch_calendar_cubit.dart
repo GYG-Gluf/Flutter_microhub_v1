@@ -212,9 +212,10 @@ class BranchCalendarCubit extends Cubit<BranchCalendarStates> {
                         : item.to)
                     .toLocal(),
                 subject: "${(item.customer?.fullName).orEmpty()} ${(item.order?.status?.localName).orEmpty()}",
-                color: item.order?.status == null
-                    ? ColorManager.blue
-                    : getStatusColor(item.order!.status!),
+                color: _parseColorCode(item.order?.colorCode) ??
+                    (item.order?.status == null
+                        ? ColorManager.blue
+                        : getStatusColor(item.order!.status!)),
               ),
             );
           }
@@ -222,6 +223,15 @@ class BranchCalendarCubit extends Cubit<BranchCalendarStates> {
         },
       ),
     );
+  }
+
+  Color? _parseColorCode(String? hex) {
+    if (hex == null || hex.isEmpty) return null;
+    try {
+      return Color(int.parse('FF${hex.replaceAll('#', '')}', radix: 16));
+    } catch (_) {
+      return null;
+    }
   }
 
   Color getStatusColor(OrderStatus status) {

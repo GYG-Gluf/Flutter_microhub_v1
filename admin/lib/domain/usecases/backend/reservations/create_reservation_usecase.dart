@@ -39,6 +39,7 @@ class CreateReservationUseCaseInputs {
   final File? image;
   final List<String> servicesIds;
   final List<String> rootoshIds;
+  final String? colorCode;
 
   CreateReservationUseCaseInputs({
     required this.branchId,
@@ -59,6 +60,7 @@ class CreateReservationUseCaseInputs {
     required this.image,
     required this.servicesIds,
     required this.rootoshIds,
+    this.colorCode,
   });
 
   ReservationRequest get request => ReservationRequest(
@@ -79,5 +81,6 @@ class CreateReservationUseCaseInputs {
         deposit,
         servicesIds,
         rootoshIds,
+        colorCode,
       );
 }

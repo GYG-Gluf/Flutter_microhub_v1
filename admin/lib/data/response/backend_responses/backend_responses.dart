@@ -510,6 +510,7 @@ class OrderResponse {
   final EmployeeResponse? artist;
   final EmployeeResponse? confirmedBy;
   final UserResponse? createdBy;
+  final String? colorCode;
 
   OrderResponse(
     this.id,
@@ -535,6 +536,7 @@ class OrderResponse {
     this.artist,
     this.confirmedBy,
     this.createdBy,
+    this.colorCode,
   );
   factory OrderResponse.fromJson(Map<String, dynamic> json) =>
       _$OrderResponseFromJson(json);

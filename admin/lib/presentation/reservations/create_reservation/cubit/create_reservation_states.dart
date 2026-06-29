@@ -48,3 +48,5 @@ class SwitchSharableOfferServiceState extends CreateReservationStates {}
 
 
 class ChangeStepState extends CreateReservationStates {}
+
+class SelectColorState extends CreateReservationStates {}

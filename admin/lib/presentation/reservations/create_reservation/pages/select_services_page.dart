@@ -19,6 +19,11 @@ import '../widgets/reservation_button.dart';
 import '../widgets/reservation_header.dart';
 import '../widgets/selected_service_builder.dart';
 
+Color _colorFromHex(String hex) {
+  final h = hex.replaceAll('#', '');
+  return Color(int.parse('FF$h', radix: 16));
+}
+
 class SelectServicesPage extends StatelessWidget {
   const SelectServicesPage({super.key});
 
@@ -108,6 +113,62 @@ class SelectServicesPage extends StatelessWidget {
                     ),
                   ],
                 ),
+              AppSize.s20.height,
+
+              /* -------------------------------------------------------------------------- */
+              /* Color Code Picker                              */
+              /* -------------------------------------------------------------------------- */
+              Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    "كود اللون",
+                    style: Theme.of(context).textTheme.titleMedium?.copyWith(
+                          fontWeight: FontWeight.bold,
+                        ),
+                  ),
+                  AppSize.s10.height,
+                  Wrap(
+                    spacing: 10,
+                    runSpacing: 10,
+                    children: CreateReservationCubit.bookingColors.map((hex) {
+                      final color = _colorFromHex(hex);
+                      final isSelected = cubit.selectedColorCode == hex;
+                      return GestureDetector(
+                        onTap: () => cubit.selectColor(
+                            cubit.selectedColorCode == hex ? null : hex),
+                        child: Container(
+                          width: 34,
+                          height: 34,
+                          decoration: BoxDecoration(
+                            color: color,
+                            shape: BoxShape.circle,
+                            border: Border.all(
+                              color: isSelected
+                                  ? Colors.white
+                                  : Colors.transparent,
+                              width: 3,
+                            ),
+                            boxShadow: [
+                              BoxShadow(
+                                color: isSelected
+                                    ? color.withOpacity(0.6)
+                                    : Colors.black12,
+                                blurRadius: isSelected ? 6 : 2,
+                                spreadRadius: isSelected ? 2 : 0,
+                              ),
+                            ],
+                          ),
+                          child: isSelected
+                              ? const Icon(Icons.check,
+                                  color: Colors.white, size: 18)
+                              : null,
+                        ),
+                      );
+                    }).toList(),
+                  ),
+                ],
+              ),
               AppSize.s20.height,
 
               /* -------------------------------------------------------------------------- */

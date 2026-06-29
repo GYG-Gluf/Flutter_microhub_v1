@@ -685,6 +685,7 @@ class CreateReservationCubit extends Cubit<CreateReservationStates> {
       customStartTime: reservationObject.time,
       notes: reservationObject.notesController.text.trim(),
       couponCode: giftCoupon?.couponCode,
+      colorCode: selectedColorCode,
       image: reservationObject.deposit,
       servicesIds: (isSharableOffer
               ? sharableOfferServices
@@ -807,6 +808,23 @@ class CreateReservationCubit extends Cubit<CreateReservationStates> {
 
   bool isCouponServiceSelected(SystemService service) =>
       couponServices.where((item) => item.id == service.id).isNotEmpty;
+
+  /* -------------------------------------------------------------------------- */
+  /*                                Color Code                                 */
+  /* -------------------------------------------------------------------------- */
+  static const List<String> bookingColors = [
+    '#000000', '#22C55E', '#EF4444', '#EAB308', '#3B82F6',
+    '#F97316', '#A855F7', '#EC4899', '#14B8A6', '#06B6D4',
+    '#8B5CF6', '#F59E0B', '#10B981', '#6366F1', '#DC2626',
+    '#84CC16', '#0EA5E9', '#D97706', '#BE185D', '#475569',
+  ];
+
+  String? selectedColorCode;
+
+  selectColor(String? colorHex) {
+    selectedColorCode = colorHex;
+    emit(SelectColorState());
+  }
 
   /* -------------------------------------------------------------------------- */
   /*                                 Validators                                 */

@@ -499,6 +499,7 @@ OrderResponse _$OrderResponseFromJson(
   json['createdBy'] == null
       ? null
       : UserResponse.fromJson(json['createdBy'] as Map<String, dynamic>),
+  json['colorCode'] as String?,
 );
 
 Map<String, dynamic> _$OrderResponseToJson(OrderResponse instance) =>

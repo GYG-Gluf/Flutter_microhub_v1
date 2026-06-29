@@ -299,6 +299,7 @@ Map<String, dynamic> _$ReservationRequestToJson(ReservationRequest instance) =>
       'deposit': instance.deposit,
       'servicesIds': instance.servicesIds,
       'rootoshIds': instance.rootoshIds,
+      'colorCode': instance.colorCode,
     };
 
 CutomerRequest _$CutomerRequestFromJson(Map<String, dynamic> json) =>

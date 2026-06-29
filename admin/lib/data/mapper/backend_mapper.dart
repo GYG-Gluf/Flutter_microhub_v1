@@ -427,6 +427,7 @@ extension NunNullOrder on OrderResponse? {
         this?.createdBy.toDomain(),
         this?.confirmedBy.toDomain(),
         this?.payment.toDomain(),
+        this?.colorCode,
       );
 
   OrderStatus? _orderStatus(String value) {

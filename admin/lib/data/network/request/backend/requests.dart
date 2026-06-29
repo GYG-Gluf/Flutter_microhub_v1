@@ -331,6 +331,7 @@ class ReservationRequest {
   final double deposit;
   final List<String> servicesIds;
   final List<String> rootoshIds;
+  final String? colorCode;
 
   ReservationRequest(
     this.branchId,
@@ -350,6 +351,7 @@ class ReservationRequest {
     this.deposit,
     this.servicesIds,
     this.rootoshIds,
+    this.colorCode,
   );
 
   Map<String, dynamic> toJson() {

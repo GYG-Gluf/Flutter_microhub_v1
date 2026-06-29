@@ -338,6 +338,7 @@ class ReservationOrder {
   Customer? customer;
   Branch? branch;
   User? createdBy;
+  String? colorCode;
 
   ReservationOrder(
     this.id,
@@ -363,6 +364,7 @@ class ReservationOrder {
     this.createdBy,
     this.confirmedBy,
     this.paymentMethod,
+    this.colorCode,
   );
 }
 
