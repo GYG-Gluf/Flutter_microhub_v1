@@ -124,41 +124,109 @@ class _BranchCalendarViewBuilder extends StatelessWidget {
             toolbarHeight: AppSize.s50,
             backgroundColor: ColorManager.primary,
             bottom: PreferredSize(
-              preferredSize: const Size.fromHeight(AppSize.s43),
+              preferredSize: const Size.fromHeight(AppSize.s43 + 48),
               child: Container(
-                height: AppSize.s43,
                 color: ColorManager.white,
-                child: Row(
-                  children: FilterPeriod.values.map((period) {
-                    final isSelected = cubit.periodFilter == period;
-                    return Expanded(
-                      child: InkWell(
-                        onTap: () => cubit.changePeriodFilter(context, period),
-                        child: Container(
-                          height: AppSize.s43,
-                          decoration: BoxDecoration(
-                            border: Border(
-                              bottom: BorderSide(
-                                color: isSelected ? ColorManager.primary : Colors.transparent,
-                                width: 2.5,
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    // Period tabs
+                    SizedBox(
+                      height: AppSize.s43,
+                      child: Row(
+                        children: FilterPeriod.values.map((period) {
+                          final isSelected = cubit.periodFilter == period;
+                          return Expanded(
+                            child: InkWell(
+                              onTap: () => cubit.changePeriodFilter(context, period),
+                              child: Container(
+                                height: AppSize.s43,
+                                decoration: BoxDecoration(
+                                  border: Border(
+                                    bottom: BorderSide(
+                                      color: isSelected ? ColorManager.primary : Colors.transparent,
+                                      width: 2.5,
+                                    ),
+                                  ),
+                                ),
+                                child: Center(
+                                  child: Text(
+                                    period.localName,
+                                    style: TextStyle(
+                                      color: isSelected ? ColorManager.primary : Colors.grey.shade600,
+                                      fontFamily: FontConstants.cairo,
+                                      fontSize: 14,
+                                      fontWeight: isSelected ? FontWeight.bold : FontWeight.w500,
+                                    ),
+                                  ),
+                                ),
                               ),
                             ),
-                          ),
-                          child: Center(
-                            child: Text(
-                              period.localName,
-                              style: TextStyle(
-                                color: isSelected ? ColorManager.primary : Colors.grey.shade600,
-                                fontFamily: FontConstants.cairo,
-                                fontSize: 14,
-                                fontWeight: isSelected ? FontWeight.bold : FontWeight.w500,
-                              ),
-                            ),
-                          ),
-                        ),
+                          );
+                        }).toList(),
                       ),
-                    );
-                  }).toList(),
+                    ),
+                    // Navigation row (white background, primary arrows)
+                    SizedBox(
+                      height: 48,
+                      child: Row(
+                        mainAxisAlignment: MainAxisAlignment.center,
+                        children: [
+                          Container(
+                            decoration: BoxDecoration(
+                              border: Border.all(color: ColorManager.primary, width: 1.5),
+                              borderRadius: BorderRadius.circular(6),
+                            ),
+                            child: InkWell(
+                              borderRadius: BorderRadius.circular(6),
+                              onTap: () => isRtl
+                                  ? cubit.syncfusionController.forward!()
+                                  : cubit.syncfusionController.backward!(),
+                              child: const Icon(Icons.chevron_left, color: ColorManager.primary, size: 22),
+                            ),
+                          ),
+                          const SizedBox(width: 16),
+                          Column(
+                            mainAxisAlignment: MainAxisAlignment.center,
+                            children: [
+                              Text(
+                                _periodLabel(cubit, context),
+                                style: TextStyle(
+                                  color: ColorManager.primary,
+                                  fontSize: 14,
+                                  fontFamily: FontConstants.cairo,
+                                  fontWeight: FontWeight.bold,
+                                ),
+                              ),
+                              if (cubit.periodFilter == FilterPeriod.monthly)
+                                Text(
+                                  _hijriPeriodLabel(cubit.currentDate),
+                                  style: TextStyle(
+                                    color: ColorManager.primary.withOpacity(0.7),
+                                    fontSize: 11,
+                                    fontFamily: FontConstants.cairo,
+                                  ),
+                                ),
+                            ],
+                          ),
+                          const SizedBox(width: 16),
+                          Container(
+                            decoration: BoxDecoration(
+                              border: Border.all(color: ColorManager.primary, width: 1.5),
+                              borderRadius: BorderRadius.circular(6),
+                            ),
+                            child: InkWell(
+                              borderRadius: BorderRadius.circular(6),
+                              onTap: () => isRtl
+                                  ? cubit.syncfusionController.backward!()
+                                  : cubit.syncfusionController.forward!(),
+                              child: const Icon(Icons.chevron_right, color: ColorManager.primary, size: 22),
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                  ],
                 ),
               ),
             ),
@@ -205,55 +273,6 @@ class _BranchCalendarViewBuilder extends StatelessWidget {
                           );
                         },
                       ),
-                    ),
-                  ),
-                  // Calendar month/week navigation header
-                  Container(
-                    color: ColorManager.primary,
-                    padding: const EdgeInsets.only(bottom: 10),
-                    child: Row(
-                      mainAxisAlignment: MainAxisAlignment.center,
-                      children: [
-                        IconButton(
-                          icon: const Icon(Icons.chevron_left, color: Colors.white, size: 26),
-                          onPressed: () => isRtl
-                              ? cubit.syncfusionController.forward!()
-                              : cubit.syncfusionController.backward!(),
-                          padding: const EdgeInsets.symmetric(horizontal: 4),
-                          constraints: const BoxConstraints(minWidth: 36, minHeight: 36),
-                        ),
-                        Column(
-                          mainAxisSize: MainAxisSize.min,
-                          children: [
-                            Text(
-                              _periodLabel(cubit, context),
-                              style: const TextStyle(
-                                color: Colors.white,
-                                fontSize: 16,
-                                fontFamily: FontConstants.cairo,
-                                fontWeight: FontWeight.bold,
-                              ),
-                            ),
-                            if (cubit.periodFilter == FilterPeriod.monthly)
-                              Text(
-                                _hijriPeriodLabel(cubit.currentDate),
-                                style: const TextStyle(
-                                  color: Colors.white70,
-                                  fontSize: 11,
-                                  fontFamily: FontConstants.cairo,
-                                ),
-                              ),
-                          ],
-                        ),
-                        IconButton(
-                          icon: const Icon(Icons.chevron_right, color: Colors.white, size: 26),
-                          onPressed: () => isRtl
-                              ? cubit.syncfusionController.backward!()
-                              : cubit.syncfusionController.forward!(),
-                          padding: const EdgeInsets.symmetric(horizontal: 4),
-                          constraints: const BoxConstraints(minWidth: 36, minHeight: 36),
-                        ),
-                      ],
                     ),
                   ),
                   Expanded(
