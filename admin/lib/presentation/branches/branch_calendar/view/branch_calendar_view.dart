@@ -316,7 +316,9 @@ class _BranchCalendarViewBuilder extends StatelessWidget {
                                 details.visibleDates[details.visibleDates.length ~/ 2];
                             final bool isCurrentMonth = date.month == visibleMiddle.month &&
                                 date.year == visibleMiddle.year;
-                            final List<dynamic> apts = details.appointments;
+                            // Cast through dynamic: JS runtime can pass null even though Dart type is non-nullable
+                            final List<dynamic> apts =
+                                ((details as dynamic).appointments as List<dynamic>?) ?? [];
                             const int maxBars = 5;
 
                             return Container(
@@ -504,7 +506,9 @@ class _BranchCalendarViewBuilder extends StatelessWidget {
                                   cubit.changePeriodFilter(context, FilterPeriod.daily);
                                 }
                               } else {
-                                final Appointment appointment = details.appointments!.first;
+                                final apts = (details as dynamic).appointments as List<dynamic>?;
+                                if (apts == null || apts.isEmpty) return;
+                                final appointment = apts.first as Appointment;
                                 if (appointment.id != null) {
                                   cubit.openOrderDetails(context, appointment.id.toString());
                                 }

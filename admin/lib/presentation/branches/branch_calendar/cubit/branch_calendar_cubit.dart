@@ -195,7 +195,6 @@ class BranchCalendarCubit extends Cubit<BranchCalendarStates> {
       (fold) => fold.fold(
         (failure) {
           PopupsManager.showExceptionDialog(failure.message);
-          context.pop();
         },
         (events) {
           PopupsManager.dismiss();
