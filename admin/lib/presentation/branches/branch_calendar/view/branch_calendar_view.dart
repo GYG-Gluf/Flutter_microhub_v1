@@ -305,7 +305,7 @@ class _BranchCalendarViewBuilder extends StatelessWidget {
                                 date.day == DateTime.now().day;
                             final bool isCurrentMonth = details.visibleDates.contains(date);
                             final List<dynamic> apts = details.appointments;
-                            const int maxBars = 2;
+                            const int maxBars = 4;
 
                             return Container(
                               decoration: BoxDecoration(
@@ -318,19 +318,19 @@ class _BranchCalendarViewBuilder extends StatelessWidget {
                                 crossAxisAlignment: CrossAxisAlignment.start,
                                 children: [
                                   Padding(
-                                    padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 3),
+                                    padding: const EdgeInsets.symmetric(horizontal: 3, vertical: 1),
                                     child: Row(
                                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
                                       children: [
                                         isToday
                                             ? CircleAvatar(
-                                                radius: 10,
+                                                radius: 8,
                                                 backgroundColor: ColorManager.primary,
                                                 child: Text(
                                                   '${date.day}',
                                                   style: const TextStyle(
                                                     color: Colors.white,
-                                                    fontSize: 10,
+                                                    fontSize: 8,
                                                     fontFamily: FontConstants.cairo,
                                                     fontWeight: FontWeight.bold,
                                                   ),
@@ -339,7 +339,7 @@ class _BranchCalendarViewBuilder extends StatelessWidget {
                                             : Text(
                                                 '${date.day}م',
                                                 style: TextStyle(
-                                                  fontSize: 12,
+                                                  fontSize: 10,
                                                   fontFamily: FontConstants.cairo,
                                                   fontWeight: FontWeight.w600,
                                                   color: isCurrentMonth
@@ -350,7 +350,7 @@ class _BranchCalendarViewBuilder extends StatelessWidget {
                                         Text(
                                           '${hijriDate.hDay}هـ',
                                           style: TextStyle(
-                                            fontSize: 9,
+                                            fontSize: 8,
                                             fontFamily: FontConstants.cairo,
                                             color: isToday
                                                 ? ColorManager.primary
@@ -363,9 +363,9 @@ class _BranchCalendarViewBuilder extends StatelessWidget {
                                   ...apts.take(maxBars).map((apt) {
                                     final ap = apt as Appointment;
                                     return Container(
-                                      height: 14,
-                                      margin: const EdgeInsets.symmetric(horizontal: 2, vertical: 1),
-                                      padding: const EdgeInsets.symmetric(horizontal: 3),
+                                      height: 11,
+                                      margin: const EdgeInsets.symmetric(horizontal: 1),
+                                      padding: const EdgeInsets.symmetric(horizontal: 2),
                                       decoration: BoxDecoration(
                                         color: ap.color,
                                         borderRadius: BorderRadius.circular(2),
@@ -374,7 +374,7 @@ class _BranchCalendarViewBuilder extends StatelessWidget {
                                         ap.subject,
                                         style: const TextStyle(
                                           color: Colors.white,
-                                          fontSize: 9,
+                                          fontSize: 7,
                                           fontFamily: FontConstants.cairo,
                                         ),
                                         maxLines: 1,
@@ -384,11 +384,11 @@ class _BranchCalendarViewBuilder extends StatelessWidget {
                                   }),
                                   if (apts.length > maxBars)
                                     Padding(
-                                      padding: const EdgeInsets.symmetric(horizontal: 3),
+                                      padding: const EdgeInsets.symmetric(horizontal: 2),
                                       child: Text(
-                                        '+${apts.length - maxBars} أكثر',
+                                        '+${apts.length - maxBars}',
                                         style: TextStyle(
-                                          fontSize: 9,
+                                          fontSize: 7,
                                           fontFamily: FontConstants.cairo,
                                           color: ColorManager.primary,
                                           fontWeight: FontWeight.w600,
