@@ -300,7 +300,7 @@ class _BranchCalendarViewBuilder extends StatelessWidget {
                             final bool isCurrentMonth = date.month == visibleMiddle.month &&
                                 date.year == visibleMiddle.year;
                             final List<dynamic> apts = details.appointments;
-                            const int maxBars = 4;
+                            const int maxBars = 5;
 
                             return Container(
                               decoration: BoxDecoration(
@@ -310,7 +310,7 @@ class _BranchCalendarViewBuilder extends StatelessWidget {
                                 border: Border.all(color: Colors.grey.shade200, width: 0.5),
                               ),
                               child: Column(
-                                crossAxisAlignment: CrossAxisAlignment.start,
+                                crossAxisAlignment: CrossAxisAlignment.stretch,
                                 children: [
                                   Padding(
                                     padding: const EdgeInsets.symmetric(horizontal: 3, vertical: 1),
@@ -360,23 +360,24 @@ class _BranchCalendarViewBuilder extends StatelessWidget {
                                   ...apts.take(maxBars).map((apt) {
                                     final ap = apt as Appointment;
                                     return Container(
-                                      height: 18,
-                                      alignment: Alignment.centerLeft,
+                                      height: 15,
+                                      alignment: Alignment.centerRight,
                                       margin: const EdgeInsets.only(left: 1, right: 1, bottom: 1),
                                       padding: const EdgeInsets.symmetric(horizontal: 3),
                                       decoration: BoxDecoration(
                                         color: isCurrentMonth
                                             ? ap.color
-                                            : ap.color.withOpacity(0.4),
+                                            : ap.color.withOpacity(0.35),
                                         borderRadius: BorderRadius.circular(2),
                                       ),
                                       child: Text(
                                         ap.subject,
                                         style: const TextStyle(
                                           color: Colors.white,
-                                          fontSize: 10,
+                                          fontSize: 9,
                                           height: 1.0,
                                           fontFamily: FontConstants.cairo,
+                                          fontWeight: FontWeight.w600,
                                         ),
                                         maxLines: 1,
                                         overflow: TextOverflow.ellipsis,
@@ -384,14 +385,20 @@ class _BranchCalendarViewBuilder extends StatelessWidget {
                                     );
                                   }),
                                   if (apts.length > maxBars)
-                                    Padding(
-                                      padding: const EdgeInsets.symmetric(horizontal: 2),
+                                    Container(
+                                      height: 14,
+                                      alignment: Alignment.center,
+                                      margin: const EdgeInsets.only(left: 1, right: 1, bottom: 1),
+                                      decoration: const BoxDecoration(
+                                        color: Colors.black87,
+                                        borderRadius: BorderRadius.all(Radius.circular(2)),
+                                      ),
                                       child: Text(
                                         '+${apts.length - maxBars} more',
-                                        style: TextStyle(
+                                        style: const TextStyle(
+                                          color: Colors.white,
                                           fontSize: 8,
                                           fontFamily: FontConstants.cairo,
-                                          color: ColorManager.primary,
                                           fontWeight: FontWeight.w600,
                                         ),
                                       ),
