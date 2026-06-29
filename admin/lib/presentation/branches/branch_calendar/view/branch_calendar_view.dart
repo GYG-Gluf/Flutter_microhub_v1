@@ -84,146 +84,133 @@ class _BranchCalendarViewBuilder extends StatelessWidget {
         return Scaffold(
           appBar: AppBar(
             automaticallyImplyLeading: false,
-            actions: [
-              IconButton(
-                onPressed: () => cubit.initCalendar(context),
-                icon: const Icon(Icons.refresh),
-              ),
-              const SizedBox(width: AppSize.s10),
-            ],
-            title: Align(
+            leadingWidth: 170,
+            leading: Align(
               alignment: AlignmentDirectional.centerStart,
-              child: GestureDetector(
-                onTap: cubit.periodFilter != FilterPeriod.monthly
-                    ? () => cubit.changePeriodFilter(context, FilterPeriod.monthly)
-                    : null,
-                child: Row(
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    Flexible(
-                      child: Text(
-                        (cubit.branch?.name).orEmpty(),
-                        style: context.textTheme.titleLarge?.copyWith(
-                          fontFamily: FontConstants.cairo,
-                          color: ColorManager.white,
+              child: Padding(
+                padding: const EdgeInsetsDirectional.only(end: 8),
+                child: GestureDetector(
+                  onTap: cubit.periodFilter != FilterPeriod.monthly
+                      ? () => cubit.changePeriodFilter(context, FilterPeriod.monthly)
+                      : null,
+                  child: Row(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      Flexible(
+                        child: Text(
+                          (cubit.branch?.name).orEmpty(),
+                          style: const TextStyle(
+                            color: Colors.white,
+                            fontFamily: FontConstants.cairo,
+                            fontSize: 16,
+                            fontWeight: FontWeight.bold,
+                          ),
+                          overflow: TextOverflow.ellipsis,
                         ),
-                        overflow: TextOverflow.ellipsis,
                       ),
-                    ),
-                    const SizedBox(width: 4),
-                    const Icon(Icons.chevron_right, color: Colors.white, size: 22),
-                  ],
+                      const SizedBox(width: 4),
+                      const Icon(Icons.chevron_right, color: Colors.white, size: 20),
+                    ],
+                  ),
                 ),
               ),
             ),
-            titleSpacing: 0,
-            titleTextStyle:
-                context.theme.appBarTheme.titleTextStyle?.copyWith(
-              color: ColorManager.white,
-            ),
+            actions: [
+              IconButton(
+                onPressed: () => cubit.initCalendar(context),
+                icon: const Icon(Icons.refresh, color: Colors.white),
+                padding: EdgeInsets.zero,
+                constraints: const BoxConstraints(minWidth: 44, minHeight: 44),
+              ),
+              ...FilterPeriod.values.map((period) {
+                final isSelected = cubit.periodFilter == period;
+                return GestureDetector(
+                  onTap: () => cubit.changePeriodFilter(context, period),
+                  child: Container(
+                    height: AppSize.s50,
+                    padding: const EdgeInsets.symmetric(horizontal: 12),
+                    decoration: BoxDecoration(
+                      border: Border(
+                        bottom: BorderSide(
+                          color: isSelected ? Colors.white : Colors.transparent,
+                          width: 2.5,
+                        ),
+                      ),
+                    ),
+                    alignment: Alignment.center,
+                    child: Text(
+                      period.localName,
+                      style: TextStyle(
+                        color: isSelected ? Colors.white : Colors.white60,
+                        fontFamily: FontConstants.cairo,
+                        fontSize: 14,
+                        fontWeight: isSelected ? FontWeight.bold : FontWeight.normal,
+                      ),
+                    ),
+                  ),
+                );
+              }),
+              const SizedBox(width: 8),
+            ],
             toolbarHeight: AppSize.s50,
             backgroundColor: ColorManager.primary,
             bottom: PreferredSize(
-              preferredSize: const Size.fromHeight(AppSize.s43 + 48),
+              preferredSize: const Size.fromHeight(48),
               child: Container(
                 color: ColorManager.white,
-                child: Column(
-                  mainAxisSize: MainAxisSize.min,
+                height: 48,
+                child: Row(
+                  mainAxisAlignment: MainAxisAlignment.center,
                   children: [
-                    // Period tabs
-                    SizedBox(
-                      height: AppSize.s43,
-                      child: Row(
-                        children: FilterPeriod.values.map((period) {
-                          final isSelected = cubit.periodFilter == period;
-                          return Expanded(
-                            child: InkWell(
-                              onTap: () => cubit.changePeriodFilter(context, period),
-                              child: Container(
-                                height: AppSize.s43,
-                                decoration: BoxDecoration(
-                                  border: Border(
-                                    bottom: BorderSide(
-                                      color: isSelected ? ColorManager.primary : Colors.transparent,
-                                      width: 2.5,
-                                    ),
-                                  ),
-                                ),
-                                child: Center(
-                                  child: Text(
-                                    period.localName,
-                                    style: TextStyle(
-                                      color: isSelected ? ColorManager.primary : Colors.grey.shade600,
-                                      fontFamily: FontConstants.cairo,
-                                      fontSize: 14,
-                                      fontWeight: isSelected ? FontWeight.bold : FontWeight.w500,
-                                    ),
-                                  ),
-                                ),
-                              ),
-                            ),
-                          );
-                        }).toList(),
+                    Container(
+                      decoration: BoxDecoration(
+                        border: Border.all(color: ColorManager.primary, width: 1.5),
+                        borderRadius: BorderRadius.circular(6),
+                      ),
+                      child: InkWell(
+                        borderRadius: BorderRadius.circular(6),
+                        onTap: () => isRtl
+                            ? cubit.syncfusionController.forward!()
+                            : cubit.syncfusionController.backward!(),
+                        child: const Icon(Icons.chevron_left, color: ColorManager.primary, size: 22),
                       ),
                     ),
-                    // Navigation row (white background, primary arrows)
-                    SizedBox(
-                      height: 48,
-                      child: Row(
-                        mainAxisAlignment: MainAxisAlignment.center,
-                        children: [
-                          Container(
-                            decoration: BoxDecoration(
-                              border: Border.all(color: ColorManager.primary, width: 1.5),
-                              borderRadius: BorderRadius.circular(6),
-                            ),
-                            child: InkWell(
-                              borderRadius: BorderRadius.circular(6),
-                              onTap: () => isRtl
-                                  ? cubit.syncfusionController.forward!()
-                                  : cubit.syncfusionController.backward!(),
-                              child: const Icon(Icons.chevron_left, color: ColorManager.primary, size: 22),
+                    const SizedBox(width: 16),
+                    Column(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: [
+                        Text(
+                          _periodLabel(cubit, context),
+                          style: TextStyle(
+                            color: ColorManager.primary,
+                            fontSize: 14,
+                            fontFamily: FontConstants.cairo,
+                            fontWeight: FontWeight.bold,
+                          ),
+                        ),
+                        if (cubit.periodFilter == FilterPeriod.monthly)
+                          Text(
+                            _hijriPeriodLabel(cubit.currentDate),
+                            style: TextStyle(
+                              color: ColorManager.primary.withOpacity(0.7),
+                              fontSize: 11,
+                              fontFamily: FontConstants.cairo,
                             ),
                           ),
-                          const SizedBox(width: 16),
-                          Column(
-                            mainAxisAlignment: MainAxisAlignment.center,
-                            children: [
-                              Text(
-                                _periodLabel(cubit, context),
-                                style: TextStyle(
-                                  color: ColorManager.primary,
-                                  fontSize: 14,
-                                  fontFamily: FontConstants.cairo,
-                                  fontWeight: FontWeight.bold,
-                                ),
-                              ),
-                              if (cubit.periodFilter == FilterPeriod.monthly)
-                                Text(
-                                  _hijriPeriodLabel(cubit.currentDate),
-                                  style: TextStyle(
-                                    color: ColorManager.primary.withOpacity(0.7),
-                                    fontSize: 11,
-                                    fontFamily: FontConstants.cairo,
-                                  ),
-                                ),
-                            ],
-                          ),
-                          const SizedBox(width: 16),
-                          Container(
-                            decoration: BoxDecoration(
-                              border: Border.all(color: ColorManager.primary, width: 1.5),
-                              borderRadius: BorderRadius.circular(6),
-                            ),
-                            child: InkWell(
-                              borderRadius: BorderRadius.circular(6),
-                              onTap: () => isRtl
-                                  ? cubit.syncfusionController.backward!()
-                                  : cubit.syncfusionController.forward!(),
-                              child: const Icon(Icons.chevron_right, color: ColorManager.primary, size: 22),
-                            ),
-                          ),
-                        ],
+                      ],
+                    ),
+                    const SizedBox(width: 16),
+                    Container(
+                      decoration: BoxDecoration(
+                        border: Border.all(color: ColorManager.primary, width: 1.5),
+                        borderRadius: BorderRadius.circular(6),
+                      ),
+                      child: InkWell(
+                        borderRadius: BorderRadius.circular(6),
+                        onTap: () => isRtl
+                            ? cubit.syncfusionController.backward!()
+                            : cubit.syncfusionController.forward!(),
+                        child: const Icon(Icons.chevron_right, color: ColorManager.primary, size: 22),
                       ),
                     ),
                   ],
