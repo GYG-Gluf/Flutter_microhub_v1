@@ -112,7 +112,16 @@ class _MyAppState extends State<MyApp> {
           create: (context) => NotificationsCubit()..initNotifications(),
         ),
       ],
-      child: BlocBuilder<NotificationsCubit, NotificationsStates>(
+      child: BlocConsumer<NotificationsCubit, NotificationsStates>(
+          listener: (context, state) {
+            if (state is NotificationReceivedState) {
+              EasyLoading.showToast(
+                '${state.title}\n${state.body}',
+                duration: const Duration(seconds: 6),
+                toastPosition: EasyLoadingToastPosition.top,
+              );
+            }
+          },
           builder: (context, state) {
         return ScreenUtilInit(
           designSize: _size,

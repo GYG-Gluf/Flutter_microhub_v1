@@ -21,7 +21,7 @@ class CreateReservationView extends StatelessWidget {
       required this.onCreateReservation,
       this.initialBranch,
       this.initialDate});
-  final Function(ReservationOrder) onCreateReservation;
+  final Function() onCreateReservation;
   final Branch? initialBranch;
   final DateTime? initialDate;
   @override

@@ -243,7 +243,9 @@ class BranchCalendarCubit extends Cubit<BranchCalendarStates> {
             (failure) => PopupsManager.showExceptionDialog(failure.message),
             (order) {
               PopupsManager.dismiss();
-              context.push(Routes.orderDetails, extra: order);
+              context.push(Routes.orderDetails, extra: order).then((_) {
+                if (context.mounted) initCalendar(context);
+              });
             },
           ),
         );

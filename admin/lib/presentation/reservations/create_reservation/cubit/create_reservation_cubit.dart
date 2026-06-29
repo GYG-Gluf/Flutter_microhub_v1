@@ -44,7 +44,7 @@ class CreateReservationCubit extends Cubit<CreateReservationStates> {
     required this.onCreateReservation,
   }) : super(CreateReservationInitState());
   static CreateReservationCubit get(context) => BlocProvider.of(context);
-  final Function(ReservationOrder) onCreateReservation;
+  final Function() onCreateReservation;
   final CreateReservationUseCase _createReservationUseCase;
   final SystemServicesUseCase _servicesUseCase;
   final BranchesUseCase _branchesUseCase;
@@ -701,7 +701,7 @@ class CreateReservationCubit extends Cubit<CreateReservationStates> {
         PopupsManager.showExceptionDialog(failure.message),
       },
       (result) {
-        // onCreateReservation.call(result);
+        onCreateReservation.call();
         createReceipt(context, result.id);
       },
     );

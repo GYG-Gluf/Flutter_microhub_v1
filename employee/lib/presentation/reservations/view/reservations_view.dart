@@ -84,10 +84,12 @@ class _ReservationsViewBuilder extends StatelessWidget {
                           Routes.addReservation,
                           extra: [
                             null,
-                            (_) {},
+                            () {},
                             cubit.currentDate,
                           ],
-                        ),
+                        ).then((_) {
+                          if (context.mounted) cubit.onRefresh();
+                        }),
                         label: Text(AppStrings.addReservation.tr()),
                         icon: const Icon(CupertinoIcons.plus),
                       ),

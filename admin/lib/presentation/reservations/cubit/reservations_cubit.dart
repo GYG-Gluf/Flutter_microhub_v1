@@ -28,7 +28,7 @@ class ReservationsCubit extends Cubit<ReservationsStates> {
   );
 
   refreshView() {
-    emit(RefreshViewState());
+    onRefresh();
   }
 
   changeOrderStatus(List<OrderStatus>? status) {
@@ -103,9 +103,8 @@ class ReservationsCubit extends Cubit<ReservationsStates> {
   /* -------------------------------------------------------------------------- */
   /*                             On Add Reservation                             */
   /* -------------------------------------------------------------------------- */
-  onAddReservation(ReservationOrder r) {
-    availableReservations.add(r);
-    emit(GetReservationsSuccessState());
+  onAddReservation() {
+    onRefresh();
   }
 
   /* -------------------------------------------------------------------------- */

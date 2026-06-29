@@ -71,7 +71,7 @@ class _OrdersViewBuilder extends StatelessWidget {
                     Routes.addReservation,
                     extra: [
                       null,
-                      (_) {},
+                      () {},
                       cubit.newReservationDate,
                     ],
                   ),

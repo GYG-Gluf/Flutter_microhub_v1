@@ -152,6 +152,7 @@ class OffersCubit extends Cubit<OffersStates> {
             PopupsManager.dismiss();
             availableOffers.removeWhere((item) => item.id == offer.id);
             emit(RemoveOfferState());
+            getReport();
           },
         );
       },
@@ -162,8 +163,8 @@ class OffersCubit extends Cubit<OffersStates> {
   /*                                On Add Offer                                */
   /* -------------------------------------------------------------------------- */
   onAddOffer(Offer offer) {
-    availableOffers.add(offer);
-    emit(AddOfferState());
+    refresh();
+    getReport();
   }
 
   /* -------------------------------------------------------------------------- */
@@ -178,7 +179,10 @@ class OffersCubit extends Cubit<OffersStates> {
         switchOfferActive,
         deleteOffer,
       ],
-    ).then((_) => emit(OffersInitState()));
+    ).then((_) {
+      refresh();
+      getReport();
+    });
   }
 
   /* -------------------------------------------------------------------------- */
@@ -195,5 +199,6 @@ class OffersCubit extends Cubit<OffersStates> {
     currentOffer.startDateTime = offer.startDateTime;
     currentOffer.endDateTime = offer.endDateTime;
     emit(EditOfferState());
+    getReport();
   }
 }

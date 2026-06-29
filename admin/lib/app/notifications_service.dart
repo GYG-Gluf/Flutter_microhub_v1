@@ -1,12 +1,13 @@
 import 'package:awesome_notifications/awesome_notifications.dart';
+import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:flutter/material.dart';
 import '../presentation/resources/color_manager.dart';
 
 class NotificationService {
-
-
   @pragma("vm:entry-point")
   static Future<void> initializeService() async {
+    // Web uses firebase-messaging-sw.js (service worker) – no local notification library needed.
+    if (kIsWeb) return;
 
     await AwesomeNotifications().initialize(
       null,
@@ -14,8 +15,8 @@ class NotificationService {
         NotificationChannel(
           channelGroupKey: 'high_importance_channel',
           channelKey: 'high_importance_channel',
-          channelName: 'Basic notifications',
-          channelDescription: 'Notification channel for basic tests',
+          channelName: 'إشعارات EasyBook',
+          channelDescription: 'إشعارات الحجوزات والمواعيد',
           defaultColor: ColorManager.primary,
           ledColor: Colors.white,
           importance: NotificationImportance.Max,
@@ -28,10 +29,9 @@ class NotificationService {
       channelGroups: [
         NotificationChannelGroup(
           channelGroupKey: 'high_importance_channel_group',
-          channelGroupName: 'Group 1',
+          channelGroupName: 'EasyBook',
         )
       ],
-      // debug: true,
     );
 
     await AwesomeNotifications().isNotificationAllowed().then(
@@ -41,6 +41,7 @@ class NotificationService {
         }
       },
     );
+
     dismiss();
 
     await AwesomeNotifications().setListeners(
@@ -51,30 +52,26 @@ class NotificationService {
     );
   }
 
-  /// Use this method to detect when a new notification or a schedule is created
+  @pragma("vm:entry-point")
   static Future<void> onNotificationCreatedMethod(
-      ReceivedNotification receivedNotification) async {
-    debugPrint('onNotificationCreatedMethod');
-  }
+      ReceivedNotification receivedNotification) async {}
 
-  /// Use this method to detect every time that a new notification is displayed
+  @pragma("vm:entry-point")
   static Future<void> onNotificationDisplayedMethod(
-      ReceivedNotification receivedNotification) async {
-    debugPrint('onNotificationDisplayedMethod');
-  }
+      ReceivedNotification receivedNotification) async {}
 
-  /// Use this method to detect if the user dismissed a notification
+  @pragma("vm:entry-point")
   static Future<void> onDismissActionReceivedMethod(
-      ReceivedAction receivedAction) async {
-    // RouteGenerator.router.pushNamed(Routes.takeTripRoute, extra: receivedAction.);
-  }
+      ReceivedAction receivedAction) async {}
 
-  /// Use this method to detect when the user taps on a notification or action button
+  @pragma("vm:entry-point")
   static Future<void> onActionReceivedMethod(
-      ReceivedAction receivedAction) async {
-  }
+      ReceivedAction receivedAction) async {}
 
-  static void dismiss() => AwesomeNotifications().dismissAllNotifications();
+  static void dismiss() {
+    if (kIsWeb) return;
+    AwesomeNotifications().dismissAllNotifications();
+  }
 
   static Future<void> showNotification({
     required final String title,
@@ -87,21 +84,25 @@ class NotificationService {
     final String? bigPicture,
     final List<NotificationActionButton>? actionButtons,
     final bool autoDismissible = true,
-  }) async =>
-      await AwesomeNotifications().createNotification(
-        actionButtons: actionButtons,
-        content: NotificationContent(
-          id: -1,
-          channelKey: 'high_importance_channel',
-          groupKey: groupKey,
-          autoDismissible: autoDismissible,
-          title: title,
-          body: body,
-          notificationLayout: notificationLayout,
-          summary: summary,
-          category: category,
-          payload: payload,
-          bigPicture: bigPicture,
-        ),
-      );
+  }) async {
+    // Web: background handled by service worker, foreground by FCM listener in cubit.
+    if (kIsWeb) return;
+
+    await AwesomeNotifications().createNotification(
+      actionButtons: actionButtons,
+      content: NotificationContent(
+        id: -1,
+        channelKey: 'high_importance_channel',
+        groupKey: groupKey,
+        autoDismissible: autoDismissible,
+        title: title,
+        body: body,
+        notificationLayout: notificationLayout,
+        summary: summary,
+        category: category,
+        payload: payload,
+        bigPicture: bigPicture,
+      ),
+    );
+  }
 }

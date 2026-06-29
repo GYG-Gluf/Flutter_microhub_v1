@@ -136,11 +136,9 @@ class ArtistHomeCubit extends Cubit<ArtistHomeStates> {
     );
   }
 
-  onAddReservation(ReservationOrder r) {
-    comingOrders.add(r);
-    comingOrders.sort(
-        (a, b) => a.reservation!.startTime.compareTo(b.reservation!.startTime));
-    emit(GetOrdersSuccessState());
+  onAddReservation() {
+    getComingOrder();
+    getPendingOrder();
   }
 
   /* -------------------------------------------------------------------------- */
@@ -294,7 +292,12 @@ class ArtistHomeCubit extends Cubit<ArtistHomeStates> {
             (failure) => PopupsManager.showExceptionDialog(failure.message),
             (order) {
               PopupsManager.dismiss();
-              context.push(Routes.orderDetails, extra: order);
+              context.push(Routes.orderDetails, extra: order).then((_) {
+                if (context.mounted) {
+                  getComingOrder();
+                  getPendingOrder();
+                }
+              });
             },
           ),
         );

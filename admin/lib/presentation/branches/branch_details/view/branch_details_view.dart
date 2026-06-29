@@ -83,7 +83,7 @@ class _BranchDetailsViewBuilder extends StatelessWidget {
                     Routes.addReservation,
                     extra: [
                       cubit.branch,
-                      (_) {},
+                      () {},
                     ],
                   ),
                   label: Text(AppStrings.addReservation.tr()),
@@ -566,7 +566,10 @@ class _BranchDetailsViewBuilder extends StatelessWidget {
                                 Routes.orderDetails,
                                 extra: cubit.orders[index],
                               )
-                              .then((_) => cubit.getBranchReport()),
+                              .then((_) {
+                              cubit.getBranchReport();
+                              cubit.getComingOrders();
+                            }),
                         );
                       }),
                     ),

@@ -165,6 +165,6 @@ class OrdersCubit extends Cubit<OrdersStates> {
   /*                              Pop Order Deatils                             */
   /* -------------------------------------------------------------------------- */
   onPopOrderDetails() {
-    emit(PopOrderState());
+    onRefresh();
   }
 }

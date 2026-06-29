@@ -124,6 +124,7 @@ class SharableOffersCubit extends Cubit<SharableOffersStates> {
             PopupsManager.dismiss();
             availableOffers.removeWhere((item) => item.id == offer.id);
             emit(RemoveOfferState());
+            getReport();
           },
         );
       },
@@ -172,8 +173,8 @@ class SharableOffersCubit extends Cubit<SharableOffersStates> {
   /*                                On Add SharableOffer                                */
   /* -------------------------------------------------------------------------- */
   onAddSharableOffer(Offer offer) {
-    availableOffers.add(offer);
-    emit(AddOfferState());
+    getSharableOffers(refresh: true);
+    getReport();
   }
 
   /* -------------------------------------------------------------------------- */
@@ -188,7 +189,10 @@ class SharableOffersCubit extends Cubit<SharableOffersStates> {
         switchSharableOfferActive,
         deleteSharableOffer,
       ],
-    ).then((_) => emit(OffersInitState()));
+    ).then((_) {
+      getSharableOffers(refresh: true);
+      getReport();
+    });
   }
 
   /* -------------------------------------------------------------------------- */
@@ -205,6 +209,7 @@ class SharableOffersCubit extends Cubit<SharableOffersStates> {
     currentSharableOffer.startDateTime = offer.startDateTime;
     currentSharableOffer.endDateTime = offer.endDateTime;
     emit(EditSharableOfferState());
+    getReport();
   }
 
   /* -------------------------------------------------------------------------- */

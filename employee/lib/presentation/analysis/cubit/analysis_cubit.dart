@@ -66,7 +66,7 @@ class AnalysisHomeCubit extends Cubit<AnalysisHomeStates> {
   }
 
   refresh() {
-    emit(AnalysisHomeInitState());
+    onUpdateDate();
   }
 
   /* -------------------------------------------------------------------------- */

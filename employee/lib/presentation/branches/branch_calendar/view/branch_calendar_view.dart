@@ -75,6 +75,7 @@ class _BranchCalendarViewBuilder extends StatelessWidget {
     return BlocBuilder<BranchCalendarCubit, BranchCalendarStates>(
       builder: (context, state) {
         final cubit = BranchCalendarCubit.get(context);
+        final isRtl = context.locale.languageCode == 'ar';
         return Scaffold(
           appBar: AppBar(
             leadingWidth: AppSize.s75,
@@ -162,7 +163,55 @@ class _BranchCalendarViewBuilder extends StatelessWidget {
             children: [
               Column(
                 children: [
-                  /* navigation handled by SfCalendar built-in header */
+                  // Calendar month/week navigation header
+                  Container(
+                    color: ColorManager.primary,
+                    padding: const EdgeInsets.symmetric(vertical: 8),
+                    child: Row(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: [
+                        IconButton(
+                          icon: const Icon(Icons.chevron_left, color: Colors.white, size: 26),
+                          onPressed: () => isRtl
+                              ? cubit.syncfusionController.forward!()
+                              : cubit.syncfusionController.backward!(),
+                          padding: const EdgeInsets.symmetric(horizontal: 4),
+                          constraints: const BoxConstraints(minWidth: 36, minHeight: 36),
+                        ),
+                        Column(
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            Text(
+                              _periodLabel(cubit, context),
+                              style: const TextStyle(
+                                color: Colors.white,
+                                fontSize: 16,
+                                fontFamily: FontConstants.cairo,
+                                fontWeight: FontWeight.bold,
+                              ),
+                            ),
+                            if (cubit.periodFilter == FilterPeriod.monthly)
+                              Text(
+                                _hijriPeriodLabel(cubit.currentDate),
+                                style: const TextStyle(
+                                  color: Colors.white70,
+                                  fontSize: 11,
+                                  fontFamily: FontConstants.cairo,
+                                ),
+                              ),
+                          ],
+                        ),
+                        IconButton(
+                          icon: const Icon(Icons.chevron_right, color: Colors.white, size: 26),
+                          onPressed: () => isRtl
+                              ? cubit.syncfusionController.backward!()
+                              : cubit.syncfusionController.forward!(),
+                          padding: const EdgeInsets.symmetric(horizontal: 4),
+                          constraints: const BoxConstraints(minWidth: 36, minHeight: 36),
+                        ),
+                      ],
+                    ),
+                  ),
                   Expanded(
                     child: Padding(
                       padding: EdgeInsets.only(
@@ -183,16 +232,8 @@ class _BranchCalendarViewBuilder extends StatelessWidget {
                           firstDayOfWeek: 6,
                           initialDisplayDate: cubit.currentDate,
                           dataSource: MeetingDataSource(cubit.appointmentsList),
-                          headerHeight: 44,
-                          showNavigationArrow: true,
-                          headerStyle: CalendarHeaderStyle(
-                            textStyle: TextStyle(
-                              fontFamily: FontConstants.cairo,
-                              fontSize: 15,
-                              fontWeight: FontWeight.bold,
-                              color: Colors.black87,
-                            ),
-                          ),
+                          headerHeight: 0,
+                          showNavigationArrow: false,
                           timeSlotViewSettings: TimeSlotViewSettings(
                             startHour: 8,
                             endHour: 24,
@@ -224,7 +265,10 @@ class _BranchCalendarViewBuilder extends StatelessWidget {
                             final bool isToday = date.year == DateTime.now().year &&
                                 date.month == DateTime.now().month &&
                                 date.day == DateTime.now().day;
-                            final bool isCurrentMonth = details.visibleDates.contains(date);
+                            final visibleMiddle =
+                                details.visibleDates[details.visibleDates.length ~/ 2];
+                            final bool isCurrentMonth = date.month == visibleMiddle.month &&
+                                date.year == visibleMiddle.year;
                             final List<dynamic> apts = details.appointments;
                             const int maxBars = 4;
 
@@ -275,7 +319,9 @@ class _BranchCalendarViewBuilder extends StatelessWidget {
                                             fontFamily: FontConstants.cairo,
                                             color: isToday
                                                 ? ColorManager.primary
-                                                : Colors.blueGrey.shade400,
+                                                : isCurrentMonth
+                                                    ? Colors.blueGrey.shade400
+                                                    : Colors.grey.shade300,
                                           ),
                                         ),
                                       ],
@@ -284,12 +330,14 @@ class _BranchCalendarViewBuilder extends StatelessWidget {
                                   ...apts.take(maxBars).map((apt) {
                                     final ap = apt as Appointment;
                                     return Container(
-                                      height: 16,
+                                      height: 18,
                                       alignment: Alignment.centerLeft,
                                       margin: const EdgeInsets.only(left: 1, right: 1, bottom: 1),
                                       padding: const EdgeInsets.symmetric(horizontal: 3),
                                       decoration: BoxDecoration(
-                                        color: ap.color,
+                                        color: isCurrentMonth
+                                            ? ap.color
+                                            : ap.color.withOpacity(0.4),
                                         borderRadius: BorderRadius.circular(2),
                                       ),
                                       child: Text(
@@ -361,9 +409,16 @@ class _BranchCalendarViewBuilder extends StatelessWidget {
                           },
                           onTap: (CalendarTapDetails details) {
                             if (details.targetElement == CalendarElement.appointment) {
-                              final Appointment appointment = details.appointments!.first;
-                              if (appointment.id != null) {
-                                cubit.openOrderDetails(context, appointment.id.toString());
+                              if (cubit.periodFilter == FilterPeriod.monthly) {
+                                if (cubit.myBranch != null && details.date != null) {
+                                  cubit.onChangeDate(context, details.date!, updateCalendar: false);
+                                  cubit.changePeriodFilter(context, FilterPeriod.daily);
+                                }
+                              } else {
+                                final Appointment appointment = details.appointments!.first;
+                                if (appointment.id != null) {
+                                  cubit.openOrderDetails(context, appointment.id.toString());
+                                }
                               }
                             } else if (details.targetElement == CalendarElement.calendarCell) {
                               if (cubit.myBranch != null &&
@@ -389,7 +444,7 @@ class _BranchCalendarViewBuilder extends StatelessWidget {
                   child: FloatingActionButton(
                     onPressed: () => context.push(
                       Routes.addReservation,
-                      extra: [cubit.myBranch, (reservation) => {}, cubit.currentDate],
+                      extra: [cubit.myBranch, () {}, cubit.currentDate],
                     ).then((_) {
                       if (context.mounted) cubit.initCalendar(context);
                     }),

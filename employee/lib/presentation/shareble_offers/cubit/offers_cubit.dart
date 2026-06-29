@@ -110,6 +110,7 @@ final SharableOffersReportUseCase _offersReportUseCase;
             PopupsManager.dismiss();
             availableOffers.removeWhere((item) => item.id == offer.id);
             emit(RemoveOfferState());
+            getReport();
           },
         );
       },
@@ -120,8 +121,8 @@ final SharableOffersReportUseCase _offersReportUseCase;
   /*                                On Add SharableOffer                                */
   /* -------------------------------------------------------------------------- */
   onAddSharableOffer(Offer offer) {
-    availableOffers.add(offer);
-    emit(AddOfferState());
+    getSharableOffers();
+    getReport();
   }
 
   /* -------------------------------------------------------------------------- */
@@ -136,7 +137,10 @@ final SharableOffersReportUseCase _offersReportUseCase;
         switchSharableOfferActive,
         deleteSharableOffer,
       ],
-    ).then((_) => emit(OffersInitState()));
+    ).then((_) {
+      getSharableOffers();
+      getReport();
+    });
   }
 
   /* -------------------------------------------------------------------------- */
@@ -153,6 +157,7 @@ final SharableOffersReportUseCase _offersReportUseCase;
     currentSharableOffer.startDateTime = offer.startDateTime;
     currentSharableOffer.endDateTime = offer.endDateTime;
     emit(EditSharableOfferState());
+    getReport();
   }
 
 

@@ -291,7 +291,7 @@ class _HomeViewBuilder extends StatelessWidget {
                           onTap: (b) {
                             context.push(Routes.branchDetails, extra: b);
                             if (Constants.role == UserRole.COORDINATOR) {
-                              context.push(Routes.addReservation, extra: [b, (_) {}]);
+                              context.push(Routes.addReservation, extra: [b, () {}]);
                             }
                           },
                           onEdit: !cubit.canAddBranch

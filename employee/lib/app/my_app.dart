@@ -3,6 +3,7 @@ import 'dart:io';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:easybook/app/constants.dart';
 import 'package:easybook/app/di.dart';
+import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -39,7 +40,7 @@ class _MyAppState extends State<MyApp> {
   @override
   void initState() {
     super.initState();
-    if (Platform.isIOS) {
+    if (!kIsWeb && Platform.isIOS) {
       SystemChrome.setEnabledSystemUIMode(
         SystemUiMode.manual,
         overlays: [SystemUiOverlay.top],
@@ -108,7 +109,16 @@ class _MyAppState extends State<MyApp> {
           create: (context) => NotificationsCubit()..initNotifications(),
         ),
       ],
-      child: BlocBuilder<NotificationsCubit, NotificationsStates>(
+      child: BlocConsumer<NotificationsCubit, NotificationsStates>(
+          listener: (context, state) {
+            if (state is NotificationReceivedState) {
+              EasyLoading.showToast(
+                '${state.title}\n${state.body}',
+                duration: const Duration(seconds: 6),
+                toastPosition: EasyLoadingToastPosition.top,
+              );
+            }
+          },
           builder: (context, state) {
         return ScreenUtilInit(
           designSize: _size,

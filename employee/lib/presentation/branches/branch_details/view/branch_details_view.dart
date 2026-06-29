@@ -75,8 +75,10 @@ class _BranchDetailsViewBuilder extends StatelessWidget {
               TextButton.icon(
                 onPressed: () => context.push(Routes.addReservation, extra: [
                   cubit.branch,
-                  (_) {},
-                ]),
+                  () {},
+                ]).then((_) {
+                  if (context.mounted) cubit.getComingOrders();
+                }),
                 label: Text(AppStrings.addReservation.tr()),
                 icon: const Icon(CupertinoIcons.plus),
               ),
@@ -428,7 +430,10 @@ class _BranchDetailsViewBuilder extends StatelessWidget {
                               Routes.orderDetails,
                               extra: cubit.orders[index],
                             )
-                            .then((_) => cubit.getBranchReport()),
+                            .then((_) {
+                              cubit.getBranchReport();
+                              cubit.getComingOrders();
+                            }),
                       );
                     }),
                   ),

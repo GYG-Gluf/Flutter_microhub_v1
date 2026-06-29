@@ -124,6 +124,6 @@ class CustomerDetailsCubit extends Cubit<CustomerDetailsStates> {
   /*                              Pop Order Deatils                             */
   /* -------------------------------------------------------------------------- */
   onPopOrderDetails() {
-    emit(PopOrderState());
+    getReservations(force: true);
   }
 }

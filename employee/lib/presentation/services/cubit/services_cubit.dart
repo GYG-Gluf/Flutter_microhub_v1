@@ -66,8 +66,8 @@ class ServicesCubit extends Cubit<ServicesStates> {
   }
 
   onCreateService(SystemService s) {
-    availableServices.insert(0, s);
-    emit(AddServiceState());
+    getServices();
+    getReport();
   }
 
   onEditService(SystemService s) {
@@ -78,6 +78,7 @@ class ServicesCubit extends Cubit<ServicesStates> {
         break;
       }
     }
+    getReport();
   }
 
   // /* -------------------------------------------------------------------------- */
