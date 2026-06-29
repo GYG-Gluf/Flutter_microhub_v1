@@ -319,9 +319,10 @@ class _BranchCalendarViewBuilder extends StatelessWidget {
                                   ...apts.take(maxBars).map((apt) {
                                     final ap = apt as Appointment;
                                     return Container(
-                                      height: 11,
-                                      margin: const EdgeInsets.symmetric(horizontal: 1),
-                                      padding: const EdgeInsets.symmetric(horizontal: 2),
+                                      height: 14,
+                                      alignment: Alignment.centerLeft,
+                                      margin: const EdgeInsets.only(left: 1, right: 1, bottom: 1),
+                                      padding: const EdgeInsets.symmetric(horizontal: 3),
                                       decoration: BoxDecoration(
                                         color: ap.color,
                                         borderRadius: BorderRadius.circular(2),
@@ -330,7 +331,8 @@ class _BranchCalendarViewBuilder extends StatelessWidget {
                                         ap.subject,
                                         style: const TextStyle(
                                           color: Colors.white,
-                                          fontSize: 7,
+                                          fontSize: 9,
+                                          height: 1.0,
                                           fontFamily: FontConstants.cairo,
                                         ),
                                         maxLines: 1,
@@ -344,7 +346,7 @@ class _BranchCalendarViewBuilder extends StatelessWidget {
                                       child: Text(
                                         '+${apts.length - maxBars}',
                                         style: TextStyle(
-                                          fontSize: 7,
+                                          fontSize: 8,
                                           fontFamily: FontConstants.cairo,
                                           color: ColorManager.primary,
                                           fontWeight: FontWeight.w600,
